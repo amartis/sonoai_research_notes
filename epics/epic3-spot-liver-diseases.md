@@ -3,7 +3,7 @@
 | Header | |
 |---|---|
 | State | ongoing |
-| Last updated | 2026-11-26, consult session on [TASK-305](../../backlog/tasks/task-305%20-%20Epic-status-pages-for-epics-1-2-and-3-in-research_notes-epics-from-their-records-and-the-board-epic-3-from-the-2026-11-26-hand-over-note-brought-up-to-date-DEC-123.md) (epic status pages) |
+| Last updated | 2026-11-26, consult session on [TASK-305](../../backlog/tasks/task-305%20-%20Epic-status-pages-for-epics-1-2-and-3-in-research_notes-epics-from-their-records-and-the-board-epic-3-from-the-2026-11-26-hand-over-note-brought-up-to-date-DEC-123.md) (epic status pages); 2026-11-30, link to the epic 4 page added ([TASK-307](../../backlog/tasks/task-307%20-%20Epic-status-page-for-epic-4-public-ultrasound-datasets-from-DEC-117-and-the-epic-4-records-links-from-the-epic-1-and-epic-3-pages-DEC-123.md), epic 4 status page) |
 | Mission DEC | [DEC-100](../decisions/DEC-100-epic3-mission-spot-liver-diseases.md) (mission of epic 3) |
 | Terms file | [epic3-spot-liver-diseases.md](../../docs/glossary/epic3-spot-liver-diseases.md) |
 | Board label | `epic3` |
@@ -16,7 +16,7 @@ Bar, per image on test groups, threshold fixed on validation, for "any spot clas
 
 ## Serves and uses
 
-- **Served by epic 4** (public ultrasound datasets): [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) (epic 4 mission) says it downloads public datasets that can support epic 3. Epic 4 has no status page yet. Nothing is downloaded until its storage rule is decided. [DEC-111](../decisions/DEC-111-epic3-more-data-261023-only.md) (epic 3 data: 261023 only) postpones public liver sets, possibly to epic 4.
+- **Served by [epic 4](epic4-public-ultrasound-datasets.md)** (public ultrasound datasets): [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) (epic 4 mission) says it downloads public datasets that can support epic 3. Nothing is downloaded until its storage rule is decided. [DEC-111](../decisions/DEC-111-epic3-more-data-261023-only.md) (epic 3 data: 261023 only) postpones public liver sets, possibly to epic 4.
 - **Uses [epic 1](epic1-upper-abdomen-anatomy.md)** methods: its allowed-class sets ([DEC-110](../decisions/DEC-110-epic3-task-form-allowed-class-sets-stone-takes-the-overlap.md), task form) and its loss, optimiser and augmentation settings ([DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md), model). It does not start from an epic 1 checkpoint ([DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md)), and does not depend on epic 1's verdict ([DEC-100](../decisions/DEC-100-epic3-mission-spot-liver-diseases.md)).
 
 ## Points

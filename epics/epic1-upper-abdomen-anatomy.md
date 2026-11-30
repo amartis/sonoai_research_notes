@@ -3,7 +3,7 @@
 | Header | |
 |---|---|
 | State | ongoing |
-| Last updated | 2026-11-26, consult session on [TASK-305](../../backlog/tasks/task-305%20-%20Epic-status-pages-for-epics-1-2-and-3-in-research_notes-epics-from-their-records-and-the-board-epic-3-from-the-2026-11-26-hand-over-note-brought-up-to-date-DEC-123.md) (epic status pages) |
+| Last updated | 2026-11-26, consult session on [TASK-305](../../backlog/tasks/task-305%20-%20Epic-status-pages-for-epics-1-2-and-3-in-research_notes-epics-from-their-records-and-the-board-epic-3-from-the-2026-11-26-hand-over-note-brought-up-to-date-DEC-123.md) (epic status pages); 2026-11-30, link to the epic 4 page added ([TASK-307](../../backlog/tasks/task-307%20-%20Epic-status-page-for-epic-4-public-ultrasound-datasets-from-DEC-117-and-the-epic-4-records-links-from-the-epic-1-and-epic-3-pages-DEC-123.md), epic 4 status page) |
 | Mission DEC | [DEC-065](../decisions/DEC-065-mission-upper-abdomen-anatomy-segmentation.md) (mission of epic 1) |
 | Terms file | [epic1-upper-abdomen-anatomy.md](../../docs/glossary/epic1-upper-abdomen-anatomy.md) |
 | Board label | `epic1` |
@@ -22,7 +22,7 @@ Table: provisional bar of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-a
 
 ## Serves and uses
 
-- **Served by epic 4** (public ultrasound datasets): [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) (epic 4 mission) says it downloads public datasets that can support epic 1. Epic 4 has no status page yet. Nothing is downloaded until its storage rule is decided.
+- **Served by [epic 4](epic4-public-ultrasound-datasets.md)** (public ultrasound datasets): [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) (epic 4 mission) says it downloads public datasets that can support epic 1. Nothing is downloaded until its storage rule is decided.
 - **Used by [epic 3](epic3-spot-liver-diseases.md)** (methods): [DEC-110](../decisions/DEC-110-epic3-task-form-allowed-class-sets-stone-takes-the-overlap.md) (epic 3 task form) uses this epic's allowed-class sets, and [DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md) (epic 3 model) takes the loss, optimiser and augmentation settings from epic 1. [DEC-100](../decisions/DEC-100-epic3-mission-spot-liver-diseases.md) (epic 3 mission) says epic 3 does not depend on epic 1's verdict.
 
 ## Points

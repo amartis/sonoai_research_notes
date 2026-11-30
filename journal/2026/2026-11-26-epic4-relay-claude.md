@@ -1,5 +1,7 @@
 # 2026-11-26
 
+Current status: [epic 4 status page](../../epics/epic4-public-ultrasound-datasets.md). This note is a dated log and is not kept up to date.
+
 Relay note for epic 4 (public ultrasound datasets, [DEC-117](../../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md),
 the epic 4 mission): where the epic stands and what each next session takes on. Written by Claude
 (Opus 5.5) at the user's request, at the end of the session that wrote the stage 1 study. Not a

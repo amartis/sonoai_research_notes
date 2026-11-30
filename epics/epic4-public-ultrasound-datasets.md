@@ -1,0 +1,106 @@
+# Epic 4: public ultrasound datasets
+
+| Header | |
+|---|---|
+| State | ongoing |
+| Last updated | 2026-11-30, consult session on [TASK-307](../../backlog/tasks/task-307%20-%20Epic-status-page-for-epic-4-public-ultrasound-datasets-from-DEC-117-and-the-epic-4-records-links-from-the-epic-1-and-epic-3-pages-DEC-123.md) (epic 4 status page) |
+| Mission DEC | [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) (mission of epic 4) |
+| Terms file | none yet |
+| Board label | `epic4` |
+
+## Goal and bar
+
+Download public ultrasound datasets that can support epic 1 (upper-abdomen anatomy segmentation), epic 3 (spot liver diseases) and later work on anatomical and pathological diagnosis. The collection is not limited to the abdomen or the liver ([DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 1).
+
+| Stage | What it covers |
+|---|---|
+| 1, the first focus | list all public or published ultrasound datasets; make a download plan for each; download into a private S3 bucket (Amazon file storage), with long-lasting access to one bucket or folder considered; run the download script on EC2 (Amazon virtual machines) |
+| 2, later | compare the public datasets with dataset 261023 to find duplicates; build the next dataset version from public sources; add the super-dataset, a training set that code combines at runtime from several chosen, versioned datasets |
+
+Table: the two stages of [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md), points 2 and 3.
+
+The mission records no score bar and no list of outcomes that ends the epic or a stage.
+
+Nothing is downloaded until the storage rule for public ultrasound images is decided. Until then [DEC-063](../decisions/DEC-063-public-non-patient-datasets-root.md) (public non-patient datasets), [DEC-024](../decisions/DEC-024-plain-never-leaves-machine01-ec2-label-studio-decrypts-in-ram.md) (plain-style project data never leaves machine01) and [DEC-052](../decisions/DEC-052-privacy-covers-images-tables-readable-after-asking.md) (images are patient data) hold as they are, and no agent session opens or describes a public image ([DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md), Consequences).
+
+## Serves and uses
+
+- **Serves [epic 1](epic1-upper-abdomen-anatomy.md)** (upper-abdomen anatomy segmentation): [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 1 says the downloaded datasets can support it.
+- **Serves [epic 3](epic3-spot-liver-diseases.md)** (spot liver diseases): the same point. [DEC-111](../decisions/DEC-111-epic3-more-data-261023-only.md) (epic 3 data: 261023 only) postpones public liver sets, possibly to epic 4; each would need its record under [DEC-063](../decisions/DEC-063-public-non-patient-datasets-root.md) (public non-patient datasets).
+- [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) also names later research focuses on anatomical and pathological diagnosis across organs. It gives them no epic number.
+- No accepted decision states that this epic draws on another epic. Its boundary with epic 2 is under Open issues.
+
+## Points
+
+| Point | State | Record |
+|---|---|---|
+| Mission and the two stages | decided | [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) |
+| Census of datasets, download plan and AWS design for stage 1 | studied; the study decides nothing | [stage 1 study](../literature/epic4-public-ultrasound-datasets-study.md) |
+| Storage rule for public ultrasound images | open | [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 4; study Section 7, question 1 |
+| Commercial or non-commercial use, which decides the usable licences | open | [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 4; study Section 7, question 2 |
+| Long-lived credential for machine01 | open | [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 4; study Section 7, question 3 |
+| Boundary with epic 2 (Roboflow Universe scraping) | open | [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 4 |
+| Retrieval rules: how datasets may be downloaded | open | [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 4; study Section 5 proposes rules |
+
+Table: points of epic 4. The study gives a proposed default for each of its three questions, and [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 4 keeps the defaults as proposals only.
+
+| Item | Value |
+|---|---|
+| Rows in the census tables, five organ groups | 271 |
+| Rows that look downloadable by script with no login (the study's tally) | about 143 |
+| First proposed download group (no login): stated size, with / without the 480 GB EchoXFlow heart set | about 1,246 / 766 GB |
+| Real public images with upper-abdomen organ masks (plus simulated images) | about 1,300 (plus 926) |
+| Upper-abdomen public images that need no signed agreement, before duplicate removal: with / without LUS-7Seg, a set of unconfirmed origin | about 48,300 / 37,800 |
+
+Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasound-datasets-study.md) (Sections 0, 2 and 5), as of 2026-11-26. They come from web pages, papers and host metadata; no dataset was downloaded. The census rows are not a count of distinct datasets: the study leaves rows in two groups and datasets with two names to be resolved.
+
+## Tasks
+
+<!-- epic-status:tasks:begin -->
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-307 (Epic status page for epic 4 (public ultrasound datasets) from DEC-117 and the epic 4 records; links from the epic 1 and epic 3 pages (DEC-123)) | Review | the user's review |
+
+*Table: the 1 board tasks labelled epic4, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
+<!-- epic-status:tasks:end -->
+
+## Active work
+
+<!-- epic-status:active:begin -->
+| Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
+| --- | --- | --- | --- | --- | --- |
+| TASK-307 (Epic status page for epic 4 (public ultrasound datasets) from DEC-117 and the epic 4 records; links from the epic 1 and epic 3 pages (DEC-123)) | @claude | none found | - | - | - |
+
+*Table: work in progress on epic 4, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
+<!-- epic-status:active:end -->
+
+## Next
+
+The order is from Table 3 of the [relay note of 2026-11-26](../journal/2026/2026-11-26-epic4-relay-claude.md). Steps 1 and 2 do not wait for each other.
+
+1. A consult session on the five open points. The storage rule becomes a new decision that amends the last bullet of [DEC-063](../decisions/DEC-063-public-non-patient-datasets-root.md) (public non-patient datasets). The same session files the two AWS security findings of the study (Table 9, row 17) as a Triage task.
+2. Research round 2 (study, Section 12): a draft of the download plan file, checks of the high-priority abdomen and liver items, skipped sources, terms of use and AWS prices.
+3. After steps 1 and 2, a consult session that creates the board tasks: plan file, bucket stack, downloader stack, host tests, first download run.
+4. A lead session for those tasks.
+5. After them, or earlier if budget allows, research rounds 3 (preparation of stage 2) and 4 (census by disease and organ for the later focuses).
+
+## Open issues
+
+- No record says when stage 1 or the epic is done.
+- The boundary with epic 2 (Roboflow Universe scraping) is not decided: the study left Roboflow-hosted datasets to epic 2 ([DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 4).
+- No epic 4 terms file exists in `docs/glossary/`. This page's file name follows the study's name; a terms file made later takes the same name ([DEC-123](../decisions/DEC-123-epic-status-pages-scope-rule-and-hand-over.md) point 1, one status page per epic).
+- The study has stated limits (Sections 9 and 11): no download was tried from AWS, some datasets and prices are unverified, and some of its research notes may miss their last self-checks.
+- The [relay note of 2026-11-26](../journal/2026/2026-11-26-epic4-relay-claude.md) says the epic 4 files are not committed. They are committed now; the note is a dated log and its text is not corrected.
+- The two AWS security findings of the study (Table 9, row 17) concern today's AWS setup, not only epic 4. A keyword search of the board's task files on 2026-11-30 found no task for them.
+
+## Scope map
+
+Read in this order.
+
+1. Mission: [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md).
+2. Accepted decisions of epic 4: none besides the mission. Rules that hold until the storage rule is decided: [DEC-063](../decisions/DEC-063-public-non-patient-datasets-root.md), [DEC-024](../decisions/DEC-024-plain-never-leaves-machine01-ec2-label-studio-decrypts-in-ram.md), [DEC-052](../decisions/DEC-052-privacy-covers-images-tables-readable-after-asking.md).
+3. Dataset records: none yet.
+4. Terms: no epic 4 terms file yet. The study defines its own labels at its top.
+5. Code and configs: none yet.
+
+Background: the [relay note of 2026-11-26](../journal/2026/2026-11-26-epic4-relay-claude.md), then the [stage 1 study](../literature/epic4-public-ultrasound-datasets-study.md) and its [eight research notes](../literature/epic4-public-ultrasound-datasets-notes/).
