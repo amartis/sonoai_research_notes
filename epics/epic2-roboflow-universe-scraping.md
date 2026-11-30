@@ -45,8 +45,6 @@ Table: points of epic 2.
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-204 (Decide: epic 2 ultrasound check - Qwen model, where it runs (GPU box through machine01, an EC2 GPU instance, or CPU) and images checked per datasource; a new DEC if it adds a place for plain scraped images (DEC-081 point 5, DEC-082 rule 2)) | Review | the user's review |
-| TASK-205 (Decide: epic 2 licences and labelings - allowed Universe licences, how attribution is kept, which export format is stored (DIS-041 open questions 4 and 5)) | Review | the user's review |
 | TASK-201 (Private S3 bucket for scraped Universe images by CloudFormation: all Block Public Access settings, server-side encryption, TLS-only policy, access for claude-agent only (DEC-082)) | To Do | nothing (ready) |
 | TASK-206 (Epic 2 datasource index: keyword and similar-project discovery, partial image index with np_md5_c3, dHash, embedding and image URL, versioned index tables under the scraping root; synthetic tests (DEC-081)) | To Do | nothing (ready) |
 | TASK-207 (Epic 2 ultrasound check step: Qwen on sampled images per datasource, ultrasound sample encounter rate, aggregate histogram report; synthetic tests with a fake model (DEC-081 point 5)) | To Do | dependency TASK-206 is To Do |
@@ -62,6 +60,8 @@ Table: points of epic 2.
 | TASK-200 (Roboflow API check for epic 2: per-image listing with image ids and URLs, per-image embedding vectors, similar-project suggestions; client methods, README findings, synthetic tests (DEC-081)) | Done | - |
 | TASK-202 (Rule and guard texts for DEC-082: CLAUDE.md plain-data exception for scraped Universe data, command-policy D1, patient-data hook check, services.md, scraping package docstring, m-4 milestone text) | Done | - |
 | TASK-203 (Decide: epic 2 partial image index - images per datasource (all or a shortlist), how the shortlist is drawn, index table names and format (DEC-081 points 4 and 6)) | Done | - |
+| TASK-204 (Decide: epic 2 ultrasound check - Qwen model, where it runs (GPU box through machine01, an EC2 GPU instance, or CPU) and images checked per datasource; a new DEC if it adds a place for plain scraped images (DEC-081 point 5, DEC-082 rule 2)) | Done | - |
+| TASK-205 (Decide: epic 2 licences and labelings - allowed Universe licences, how attribution is kept, which export format is stored (DIS-041 open questions 4 and 5)) | Done | - |
 | TASK-234.01 (Epic 2 know-how 1: Roboflow REST API from its docs - project, version, image search, image details, exports, similar projects (DEC-090)) | Done | - |
 | TASK-234.02 (Epic 2 know-how 2: Roboflow Python SDK source map - the REST call behind each relevant SDK method, hidden parameters, undocumented endpoints (DEC-090)) | Done | - |
 | TASK-234.03 (Epic 2 know-how 3: Universe web app map from its public HTML and JavaScript - backend routes behind each view, auth; no browser, no images (DEC-090)) | Done | - |
@@ -73,18 +73,13 @@ Table: points of epic 2.
 | TASK-247 (Scraping config: max_pages_per_query 30 exceeds the documented 10-page cap of Universe search; align the config and the discover loop (found in TASK-234.06)) | Done | - |
 | TASK-252 (Roboflow fingerprint step: dHash also on the EXIF-orientation-applied image, image format from the first bytes (TASK-234.05 finding)) | Done | - |
 
-*Table: the 27 board tasks labelled epic2, 14 open and 13 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 27 board tasks labelled epic2, 12 open and 15 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
 
 <!-- epic-status:active:begin -->
-| Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
-| --- | --- | --- | --- | --- | --- |
-| TASK-204 (Decide: epic 2 ultrasound check - Qwen model, where it runs (GPU box through machine01, an EC2 GPU instance, or CPU) and images checked per datasource; a new DEC if it adds a place for plain scraped images (DEC-081 point 5, DEC-082 rule 2)) | - | none found | - | - | - |
-| TASK-205 (Decide: epic 2 licences and labelings - allowed Universe licences, how attribution is kept, which export format is stored (DIS-041 open questions 4 and 5)) | - | none found | - | - | - |
-
-*Table: work in progress on epic 2, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
+No task of epic 2 is In Progress, in Review or claimed.
 <!-- epic-status:active:end -->
 
 ## Next
