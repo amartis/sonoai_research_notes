@@ -29,7 +29,12 @@ a full run. TASK-301 (peak GPU memory per epoch) and TASK-294 (one-epoch timing 
 user's ok) gives 3 positives without an outline, all in test and none in validation (1 hemangioma,
 2 hepatic cyst), so the selection AUC of the first run is not affected.
 
+The user asked what supports 20 epochs (DEC-115 rule 6.1). The support is weak: Epic 1 DINOv3 runs
+selected epochs 15, 17 and 19 of 30 (about 6,950 to 8,800 steps, against 7,080 steps in all for 20
+epochs of epic 3), on another task and schedule; and the lower cost. On 2026-11-30 the user kept 20
+for the first run.
+
 ## Open questions
 
-Whether 20 epochs is kept (asked by the user on 2026-11-30). TASK-295 is needed before a brightness
+TASK-295 is needed before a brightness
 shift test of an epic 3 run.
