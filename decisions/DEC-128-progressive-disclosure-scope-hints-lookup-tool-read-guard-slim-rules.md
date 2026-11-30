@@ -1,7 +1,7 @@
 ---
 id: DEC-128
 title: Progressive disclosure - scope hints on each prompt, a lookup tool (ctx), a hook that blocks unbounded reads, slimmer always-loaded instructions, measured before and after (extends DEC-040)
-status: proposed
+status: accepted
 area: [workflow]
 created: 2026-11-30
 from: [DIS-073]
@@ -61,6 +61,6 @@ exists, but nothing makes Claude use it.
 - The context map stays the single routing source (DEC-040); the classifier reads it, so a new
   area is still added by editing the map.
 - Patient-data rules unchanged: `ctx` never reads under the data roots, and logs hold counts only.
-- Board tasks: TASK-315 (lookup tool and audit script, points 2 and 5), TASK-316 (scope-hint and
-  read-guard hooks, points 1 and 3; after TASK-315), TASK-317 (slimmer instructions, point 4; after
-  TASK-315), TASK-318 (comparison after two weeks, point 5; Parked until then).
+- Board tasks: [TASK-315](../../backlog/tasks/task-315%20-%20Lookup-tool-scripts-ctx.py-find-outline-section-code-doc-and-the-session-log-audit-script-scripts-context_audit.py-DEC-128.md) (lookup tool and audit script, points 2 and 5), [TASK-316](../../backlog/tasks/task-316%20-%20Hooks-scope-hint-on-each-prompt-keywords-then-local-text-match-and-a-read-guard-that-blocks-unbounded-grep-cat-and-long-doc-Reads-DEC-128.md) (scope-hint and
+  read-guard hooks, points 1 and 3; after TASK-315), [TASK-317](../../backlog/tasks/task-317%20-%20Slimmer-always-loaded-instructions-path-scoped-rule-files-from-CLAUDE.md-a-one-line-per-rule-index-of-the-command-policy-area-and-files-in-spawn-prompts-DEC-128.md) (slimmer instructions, point 4; after
+  TASK-315), [TASK-318](../../backlog/tasks/task-318%20-%20Compare-context-use-two-weeks-after-the-progressive-disclosure-changes-audit-counts-against-the-DIS-073-baseline-about-8-past-prompts-re-run-decide-the-Haiku-fallback-DEC-128.md) (comparison after two weeks, point 5; Parked until then).
