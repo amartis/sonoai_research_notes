@@ -89,7 +89,7 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-311 (Epic 3 per-sample record also stores softmax probability sums per label set (DEC-125 rule 1)) | dev01 | none found | - | - | - |
+| TASK-311 (Epic 3 per-sample record also stores softmax probability sums per label set (DEC-125 rule 1)) | dev01 | claude/dev01/method-t311-prob-sums | 2026-11-30 14:13 | no | no board note yet |
 
 *Table: work in progress on epic 3, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
