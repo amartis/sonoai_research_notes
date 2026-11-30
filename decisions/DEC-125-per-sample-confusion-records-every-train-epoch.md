@@ -5,7 +5,7 @@ status: accepted
 area: [training]
 created: 2026-11-30
 from: [DIS-048]
-related: [DEC-045, DEC-080, DEC-112, DEC-115, DEC-124]
+related: [DEC-045, DEC-080, DEC-112, DEC-115, DEC-126]
 superseded_by:
 ---
 # DEC-125: Per-sample confusion records at every train epoch
@@ -25,7 +25,7 @@ Accepted by the user on 2026-11-30.
 
 1. **Probability sums.** From the first full epic 3 run, each per-sample record also stores, per
    label set and class, the sum of that class's softmax probability. With the pixel counts already
-   stored, all six matrices of [DEC-124](DEC-124-confusion-matrix-layout-and-six-kinds.md) (layout
+   stored, all six matrices of [DEC-126](DEC-126-confusion-matrix-layout-rows-ground-truth-plots-transposed.md) (layout
    and six kinds) follow without another inference.
 2. **Train every epoch, conditional.** First make the scoring faster, then measure one train
    evaluation on RunPod. The user then decides from the measured time whether train is evaluated

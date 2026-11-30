@@ -104,7 +104,7 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 ## Open issues
 
 - No epic 1 experiment record is in the notes yet.
-- [DIS-048](../discussions/DIS-048-epic1-confusion-matrix-for-label-set-targets.md) (confusion matrix for epic 1 targets) is open and waits for the user's answers.
+- [DIS-048](../discussions/DIS-048-epic1-confusion-matrix-for-label-set-targets.md) (confusion matrix for epic 1 targets) is open: [DEC-126](../decisions/DEC-126-confusion-matrix-layout-rows-ground-truth-plots-transposed.md) sets the layout and six kinds; whether to re-evaluate the selected checkpoints of the Epic 1 runs and add the record to the trainer is not decided.
 - [DIS-052](../discussions/DIS-052-epic1-next-recipes-after-six-seed0-runs.md) (next recipes) is open: no decision and no task came from it.
 - [DEC-065](../decisions/DEC-065-mission-upper-abdomen-anatomy-segmentation.md) section 5 says a later epic may use the organ masks; it names no epic.
 

@@ -1,14 +1,16 @@
 ---
 id: DEC-124
 title: Confusion matrices are shown with rows prediction and columns ground truth, in six kinds (pixel-count or probability-sum, by sole-class, shared-class or member-class columns)
-status: accepted
+status: superseded
 area: [training]
 created: 2026-11-30
 from: [DIS-048]
 related: [DEC-006, DEC-013, DEC-045, DEC-100, DEC-110, DEC-112]
-superseded_by:
+superseded_by: DEC-126
 ---
 # DEC-124: Confusion matrix layout and six kinds
+
+Superseded by [DEC-126](DEC-126-confusion-matrix-layout-rows-ground-truth-plots-transposed.md) (rows GT everywhere, rows PR only in plots).
 
 ## Context
 

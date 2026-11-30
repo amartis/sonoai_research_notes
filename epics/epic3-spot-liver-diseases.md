@@ -3,7 +3,7 @@
 | Header | |
 |---|---|
 | State | ongoing |
-| Last updated | 2026-11-26, consult session on [TASK-305](../../backlog/tasks/task-305%20-%20Epic-status-pages-for-epics-1-2-and-3-in-research_notes-epics-from-their-records-and-the-board-epic-3-from-the-2026-11-26-hand-over-note-brought-up-to-date-DEC-123.md) (epic status pages); 2026-11-30, link to the epic 4 page added ([TASK-307](../../backlog/tasks/task-307%20-%20Epic-status-page-for-epic-4-public-ultrasound-datasets-from-DEC-117-and-the-epic-4-records-links-from-the-epic-1-and-epic-3-pages-DEC-123.md), epic 4 status page) |
+| Last updated | 2026-11-30, consult session on confusion matrices ([DIS-048](../discussions/DIS-048-epic1-confusion-matrix-for-label-set-targets.md)); 2026-11-26, consult session on [TASK-305](../../backlog/tasks/task-305%20-%20Epic-status-pages-for-epics-1-2-and-3-in-research_notes-epics-from-their-records-and-the-board-epic-3-from-the-2026-11-26-hand-over-note-brought-up-to-date-DEC-123.md) (epic status pages); 2026-11-30, link to the epic 4 page added ([TASK-307](../../backlog/tasks/task-307%20-%20Epic-status-page-for-epic-4-public-ultrasound-datasets-from-DEC-117-and-the-epic-4-records-links-from-the-epic-1-and-epic-3-pages-DEC-123.md), epic 4 status page) |
 | Mission DEC | [DEC-100](../decisions/DEC-100-epic3-mission-spot-liver-diseases.md) (mission of epic 3) |
 | Terms file | [epic3-spot-liver-diseases.md](../../docs/glossary/epic3-spot-liver-diseases.md) |
 | Board label | `epic3` |
@@ -30,6 +30,7 @@ Bar, per image on test groups, threshold fixed on validation, for "any spot clas
 | Data preparation: 512 px, two resize modes | decided | [DEC-109](../decisions/DEC-109-epic3-input-512-no-minimum-side-two-resize-modes.md) |
 | Task form | decided | [DEC-110](../decisions/DEC-110-epic3-task-form-allowed-class-sets-stone-takes-the-overlap.md) |
 | Metrics and checkpoint selection | decided | [DEC-112](../decisions/DEC-112-epic3-metrics-image-score-stone-scoring-cirrhosis-bar.md), [DEC-114](../decisions/DEC-114-checkpoint-selection-in-two-groups-assessors-and-drawers.md) |
+| Confusion matrices: layout, six kinds, per-sample records | decided: [DEC-126](../decisions/DEC-126-confusion-matrix-layout-rows-ground-truth-plots-transposed.md) (layout and six kinds), [DEC-125](../decisions/DEC-125-per-sample-confusion-records-every-train-epoch.md) (probability sums; train every epoch is decided after a measured time) | [DEC-126](../decisions/DEC-126-confusion-matrix-layout-rows-ground-truth-plots-transposed.md), [DEC-125](../decisions/DEC-125-per-sample-confusion-records-every-train-epoch.md) |
 | Model and optimisation | decided | [DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md) |
 | Brightness shift test with the fit-scale resize mode | decided | [DEC-116](../decisions/DEC-116-shift-test-fit-scale-levels-on-crop-pixels-grid-name-kept.md) |
 | Organisation: run plan, seeds, experiment record layout | open | [DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md) rule 8 leaves it for later |
@@ -53,7 +54,10 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-287 (Epic 3 metrics report: thresholds fixed on validation, bar and cirrhosis bar verdicts, group bootstrap intervals, per-group values, negatives in four parts, contested table, from per-sample records; synthetic tests (DEC-112)) | Review | the user's review |
-| TASK-294 (Epic 3 one-epoch timing run on RunPod: peak memory at micro-batch 32 in bf16, step time, minutes per epoch and cost of the stretch recipe (DEC-115 rule 7)) | To Do | nothing (ready) |
+| TASK-294 (Epic 3 one-epoch timing run on RunPod: peak memory at micro-batch 32 in bf16, step time, minutes per epoch and cost of the stretch recipe (DEC-115 rule 7)) | To Do | dependency TASK-311 is To Do; dependency TASK-312 is To Do |
+| TASK-311 (Epic 3 per-sample record also stores softmax probability sums per label set (DEC-125 rule 1)) | To Do | nothing (ready) |
+| TASK-312 (Faster epic 3 spot scoring: count the per-sample record on the GPU so a train evaluation costs less (DEC-125 rule 2)) | To Do | dependency TASK-311 is To Do |
+| TASK-313 (Epic 3 metrics report: class-by-class confusion matrices, rows ground truth and columns prediction, six kinds (DEC-112 rule 8, DEC-126)) | To Do | dependency TASK-311 is To Do; dependency TASK-287 is Review |
 | TASK-295 (Route the general evaluation entry point to the epic 3 spot score for tasks that name it) | Triage | triage |
 | TASK-297 (Epic 3 contested table by labeling project: the sample file names no project that gave a contested label (DEC-103 rule 5)) | Triage | triage |
 | TASK-298 (Epic 3 validation AUC for checkpoint selection leaves out positives without an outline, which DEC-110 rule 4 scores at image level) | Triage | triage |
@@ -77,7 +81,7 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | TASK-292 (Repeat-factor sampler for the segmentation trainer: per-sample weight max(1, sqrt(t / f)) over named state classes, draws with replacement per epoch, set by the recipe, factors and shares in the run; synthetic tests (DEC-115 rule 2)) | Done | - |
 | TASK-293 (Epic 3 recipes for seg_spot_v1 and RunPod plans: DINOv3 U-Net-style decoder, repeat-factor sampling, bf16, 20 epochs, DEC-114 selection, stretch and fit-scale, one-epoch timing plan; load test (DEC-115)) | Done | - |
 
-*Table: the 24 board tasks labelled epic3, 9 open and 15 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 27 board tasks labelled epic3, 12 open and 15 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -92,7 +96,7 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 
 ## Next
 
-1. The user's review of [TASK-293](../../backlog/tasks/task-293%20-%20Epic-3-recipes-for-seg_spot_v1-and-RunPod-plans-DINOv3-U-Net-style-decoder-repeat-factor-sampling-bf16-20-epochs-DEC-114-selection-stretch-and-fit-scale-one-epoch-timing-plan-load-test-DEC-115.md) (training recipes and RunPod plans, [DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md)). It unblocks [TASK-294](../../backlog/tasks/task-294%20-%20Epic-3-one-epoch-timing-run-on-RunPod-peak-memory-at-micro-batch-32-in-bf16-step-time-minutes-per-epoch-and-cost-of-the-stretch-recipe-DEC-115-rule-7.md) (one-epoch timing run).
+1. Before the one-epoch timing run: add probability sums to the per-sample record ([TASK-311](../../backlog/tasks/task-311%20-%20Epic-3-per-sample-record-also-stores-softmax-probability-sums-per-label-set-DEC-125-rule-1.md)) and make the spot scoring faster ([TASK-312](../../backlog/tasks/task-312%20-%20Faster-epic-3-spot-scoring-count-the-per-sample-record-on-the-GPU-so-a-train-evaluation-costs-less-DEC-125-rule-2.md)) ([DEC-125](../decisions/DEC-125-per-sample-confusion-records-every-train-epoch.md)); add the confusion matrices to the metrics report ([TASK-313](../../backlog/tasks/task-313%20-%20Epic-3-metrics-report-class-by-class-confusion-matrices-rows-prediction-and-columns-ground-truth-six-kinds-DEC-112-rule-8-DEC-124.md)) ([DEC-126](../decisions/DEC-126-confusion-matrix-layout-rows-ground-truth-plots-transposed.md)). The run is [TASK-294](../../backlog/tasks/task-294%20-%20Epic-3-one-epoch-timing-run-on-RunPod-peak-memory-at-micro-batch-32-in-bf16-step-time-minutes-per-epoch-and-cost-of-the-stretch-recipe-DEC-115-rule-7.md) (one-epoch timing run). After it, the user decides from the measured time whether train is evaluated at every epoch.
 2. The user's review of [TASK-287](../../backlog/tasks/task-287%20-%20Epic-3-metrics-report-thresholds-fixed-on-validation-bar-and-cirrhosis-bar-verdicts-group-bootstrap-intervals-per-group-values-negatives-in-four-parts-contested-table-from-per-sample-records-synthetic-tests-DEC-112.md) (metrics report).
 3. A consult session on the organisation point: stretch against fit-scale resize, the two label policies (strict first, then loose), seeds, experiment record layout.
 4. First runs and the experiment record.
@@ -100,6 +104,7 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 
 ## Open issues
 
+- The metrics report does not yet build the class-by-class confusion matrix that [DEC-112](../decisions/DEC-112-epic3-metrics-image-score-stone-scoring-cirrhosis-bar.md) (epic 3 metrics) rule 8 asks for.
 - Few positives: validation has 22 hemangioma and 19 cyst positives from few groups; test hemangioma and cyst positives each come from fewer than 5 groups. These classes have no bar ([DEC-100](../decisions/DEC-100-epic3-mission-spot-liver-diseases.md)).
 - [DEC-108](../decisions/DEC-108-epic3-split-test-and-validation-by-whole-groups.md) rule 1 and [DIS-063](../discussions/DIS-063-epic3-split-by-datasource-groups.md) (split discussion) say 57 datasource groups; the data has 55. The split record reads 57 as a slip; the two records are not corrected.
 - Ascites positives differ: [DIS-064](../discussions/DIS-064-epic3-data-preparation-task-form-more-data.md) counts 122, [DEC-102](../decisions/DEC-102-quality-skips-other-organ-projects-index-v2.md) gives 136. Not reconciled.
@@ -111,7 +116,7 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 Read in this order.
 
 1. Mission: [DEC-100](../decisions/DEC-100-epic3-mission-spot-liver-diseases.md).
-2. Accepted decisions: [DEC-101](../decisions/DEC-101-group-skip-and-sample-label-index-v2.md), [DEC-102](../decisions/DEC-102-quality-skips-other-organ-projects-index-v2.md), [DEC-103](../decisions/DEC-103-epic3-negatives-and-contested-labels.md), [DEC-108](../decisions/DEC-108-epic3-split-test-and-validation-by-whole-groups.md), [DEC-109](../decisions/DEC-109-epic3-input-512-no-minimum-side-two-resize-modes.md), [DEC-110](../decisions/DEC-110-epic3-task-form-allowed-class-sets-stone-takes-the-overlap.md), [DEC-111](../decisions/DEC-111-epic3-more-data-261023-only.md), [DEC-112](../decisions/DEC-112-epic3-metrics-image-score-stone-scoring-cirrhosis-bar.md), [DEC-114](../decisions/DEC-114-checkpoint-selection-in-two-groups-assessors-and-drawers.md), [DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md), [DEC-116](../decisions/DEC-116-shift-test-fit-scale-levels-on-crop-pixels-grid-name-kept.md).
+2. Accepted decisions: [DEC-101](../decisions/DEC-101-group-skip-and-sample-label-index-v2.md), [DEC-102](../decisions/DEC-102-quality-skips-other-organ-projects-index-v2.md), [DEC-103](../decisions/DEC-103-epic3-negatives-and-contested-labels.md), [DEC-108](../decisions/DEC-108-epic3-split-test-and-validation-by-whole-groups.md), [DEC-109](../decisions/DEC-109-epic3-input-512-no-minimum-side-two-resize-modes.md), [DEC-110](../decisions/DEC-110-epic3-task-form-allowed-class-sets-stone-takes-the-overlap.md), [DEC-111](../decisions/DEC-111-epic3-more-data-261023-only.md), [DEC-112](../decisions/DEC-112-epic3-metrics-image-score-stone-scoring-cirrhosis-bar.md), [DEC-114](../decisions/DEC-114-checkpoint-selection-in-two-groups-assessors-and-drawers.md), [DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md), [DEC-116](../decisions/DEC-116-shift-test-fit-scale-levels-on-crop-pixels-grid-name-kept.md), [DEC-126](../decisions/DEC-126-confusion-matrix-layout-rows-ground-truth-plots-transposed.md), [DEC-125](../decisions/DEC-125-per-sample-confusion-records-every-train-epoch.md).
 3. Dataset records: [sample-label index v2](../datasets/261023/sample_label_index_v2.md), [split](../datasets/261023/spot_e3_split.md).
 4. Terms: [epic 3 terms](../../docs/glossary/epic3-spot-liver-diseases.md).
 5. Code and configs: `src/sonoai/data/spot_e3_candidates.py`, `src/sonoai/tasks/seg_spot.py`, `src/sonoai/evaluation/spot_score.py`, `src/sonoai/evaluation/epic3_report.py`, `configs/data/spot_e3.yaml`, `configs/data/splits/spot_e3.yaml`, `configs/train/recipes/seg_spot_v1/`, `configs/train/plans/seg_spot_v1/`.

@@ -3,16 +3,15 @@ id: DIS-048
 title: A representative confusion matrix per run and epoch for the Epic 1 label-set targets
 status: open
 created: 2026-11-24
-outcomes: [DEC-124, DEC-125]
+outcomes: [DEC-124, DEC-125, DEC-126]
 related: [DEC-076, DEC-066, DEC-068, DEC-070, DEC-045, DEC-006, DEC-080, DEC-100, DEC-110, DEC-112, DEC-115]
 ---
 # DIS-048: A representative confusion matrix for the Epic 1 label-set targets
 
-**Read first (2026-11-30).** The user widened this discussion to epic 3 (spot liver diseases) and
-set a new layout: **rows are the prediction (PR), columns are the ground truth (GT)**. The text from
-"Question" to "Open questions" was written on 2026-11-24 for Epic 1 with the opposite layout
-(rows from the label sets, columns predicted; its Figure 1 too). The section "Update 2026-11-30"
-at the end holds the current definitions, accepted by the user on 2026-11-30.
+**Read first (2026-11-30).** The user widened this discussion to epic 3 (spot liver diseases).
+Layout: **rows are the ground truth (GT), columns are the prediction (PR)**; only plots (drawn
+figures) show rows PR and columns GT. The section "Update 2026-11-30" at the end holds the current
+definitions.
 
 ## Question
 
@@ -126,10 +125,10 @@ Pending the user's answers (see open questions).
 
 ## Update 2026-11-30: layout, six matrices, math (Epic 1 and epic 3)
 
-Proposed in [DEC-124](../decisions/DEC-124-confusion-matrix-layout-and-six-kinds.md) (confusion
-matrix layout and six kinds) and
+Decided in [DEC-126](../decisions/DEC-126-confusion-matrix-layout-rows-ground-truth-plots-transposed.md) (rows GT, plots transposed, six kinds;
+it replaces [DEC-124](../decisions/DEC-124-confusion-matrix-layout-and-six-kinds.md), the first layout decision of the same day) and
 [DEC-125](../decisions/DEC-125-per-sample-confusion-records-every-train-epoch.md) (per-sample
-records, train every epoch). The user accepted both, and the five names below, on 2026-11-30.
+records, train every epoch). The user accepted these, and the five names below, on 2026-11-30.
 
 ### Names
 
@@ -139,9 +138,9 @@ Outcome: the user chose all five proposed names on 2026-11-30, as global terms.
 |---|---|---|---|
 | What a pixel adds | discrete | pixel-count | hard |
 | What a pixel adds | continuous | probability-sum | soft |
-| Which pixels a GT column takes | sure | sole-class | certain-class |
-| Which pixels a GT column takes | unsure | shared-class | uncertain-class |
-| Which pixels a GT column takes | any | member-class | any-class |
+| Which pixels a GT row takes | sure | sole-class | certain-class |
+| Which pixels a GT row takes | unsure | shared-class | uncertain-class |
+| Which pixels a GT row takes | any | member-class | any-class |
 
 Table 2. Names of the two axes. "soft confusion matrix" is already used by
 [DEC-013](../decisions/DEC-013-shared-score-formulas-losses.md) (losses reuse the score formulas)
@@ -149,8 +148,8 @@ for a matrix whose targets may also be fractions. "any" is close to "any spot cl
 yes/no item over four classes.
 
 Screen for a new global term ([DEC-073](../decisions/DEC-073-how-new-terms-are-coined.md), how new
-terms are coined, point 1): the names recur (this record, DEC-124, per-sample records, reports);
-no glossary term says them; the phrase, for example "matrix whose column c takes only pixels whose
+terms are coined, point 1): the names recur (this record, DEC-126, per-sample records, reports);
+no glossary term says them; the phrase, for example "matrix whose row c takes only pixels whose
 label set is c alone", is long each time. Each replaces that phrase.
 
 ### Definitions
@@ -167,7 +166,7 @@ For one sample s:
 - y_i = argmax over d of p_i(d) is the predicted class.
 - [x] is 1 when x is true, else 0.
 
-What pixel i adds to PR row d, a_i(d):
+What pixel i adds to PR column d, a_i(d):
 
 | Kind | a_i(d) |
 |---|---|
@@ -176,7 +175,7 @@ What pixel i adds to PR row d, a_i(d):
 
 Table 3. The two ways a pixel is added.
 
-Whether pixel i enters GT column c, b_i(c):
+Whether pixel i enters GT row c, b_i(c):
 
 | Kind | b_i(c) | Reading |
 |---|---|---|
@@ -184,21 +183,21 @@ Whether pixel i enters GT column c, b_i(c):
 | shared-class | [c in S_i and size of S_i >= 2] | c is allowed, and so is another class |
 | member-class | [c in S_i] | c is allowed |
 
-Table 4. The three column rules.
+Table 4. The three row rules.
 
-The six matrices, each K x K, with row d (PR) and column c (GT):
+The six matrices, each K x K, with row c (GT) and column d (PR):
 
-    M_s(a, b)[d, c] = sum over i in I of a_i(d) * b_i(c)
+    M_s(a, b)[c, d] = sum over i in I of b_i(c) * a_i(d)
 
 Identities:
 
 1. member-class = sole-class + shared-class, cell by cell, for each way of adding.
-2. The sum of column c over the rows is N_b(c) = sum over i of b_i(c), the number of pixels the
-   column takes. It is the same for pixel-count and probability-sum.
-3. The sole-class column sizes add up to the number of pixels with a one-class label set. The
-   member-class column sizes add up to the sum of the label set sizes, which is at least the number
-   of pixels: a pixel with k allowed classes is in k columns. The shared-class and member-class
-   columns therefore overlap and must not be added up into pixel totals.
+2. The sum of row c over the columns is N_b(c) = sum over i of b_i(c), the number of pixels the
+   row takes. It is the same for pixel-count and probability-sum.
+3. The sole-class row sizes add up to the number of pixels with a one-class label set. The
+   member-class row sizes add up to the sum of the label set sizes, which is at least the number
+   of pixels: a pixel with k allowed classes is in k rows. The shared-class and member-class
+   rows therefore overlap and must not be added up into pixel totals.
 
 ### The 0.5 threshold against argmax
 
@@ -209,7 +208,7 @@ probabilities such as 0.40, 0.35, 0.25, 0, 0, 0 are possible. Recommended: argma
 the predicted areas, Dice and stored records already use
 ([DEC-112](../decisions/DEC-112-epic3-metrics-image-score-stone-scoring-cirrhosis-bar.md), epic 3
 metrics: a pixel is predicted as c when c is the argmax). If the 0.5 rule is wanted, it needs an
-extra row "no class above 0.5" and a new record.
+extra column "no class above 0.5" and a new record.
 
 ### Worked example
 
@@ -225,19 +224,19 @@ Table 5. Example input.
 
 ```
               pixel-count                      probability-sum
-              GT bg    H     C                 GT bg    H     C
-sole    PR bg    1     0     0                    0.80  0.10  0
-        PR H     0     1     0                    0.10  0.70  0
-        PR C     0     0     0                    0.10  0.20  0
-shared  PR bg    1     0     1                    0.40  0     0.40
-        PR H     0     0     0                    0.25  0     0.25
-        PR C     0     0     0                    0.35  0     0.35
-member  PR bg    2     0     1                    1.20  0.10  0.40
-        PR H     0     1     0                    0.35  0.70  0.25
-        PR C     0     0     0                    0.45  0.20  0.35
+              PR bg    H     C                 PR bg    H     C
+sole    GT bg    1     0     0                    0.80  0.10  0.10
+        GT H     0     1     0                    0.10  0.70  0.20
+        GT C     0     0     0                    0     0     0
+shared  GT bg    1     0     0                    0.40  0.25  0.35
+        GT H     0     0     0                    0     0     0
+        GT C     1     0     0                    0.40  0.25  0.35
+member  GT bg    2     0     0                    1.20  0.35  0.45
+        GT H     0     1     0                    0.10  0.70  0.20
+        GT C     1     0     0                    0.40  0.25  0.35
 ```
 
-Figure 2. The six matrices of the three pixels of Table 5. Pixel 2 appears in two columns of the
+Figure 2. The six matrices of the three pixels of Table 5. Pixel 2 appears in two rows of the
 shared-class matrix.
 
 ### What to store: one table per way of adding
@@ -245,10 +244,10 @@ shared-class matrix.
 All six matrices follow from two per-sample tables with one row per label set v:
 
     J_s(a)[v, d] = sum over i in I of [S_i = v] * a_i(d)
-    M_s(a, b)[d, c] = sum over v of beta_b(v, c) * J_s(a)[v, d]
+    M_s(a, b)[c, d] = sum over v of beta_b(v, c) * J_s(a)[v, d]
 
-where beta_b(v, c) is b_i(c) for a pixel with S_i = v. The stored layout is row = label set,
-column = predicted class; the shown matrices M are rows PR, columns GT.
+where beta_b(v, c) is b_i(c) for a pixel with S_i = v. J and M have the same layout: rows from the
+ground truth (label sets in J, classes in M), columns the predicted classes.
 
 - J(pixel-count) is already in the epic 3 per-sample record ([TASK-286](../../backlog/tasks/task-286%20-%20Epic-3-evaluation-for-seg_spot_v1-top-50-image-score-pixel-scores-with-the-stone-counted-for-its-mass-per-sample-record-validation-AUC-and-Dice-measures-synthetic-tests-DEC-112.md), epic 3 evaluation). Its
   rows use the sets **before** the stone rule. The set after the rule follows from them: a set that
@@ -260,18 +259,18 @@ column = predicted class; the shown matrices M are rows PR, columns GT.
 
 ### Reading the matrices
 
-- **Column-normalised** (each GT column sums to 1): M[d, c] / N_b(c). On the sole-class
-  pixel-count matrix the diagonal is the share of class c's sole-class pixels predicted as c
-  (recall on those pixels). Sample mean: normalise within each sample, then average column c over
-  the samples with N_b(c) > 0, and print that n under the column.
-- **Row-normalised** (each PR row sums to 1): meaningful for the sole-class matrix only, because
-  only its columns do not overlap. It leaves out every shared-class pixel, so a false prediction
-  there is not seen and the precision it suggests is too high.
+- **Row-normalised** (each GT row sums to 1): M[c, d] / N_b(c). On the sole-class pixel-count
+  matrix the diagonal is the share of class c's sole-class pixels predicted as c (recall on those
+  pixels). Sample mean: normalise within each sample, then average row c over the samples with
+  N_b(c) > 0, and print that n beside the row.
+- **Column-normalised** (each PR column sums to 1): meaningful for the sole-class matrix only,
+  because only its rows do not overlap. It leaves out every shared-class pixel, so a false
+  prediction there is not seen and the precision it suggests is too high.
 - **Certainly wrong predictions** are in none of the six matrices as one number: pixels predicted
   d whose label set does not hold d,
   E(d) = sum over v without d of J(pixel-count)[v, d]. E(d) divided by all pixels predicted d is
-  the share of PR row d that the labels rule out. It counts shared-class pixels once.
-- The background sole-class column holds pixels outside every outline of samples where every other
+  the share of PR column d that the labels rule out. It counts shared-class pixels once.
+- The background sole-class row holds pixels outside every outline of samples where every other
   class is known absent, and the target fill (for example the padding of the fit-scale resize
   mode), which can raise its diagonal in pooled matrices.
 
@@ -279,10 +278,10 @@ column = predicted class; the shown matrices M are rows PR, columns GT.
 
 | Priority | Matrix or view | Use |
 |---|---|---|
-| 1 | sole-class pixel-count, column-normalised, sample mean | main view: where the pixels of class c go |
-| 2 | certainly wrong share E(d) per PR row | false predictions, shared-class pixels included |
-| 3 | sole-class probability-sum, column-normalised, sample mean | change over epochs before the argmax flips, most likely for small or rare classes such as the stone |
-| 4 | sole-class pixel-count, pooled counts and row-normalised | where most pixels are; precision on sole-class pixels only |
+| 1 | sole-class pixel-count, row-normalised, sample mean | main view: where the pixels of class c go |
+| 2 | certainly wrong share E(d) per PR column | false predictions, shared-class pixels included |
+| 3 | sole-class probability-sum, row-normalised, sample mean | change over epochs before the argmax flips, most likely for small or rare classes such as the stone |
+| 4 | sole-class pixel-count, pooled counts and column-normalised | where most pixels are; precision on sole-class pixels only |
 | low | shared-class (both) | diagnostic; an off-diagonal cell is not necessarily an error |
 | low | member-class (both) | the sum of two different things; hard to read |
 
@@ -319,7 +318,8 @@ substitute: train samples are augmented, drawn with replacement, and scored by c
 
 | Question | The user's answer |
 |---|---|
-| Pixel-count by argmax or by the 0.5 threshold? | argmax, with the layout rules of DEC-124: matrices shown as rows PR and columns GT, stored arrays and code unchanged, a stone-mass overlap read as the stone alone (the user answered "argmax" to the question that held all of these) |
+| Pixel-count by argmax or by the 0.5 threshold? | argmax; a stone-mass overlap read as the stone alone. The layout first chosen (DEC-124) was changed the same day, next row |
+| Layout (the user's later message the same day) | rows GT and columns PR everywhere; rows PR and columns GT only when plotting (DEC-126) |
 | The five names of Table 2? | accepted |
 | Train at every epoch? | the DEC-125 plan: record the probability sums, make the scoring faster, add the matrices to the report, measure, then decide from the time |
 
