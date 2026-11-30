@@ -53,15 +53,14 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-287 (Epic 3 metrics report: thresholds fixed on validation, bar and cirrhosis bar verdicts, group bootstrap intervals, per-group values, negatives in four parts, contested table, from per-sample records; synthetic tests (DEC-112)) | Review | the user's review |
-| TASK-294 (Epic 3 one-epoch timing run on RunPod: peak memory at micro-batch 32 in bf16, step time, minutes per epoch and cost of the stretch recipe (DEC-115 rule 7)) | To Do | dependency TASK-311 is To Do; dependency TASK-312 is To Do |
-| TASK-311 (Epic 3 per-sample record also stores softmax probability sums per label set (DEC-125 rule 1)) | To Do | nothing (ready) |
-| TASK-312 (Faster epic 3 spot scoring: count the per-sample record on the GPU so a train evaluation costs less (DEC-125 rule 2)) | To Do | dependency TASK-311 is To Do |
-| TASK-313 (Epic 3 metrics report: class-by-class confusion matrices, rows ground truth and columns prediction, six kinds (DEC-112 rule 8, DEC-126)) | To Do | dependency TASK-311 is To Do; dependency TASK-287 is Review |
-| TASK-295 (Route the general evaluation entry point to the epic 3 spot score for tasks that name it) | Triage | triage |
+| TASK-311 (Epic 3 per-sample record also stores softmax probability sums per label set (DEC-125 rule 1)) | In Progress | its work |
+| TASK-294 (Epic 3 one-epoch timing run on RunPod: peak memory at micro-batch 32 in bf16, step time, minutes per epoch and cost of the stretch recipe (DEC-115 rule 7)) | To Do | dependency TASK-311 is In Progress; dependency TASK-312 is To Do |
+| TASK-312 (Faster epic 3 spot scoring: count the per-sample record on the GPU so a train evaluation costs less (DEC-125 rule 2)) | To Do | dependency TASK-311 is In Progress; touches overlap In Progress TASK-311 |
+| TASK-313 (Epic 3 metrics report: class-by-class confusion matrices, rows ground truth and columns prediction, six kinds (DEC-112 rule 8, DEC-126)) | To Do | dependency TASK-311 is In Progress |
+| TASK-295 (Route the general evaluation entry point to the epic 3 spot score for tasks that name it) | Triage | triage; touches overlap In Progress TASK-311 |
 | TASK-297 (Epic 3 contested table by labeling project: the sample file names no project that gave a contested label (DEC-103 rule 5)) | Triage | triage |
 | TASK-298 (Epic 3 validation AUC for checkpoint selection leaves out positives without an outline, which DEC-110 rule 4 scores at image level) | Triage | triage |
-| TASK-301 (Record peak GPU memory per epoch in the training loop (max memory reserved and allocated) so the epic 3 timing run can report it (DEC-115 rule 7)) | Triage | triage |
+| TASK-301 (Record peak GPU memory per epoch in the training loop (max memory reserved and allocated) so the epic 3 timing run can report it (DEC-115 rule 7)) | Triage | triage; touches overlap In Progress TASK-311 |
 | TASK-283 (Epic 3 sigmoid comparison run, after the first softmax results: one sigmoid per class with an unknown class masked on the sample, on the chosen recipe (DEC-110 rule 7)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-197 |
 | TASK-290 (Decide whether to try a two-head model for epic 3: segmentation plus an image-level classification head, as a comparison run after the first one-head run (DIS-065 idea A)) | Parked | a decision to unpark it; label needs-decision |
 | TASK-291 (Decide whether to try box detection plus segmentation (one score and one mask per lesion) for the epic 3 spot classes (DIS-065 idea B)) | Parked | a decision to unpark it; label needs-decision |
@@ -77,11 +76,12 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | TASK-284 (Decide: epic 3 metrics - image-level score from the pixel probabilities, scoring of a stone inside a mass outline, the cirrhosis specificity bar from the test counts, interval method (DEC-100 rules 4 and 5, DEC-103 rule 3, DEC-110)) | Done | - |
 | TASK-285 (Brightness shift test with fit-scale reads: level change and input normalisation on the crop pixels only, padding kept at image 0 (rule 5 of DEC-109: every read uses the run's resize mode)) | Done | - |
 | TASK-286 (Epic 3 evaluation for seg_spot_v1: top-50 image score, pixel scores with the stone counted for its mass, per-sample record, validation AUC and Dice measures; synthetic tests (DEC-112)) | Done | - |
+| TASK-287 (Epic 3 metrics report: thresholds fixed on validation, bar and cirrhosis bar verdicts, group bootstrap intervals, per-group values, negatives in four parts, contested table, from per-sample records; synthetic tests (DEC-112)) | Done | - |
 | TASK-288 (Checkpoint selection mode in two groups (assessors by image-level AUC, drawers by Dice) that keeps several checkpoints per group and removes the beaten ones, names one pair on validation, set by the recipe; synthetic tests (DEC-114)) | Done | - |
 | TASK-292 (Repeat-factor sampler for the segmentation trainer: per-sample weight max(1, sqrt(t / f)) over named state classes, draws with replacement per epoch, set by the recipe, factors and shares in the run; synthetic tests (DEC-115 rule 2)) | Done | - |
 | TASK-293 (Epic 3 recipes for seg_spot_v1 and RunPod plans: DINOv3 U-Net-style decoder, repeat-factor sampling, bf16, 20 epochs, DEC-114 selection, stretch and fit-scale, one-epoch timing plan; load test (DEC-115)) | Done | - |
 
-*Table: the 27 board tasks labelled epic3, 12 open and 15 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 27 board tasks labelled epic3, 11 open and 16 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -89,7 +89,7 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-287 (Epic 3 metrics report: thresholds fixed on validation, bar and cirrhosis bar verdicts, group bootstrap intervals, per-group values, negatives in four parts, contested table, from per-sample records; synthetic tests (DEC-112)) | @method | none found | - | - | - |
+| TASK-311 (Epic 3 per-sample record also stores softmax probability sums per label set (DEC-125 rule 1)) | dev01 | none found | - | - | - |
 
 *Table: work in progress on epic 3, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
