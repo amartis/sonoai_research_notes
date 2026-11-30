@@ -86,7 +86,6 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
 | TASK-287 (Epic 3 metrics report: thresholds fixed on validation, bar and cirrhosis bar verdicts, group bootstrap intervals, per-group values, negatives in four parts, contested table, from per-sample records; synthetic tests (DEC-112)) | @method | none found | - | - | - |
-| TASK-293 (Epic 3 recipes for seg_spot_v1 and RunPod plans: DINOv3 U-Net-style decoder, repeat-factor sampling, bf16, 20 epochs, DEC-114 selection, stretch and fit-scale, one-epoch timing plan; load test (DEC-115)) | dev01 | claude/dev01/method-t293-epic3-recipes | 2026-11-26 16:17 | no | no next step in the last note; it begins: [dev01/method-t293-epic3-recipes] Step 4: done. tests/test_seg_spot_recipes.py: 15 tests pass (2 slow, about 1.5 s each)... |
 
 *Table: work in progress on epic 3, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
