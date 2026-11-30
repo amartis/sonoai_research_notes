@@ -16,7 +16,10 @@ In each note body (DIS / DEC / EXP, journal, datasets, literature) the first
 bare mention of each DIS / DEC / EXP / TASK ID becomes a relative markdown
 link; TASK IDs point at the Backlog.md task file in `../backlog/`. Front
 matter, fenced code, code spans, existing links, URLs, HTML comments and the
-note's own ID are left alone, so a second run changes nothing.
+note's own ID are left alone, so a second run changes nothing. The pages in `epics/` are
+handled the same way (they have no front matter and no own ID); the generated blocks between
+the `<!-- epic-status:<block>:begin -->` and `:end -->` marker lines, written by
+scripts/epic_status.py, are left unchanged.
 
 The backlog CLI moves task files later (to `completed/` or `archive/tasks/`). A link
 whose target is a board task file that no longer exists is matched by its task ID
@@ -41,7 +44,7 @@ KINDS = {  # prefix -> (folder, heading)
     "DEC": ("decisions", "Decisions"),
     "EXP": ("experiments", "Experiments"),
 }
-BODY_FOLDERS = ("journal", "datasets", "literature")  # other notes whose bodies get links
+BODY_FOLDERS = ("journal", "datasets", "literature", "epics")  # other notes whose bodies get links
 BACKLOG = ROOT.parent / "backlog"
 TASK_FOLDERS = ("tasks", "completed", "archive/tasks")  # where the backlog CLI keeps task files
 TASK_FILE_RE = re.compile(r"^(task-\d+(?:\.\d+)?) .*\.md$", re.I)  # board task file name
@@ -49,6 +52,9 @@ AREAS = ("data-security", "datasets", "labeling", "training", "workflow", "infra
 LINK_FIELDS = ("from", "outcomes", "related", "superseded_by")
 ID_RE = re.compile(r"^(DIS|DEC|EXP)-\d{3}$")
 MENTION_RE = re.compile(r"(?<![\w-])((?:DIS|DEC|EXP)-\d{3}|TASK-\d{3}(?:\.\d+)?)(?![\w-])")
+GENERATED_RE = re.compile(  # generated block of an epic status page (scripts/epic_status.py), left alone
+    r"^[ \t]*<!-- epic-status:(\w+):begin -->[ \t]*$.*?^[ \t]*<!-- epic-status:\1:end -->[ \t]*$", re.M | re.S
+)
 FENCE_RE = re.compile(r"^[ \t]*(`{3,}|~{3,})", re.M)  # any indent, so fences in list items count
 NOT_BLANK = r"(?:[^\n]|\n(?![ \t]*\n))"  # any character; a newline only if no blank line follows
 SKIP_RE = re.compile(  # inline parts of a body whose IDs are not linked
@@ -175,12 +181,20 @@ def chunks(body: str):
         if pos < len(text):
             yield "text", text[pos:], None
 
+    def fenced(text: str):
+        pos = 0
+        for start, end in fenced_blocks(text):
+            yield from inline(text[pos:start])
+            yield "skip", text[start:end], None
+            pos = end
+        yield from inline(text[pos:])
+
     pos = 0
-    for start, end in fenced_blocks(body):
-        yield from inline(body[pos:start])
-        yield "skip", body[start:end], None
-        pos = end
-    yield from inline(body[pos:])
+    for g in GENERATED_RE.finditer(body):
+        yield from fenced(body[pos:g.start()])
+        yield "skip", g.group(0), None
+        pos = g.end()
+    yield from fenced(body[pos:])
 
 
 def relative(target: Path, here: Path) -> str:
