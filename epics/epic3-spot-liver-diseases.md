@@ -53,8 +53,8 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-319 (Epic 3 first full run on RunPod (stretch, strict_v1, seed 0): readiness check, fetch checkpoints, mean epoch time, EXP record) | To Do | touches overlap In Progress TASK-197 |
-| TASK-283 (Epic 3 sigmoid comparison run, after the first softmax results: one sigmoid per class with an unknown class masked on the sample, on the chosen recipe (DEC-110 rule 7)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-197 |
+| TASK-319 (Epic 3 first full run on RunPod (stretch, strict_v1, seed 0): readiness check, fetch checkpoints, mean epoch time, EXP record) | To Do | nothing (ready) |
+| TASK-283 (Epic 3 sigmoid comparison run, after the first softmax results: one sigmoid per class with an unknown class masked on the sample, on the chosen recipe (DEC-110 rule 7)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-032 |
 | TASK-290 (Decide whether to try a two-head model for epic 3: segmentation plus an image-level classification head, as a comparison run after the first one-head run (DIS-065 idea A)) | Parked | a decision to unpark it; label needs-decision |
 | TASK-291 (Decide whether to try box detection plus segmentation (one score and one mask per lesion) for the epic 3 spot classes (DIS-065 idea B)) | Parked | a decision to unpark it; label needs-decision |
 | TASK-294 (Epic 3 one-epoch timing run on RunPod: peak memory at micro-batch 32 in bf16, step time, minutes per epoch and cost of the stretch recipe (DEC-115 rule 7)) | Parked | a decision to unpark it |
