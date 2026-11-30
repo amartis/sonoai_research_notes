@@ -53,7 +53,6 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-294 (Epic 3 one-epoch timing run on RunPod: peak memory at micro-batch 32 in bf16, step time, minutes per epoch and cost of the stretch recipe (DEC-115 rule 7)) | To Do | nothing (ready) |
 | TASK-295 (Route the general evaluation entry point to the epic 3 spot score for tasks that name it) | Triage | triage |
 | TASK-297 (Epic 3 contested table by labeling project: the sample file names no project that gave a contested label (DEC-103 rule 5)) | Triage | triage |
 | TASK-298 (Epic 3 validation AUC for checkpoint selection leaves out positives without an outline, which DEC-110 rule 4 scores at image level) | Triage | triage |
@@ -61,6 +60,7 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | TASK-283 (Epic 3 sigmoid comparison run, after the first softmax results: one sigmoid per class with an unknown class masked on the sample, on the chosen recipe (DEC-110 rule 7)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-197 |
 | TASK-290 (Decide whether to try a two-head model for epic 3: segmentation plus an image-level classification head, as a comparison run after the first one-head run (DIS-065 idea A)) | Parked | a decision to unpark it; label needs-decision |
 | TASK-291 (Decide whether to try box detection plus segmentation (one score and one mask per lesion) for the epic 3 spot classes (DIS-065 idea B)) | Parked | a decision to unpark it; label needs-decision |
+| TASK-294 (Epic 3 one-epoch timing run on RunPod: peak memory at micro-batch 32 in bf16, step time, minutes per epoch and cost of the stretch recipe (DEC-115 rule 7)) | Parked | a decision to unpark it |
 | TASK-262 (Labeling-group skip (group_skip) in the fact relations config, the sample-label index and the policies' shared reading; index tag in presence table names; tests on synthetic tables (DEC-101)) | Done | - |
 | TASK-263 (Decide: epic 3 points 5 and 6 - which negatives count, contested labels of projects 35 and 36, and whether quality skips of other organs' projects (R19) set aside liver labels (DIS-056)) | Done | - |
 | TASK-264 (Build the 261023 sample-label index v2 (labeling-group skip) and the strict_v1 and loose_v1 presence tables on it; dataset record with counts per class and state against v1 (DEC-101)) | Done | - |
