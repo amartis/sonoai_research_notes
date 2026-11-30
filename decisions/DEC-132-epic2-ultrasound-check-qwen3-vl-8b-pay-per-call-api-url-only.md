@@ -50,7 +50,7 @@ The user accepted this on 2026-11-30 (consult session, DIS-075).
 
 ## Consequences
 
-- TASK-320 (rule and guard texts for DEC-132, infra) changes the rule and guard texts (guards wait for the user, [DEC-032](DEC-032-agent-roster-consult-and-lead-skills.md)):
+- [TASK-320](../../backlog/tasks/task-320%20-%20Rule-and-guard-texts-for-DEC-132-the-epic-2-model-API-as-a-place-that-sees-scraped-Universe-images-CLAUDE.md-DEC-082-paragraph-command-policy-D1-services.md-scraping-README.md) (rule and guard texts for DEC-132, infra) changes the rule and guard texts (guards wait for the user, [DEC-032](DEC-032-agent-roster-consult-and-lead-skills.md)):
   the CLAUDE.md paragraph on DEC-082, `docs/command-policy.md` rule D1, `docs/services.md` (a
   row for the model API), `src/sonoai/scraping/roboflow/README.md`. [TASK-211](../../backlog/tasks/task-211%20-%20Epic-2-first-index-run-discover-image-index-and-ultrasound-check-over-Universe-aggregate-report-with-the-histogram-of-the-ultrasound-sample-encounter-rate-for-the-user-DEC-081-outcome-D1.md) (first index run)
   waits for it.
