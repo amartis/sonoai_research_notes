@@ -53,8 +53,7 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-287 (Epic 3 metrics report: thresholds fixed on validation, bar and cirrhosis bar verdicts, group bootstrap intervals, per-group values, negatives in four parts, contested table, from per-sample records; synthetic tests (DEC-112)) | Review | the user's review |
-| TASK-293 (Epic 3 recipes for seg_spot_v1 and RunPod plans: DINOv3 U-Net-style decoder, repeat-factor sampling, bf16, 20 epochs, DEC-114 selection, stretch and fit-scale, one-epoch timing plan; load test (DEC-115)) | Review | the user's review |
-| TASK-294 (Epic 3 one-epoch timing run on RunPod: peak memory at micro-batch 32 in bf16, step time, minutes per epoch and cost of the stretch recipe (DEC-115 rule 7)) | To Do | dependency TASK-293 is Review |
+| TASK-294 (Epic 3 one-epoch timing run on RunPod: peak memory at micro-batch 32 in bf16, step time, minutes per epoch and cost of the stretch recipe (DEC-115 rule 7)) | To Do | nothing (ready) |
 | TASK-295 (Route the general evaluation entry point to the epic 3 spot score for tasks that name it) | Triage | triage |
 | TASK-297 (Epic 3 contested table by labeling project: the sample file names no project that gave a contested label (DEC-103 rule 5)) | Triage | triage |
 | TASK-298 (Epic 3 validation AUC for checkpoint selection leaves out positives without an outline, which DEC-110 rule 4 scores at image level) | Triage | triage |
@@ -76,8 +75,9 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | TASK-286 (Epic 3 evaluation for seg_spot_v1: top-50 image score, pixel scores with the stone counted for its mass, per-sample record, validation AUC and Dice measures; synthetic tests (DEC-112)) | Done | - |
 | TASK-288 (Checkpoint selection mode in two groups (assessors by image-level AUC, drawers by Dice) that keeps several checkpoints per group and removes the beaten ones, names one pair on validation, set by the recipe; synthetic tests (DEC-114)) | Done | - |
 | TASK-292 (Repeat-factor sampler for the segmentation trainer: per-sample weight max(1, sqrt(t / f)) over named state classes, draws with replacement per epoch, set by the recipe, factors and shares in the run; synthetic tests (DEC-115 rule 2)) | Done | - |
+| TASK-293 (Epic 3 recipes for seg_spot_v1 and RunPod plans: DINOv3 U-Net-style decoder, repeat-factor sampling, bf16, 20 epochs, DEC-114 selection, stretch and fit-scale, one-epoch timing plan; load test (DEC-115)) | Done | - |
 
-*Table: the 24 board tasks labelled epic3, 10 open and 14 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 24 board tasks labelled epic3, 9 open and 15 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
