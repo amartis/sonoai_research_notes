@@ -46,8 +46,8 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-197 (Epic 1 runs on RunPod: R1 to R6 at seed 0, then seeds 1 and 2 of the best recipe; shift test; EXP record with the DEC-076 verdict per recipe (DEC-080)) | In Progress | its work |
 | TASK-170 (Losses refuse a task whose target form does not match: class-id losses refuse a label-set task, label-set losses refuse a class-id task (DEC-066 bitmasks read as class ids, or class ids as bitmasks)) | Review | the user's review |
+| TASK-197 (Epic 1 runs on RunPod: R1 to R6 at seed 0, then seeds 1 and 2 of the best recipe; shift test; EXP record with the DEC-076 verdict per recipe (DEC-080)) | Review | the user's review |
 | TASK-196 (RunPod for epic 1 (parent of TASK-196.01 and TASK-196.02; DEC-080 rule 5)) | To Do | dependency TASK-196.02 is To Do |
 | TASK-196.02 (RunPod for epic 1, later: TensorBoard SSH tunnel and 1-epoch timing runs of R1 and R4 (DEC-080 rule 5)) | To Do | nothing (ready) |
 | TASK-232 (Liver-negative audit of the TASK-197 runs R1 and R4: failure rate per datasource group and spleen state on val and test, and a training-dynamics count of train liver negatives fit late or never; aggregate dataset record (DIS-049)) | To Do | touches overlap In Progress TASK-032 |
@@ -55,8 +55,8 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 | TASK-182 (Label-set evaluation reads each organ's presence state from the sample file instead of from the bitmask target (two edge cases differ), via a TaskSamples accessor (DEC-076)) | Triage | triage |
 | TASK-265 (Epic 1 candidate builder reads the presence table by policy only: pass the config's index tag to presence_name (DEC-101)) | Triage | triage |
 | TASK-186 (DINOv3 ConvNeXt-B weights on the GPU box: download timm/convnext_base.dinov3_lvd1689m on machine01 with aria2c, copy to the box's Hugging Face cache, check offline loading there with the transunet weights (DEC-077)) | Parked | a decision to unpark it |
-| TASK-198 (Decide: an overfit check per epic 1 recipe before its full run (DEC-080 rule 6)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-197 |
-| TASK-199 (Decide: sigmoid comparison run of the best epic 1 recipe, one sigmoid per organ with unknown outputs masked (DEC-066 rule 7, DEC-080 rule 6)) | Parked | a decision to unpark it; dependency TASK-197 is In Progress; label needs-decision |
+| TASK-198 (Decide: an overfit check per epic 1 recipe before its full run (DEC-080 rule 6)) | Parked | a decision to unpark it; label needs-decision |
+| TASK-199 (Decide: sigmoid comparison run of the best epic 1 recipe, one sigmoid per organ with unknown outputs masked (DEC-066 rule 7, DEC-080 rule 6)) | Parked | a decision to unpark it; dependency TASK-197 is Review; label needs-decision |
 | TASK-071 (TrainRecipe.loss_args: recipe field for the loss weights, recorded in recipe.json (DEC-080 rule 2, DEC-006)) | Done | - |
 | TASK-157 (Label-set losses for the anatomy task: per-pixel allowed-class bitmask target builder, marginalized cross-entropy, marginalized Dice and leaf-Dice, synthetic tests (DEC-066)) | Done | - |
 | TASK-158 (us_mild_v2: same steps as us_mild_v1, but outside the original crop box the image is 0 and the target is the task's background (class id 0, or label set {background} = 1), so label-set targets never get the empty set) | Done | - |
@@ -89,8 +89,8 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-197 (Epic 1 runs on RunPod: R1 to R6 at seed 0, then seeds 1 and 2 of the best recipe; shift test; EXP record with the DEC-076 verdict per recipe (DEC-080)) | @exp | none found | - | - | - |
 | TASK-170 (Losses refuse a task whose target form does not match: class-id losses refuse a label-set task, label-set losses refuse a class-id task (DEC-066 bitmasks read as class ids, or class ids as bitmasks)) | @method | none found | - | - | - |
+| TASK-197 (Epic 1 runs on RunPod: R1 to R6 at seed 0, then seeds 1 and 2 of the best recipe; shift test; EXP record with the DEC-076 verdict per recipe (DEC-080)) | @exp | claude/dev01/exp-t197-epic1-runs | 2026-11-30 17:17 | no | no next step in the last note; it begins: [dev01/exp-t197-epic1-runs] 2026-11-30: all six seed-0 runs on machine01 with eval records, best.json and shift reports;... |
 
 *Table: work in progress on epic 1, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
