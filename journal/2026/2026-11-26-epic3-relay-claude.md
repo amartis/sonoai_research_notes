@@ -1,5 +1,7 @@
 # 2026-11-26
 
+Current status: [epic 3 status page](../../epics/epic3-spot-liver-diseases.md). This note is a dated log and is not kept up to date.
+
 Relay note for epic 3 (spot liver diseases, [DEC-100](../../decisions/DEC-100-epic3-mission-spot-liver-diseases.md),
 the epic 3 mission): where the epic stands and what each next session takes on. Written by Claude
 (Opus 5.5) at the user's request, at the end of the consult session of

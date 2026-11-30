@@ -1,0 +1,119 @@
+# Epic 1: upper-abdomen anatomy segmentation
+
+| Header | |
+|---|---|
+| State | ongoing |
+| Last updated | 2026-11-26, consult session on [TASK-305](../../backlog/tasks/task-305%20-%20Epic-status-pages-for-epics-1-2-and-3-in-research_notes-epics-from-their-records-and-the-board-epic-3-from-the-2026-11-26-hand-over-note-brought-up-to-date-DEC-123.md) (epic status pages) |
+| Mission DEC | [DEC-065](../decisions/DEC-065-mission-upper-abdomen-anatomy-segmentation.md) (mission of epic 1) |
+| Terms file | [epic1-upper-abdomen-anatomy.md](../../docs/glossary/epic1-upper-abdomen-anatomy.md) |
+| Board label | `epic1` |
+
+## Goal and bar
+
+A first working 2D model that outlines large upper-abdomen organs on B-mode crops of dataset 261023, shown to work on datasource groups not seen in training or model selection ([DEC-065](../decisions/DEC-065-mission-upper-abdomen-anatomy-segmentation.md)). Organs: liver, kidney, stomach, gallbladder ([DEC-066](../decisions/DEC-066-epic1-model-task-label-set-softmax.md), model task). The model task and the bar's later details are in the point decisions below.
+
+| Criterion (test split) | Bar |
+|---|---|
+| W1, organs are outlined: mean DSC (Dice similarity coefficient) on samples with the organ present | liver at least 0.85; each other organ at least 0.70 |
+| W2, no phantom organs: share of samples with the organ known absent where nothing is predicted | at least 0.90 per organ |
+| W3, generalises: validation DSC minus test DSC | at most 0.10 |
+
+Table: provisional bar of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-anatomy-segmentation.md); how it is scored and judged is [DEC-076](../decisions/DEC-076-epic1-metrics-label-set-score-selection-ci-and-pass-rule.md) (metrics). The epic succeeds if any recipe meets the bar ([DEC-077](../decisions/DEC-077-epic1-model-choice-six-recipes.md), model choice).
+
+## Serves and uses
+
+- **Served by epic 4** (public ultrasound datasets): [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) (epic 4 mission) says it downloads public datasets that can support epic 1. Epic 4 has no status page yet. Nothing is downloaded until its storage rule is decided.
+- **Used by [epic 3](epic3-spot-liver-diseases.md)** (methods): [DEC-110](../decisions/DEC-110-epic3-task-form-allowed-class-sets-stone-takes-the-overlap.md) (epic 3 task form) uses this epic's allowed-class sets, and [DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md) (epic 3 model) takes the loss, optimiser and augmentation settings from epic 1. [DEC-100](../decisions/DEC-100-epic3-mission-spot-liver-diseases.md) (epic 3 mission) says epic 3 does not depend on epic 1's verdict.
+
+## Points
+
+| Point | State | Record |
+|---|---|---|
+| Model task | decided | [DEC-066](../decisions/DEC-066-epic1-model-task-label-set-softmax.md); [DEC-070](../decisions/DEC-070-anatomy-label-set-task-states-in-sample-file.md) (states in the sample file) |
+| Data preparation | decided | [DEC-069](../decisions/DEC-069-epic1-data-preparation.md); [DEC-068](../decisions/DEC-068-us-mild-v2-zero-image-and-background-outside-the-crop.md) (crop fill) |
+| Splitting | decided | [DEC-071](../decisions/DEC-071-epic1-splitting-parameterised-split-method.md) (method), [DEC-075](../decisions/DEC-075-epic1-split-values-tolerance-and-minimum-counts.md) (values) |
+| Metrics | decided | [DEC-076](../decisions/DEC-076-epic1-metrics-label-set-score-selection-ci-and-pass-rule.md) |
+| Model choice | decided | [DEC-077](../decisions/DEC-077-epic1-model-choice-six-recipes.md) |
+| Optimisation | decided | [DEC-080](../decisions/DEC-080-epic1-optimisation-strategy.md) |
+| Brightness robustness (added later) | decided | [DEC-079](../decisions/DEC-079-epic1-brightness-robustness-augmentation-percentile-norm-shift-test.md) |
+
+Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-anatomy-segmentation.md) and one added point.
+
+**Results so far.** All six recipes have run once (seed 0). The [analysis note of 2026-11-24](../journal/2026/2026-11-24-epic1-six-runs-analysis-claude.md) reports that none meets the bar. With the stomach set aside, the recipes it calls R4 and R5 fail only W2 for liver (0.584 and 0.670 against 0.90; test split, 543 samples with liver absent). This is an analysis note, not an experiment record, and setting the stomach aside is not a decision. [DIS-049](../discussions/DIS-049-epic1-low-test-w2-liver-label-check.md) (low test W2 liver) suspects label errors; this is not proven.
+
+## Tasks
+
+<!-- epic-status:tasks:begin -->
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-197 (Epic 1 runs on RunPod: R1 to R6 at seed 0, then seeds 1 and 2 of the best recipe; shift test; EXP record with the DEC-076 verdict per recipe (DEC-080)) | In Progress | its work |
+| TASK-170 (Losses refuse a task whose target form does not match: class-id losses refuse a label-set task, label-set losses refuse a class-id task (DEC-066 bitmasks read as class ids, or class ids as bitmasks)) | Review | the user's review |
+| TASK-196 (RunPod for epic 1 (parent of TASK-196.01 and TASK-196.02; DEC-080 rule 5)) | To Do | dependency TASK-196.02 is To Do |
+| TASK-196.02 (RunPod for epic 1, later: TensorBoard SSH tunnel and 1-epoch timing runs of R1 and R4 (DEC-080 rule 5)) | To Do | touches overlap In Progress TASK-202 |
+| TASK-232 (Liver-negative audit of the TASK-197 runs R1 and R4: failure rate per datasource group and spleen state on val and test, and a training-dynamics count of train liver negatives fit late or never; aggregate dataset record (DIS-049)) | To Do | touches overlap In Progress TASK-032 |
+| TASK-233 (Blinded re-read of test liver negatives in Label Studio: 40 both-fail and 40 both-pass samples of R1 and R4, no model output; liver visible, spleen visible, kidney side; dataset record (DIS-049)) | To Do | touches overlap In Progress TASK-032 |
+| TASK-182 (Label-set evaluation reads each organ's presence state from the sample file instead of from the bitmask target (two edge cases differ), via a TaskSamples accessor (DEC-076)) | Triage | triage |
+| TASK-265 (Epic 1 candidate builder reads the presence table by policy only: pass the config's index tag to presence_name (DEC-101)) | Triage | triage |
+| TASK-186 (DINOv3 ConvNeXt-B weights on the GPU box: download timm/convnext_base.dinov3_lvd1689m on machine01 with aria2c, copy to the box's Hugging Face cache, check offline loading there with the transunet weights (DEC-077)) | Parked | a decision to unpark it |
+| TASK-198 (Decide: an overfit check per epic 1 recipe before its full run (DEC-080 rule 6)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-197 |
+| TASK-199 (Decide: sigmoid comparison run of the best epic 1 recipe, one sigmoid per organ with unknown outputs masked (DEC-066 rule 7, DEC-080 rule 6)) | Parked | a decision to unpark it; dependency TASK-197 is In Progress; label needs-decision |
+| TASK-071 (TrainRecipe.loss_args: recipe field for the loss weights, recorded in recipe.json (DEC-080 rule 2, DEC-006)) | Done | - |
+| TASK-157 (Label-set losses for the anatomy task: per-pixel allowed-class bitmask target builder, marginalized cross-entropy, marginalized Dice and leaf-Dice, synthetic tests (DEC-066)) | Done | - |
+| TASK-158 (us_mild_v2: same steps as us_mild_v1, but outside the original crop box the image is 0 and the target is the task's background (class id 0, or label set {background} = 1), so label-set targets never get the empty set) | Done | - |
+| TASK-159 (Anatomy label-set task seg_anatomy_v2: background, liver, kidney, stomach, gallbladder; target is each pixel's DEC-066 label set from the sample file's organ-state columns and the polygons; evaluation refuses label-set tasks until point 4 (DEC-070)) | Done | - |
+| TASK-161 (Glossary rows for the label-set terms of DEC-066 (label set, label-set losses, positive without polygon), from the TASK-157 terms review) | Done | - |
+| TASK-162 (Glossary rows for target fill and jitter band (DEC-068), from the TASK-158 terms review) | Done | - |
+| TASK-163 (Epic 1 anatomy candidate builder: G+Q+C+S exclusion flags at a 224 px minimum side, counts per flag, organ, state and datasource group, first-set polygon overlap and in-crop polygon area report, sonoai-data command, synthetic tests (DEC-069)) | Done | - |
+| TASK-164 (Epic 1 anatomy candidate table on 261023_plain: run the TASK-163 builder at 224 px, dataset record with counts per flag, organ, state and datasource group, polygon overlap and in-crop area (DEC-069)) | Done | - |
+| TASK-166 (Parameterised split method: test by datasource groups with every class's positive rate balanced, val by image stratified by positive pattern, feasibility report, sonoai-data command, synthetic tests (DEC-071)) | Done | - |
+| TASK-167 (Epic 1 split feasibility report on 261023: run the TASK-166 report on the anatomy candidate table at tolerances 1, 2, 3 and 5 points; dataset record for the user to set tolerances and minimum counts (DEC-071)) | Done | - |
+| TASK-168 (Freeze the epic 1 sample file on 261023 with the user's tolerances and minimum counts: split, state columns, enc1 copy, dataset record with counts per split and class (DEC-071, DEC-070)) | Done | - |
+| TASK-173 (Epic 1 sample file readable by the sample reader: sample and taskcrops_ids columns (found in TASK-166)) | Done | - |
+| TASK-179 (Epic 1 sample file v3 on 261023: build candidate table v2 (sample, taskcrops_ids), re-freeze with split spec v3, check the split equals v2 for every sample, move v1 candidates and v2 samples to derived/obsolete/ (TASK-173, DEC-071)) | Done | - |
+| TASK-180 (Label-set evaluation for seg_anatomy_v2: per-sample W1 Dice and W2 clean score per organ by state, per-sample records, selection keys, metrics registered on the task, evaluation refusal removed; synthetic tests (DEC-076)) | Done | - |
+| TASK-181 (Epic 1 metrics report: W1, W2, W3 table with cluster-bootstrap 95% CIs (test by datasource group, val by image), per-group table and the DEC-076 verdict wording, from per-sample records and the sample file; synthetic tests (DEC-076)) | Done | - |
+| TASK-183 (Epoch table and TensorBoard view show W1 and W2 for label-set evaluation records (today they show only the loss and empty FDSC fields)) | Done | - |
+| TASK-185 (Epic 1 models: dinov3_convnext_seg (DINOv3 ConvNeXt-B encoder with an MLP, U-Net-style or UPerNet decoder, input normalised inside the model) and an input-normalisation option for transunet; synthetic tests (DEC-077)) | Done | - |
+| TASK-191 (Augmentation us_bright_v1: us_mild_v2 with a gain step and wide offset, contrast and gamma ranges for brightness robustness; synthetic tests (DEC-079)) | Done | - |
+| TASK-192 (Per-image percentile normalisation as a reader step percentile_v1 (Data.normalize, default off): after the us_bright_v1 brightness steps in training, right after the read otherwise; percentiles over the original crop box; synthetic tests (DEC-080 rule 3, DEC-079)) | Done | - |
+| TASK-193 (Brightness shift test: grid bright_grid_v1 on the checkpoint selected on val, per-sample records per level, W1 and W2 drops per organ with paired cluster-bootstrap CIs; synthetic tests (DEC-079)) | Done | - |
+| TASK-194 (AdamW path for the DINOv3 recipes: AdamW, head and encoder parameter groups, layer-wise lr factor per ConvNeXt stage, encoder frozen then warmed up, cosine schedule; synthetic tests (DEC-080 rule 1)) | Done | - |
+| TASK-195 (Epic 1 recipes R1 to R6 for seg_anatomy_v2 and their RunPod plans: models of DEC-077, optimisation of DEC-080, us_bright_v1 with percentile_v1, leaf_dice_ce 0.5/0.5, batch 32, 30 epochs, fp32; load test without training (DEC-080, DEC-077)) | Done | - |
+| TASK-196.01 (RunPod for epic 1, R1 essentials: run.sh for plans and the user runbook (DEC-080 rule 5)) | Done | - |
+
+*Table: the 34 board tasks labelled epic1, 11 open and 23 Done; written by scripts/epic_status.py, do not edit.*
+<!-- epic-status:tasks:end -->
+
+## Active work
+
+<!-- epic-status:active:begin -->
+| Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
+| --- | --- | --- | --- | --- | --- |
+| TASK-197 (Epic 1 runs on RunPod: R1 to R6 at seed 0, then seeds 1 and 2 of the best recipe; shift test; EXP record with the DEC-076 verdict per recipe (DEC-080)) | @exp | none found | - | - | - |
+| TASK-170 (Losses refuse a task whose target form does not match: class-id losses refuse a label-set task, label-set losses refuse a class-id task (DEC-066 bitmasks read as class ids, or class ids as bitmasks)) | @method | none found | - | - | - |
+
+*Table: work in progress on epic 1, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
+<!-- epic-status:active:end -->
+
+## Next
+
+1. [TASK-197](../../backlog/tasks/task-197%20-%20Epic-1-runs-on-RunPod-R1-to-R6-at-seed-0-then-seeds-1-and-2-of-the-best-recipe-shift-test-EXP-record-with-the-DEC-076-verdict-per-recipe-DEC-080.md) (epic 1 runs on RunPod): shift test, seeds 1 and 2 of the best recipe, experiment record.
+2. [TASK-232](../../backlog/tasks/task-232%20-%20Liver-negative-audit-of-the-TASK-197-runs-R1-and-R4-failure-rate-per-datasource-group-and-spleen-state-on-val-and-test-and-a-training-dynamics-count-of-train-liver-negatives-fit-late-or-never-aggregate-dataset-record-DIS-049.md) (liver-negative audit), then [TASK-233](../../backlog/tasks/task-233%20-%20Blinded-re-read-of-test-liver-negatives-in-Label-Studio-40-both-fail-and-40-both-pass-samples-of-R1-and-R4-no-model-output-liver-visible-spleen-visible-kidney-side-dataset-record-DIS-049.md) (blinded re-read of test liver negatives).
+3. A consult session on [DIS-052](../discussions/DIS-052-epic1-next-recipes-after-six-seed0-runs.md) (next recipes), which suggests settling "liver absent" first.
+
+## Open issues
+
+- No epic 1 experiment record is in the notes yet.
+- [DIS-048](../discussions/DIS-048-epic1-confusion-matrix-for-label-set-targets.md) (confusion matrix for epic 1 targets) is open and waits for the user's answers.
+- [DIS-052](../discussions/DIS-052-epic1-next-recipes-after-six-seed0-runs.md) (next recipes) is open: no decision and no task came from it.
+- [DEC-065](../decisions/DEC-065-mission-upper-abdomen-anatomy-segmentation.md) section 5 says a later epic may use the organ masks; it names no epic.
+
+## Scope map
+
+Read in this order.
+
+1. Mission: [DEC-065](../decisions/DEC-065-mission-upper-abdomen-anatomy-segmentation.md).
+2. Accepted decisions: [DEC-066](../decisions/DEC-066-epic1-model-task-label-set-softmax.md), [DEC-068](../decisions/DEC-068-us-mild-v2-zero-image-and-background-outside-the-crop.md), [DEC-069](../decisions/DEC-069-epic1-data-preparation.md), [DEC-070](../decisions/DEC-070-anatomy-label-set-task-states-in-sample-file.md), [DEC-071](../decisions/DEC-071-epic1-splitting-parameterised-split-method.md), [DEC-075](../decisions/DEC-075-epic1-split-values-tolerance-and-minimum-counts.md), [DEC-076](../decisions/DEC-076-epic1-metrics-label-set-score-selection-ci-and-pass-rule.md), [DEC-077](../decisions/DEC-077-epic1-model-choice-six-recipes.md), [DEC-079](../decisions/DEC-079-epic1-brightness-robustness-augmentation-percentile-norm-shift-test.md), [DEC-080](../decisions/DEC-080-epic1-optimisation-strategy.md). For RunPod runs: [DEC-083](../decisions/DEC-083-runpod-enc1-images-from-s3-and-encrypted-checkpoint-backups.md), [DEC-088](../decisions/DEC-088-runpod-presigning-role-1h-refresh-loop.md).
+3. Dataset records: [candidates](../datasets/261023/anatomy_e1_candidates.md), [split](../datasets/261023/anatomy_e1_split.md).
+4. Terms: [epic 1 terms](../../docs/glossary/epic1-upper-abdomen-anatomy.md).
+5. Code and configs: `src/sonoai/data/anatomy_candidates.py`, `src/sonoai/tasks/seg_anatomy_ls.py`, `src/sonoai/models/dinov3_convnext_seg.py`, `src/sonoai/evaluation/epic1_report.py`, `configs/data/anatomy_e1.yaml`, `configs/data/splits/anatomy_e1.yaml`, `configs/train/recipes/seg_anatomy_v2/`, `configs/train/plans/seg_anatomy_v2/`.
