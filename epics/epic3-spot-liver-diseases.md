@@ -53,6 +53,7 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
+| TASK-321 (Epic 3 RunPod machine profiles and stretch plans for 48 GB cards (L40S, RTX 6000 Ada, A40); run.sh takes the machine from the plan) | Review | the user's review |
 | TASK-319 (Epic 3 first full run on RunPod (stretch, strict_v1, seed 0): readiness check, fetch checkpoints, mean epoch time, EXP record) | To Do | nothing (ready) |
 | TASK-283 (Epic 3 sigmoid comparison run, after the first softmax results: one sigmoid per class with an unknown class masked on the sample, on the chosen recipe (DEC-110 rule 7)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-032 |
 | TASK-290 (Decide whether to try a two-head model for epic 3: segmentation plus an image-level classification head, as a comparison run after the first one-head run (DIS-065 idea A)) | Parked | a decision to unpark it; label needs-decision |
@@ -82,13 +83,17 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | TASK-312 (Faster epic 3 spot scoring: count the per-sample record on the GPU so a train evaluation costs less (DEC-125 rule 2)) | Done | - |
 | TASK-313 (Epic 3 metrics report: class-by-class confusion matrices, rows ground truth and columns prediction, six kinds (DEC-112 rule 8, DEC-126)) | Done | - |
 
-*Table: the 28 board tasks labelled epic3, 9 open and 19 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 29 board tasks labelled epic3, 10 open and 19 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
 
 <!-- epic-status:active:begin -->
-No task of epic 3 is In Progress, in Review or claimed.
+| Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
+| --- | --- | --- | --- | --- | --- |
+| TASK-321 (Epic 3 RunPod machine profiles and stretch plans for 48 GB cards (L40S, RTX 6000 Ada, A40); run.sh takes the machine from the plan) | @infra | none found | - | - | - |
+
+*Table: work in progress on epic 3, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
 
 ## Next
