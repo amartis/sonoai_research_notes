@@ -87,7 +87,7 @@ Table: points of epic 2.
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-208 (Epic 2 dedup step: against the project dataset (np_md5_c3 exact, dHash near; project fingerprints on machine01 only) and between Universe datasources, dedup_unit datasource or image, kept and dropped counts; synthetic tests (DEC-081 point 6)) | @method | claude/dev01/method-t208-dedup-step | 2026-12-01 05:46 | yes | no next step in the last note; it begins: [dev01/method-t208-dedup-step] Review round 1: done (790d315), no logic change. Terms: markers for T208-1, T208-2 and ne... |
+| TASK-208 (Epic 2 dedup step: against the project dataset (np_md5_c3 exact, dHash near; project fingerprints on machine01 only) and between Universe datasources, dedup_unit datasource or image, kept and dropped counts; synthetic tests (DEC-081 point 6)) | @method | claude/dev01/method-t208-dedup-step | 2026-12-01 05:46 | yes, not local | no next step in the last note; it begins: [dev01/method-t208-dedup-step] Review round 1: done (790d315), no logic change. Terms: markers for T208-1, T208-2 and ne... |
 
 *Table: work in progress on epic 2, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
