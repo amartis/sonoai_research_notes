@@ -52,7 +52,10 @@ the DEC-128 changes).
 
 ## Consequences
 
-- Estimated saving 13 to 20 % of spend (DIS-076; estimate, not measured).
+- Estimated saving about 6 to 9 % of spend, about $30 to $50 per two weeks at the DIS-076 baseline
+  (estimate, not measured; revised on 2026-11-30 from a first guess of 13 to 20 %, which counted the
+  whole cold-resume rewrite as saved: a `/compact` on an expired cache costs about as much as the
+  rewrite, so only `/clear` and the smaller context of later calls save).
 - The user sometimes has to send a prompt twice; the stop message says why and what it costs.
 - Changes to hooks, settings and agents are guard changes: `/lead` asks the user before merging
   them ([DEC-032](DEC-032-agent-roster-consult-and-lead-skills.md)).
