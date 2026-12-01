@@ -87,7 +87,7 @@ Table: points of epic 2.
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-207 (Epic 2 ultrasound check step: Qwen on sampled images per datasource, ultrasound sample encounter rate, aggregate histogram report; synthetic tests with a fake model (DEC-081 point 5)) | dev01 | none found | - | - | - |
+| TASK-207 (Epic 2 ultrasound check step: Qwen on sampled images per datasource, ultrasound sample encounter rate, aggregate histogram report; synthetic tests with a fake model (DEC-081 point 5)) | dev01 | claude/dev01/method-t207-ultrasound-check | 2026-12-01 04:39 | no | no board note yet |
 | TASK-201 (Private S3 bucket for scraped Universe images by CloudFormation: all Block Public Access settings, server-side encryption, TLS-only policy, access for claude-agent only (DEC-082)) | @aws | claude/dev01/aws-t201-scrape-bucket | 2026-12-01 04:37 | yes, not local | no next step in the last note; it begins: [dev01/aws-t201-scrape-bucket] Review round 1: wording fixed (annotation files instead of labelings, proposed-term marke... |
 | TASK-320 (Rule and guard texts for DEC-132: the epic 2 model API as a place that sees scraped Universe images (CLAUDE.md DEC-082 paragraph, command-policy D1, services.md, scraping README)) | @infra | claude/dev01/infra-t320-api-guard-texts | 2026-12-01 04:33 | yes, not local | no next step in the last note; it begins: [dev01/infra-t320-api-guard-texts] Review round 1: done. Fixed A to F (never-sent list in CLAUDE.md, provider condition,... |
 
