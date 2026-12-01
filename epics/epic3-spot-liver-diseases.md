@@ -92,6 +92,7 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
 | TASK-319 (Epic 3 first full run on RunPod (stretch, strict_v1, seed 0): readiness check, fetch checkpoints, mean epoch time, EXP record) | dev01 | claude/dev01/consult-t319-l40s | 2026-12-01 00:02 | yes, not local | no board note yet |
+| TASK-319 (Epic 3 first full run on RunPod (stretch, strict_v1, seed 0): readiness check, fetch checkpoints, mean epoch time, EXP record) | dev01 | claude/dev01/exp-t319-first-run | 2026-12-01 01:35 | yes | no next step in the last note; it begins: [dev01/exp-t319-first-run] Step 1: changed. The user answered ok on 2026-11-30 to three questions (relayed by the lead):... |
 | TASK-321 (Epic 3 RunPod machine profiles and stretch plans for 48 GB cards (L40S, RTX 6000 Ada, A40); run.sh takes the machine from the plan) | @infra | none found | - | - | - |
 
 *Table: work in progress on epic 3, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
