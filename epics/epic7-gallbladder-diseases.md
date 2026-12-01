@@ -2,10 +2,10 @@
 
 | Header | |
 |---|---|
-| State | proposed (mission DEC waits for the user's ok) |
-| Last updated | 2026-12-01, consult session on the epic 7 mission, page and discussion points ([DIS-079](../discussions/DIS-079-epic7-gallbladder-diseases-mission-output-models-topics.md)) |
-| Mission DEC | [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md) (mission of epic 7), proposed |
-| Terms file | `docs/glossary/epic7-gallbladder-diseases.md` (made with the first board tasks) |
+| State | active; mission accepted, first count to do |
+| Last updated | 2026-12-01, consult session on the epic 7 mission, page and discussion points; mission accepted and board tasks made ([DIS-079](../discussions/DIS-079-epic7-gallbladder-diseases-mission-output-models-topics.md)) |
+| Mission DEC | [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md) (mission of epic 7), accepted 2026-12-01 |
+| Terms file | `docs/glossary/epic7-gallbladder-diseases.md` (no terms yet) |
 | Board label | `epic7`; topic labels `topic-task`, `topic-data`, `topic-metrics`, `topic-model`, `topic-optim` ([DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md), page sections per topic) and the new `topic-bench` (benchmark, [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md) rule 7) |
 
 ## Goal and bar
@@ -35,7 +35,7 @@ Six topics ([DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md
 | Topic | State | Records |
 |---|---|---|
 | Model task definition | open | - |
-| Dataset preparation and splitting | open; first count to do | - |
+| Dataset preparation and splitting | open; first count to do ([TASK-340](../../backlog/tasks/task-340%20-%20Epic-7-gallbladder-count-on-261023-polyp-stone-tumor-and-cholecystitis-positives-and-negatives-per-policy-datasource-group-and-labeling-project-overlaps-of-the-four-negatives-with-the-gallbladder-visible-dataset-record-DEC-144.md), epic 7 gallbladder count) | - |
 | Metrics | open; provisional bar in DEC-144 rule 5 | - |
 | Training model choice | open | - |
 | Optimisation | open | - |
@@ -114,9 +114,8 @@ No task of epic 7 is In Progress, in Review or claimed.
 
 ## Next
 
-1. The user accepts or changes [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md) (epic 7 mission).
-2. Then board tasks: a first count of the four labels on index v2 (per datasource group, policy and labeling project, overlaps of the four), the terms file, and one decision task per topic.
-3. Consult sessions on the topics: model task definition and dataset preparation and splitting first, then training model choice, metrics, optimisation; benchmark when the user takes it up.
+1. [TASK-340](../../backlog/tasks/task-340%20-%20Epic-7-gallbladder-count-on-261023-polyp-stone-tumor-and-cholecystitis-positives-and-negatives-per-policy-datasource-group-and-labeling-project-overlaps-of-the-four-negatives-with-the-gallbladder-visible-dataset-record-DEC-144.md) (epic 7 gallbladder count): the four labels on index v2 per policy, datasource group and labeling project, their overlaps, negatives with the gallbladder visible. To Do, for the data agent; table list approved 2026-12-01.
+2. Then consult sessions on the six Parked decision tasks TASK-341 to TASK-346 (one per topic, each blocked by TASK-340): model task definition and dataset preparation and splitting first, then training model choice, metrics, optimisation; benchmark when the user takes it up.
 
 ## Open issues
 
@@ -129,7 +128,7 @@ No task of epic 7 is In Progress, in Review or claimed.
 Read in this order.
 
 1. Mission: [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md); discussion [DIS-079](../discussions/DIS-079-epic7-gallbladder-diseases-mission-output-models-topics.md).
-2. Accepted decisions of the epic: none yet. Page layout: [DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md).
+2. Accepted decisions of the epic: [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md) (mission). Page layout: [DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md).
 3. Dataset records: [sample-label presence](../datasets/261023/sample_label_presence.md), [sample-label index v2](../datasets/261023/sample_label_index_v2.md), [choice against polygon check](../datasets/261023/choice_polygon_check.md).
-4. Terms: none yet.
+4. Terms: `docs/glossary/epic7-gallbladder-diseases.md` (none yet).
 5. Code and configs: none yet; epic 3's are the starting point (its page, Scope map point 5).

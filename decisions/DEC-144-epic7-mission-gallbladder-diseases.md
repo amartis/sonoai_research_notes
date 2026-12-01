@@ -1,7 +1,7 @@
 ---
 id: DEC-144
 title: Mission of epic 7 - gallbladder spot and diffuse diseases on 261023, outlined and scored per image by three models (spot, diffuse, joint)
-status: proposed
+status: accepted
 area: [training, datasets]
 created: 2026-12-01
 from: [DIS-079]

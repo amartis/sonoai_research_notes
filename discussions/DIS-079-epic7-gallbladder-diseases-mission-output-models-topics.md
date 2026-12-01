@@ -1,7 +1,7 @@
 ---
 id: DIS-079
 title: Epic 7 - gallbladder diseases - mission, output, three models, topics, benchmark
-status: open
+status: concluded
 created: 2026-12-01
 outcomes: [DEC-144]
 related: [DEC-041, DEC-065, DEC-100, DEC-103, DEC-112, DEC-117, DEC-139, DEC-140, DEC-142, DIS-077]
@@ -114,10 +114,12 @@ Table 4. Discussion points of epic 7 per topic, with the reference records of ep
 
 ## Conclusion
 
-Proposed, waiting for the user's ok: [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md)
-(epic 7 mission: gallbladder spot and diffuse diseases). Draft page:
-[epic 7](../epics/epic7-gallbladder-diseases.md). After the ok: board tasks for a first count of the
-four labels on index v2 and one decision task per topic.
+Accepted by the user on 2026-12-01, with the table list of [TASK-340](../../backlog/tasks/task-340%20-%20Epic-7-gallbladder-count-on-261023-polyp-stone-tumor-and-cholecystitis-positives-and-negatives-per-policy-datasource-group-and-labeling-project-overlaps-of-the-four-negatives-with-the-gallbladder-visible-dataset-record-DEC-144.md) (epic 7 gallbladder
+count): [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md) (epic 7 mission:
+gallbladder spot and diffuse diseases). Page: [epic 7](../epics/epic7-gallbladder-diseases.md).
+Board: TASK-340 (first count of the four labels on index v2, To Do) and TASK-341 to TASK-346 (one
+Parked decision task per topic, benchmark included), all labelled `epic7`. Terms file:
+`docs/glossary/epic7-gallbladder-diseases.md` (no terms yet).
 
 ## Open questions
 
