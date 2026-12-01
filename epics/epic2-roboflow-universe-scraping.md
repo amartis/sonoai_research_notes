@@ -60,6 +60,7 @@ Table: points of epic 2.
 | TASK-324 (Epic 2 spot-check of the ultrasound check: about 100 scraped images (half called ultrasound, half not) in a Label Studio project on machine01 for the user, agreement counts in a record (DEC-135 point 6b)) | To Do | dependency TASK-211 is To Do; touches overlap In Progress TASK-032; touches overlap In Progress TASK-319 |
 | TASK-325 (Epic 2 discover: keep search results as it goes, so a stopped search phase resumes without repeating requests) | Triage | triage |
 | TASK-326 (Add pyarrow to the main requirements and pyproject: the epic 2 image index writes parquet tables) | Triage | triage |
+| TASK-330 (Roboflow discover with --refresh --suggest --skip-keywords saves an empty catalog over the old one) | Triage | triage; no touches: line |
 | TASK-212 (Decide: ultrasound sample encounter rate threshold, from the histogram of the first index run (DEC-081 outcome D2)) | Parked | a decision to unpark it; dependency TASK-211 is To Do; dependency TASK-324 is To Do; label needs-decision |
 | TASK-200 (Roboflow API check for epic 2: per-image listing with image ids and URLs, per-image embedding vectors, similar-project suggestions; client methods, README findings, synthetic tests (DEC-081)) | Done | - |
 | TASK-202 (Rule and guard texts for DEC-082: CLAUDE.md plain-data exception for scraped Universe data, command-policy D1, patient-data hook check, services.md, scraping package docstring, m-4 milestone text) | Done | - |
@@ -78,7 +79,7 @@ Table: points of epic 2.
 | TASK-252 (Roboflow fingerprint step: dHash also on the EXIF-orientation-applied image, image format from the first bytes (TASK-234.05 finding)) | Done | - |
 | TASK-323 (Epic 2 query list: echocardiogram and disease names of the label taxonomy in eight languages, relevance rule for disease-query hits, hits per query and language (DEC-135)) | Done | - |
 
-*Table: the 31 board tasks labelled epic2, 15 open and 16 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 32 board tasks labelled epic2, 16 open and 16 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -87,7 +88,7 @@ Table: points of epic 2.
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
 | TASK-206 (Epic 2 datasource index: keyword and similar-project discovery, partial image index with np_md5_c3, dHash, embedding and image URL, versioned index tables under the scraping root; synthetic tests (DEC-081)) | @method | claude/dev01/method-t206-image-index | 2026-12-01 02:38 | yes, not local | lead re-review. |
-| TASK-280 (Roboflow CLI steps: build the client from the scraping config, under its fetch budget and daily request counts) | @method | claude/dev01/method-t280-cli-budget | 2026-12-01 04:07 | yes, differs from local | no next step in the last note; it begins: [dev01/lead] scripts/check.sh passed on ba7af27 after the branch with TASK-327 to TASK-329 (cut token waste) was merged ... |
+| TASK-280 (Roboflow CLI steps: build the client from the scraping config, under its fetch budget and daily request counts) | @method | claude/dev01/method-t280-cli-budget | 2026-12-01 03:22 | yes, not local | no next step in the last note; it begins: [dev01/method-t280-cli-budget] Step 5: done (review round 1). An interrupted discover keeps the old queries and suggeste... |
 
 *Table: work in progress on epic 2, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
