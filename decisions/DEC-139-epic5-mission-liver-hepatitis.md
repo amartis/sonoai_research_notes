@@ -1,7 +1,7 @@
 ---
 id: DEC-139
 title: Mission of the fifth research epic - an image-level hepatitis score on 261023, as read by readers from the image; samples whose two labeling passes disagree on hepatitis are left out
-status: proposed
+status: accepted
 area: [training, datasets]
 created: 2026-12-01
 from: [DIS-077]
@@ -56,6 +56,8 @@ confirmation.
 8. **Board.** Label `epic5`; milestone m-1 (train on dataset 261023) fits; no new milestone. Page:
    `research_notes/epics/epic5-liver-hepatitis.md`; terms file:
    `docs/glossary/epic5-liver-hepatitis.md`.
+
+The user accepted this decision on 2026-12-01 ("ok" to the proposal in DIS-077).
 
 ## Consequences
 

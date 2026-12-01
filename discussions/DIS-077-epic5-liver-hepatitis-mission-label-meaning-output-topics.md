@@ -1,7 +1,7 @@
 ---
 id: DIS-077
 title: Epic 5 - liver hepatitis - mission, label meaning, output, epic page per topic
-status: open
+status: concluded
 created: 2026-12-01
 outcomes: [DEC-139, DEC-140]
 related: [DEC-065, DEC-100, DEC-101, DEC-103, DEC-123, DIS-056]
@@ -84,7 +84,7 @@ epic 5 follows the user's order of topics, after a first count of the data.
 
 ## Conclusion
 
-Proposed, for the user's acceptance:
+Accepted by the user on 2026-12-01, with the table list of [TASK-331](../../backlog/tasks/task-331%20-%20Epic-5-hepatitis-count-on-261023-positives-negatives-and-left-out-samples-the-two-labeling-passes-disagree-per-datasource-group-labeling-project-and-policy-co-labels-with-other-diffuse-diseases-dataset-record-DEC-139.md) (epic 5 hepatitis count):
 [DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md) (epic 5 mission: liver hepatitis)
 and [DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md) (epic status page
 sections per topic). Draft page: [epic 5](../epics/epic5-liver-hepatitis.md). Board tasks: a first

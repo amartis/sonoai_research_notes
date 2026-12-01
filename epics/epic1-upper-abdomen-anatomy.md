@@ -24,7 +24,7 @@ Table: provisional bar of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-a
 
 - **Served by [epic 4](epic4-public-ultrasound-datasets.md)** (public ultrasound datasets): [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) (epic 4 mission) says it downloads public datasets that can support epic 1. Nothing is downloaded until its storage rule is decided.
 - **Used by [epic 3](epic3-spot-liver-diseases.md)** (methods): [DEC-110](../decisions/DEC-110-epic3-task-form-allowed-class-sets-stone-takes-the-overlap.md) (epic 3 task form) uses this epic's allowed-class sets, and [DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md) (epic 3 model) takes the loss, optimiser and augmentation settings from epic 1. [DEC-100](../decisions/DEC-100-epic3-mission-spot-liver-diseases.md) (epic 3 mission) says epic 3 does not depend on epic 1's verdict.
-- **Used by [epic 5](epic5-liver-hepatitis.md)** (liver hepatitis): its questions and answers are references for the epic 5 topics ([DIS-077](../discussions/DIS-077-epic5-liver-hepatitis-mission-label-meaning-output-topics.md), epic 5 mission discussion); epic 5 does not depend on this epic's verdict ([DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md), epic 5 mission, proposed).
+- **Used by [epic 5](epic5-liver-hepatitis.md)** (liver hepatitis): its questions and answers are references for the epic 5 topics ([DIS-077](../discussions/DIS-077-epic5-liver-hepatitis-mission-label-meaning-output-topics.md), epic 5 mission discussion); epic 5 does not depend on this epic's verdict ([DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md), epic 5 mission).
 
 ## Points
 

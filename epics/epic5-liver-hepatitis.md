@@ -2,11 +2,11 @@
 
 | Header | |
 |---|---|
-| State | planned (mission proposed, not yet accepted) |
-| Last updated | 2026-12-01, consult session on the epic 5 mission and the page per topic ([DIS-077](../discussions/DIS-077-epic5-liver-hepatitis-mission-label-meaning-output-topics.md)) |
-| Mission DEC | [DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md) (mission of epic 5, proposed) |
+| State | ongoing |
+| Last updated | 2026-12-01, consult session on the epic 5 mission and the page per topic; DEC-139 and DEC-140 accepted the same day ([DIS-077](../discussions/DIS-077-epic5-liver-hepatitis-mission-label-meaning-output-topics.md)) |
+| Mission DEC | [DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md) (mission of epic 5) |
 | Terms file | [epic5-liver-hepatitis.md](../../docs/glossary/epic5-liver-hepatitis.md) |
-| Board label | `epic5`; topic labels `topic-task`, `topic-data`, `topic-metrics`, `topic-model`, `topic-optim` ([DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md), page sections per topic, proposed) |
+| Board label | `epic5`; topic labels `topic-task`, `topic-data`, `topic-metrics`, `topic-model`, `topic-optim` ([DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md), page sections per topic) |
 
 ## Goal and bar
 
@@ -27,11 +27,11 @@ Five topics ([DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md) ru
 
 | Topic | State | Records | Decision task |
 |---|---|---|---|
-| Model task definition | open | - | TASK-333 |
-| Dataset preparation and splitting | open; first count to do | - | TASK-334 |
-| Metrics | open; provisional bar in DEC-139 rule 6 | - | TASK-335 |
-| Training model choice | open | - | TASK-336 |
-| Optimisation | open | - | TASK-337 |
+| Model task definition | open | - | [TASK-333](../../backlog/tasks/task-333%20-%20Decide-epic-5-model-task-definition-target-form-image-level-head-pixel-target-read-as-an-image-score-as-in-epic-3-or-both-a-side-class-beside-hepatitis-targets-of-positives-without-a-polygon-DEC-139.md) |
+| Dataset preparation and splitting | open; first count to do | - | [TASK-334](../../backlog/tasks/task-334%20-%20Decide-epic-5-dataset-preparation-and-splitting-label-policies-and-their-order-which-negatives-count-and-their-report-parts-input-size-and-resize-mode-split-by-whole-datasource-groups-with-its-limits-reuse-of-the-epic-3-test-groups-DEC-139.md) |
+| Metrics | open; provisional bar in DEC-139 rule 6 | - | [TASK-335](../../backlog/tasks/task-335%20-%20Decide-epic-5-metrics-image-score-threshold-rule-final-bar-values-and-a-specificity-bar-on-cirrhosis-or-steatosis-negatives-intervals-over-groups-checkpoint-selection-per-sample-record-DEC-139.md) |
+| Training model choice | open | - | [TASK-336](../../backlog/tasks/task-336%20-%20Decide-epic-5-training-model-choice-backbone-and-head-recipes-to-compare-start-from-an-epic-1-or-epic-3-checkpoint-or-from-the-pretrained-backbone-DEC-139.md) |
+| Optimisation | open | - | [TASK-337](../../backlog/tasks/task-337%20-%20Decide-epic-5-optimisation-balancing-loss-optimiser-augmentation-precision-run-length-and-machine-DEC-139.md) |
 
 Table: state of the five epic 5 topics; references from epics 1 and 3 for each question are in [DIS-077](../discussions/DIS-077-epic5-liver-hepatitis-mission-label-meaning-output-topics.md) Table 3.
 
@@ -107,10 +107,9 @@ No task of epic 5 is In Progress, in Review or claimed.
 
 ## Next
 
-1. The user accepts or changes [DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md) (mission) and [DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md) (page per topic), and the table list of TASK-331 (epic 5 hepatitis count).
-2. [TASK-331](../../backlog/tasks/task-331%20-%20Epic-5-hepatitis-count-on-261023-positives-negatives-and-left-out-samples-the-two-labeling-passes-disagree-per-datasource-group-labeling-project-and-policy-co-labels-with-other-diffuse-diseases-dataset-record-DEC-139.md) (epic 5 hepatitis count) and [TASK-332](../../backlog/tasks/task-332%20-%20Epic-status-script-one-generated-task-table-per-topic-board-label-on-pages-with-topic-markers-other-pages-unchanged-DEC-140.md) (topic blocks in the script), in parallel.
-3. If the count shows too few positives for a bar, the mission comes back to the user ([DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md), consequences).
-4. Consult sessions on the topics: model task definition and dataset preparation and splitting first, then training model choice, metrics, optimisation.
+1. [TASK-331](../../backlog/tasks/task-331%20-%20Epic-5-hepatitis-count-on-261023-positives-negatives-and-left-out-samples-the-two-labeling-passes-disagree-per-datasource-group-labeling-project-and-policy-co-labels-with-other-diffuse-diseases-dataset-record-DEC-139.md) (epic 5 hepatitis count) and [TASK-332](../../backlog/tasks/task-332%20-%20Epic-status-script-one-generated-task-table-per-topic-board-label-on-pages-with-topic-markers-other-pages-unchanged-DEC-140.md) (topic blocks in the script), in parallel; the user accepted DEC-139, DEC-140 and the TASK-331 table list on 2026-12-01.
+2. If the count shows too few positives for a bar, the mission comes back to the user ([DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md), consequences).
+3. Consult sessions on the topics: model task definition and dataset preparation and splitting first, then training model choice, metrics, optimisation.
 
 ## Open issues
 
@@ -124,7 +123,7 @@ No task of epic 5 is In Progress, in Review or claimed.
 Read in this order.
 
 1. Mission: [DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md); discussion [DIS-077](../discussions/DIS-077-epic5-liver-hepatitis-mission-label-meaning-output-topics.md).
-2. Accepted decisions of the epic: none yet. Page layout: [DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md).
+2. Accepted decisions of the epic: none yet beyond the mission. Page layout: [DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md).
 3. Dataset records: [sample-label index v2](../datasets/261023/sample_label_index_v2.md), [labeling QA measures](../datasets/261023/labeling_qa_measures.md), [choice against polygon check](../datasets/261023/choice_polygon_check.md).
 4. Terms: [epic 5 terms](../../docs/glossary/epic5-liver-hepatitis.md).
 5. Code and configs: none yet; epic 3's are the starting point (its page, Scope map point 5).

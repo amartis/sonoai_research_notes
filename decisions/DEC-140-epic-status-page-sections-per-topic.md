@@ -1,7 +1,7 @@
 ---
 id: DEC-140
 title: Epic status pages may have one status section per topic, each with a task table that the script writes from a topic board label
-status: proposed
+status: accepted
 area: [workflow]
 created: 2026-12-01
 from: [DIS-077]
@@ -42,6 +42,8 @@ table stays current without hand edits.
    leaves it byte for byte as before. Epics 1 to 4 keep their pages.
 6. **Records stay hand-listed.** DIS and DEC records get no topic field; `/consult` lists them in the
    topic subsection.
+
+The user accepted this decision on 2026-12-01 ("ok" to the proposal in DIS-077).
 
 ## Consequences
 
