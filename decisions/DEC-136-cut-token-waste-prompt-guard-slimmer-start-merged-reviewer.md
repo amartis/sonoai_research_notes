@@ -29,6 +29,8 @@ runs that each re-read the same diff (245 runs, $34).
    a. the last reply is more than about 55 minutes old (the 1-hour cache has expired) and the
       context is over about 60 k tokens; or
    b. the context first passes about 150 k tokens, and again at each further 100 k.
+   (Rule a amended on 2026-12-01 by [DEC-137](DEC-137-prompt-guard-cold-cache-rule-try-idle-compaction-first.md): first try Claude Code's own idle compaction at about
+   60 k tokens.)
    Sending the same prompt again goes through. Prompts fired by `/loop`, scheduled wake-ups and
    non-interactive runs (`claude -p`) are never stopped. The thresholds are settings in the hook,
    not fixed here. The hook stores only session ids and numbers, and counts each stop for the
