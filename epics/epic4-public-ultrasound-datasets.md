@@ -60,7 +60,7 @@ Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasoun
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-338 (Download the four epic 4 fatty liver public ultrasound sets to the common box public folder, with one record each (DEC-141)) | To Do | nothing (ready) |
+| TASK-338 (Download the four epic 4 fatty liver public ultrasound sets to the common box public folder, with one record each (DEC-141)) | In Progress | its work |
 | TASK-307 (Epic status page for epic 4 (public ultrasound datasets) from DEC-117 and the epic 4 records; links from the epic 1 and epic 3 pages (DEC-123)) | Done | - |
 
 *Table: the 2 board tasks labelled epic4, 1 open and 1 Done; written by scripts/epic_status.py, do not edit.*
@@ -69,7 +69,11 @@ Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasoun
 ## Active work
 
 <!-- epic-status:active:begin -->
-No task of epic 4 is In Progress, in Review or claimed.
+| Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
+| --- | --- | --- | --- | --- | --- |
+| TASK-338 (Download the four epic 4 fatty liver public ultrasound sets to the common box public folder, with one record each (DEC-141)) | dev02 | none found | - | - | - |
+
+*Table: work in progress on epic 4, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
 
 ## Next
