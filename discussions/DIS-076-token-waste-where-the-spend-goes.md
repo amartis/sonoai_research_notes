@@ -3,7 +3,7 @@ id: DIS-076
 title: Token waste in Claude Code sessions - where the spend goes and what to cut
 status: concluded
 created: 2026-11-30
-outcomes: [DEC-136]
+outcomes: [DEC-136, DEC-137, DEC-138]
 related: [DIS-073, DEC-128, DEC-032, DEC-057, DEC-104]
 ---
 # DIS-076: Token waste in Claude Code sessions - where the spend goes and what to cut

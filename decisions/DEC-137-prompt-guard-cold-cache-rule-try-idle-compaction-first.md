@@ -1,12 +1,12 @@
 ---
 id: DEC-137
 title: Prompt guard cold-cache rule - try Claude Code's own idle compaction at about 60 k tokens first (amends DEC-136 point 1a)
-status: accepted
+status: superseded
 area: [workflow]
 created: 2026-12-01
 from: [DIS-076]
 related: [DEC-136]
-superseded_by:
+superseded_by: DEC-138
 ---
 # DEC-137: Prompt guard cold-cache rule - try Claude Code's own idle compaction at about 60 k tokens first (amends DEC-136 point 1a)
 

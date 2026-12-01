@@ -30,7 +30,7 @@ runs that each re-read the same diff (245 runs, $34).
       context is over about 60 k tokens; or
    b. the context first passes about 150 k tokens, and again at each further 100 k.
    (Rule a amended on 2026-12-01 by [DEC-137](DEC-137-prompt-guard-cold-cache-rule-try-idle-compaction-first.md): first try Claude Code's own idle compaction at about
-   60 k tokens.)
+   60 k tokens; thresholds changed to about 120 k by [DEC-138](DEC-138-token-waste-follow-up-120k-thresholds-runpod-plugin-off-by-default.md).)
    Sending the same prompt again goes through. Prompts fired by `/loop`, scheduled wake-ups and
    non-interactive runs (`claude -p`) are never stopped. The thresholds are settings in the hook,
    not fixed here. The hook stores only session ids and numbers, and counts each stop for the
@@ -40,7 +40,8 @@ runs that each re-read the same diff (245 runs, $34).
    `CLAUDE.local.md` says). Deny `EnterWorktree` in the project settings ([DEC-028](DEC-028-worktrees-for-parallel-sessions.md) already forbids
    it). First check whether a `deny` rule removes a tool's definition from the prompt; if it only
    blocks use, record that and do not count it as a saving. The Artifact tool and the RunPod plugin
-   stay.
+   stay. (Amended on 2026-12-01 by DEC-138: the RunPod plugin is off by default, and the AWS
+   guidance leaves the always-loaded text.)
 3. **One combined reviewer run on small tasks.** `/lead` spawns one reviewer with the privacy,
    terms and writing focuses together (and the code focus separately) when a task's diff is small;
    the size limit is set in the lead skill. Larger tasks keep one reviewer per focus ([DEC-057](DEC-057-glossary-for-the-whole-research-project.md) for
