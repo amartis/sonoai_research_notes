@@ -85,7 +85,7 @@ The user chose B on 2026-11-30 and accepted the three defaults put to them ("ok"
    alternative, turning the RunPod plugin off until epic 1 training starts on RunPod, was not taken.
 
 Decision: [DEC-136](../decisions/DEC-136-cut-token-waste-prompt-guard-slimmer-start-merged-reviewer.md).
-Board tasks: TASK-327 (prompt guard hook), TASK-328 (slimmer session start), TASK-329 (one
+Board tasks: [TASK-327](../../backlog/tasks/task-327%20-%20Prompt-guard-hook-stop-a-prompt-once-on-a-cold-cache-resume-or-a-long-context-with-the-cost-and-the-choices-DEC-136.md) (prompt guard hook), [TASK-328](../../backlog/tasks/task-328%20-%20Slimmer-session-start-move-the-user-level-AWS-skills-out-of-the-loaded-folder-deny-EnterWorktree-check-whether-deny-removes-a-tool-definition-DEC-136.md) (slimmer session start), [TASK-329](../../backlog/tasks/task-329%20-%20One-combined-reviewer-run-privacy-terms-writing-on-small-tasks-in-lead-code-review-stays-separate-DEC-136.md) (one
 combined reviewer run on small tasks); TASK-318 (comparison two weeks after the DEC-128 changes)
 also reports the DEC-136 measures.
 

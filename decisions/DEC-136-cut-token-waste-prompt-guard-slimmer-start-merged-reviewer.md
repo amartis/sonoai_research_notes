@@ -46,8 +46,8 @@ runs that each re-read the same diff (245 runs, $34).
 4. **Measure.** TASK-318 also reports the main-session cost per prompt, cold-resume rewrites,
    reads above 150 k tokens, and the guard's stop count, against DIS-076 Table 1 and 2.
 
-Board tasks: point 1 TASK-327 (prompt guard hook), point 2 TASK-328 (slimmer session start),
-point 3 TASK-329 (one combined reviewer run), point 4 added to TASK-318 (comparison two weeks after
+Board tasks: point 1 [TASK-327](../../backlog/tasks/task-327%20-%20Prompt-guard-hook-stop-a-prompt-once-on-a-cold-cache-resume-or-a-long-context-with-the-cost-and-the-choices-DEC-136.md) (prompt guard hook), point 2 [TASK-328](../../backlog/tasks/task-328%20-%20Slimmer-session-start-move-the-user-level-AWS-skills-out-of-the-loaded-folder-deny-EnterWorktree-check-whether-deny-removes-a-tool-definition-DEC-136.md) (slimmer session start),
+point 3 [TASK-329](../../backlog/tasks/task-329%20-%20One-combined-reviewer-run-privacy-terms-writing-on-small-tasks-in-lead-code-review-stays-separate-DEC-136.md) (one combined reviewer run), point 4 added to TASK-318 (comparison two weeks after
 the DEC-128 changes).
 
 ## Consequences
