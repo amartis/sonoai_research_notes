@@ -84,7 +84,7 @@ Table: points of epic 2.
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-323 (Epic 2 query list: echocardiogram and disease names of the label taxonomy in eight languages, relevance rule for disease-query hits, hits per query and language (DEC-135)) | dev01 | none found | - | - | - |
+| TASK-323 (Epic 2 query list: echocardiogram and disease names of the label taxonomy in eight languages, relevance rule for disease-query hits, hits per query and language (DEC-135)) | dev01 | claude/dev01/method-t323-query-list | 2026-12-01 01:50 | no | no board note yet |
 
 *Table: work in progress on epic 2, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
