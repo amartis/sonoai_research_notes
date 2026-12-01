@@ -3,7 +3,7 @@ id: DIS-075
 title: Epic 2 image index size, ultrasound check place, licences and labels
 status: concluded
 created: 2026-11-30
-outcomes: [DEC-131, DEC-132, DEC-133]
+outcomes: [DEC-131, DEC-132, DEC-133, DEC-135]
 related: [DIS-041, DIS-054, DEC-081, DEC-082, DEC-096, DEC-035]
 ---
 # DIS-075: Epic 2 image index size, ultrasound check place, licences and labels
@@ -95,3 +95,27 @@ limits-and-terms.md 5.1) had CC BY 4.0 (31) and MIT (1), none empty.
   question 6, outside this epic).
 - Whether the chosen API provider can fetch `source.roboflow.com` URLs, and its data-retention
   terms: checked in TASK-207 before any real run.
+
+## Follow-up: before the first scraping run (same session)
+
+The user asked what is left before the first index run (TASK-211) and widened the keywords:
+mammography, echocardiogram, the disease names of the organs and of the label tables, in Latin,
+English and other languages. The disease names are in the committed `configs/data/label_taxonomy.yaml`
+(53 disease names, 18 organs), so no table was read.
+
+- **Q4. Languages.** Chosen (Claude's recommendation): English and Latin plus Spanish,
+  Portuguese, French, Chinese, Turkish and Indonesian, with hits reported per language. Not
+  taken: English and Latin only. The user then excluded mammography (X-ray).
+- **Q5. Check cost.** Chosen (Claude's recommendation): 5 images first, 50 only when at least 1
+  of the 5 is ultrasound. Not taken: 50 for every datasource.
+- **Q6. Validating the check.** Chosen (Claude's recommendation): a proxy in the run report
+  (rates of datasources whose text says ultrasound against the others) and the user's look at
+  about 100 scraped images in Label Studio before the threshold. The user noted that Qwen3-VL
+  already served the project's B-mode crop and ultrasound check, so the check starts from that
+  prompt. Not taken: the proxy alone.
+- Left for after the first run: the dedup settings of TASK-213 (dedup unit, unique share to
+  keep a datasource, near-duplicate distance), set after the values; the project dataset
+  version and its tables, approved before that run. Claude's choice: the first run fetches from
+  machine01.
+
+Outcome: [DEC-135](../decisions/DEC-135-epic2-query-list-staged-ultrasound-check-validation.md).

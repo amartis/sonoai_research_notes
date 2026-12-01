@@ -36,6 +36,7 @@ No record states that this epic serves or draws on another epic. Its boundary wi
 | Partial image index: 50 random images per datasource, then all for datasources that pass | decided | [DEC-131](../decisions/DEC-131-epic2-partial-image-index-50-then-all.md) |
 | Ultrasound check: Qwen3-VL-8B by a pay-per-call API that gets the public image URL; amends DEC-082 point 2 | decided | [DEC-132](../decisions/DEC-132-epic2-ultrasound-check-qwen3-vl-8b-pay-per-call-api-url-only.md) |
 | Licences and labels: every licence stored and flagged, labels as R8 JSON | decided | [DEC-133](../decisions/DEC-133-epic2-licences-store-all-flagged-r8-json-labels.md) |
+| Query list in eight languages from the label taxonomy (no mammography), 5-then-50 ultrasound check, validation by a proxy and the user's spot-check | decided | [DEC-135](../decisions/DEC-135-epic2-query-list-staged-ultrasound-check-validation.md) |
 | Threshold on the ultrasound share (D2) | parked until the first index run | [TASK-212](../../backlog/tasks/task-212%20-%20Decide-ultrasound-sample-encounter-rate-threshold-from-the-histogram-of-the-first-index-run-DEC-081-outcome-D2.md) |
 
 Table: points of epic 2.
@@ -101,7 +102,7 @@ No task of epic 2 is In Progress, in Review or claimed.
 Read in this order.
 
 1. Mission: [DEC-081](../decisions/DEC-081-epic2-mission-roboflow-universe-ultrasound-scraper.md).
-2. Accepted decisions: [DEC-082](../decisions/DEC-082-scraped-universe-images-plain-in-a-private-s3-bucket.md), [DEC-090](../decisions/DEC-090-epic2-roboflow-know-how-sub-epic.md), [DEC-096](../decisions/DEC-096-epic2-retrieval-path-official-routes-terms-reading-fetch-budget.md), [DEC-131](../decisions/DEC-131-epic2-partial-image-index-50-then-all.md), [DEC-132](../decisions/DEC-132-epic2-ultrasound-check-qwen3-vl-8b-pay-per-call-api-url-only.md), [DEC-133](../decisions/DEC-133-epic2-licences-store-all-flagged-r8-json-labels.md).
+2. Accepted decisions: [DEC-082](../decisions/DEC-082-scraped-universe-images-plain-in-a-private-s3-bucket.md), [DEC-090](../decisions/DEC-090-epic2-roboflow-know-how-sub-epic.md), [DEC-096](../decisions/DEC-096-epic2-retrieval-path-official-routes-terms-reading-fetch-budget.md), [DEC-131](../decisions/DEC-131-epic2-partial-image-index-50-then-all.md), [DEC-132](../decisions/DEC-132-epic2-ultrasound-check-qwen3-vl-8b-pay-per-call-api-url-only.md), [DEC-133](../decisions/DEC-133-epic2-licences-store-all-flagged-r8-json-labels.md), [DEC-135](../decisions/DEC-135-epic2-query-list-staged-ultrasound-check-validation.md).
 3. Dataset records: none.
 4. Terms: [epic 2 terms](../../docs/glossary/epic2-roboflow-universe-scraping.md).
 5. Code, configs and docs: `src/sonoai/scraping/roboflow/` ([README](../../src/sonoai/scraping/roboflow/README.md)), `configs/scraping/roboflow_universe.yaml`, [Roboflow study](../../docs/scraping/roboflow/README.md).
