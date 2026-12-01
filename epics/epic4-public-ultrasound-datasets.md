@@ -42,6 +42,7 @@ Nothing is downloaded until the storage rule for public ultrasound images is dec
 | Boundary with epic 2 (Roboflow Universe scraping) | open | [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 4 |
 | Fatty liver sets (Byra, BEHSOF, a Bangladesh set, a Kaggle upload) go to the common box public folder ahead of the full storage rule; the Saudi NAFLD set waits for the user's signed agreement | decided | [DEC-141](../decisions/DEC-141-epic4-fatty-liver-public-sets-common-box.md) |
 | Sets matching the disease labels of dataset 261023 (liver lesions, fibrosis, gallbladder, kidney, ascites, breast, thyroid, uterus and ovary) go to the same folder; sets behind an agreement or larger than the free space are left out | decided | [DEC-142](../decisions/DEC-142-epic4-disease-label-public-sets-common-box.md) |
+| A published set with no licence stated, or one that could not be checked, is usable; stated licences still bind | decided | [DEC-143](../decisions/DEC-143-public-sets-no-licence-usable.md) |
 | Retrieval rules: how datasets may be downloaded | open | [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 4; study Section 5 proposes rules |
 
 Table: points of epic 4. The study gives a proposed default for each of its three questions, and [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 4 keeps the defaults as proposals only.
@@ -105,7 +106,7 @@ The order is from Table 3 of the [relay note of 2026-11-26](../journal/2026/2026
 Read in this order.
 
 1. Mission: [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md).
-2. Accepted decisions of epic 4: [DEC-141](../decisions/DEC-141-epic4-fatty-liver-public-sets-common-box.md) (fatty liver sets in the common box public folder), [DEC-142](../decisions/DEC-142-epic4-disease-label-public-sets-common-box.md) (disease-label sets in the same folder). Rules that hold until the storage rule is decided: [DEC-063](../decisions/DEC-063-public-non-patient-datasets-root.md), [DEC-024](../decisions/DEC-024-plain-never-leaves-machine01-ec2-label-studio-decrypts-in-ram.md), [DEC-052](../decisions/DEC-052-privacy-covers-images-tables-readable-after-asking.md).
+2. Accepted decisions of epic 4: [DEC-141](../decisions/DEC-141-epic4-fatty-liver-public-sets-common-box.md) (fatty liver sets in the common box public folder), [DEC-142](../decisions/DEC-142-epic4-disease-label-public-sets-common-box.md) (disease-label sets in the same folder), [DEC-143](../decisions/DEC-143-public-sets-no-licence-usable.md) (sets with no licence stated are usable). Rules that hold until the storage rule is decided: [DEC-063](../decisions/DEC-063-public-non-patient-datasets-root.md), [DEC-024](../decisions/DEC-024-plain-never-leaves-machine01-ec2-label-studio-decrypts-in-ram.md), [DEC-052](../decisions/DEC-052-privacy-covers-images-tables-readable-after-asking.md).
 3. Dataset records: the fatty liver set records in `docs/datasets/public/`, once [TASK-338](../../backlog/tasks/task-338%20-%20Download-the-four-epic-4-fatty-liver-public-ultrasound-sets-to-the-common-box-public-folder-with-one-record-each-DEC-141.md) (fatty liver download) writes them.
 4. Terms: no epic 4 terms file yet. The study defines its own labels at its top.
 5. Code and configs: none yet.

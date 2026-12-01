@@ -3,7 +3,7 @@ id: DIS-078
 title: Epic 4 fatty liver public datasets download
 status: concluded
 created: 2026-12-01
-outcomes: [DEC-141, DEC-142]
+outcomes: [DEC-141, DEC-142, DEC-143]
 related: [DEC-117, DEC-063, DEC-015]
 ---
 # DIS-078: Epic 4 fatty liver public datasets download
@@ -43,7 +43,9 @@ created the same day.
 Later on 2026-12-01 the user asked which public sets match the other disease labels of dataset
 261023, then said "okay. download the other datasets as well." Recorded in
 [DEC-142](../decisions/DEC-142-epic4-disease-label-public-sets-common-box.md) (disease-label sets in
-the common box public folder), with its own download task.
+the common box public folder), with its own download task. The user then said to keep the Bangladesh set and to treat every
+public set with no licence stated as usable: [DEC-143](../decisions/DEC-143-public-sets-no-licence-usable.md)
+(public sets with no licence stated count as usable).
 
 ## Open questions
 
