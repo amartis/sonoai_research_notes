@@ -1,0 +1,129 @@
+# Epic 5: liver hepatitis
+
+| Header | |
+|---|---|
+| State | ongoing |
+| Last updated | 2026-12-01, consult session on the epic 5 mission and the page per topic; DEC-139 and DEC-140 accepted the same day ([DIS-077](../discussions/DIS-077-epic5-liver-hepatitis-mission-label-meaning-output-topics.md)) |
+| Mission DEC | [DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md) (mission of epic 5) |
+| Terms file | [epic5-liver-hepatitis.md](../../docs/glossary/epic5-liver-hepatitis.md) |
+| Board label | `epic5`; topic labels `topic-task`, `topic-data`, `topic-metrics`, `topic-model`, `topic-optim` ([DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md), page sections per topic) |
+
+## Goal and bar
+
+A 2D B-mode model on dataset 261023 that gives one hepatitis score per image, as a reader's aid. The label is the reader's judgement of hepatitis signs on the image; the claim is agreement with readers on datasource groups not seen in training, not diagnosis ([DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md) rules 1 and 3). Hepatitis is the only class with a bar; a side class beside it is decided in the model task definition topic.
+
+Samples whose hepatitis choice (choice pass) and hepatitis polygon (polygon pass) disagree are left out of epic 5; polygons of other diffuse diseases are not compared ([DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md) rule 4).
+
+Provisional bar, per image on test groups, threshold fixed on validation: sensitivity at least 0.80, specificity at least 0.90, validation minus test at most 0.10; AUC with a 95% interval reported ([DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md) rule 6). Epic 3's numbers, the analyst's choice, not from literature. The metrics topic sets the final bar.
+
+## Serves and uses
+
+- **Uses [epic 1](epic1-upper-abdomen-anatomy.md)** (upper-abdomen anatomy) and **[epic 3](epic3-spot-liver-diseases.md)** (spot liver diseases): their questions and answers are the references of each topic ([DIS-077](../discussions/DIS-077-epic5-liver-hepatitis-mission-label-meaning-output-topics.md) Table 3), and their code and methods may be reused. Epic 5 does not depend on their verdicts ([DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md), consequences).
+- No other relation is named. Whether [epic 4](epic4-public-ultrasound-datasets.md) (public ultrasound datasets) serves epic 5 is an open issue below.
+
+## Topics
+
+Five topics ([DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md) rule 7), each settled in its own consult session after the first count of the hepatitis data ([TASK-331](../../backlog/tasks/task-331%20-%20Epic-5-hepatitis-count-on-261023-positives-negatives-and-left-out-samples-the-two-labeling-passes-disagree-per-datasource-group-labeling-project-and-policy-co-labels-with-other-diffuse-diseases-dataset-record-DEC-139.md), epic 5 hepatitis count). Each topic's task table is written by `scripts/epic_status.py` from the topic label, once [TASK-332](../../backlog/tasks/task-332%20-%20Epic-status-script-one-generated-task-table-per-topic-board-label-on-pages-with-topic-markers-other-pages-unchanged-DEC-140.md) (topic blocks in the script) is done; until then all epic 5 tasks are in the Tasks block.
+
+| Topic | State | Records | Decision task |
+|---|---|---|---|
+| Model task definition | open | - | [TASK-333](../../backlog/tasks/task-333%20-%20Decide-epic-5-model-task-definition-target-form-image-level-head-pixel-target-read-as-an-image-score-as-in-epic-3-or-both-a-side-class-beside-hepatitis-targets-of-positives-without-a-polygon-DEC-139.md) |
+| Dataset preparation and splitting | open; first count to do | - | [TASK-334](../../backlog/tasks/task-334%20-%20Decide-epic-5-dataset-preparation-and-splitting-label-policies-and-their-order-which-negatives-count-and-their-report-parts-input-size-and-resize-mode-split-by-whole-datasource-groups-with-its-limits-reuse-of-the-epic-3-test-groups-DEC-139.md) |
+| Metrics | open; provisional bar in DEC-139 rule 6 | - | [TASK-335](../../backlog/tasks/task-335%20-%20Decide-epic-5-metrics-image-score-threshold-rule-final-bar-values-and-a-specificity-bar-on-cirrhosis-or-steatosis-negatives-intervals-over-groups-checkpoint-selection-per-sample-record-DEC-139.md) |
+| Training model choice | open | - | [TASK-336](../../backlog/tasks/task-336%20-%20Decide-epic-5-training-model-choice-backbone-and-head-recipes-to-compare-start-from-an-epic-1-or-epic-3-checkpoint-or-from-the-pretrained-backbone-DEC-139.md) |
+| Optimisation | open | - | [TASK-337](../../backlog/tasks/task-337%20-%20Decide-epic-5-optimisation-balancing-loss-optimiser-augmentation-precision-run-length-and-machine-DEC-139.md) |
+
+Table: state of the five epic 5 topics; references from epics 1 and 3 for each question are in [DIS-077](../discussions/DIS-077-epic5-liver-hepatitis-mission-label-meaning-output-topics.md) Table 3.
+
+### Model task definition
+
+State: open. To decide: target form (an image-level head, a pixel target read as an image score as in epic 3, or both); a side class beside hepatitis (the user, 2026-12-01: decide later); targets of positives without a polygon. References: [DEC-066](../decisions/DEC-066-epic1-model-task-label-set-softmax.md) (epic 1 task), [DEC-110](../decisions/DEC-110-epic3-task-form-allowed-class-sets-stone-takes-the-overlap.md) (epic 3 task form). Records: none yet.
+
+<!-- epic-status:topic-task:begin -->
+*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
+<!-- epic-status:topic-task:end -->
+
+### Dataset preparation and splitting
+
+State: open; the first count, [TASK-331](../../backlog/tasks/task-331%20-%20Epic-5-hepatitis-count-on-261023-positives-negatives-and-left-out-samples-the-two-labeling-passes-disagree-per-datasource-group-labeling-project-and-policy-co-labels-with-other-diffuse-diseases-dataset-record-DEC-139.md) (epic 5 hepatitis count), comes first. To decide: label policies and their order; which negatives count and their report parts; input size and resize mode; split by whole datasource groups and its limits; whether epic 3's test groups stay out of epic 5 training. References: [DEC-103](../decisions/DEC-103-epic3-negatives-and-contested-labels.md) (epic 3 negatives), [DEC-108](../decisions/DEC-108-epic3-split-test-and-validation-by-whole-groups.md) (epic 3 split), [DEC-109](../decisions/DEC-109-epic3-input-512-no-minimum-side-two-resize-modes.md) (epic 3 input), [DEC-111](../decisions/DEC-111-epic3-more-data-261023-only.md) (epic 3 more data), [DEC-069](../decisions/DEC-069-epic1-data-preparation.md) and [DEC-071](../decisions/DEC-071-epic1-splitting-parameterised-split-method.md) (epic 1 data preparation and split). Records: none yet.
+
+| Item (index v1, strict_v1; index v2 to be counted) | Value |
+|---|---|
+| Hepatitis positive / negative / unknown samples | 336 / 13,883 / 11,176 |
+| Contested positives (the passes disagree; unknown in strict_v1) | 441 |
+| Choice pass against polygon pass: both / choice only / polygon only; Cohen's kappa | 37 / 335 / 108; 0.055 |
+
+Table: what the records say about the hepatitis label before the epic 5 count; sources in [DIS-077](../discussions/DIS-077-epic5-liver-hepatitis-mission-label-meaning-output-topics.md) Table 1.
+
+<!-- epic-status:topic-data:begin -->
+*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
+<!-- epic-status:topic-data:end -->
+
+### Metrics
+
+State: open. To decide: image score; threshold rule; final bar values, and whether the positives allow a bar; own specificity bars on negatives with other diffuse disease; intervals over groups; checkpoint selection; per-sample record and confusion matrices. References: [DEC-076](../decisions/DEC-076-epic1-metrics-label-set-score-selection-ci-and-pass-rule.md) (epic 1 metrics), [DEC-112](../decisions/DEC-112-epic3-metrics-image-score-stone-scoring-cirrhosis-bar.md) (epic 3 metrics), [DEC-114](../decisions/DEC-114-checkpoint-selection-in-two-groups-assessors-and-drawers.md) (checkpoint selection), [DEC-125](../decisions/DEC-125-per-sample-confusion-records-every-train-epoch.md) and [DEC-126](../decisions/DEC-126-confusion-matrix-layout-rows-ground-truth-plots-transposed.md) (per-sample records, confusion matrices). Records: none yet.
+
+<!-- epic-status:topic-metrics:begin -->
+*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
+<!-- epic-status:topic-metrics:end -->
+
+### Training model choice
+
+State: open. To decide: backbone and head; recipes to compare; start from an epic 3 checkpoint or from the pretrained backbone. References: [DEC-077](../decisions/DEC-077-epic1-model-choice-six-recipes.md) (epic 1 six recipes), [DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md) (epic 3 model and optimisation). Records: none yet.
+
+<!-- epic-status:topic-model:begin -->
+*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
+<!-- epic-status:topic-model:end -->
+
+### Optimisation
+
+State: open. To decide: balancing; loss and optimiser; augmentation and the brightness test; precision, epochs and machine; run plan and seeds. References: [DEC-080](../decisions/DEC-080-epic1-optimisation-strategy.md) (epic 1 optimisation), [DEC-079](../decisions/DEC-079-epic1-brightness-robustness-augmentation-percentile-norm-shift-test.md) (epic 1 brightness), [DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md) (epic 3 model and optimisation), [DEC-134](../decisions/DEC-134-epic3-48gb-runpod-cards.md) (48 GB RunPod cards). Records: none yet.
+
+<!-- epic-status:topic-optim:begin -->
+*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
+<!-- epic-status:topic-optim:end -->
+
+## Tasks
+
+<!-- epic-status:tasks:begin -->
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-331 (Epic 5 hepatitis count on 261023: positives, negatives and left-out samples (the two labeling passes disagree) per datasource group, labeling project and policy, co-labels with other diffuse diseases; dataset record (DEC-139)) | To Do | nothing (ready) |
+| TASK-332 (Epic status script: one generated task table per topic board label on pages with topic markers; other pages unchanged (DEC-140)) | To Do | nothing (ready) |
+| TASK-333 (Decide: epic 5 model task definition - target form (image-level head, pixel target read as an image score as in epic 3, or both), a side class beside hepatitis, targets of positives without a polygon (DEC-139)) | Parked | a decision to unpark it; dependency TASK-331 is To Do; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-319 |
+| TASK-334 (Decide: epic 5 dataset preparation and splitting - label policies and their order, which negatives count and their report parts, input size and resize mode, split by whole datasource groups with its limits, reuse of the epic 3 test groups (DEC-139)) | Parked | a decision to unpark it; dependency TASK-331 is To Do; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-319 |
+| TASK-335 (Decide: epic 5 metrics - image score, threshold rule, final bar values and a specificity bar on cirrhosis or steatosis negatives, intervals over groups, checkpoint selection, per-sample record (DEC-139)) | Parked | a decision to unpark it; dependency TASK-333 is Parked; dependency TASK-334 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-319 |
+| TASK-336 (Decide: epic 5 training model choice - backbone and head, recipes to compare, start from an epic 1 or epic 3 checkpoint or from the pretrained backbone (DEC-139)) | Parked | a decision to unpark it; dependency TASK-333 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-319 |
+| TASK-337 (Decide: epic 5 optimisation - balancing, loss, optimiser, augmentation, precision, run length and machine (DEC-139)) | Parked | a decision to unpark it; dependency TASK-336 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-319 |
+
+*Table: the 7 board tasks labelled epic5, 7 open and 0 Done; written by scripts/epic_status.py, do not edit.*
+<!-- epic-status:tasks:end -->
+
+## Active work
+
+<!-- epic-status:active:begin -->
+No task of epic 5 is In Progress, in Review or claimed.
+<!-- epic-status:active:end -->
+
+## Next
+
+1. [TASK-331](../../backlog/tasks/task-331%20-%20Epic-5-hepatitis-count-on-261023-positives-negatives-and-left-out-samples-the-two-labeling-passes-disagree-per-datasource-group-labeling-project-and-policy-co-labels-with-other-diffuse-diseases-dataset-record-DEC-139.md) (epic 5 hepatitis count) and [TASK-332](../../backlog/tasks/task-332%20-%20Epic-status-script-one-generated-task-table-per-topic-board-label-on-pages-with-topic-markers-other-pages-unchanged-DEC-140.md) (topic blocks in the script), in parallel; the user accepted DEC-139, DEC-140 and the TASK-331 table list on 2026-12-01.
+2. If the count shows too few positives for a bar, the mission comes back to the user ([DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md), consequences).
+3. Consult sessions on the topics: model task definition and dataset preparation and splitting first, then training model choice, metrics, optimisation.
+
+## Open issues
+
+- Hepatitis alone is a risky class: fewest positives of the diffuse liver labels, more contested positives than given ones, and the lowest pass agreement in the data ([DIS-077](../discussions/DIS-077-epic5-liver-hepatitis-mission-label-meaning-output-topics.md), said once by the analyst).
+- Whether the samples left out by [DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md) rule 4 are the 441 contested positives of strict_v1: assumption, checked by TASK-331 (epic 5 hepatitis count).
+- No record says whether [epic 4](epic4-public-ultrasound-datasets.md) (public ultrasound datasets) serves epic 5.
+- A side class beside hepatitis (for example cirrhosis, reported without a bar): left for the model task definition topic by the user.
+
+## Scope map
+
+Read in this order.
+
+1. Mission: [DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md); discussion [DIS-077](../discussions/DIS-077-epic5-liver-hepatitis-mission-label-meaning-output-topics.md).
+2. Accepted decisions of the epic: none yet beyond the mission. Page layout: [DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md).
+3. Dataset records: [sample-label index v2](../datasets/261023/sample_label_index_v2.md), [labeling QA measures](../datasets/261023/labeling_qa_measures.md), [choice against polygon check](../datasets/261023/choice_polygon_check.md).
+4. Terms: [epic 5 terms](../../docs/glossary/epic5-liver-hepatitis.md).
+5. Code and configs: none yet; epic 3's are the starting point (its page, Scope map point 5).
