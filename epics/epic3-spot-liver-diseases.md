@@ -53,12 +53,12 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
+| TASK-319 (Epic 3 first full run on RunPod (stretch, strict_v1, seed 0): readiness check, fetch checkpoints, mean epoch time, EXP record) | In Progress | its work |
 | TASK-321 (Epic 3 RunPod machine profiles and stretch plans for 48 GB cards (L40S, RTX 6000 Ada, A40); run.sh takes the machine from the plan) | Review | the user's review |
-| TASK-319 (Epic 3 first full run on RunPod (stretch, strict_v1, seed 0): readiness check, fetch checkpoints, mean epoch time, EXP record) | To Do | nothing (ready) |
-| TASK-283 (Epic 3 sigmoid comparison run, after the first softmax results: one sigmoid per class with an unknown class masked on the sample, on the chosen recipe (DEC-110 rule 7)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-032 |
+| TASK-283 (Epic 3 sigmoid comparison run, after the first softmax results: one sigmoid per class with an unknown class masked on the sample, on the chosen recipe (DEC-110 rule 7)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-319 |
 | TASK-290 (Decide whether to try a two-head model for epic 3: segmentation plus an image-level classification head, as a comparison run after the first one-head run (DIS-065 idea A)) | Parked | a decision to unpark it; label needs-decision |
 | TASK-291 (Decide whether to try box detection plus segmentation (one score and one mask per lesion) for the epic 3 spot classes (DIS-065 idea B)) | Parked | a decision to unpark it; label needs-decision |
-| TASK-294 (Epic 3 one-epoch timing run on RunPod: peak memory at micro-batch 32 in bf16, step time, minutes per epoch and cost of the stretch recipe (DEC-115 rule 7)) | Parked | a decision to unpark it |
+| TASK-294 (Epic 3 one-epoch timing run on RunPod: peak memory at micro-batch 32 in bf16, step time, minutes per epoch and cost of the stretch recipe (DEC-115 rule 7)) | Parked | a decision to unpark it; touches overlap In Progress TASK-319 |
 | TASK-295 (Route the general evaluation entry point to the epic 3 spot score for tasks that name it) | Parked | a decision to unpark it |
 | TASK-297 (Epic 3 contested table by labeling project: the sample file names no project that gave a contested label (DEC-103 rule 5)) | Parked | a decision to unpark it |
 | TASK-298 (Epic 3 validation AUC for checkpoint selection leaves out positives without an outline, which DEC-110 rule 4 scores at image level) | Parked | a decision to unpark it |
@@ -91,6 +91,7 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
+| TASK-319 (Epic 3 first full run on RunPod (stretch, strict_v1, seed 0): readiness check, fetch checkpoints, mean epoch time, EXP record) | dev01 | claude/dev01/consult-t319-l40s | 2026-12-01 00:02 | yes, not local | no board note yet |
 | TASK-321 (Epic 3 RunPod machine profiles and stretch plans for 48 GB cards (L40S, RTX 6000 Ada, A40); run.sh takes the machine from the plan) | @infra | none found | - | - | - |
 
 *Table: work in progress on epic 3, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
