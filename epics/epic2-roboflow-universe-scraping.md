@@ -46,10 +46,11 @@ Table: points of epic 2.
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-209 (Epic 2 store step: download the images and labelings of what dedup kept to the scrape bucket or a local folder under the scraping root, with a manifest, resumable; refuses any other destination; synthetic tests with a fake S3 (DEC-081, DEC-082)) | To Do | nothing (ready) |
+| TASK-208 (Epic 2 dedup step: against the project dataset (np_md5_c3 exact, dHash near; project fingerprints on machine01 only) and between Universe datasources, dedup_unit datasource or image, kept and dropped counts; synthetic tests (DEC-081 point 6)) | Review | the user's review |
+| TASK-209 (Epic 2 store step: download the images and labelings of what dedup kept to the scrape bucket or a local folder under the scraping root, with a manifest, resumable; refuses any other destination; synthetic tests with a fake S3 (DEC-081, DEC-082)) | To Do | dependency TASK-208 is Review |
 | TASK-210 (Epic 2 scraper EC2 instance: CloudFormation instance and role with access to the scrape bucket only, Roboflow API key in a secret store, start and stop through the aws agent, one test run (DEC-081 point 7, DEC-082)) | To Do | dependency TASK-209 is To Do |
 | TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | To Do | touches overlap In Progress TASK-032; touches overlap In Progress TASK-319 |
-| TASK-213 (Epic 2 dedup and store run: fingerprint the project dataset images on machine01, dedup the eligible Universe datasources, store what is kept; dataset-style record with counts, licences and attribution (DEC-081 outcomes D3 to D5)) | To Do | dependency TASK-209 is To Do; dependency TASK-210 is To Do; dependency TASK-212 is Parked; touches overlap In Progress TASK-032; touches overlap In Progress TASK-319 |
+| TASK-213 (Epic 2 dedup and store run: fingerprint the project dataset images on machine01, dedup the eligible Universe datasources, store what is kept; dataset-style record with counts, licences and attribution (DEC-081 outcomes D3 to D5)) | To Do | dependency TASK-208 is Review; dependency TASK-209 is To Do; dependency TASK-210 is To Do; dependency TASK-212 is Parked; touches overlap In Progress TASK-032; touches overlap In Progress TASK-319 |
 | TASK-324 (Epic 2 spot-check of the ultrasound check: about 100 scraped images (half called ultrasound, half not) in a Label Studio project on machine01 for the user, agreement counts in a record (DEC-135 point 6b)) | To Do | dependency TASK-211 is To Do; touches overlap In Progress TASK-032; touches overlap In Progress TASK-319 |
 | TASK-325 (Epic 2 discover: keep search results as it goes, so a stopped search phase resumes without repeating requests) | Triage | triage |
 | TASK-326 (Add pyarrow to the main requirements and pyproject: the epic 2 image index writes parquet tables) | Triage | triage |
@@ -63,7 +64,6 @@ Table: points of epic 2.
 | TASK-205 (Decide: epic 2 licences and labelings - allowed Universe licences, how attribution is kept, which export format is stored (DIS-041 open questions 4 and 5)) | Done | - |
 | TASK-206 (Epic 2 datasource index: keyword and similar-project discovery, partial image index with np_md5_c3, dHash, embedding and image URL, versioned index tables under the scraping root; synthetic tests (DEC-081)) | Done | - |
 | TASK-207 (Epic 2 ultrasound check step: Qwen on sampled images per datasource, ultrasound sample encounter rate, aggregate histogram report; synthetic tests with a fake model (DEC-081 point 5)) | Done | - |
-| TASK-208 (Epic 2 dedup step: against the project dataset (np_md5_c3 exact, dHash near; project fingerprints on machine01 only) and between Universe datasources, dedup_unit datasource or image, kept and dropped counts; synthetic tests (DEC-081 point 6)) | Done | - |
 | TASK-234 (Epic 2 know-how sub-epic: how Roboflow Universe serves images, per-image metadata (embedding), labels and the original unaugmented images, in docs/scraping/roboflow/ (parent of TASK-234.01 to TASK-234.07; DEC-090)) | Done | - |
 | TASK-234.01 (Epic 2 know-how 1: Roboflow REST API from its docs - project, version, image search, image details, exports, similar projects (DEC-090)) | Done | - |
 | TASK-234.02 (Epic 2 know-how 2: Roboflow Python SDK source map - the REST call behind each relevant SDK method, hidden parameters, undocumented endpoints (DEC-090)) | Done | - |
@@ -79,13 +79,17 @@ Table: points of epic 2.
 | TASK-320 (Rule and guard texts for DEC-132: the epic 2 model API as a place that sees scraped Universe images (CLAUDE.md DEC-082 paragraph, command-policy D1, services.md, scraping README)) | Done | - |
 | TASK-323 (Epic 2 query list: echocardiogram and disease names of the label taxonomy in eight languages, relevance rule for disease-query hits, hits per query and language (DEC-135)) | Done | - |
 
-*Table: the 32 board tasks labelled epic2, 9 open and 23 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 32 board tasks labelled epic2, 10 open and 22 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
 
 <!-- epic-status:active:begin -->
-No task of epic 2 is In Progress, in Review or claimed.
+| Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
+| --- | --- | --- | --- | --- | --- |
+| TASK-208 (Epic 2 dedup step: against the project dataset (np_md5_c3 exact, dHash near; project fingerprints on machine01 only) and between Universe datasources, dedup_unit datasource or image, kept and dropped counts; synthetic tests (DEC-081 point 6)) | @method | claude/dev01/method-t208-dedup-step | 2026-12-01 05:46 | yes, not local | no next step in the last note; it begins: [dev01/method-t208-dedup-step] Review round 1: done (790d315), no logic change. Terms: markers for T208-1, T208-2 and ne... |
+
+*Table: work in progress on epic 2, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
 
 ## Next
