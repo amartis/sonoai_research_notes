@@ -46,19 +46,19 @@ Table: points of epic 2.
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-323 (Epic 2 query list: echocardiogram and disease names of the label taxonomy in eight languages, relevance rule for disease-query hits, hits per query and language (DEC-135)) | In Progress | its work |
+| TASK-206 (Epic 2 datasource index: keyword and similar-project discovery, partial image index with np_md5_c3, dHash, embedding and image URL, versioned index tables under the scraping root; synthetic tests (DEC-081)) | In Progress | its work |
 | TASK-201 (Private S3 bucket for scraped Universe images by CloudFormation: all Block Public Access settings, server-side encryption, TLS-only policy, access for claude-agent only (DEC-082)) | To Do | nothing (ready) |
-| TASK-206 (Epic 2 datasource index: keyword and similar-project discovery, partial image index with np_md5_c3, dHash, embedding and image URL, versioned index tables under the scraping root; synthetic tests (DEC-081)) | To Do | touches overlap In Progress TASK-323 |
-| TASK-207 (Epic 2 ultrasound check step: Qwen on sampled images per datasource, ultrasound sample encounter rate, aggregate histogram report; synthetic tests with a fake model (DEC-081 point 5)) | To Do | dependency TASK-206 is To Do; touches overlap In Progress TASK-323 |
-| TASK-208 (Epic 2 dedup step: against the project dataset (np_md5_c3 exact, dHash near; project fingerprints on machine01 only) and between Universe datasources, dedup_unit datasource or image, kept and dropped counts; synthetic tests (DEC-081 point 6)) | To Do | dependency TASK-206 is To Do; touches overlap In Progress TASK-323 |
-| TASK-209 (Epic 2 store step: download the images and labelings of what dedup kept to the scrape bucket or a local folder under the scraping root, with a manifest, resumable; refuses any other destination; synthetic tests with a fake S3 (DEC-081, DEC-082)) | To Do | dependency TASK-208 is To Do; dependency TASK-201 is To Do; touches overlap In Progress TASK-323 |
+| TASK-207 (Epic 2 ultrasound check step: Qwen on sampled images per datasource, ultrasound sample encounter rate, aggregate histogram report; synthetic tests with a fake model (DEC-081 point 5)) | To Do | dependency TASK-206 is In Progress; touches overlap In Progress TASK-206 |
+| TASK-208 (Epic 2 dedup step: against the project dataset (np_md5_c3 exact, dHash near; project fingerprints on machine01 only) and between Universe datasources, dedup_unit datasource or image, kept and dropped counts; synthetic tests (DEC-081 point 6)) | To Do | dependency TASK-206 is In Progress; touches overlap In Progress TASK-206 |
+| TASK-209 (Epic 2 store step: download the images and labelings of what dedup kept to the scrape bucket or a local folder under the scraping root, with a manifest, resumable; refuses any other destination; synthetic tests with a fake S3 (DEC-081, DEC-082)) | To Do | dependency TASK-208 is To Do; dependency TASK-201 is To Do; touches overlap In Progress TASK-206 |
 | TASK-210 (Epic 2 scraper EC2 instance: CloudFormation instance and role with access to the scrape bucket only, Roboflow API key in a secret store, start and stop through the aws agent, one test run (DEC-081 point 7, DEC-082)) | To Do | dependency TASK-201 is To Do; dependency TASK-209 is To Do |
-| TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | To Do | dependency TASK-206 is To Do; dependency TASK-207 is To Do; dependency TASK-320 is To Do; dependency TASK-323 is In Progress; touches overlap In Progress TASK-032; touches overlap In Progress TASK-319 |
+| TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | To Do | dependency TASK-206 is In Progress; dependency TASK-207 is To Do; dependency TASK-320 is To Do; touches overlap In Progress TASK-032; touches overlap In Progress TASK-319 |
 | TASK-213 (Epic 2 dedup and store run: fingerprint the project dataset images on machine01, dedup the eligible Universe datasources, store what is kept; dataset-style record with counts, licences and attribution (DEC-081 outcomes D3 to D5)) | To Do | dependency TASK-208 is To Do; dependency TASK-209 is To Do; dependency TASK-210 is To Do; dependency TASK-212 is Parked; touches overlap In Progress TASK-032; touches overlap In Progress TASK-319 |
 | TASK-234 (Epic 2 know-how sub-epic: how Roboflow Universe serves images, per-image metadata (embedding), labels and the original unaugmented images, in docs/scraping/roboflow/ (parent of TASK-234.01 to TASK-234.07; DEC-090)) | To Do | nothing (ready) |
-| TASK-280 (Roboflow CLI steps: build the client from the scraping config, under its fetch budget and daily request counts) | To Do | touches overlap In Progress TASK-323 |
-| TASK-320 (Rule and guard texts for DEC-132: the epic 2 model API as a place that sees scraped Universe images (CLAUDE.md DEC-082 paragraph, command-policy D1, services.md, scraping README)) | To Do | nothing (ready) |
+| TASK-280 (Roboflow CLI steps: build the client from the scraping config, under its fetch budget and daily request counts) | To Do | touches overlap In Progress TASK-206 |
+| TASK-320 (Rule and guard texts for DEC-132: the epic 2 model API as a place that sees scraped Universe images (CLAUDE.md DEC-082 paragraph, command-policy D1, services.md, scraping README)) | To Do | touches overlap In Progress TASK-206 |
 | TASK-324 (Epic 2 spot-check of the ultrasound check: about 100 scraped images (half called ultrasound, half not) in a Label Studio project on machine01 for the user, agreement counts in a record (DEC-135 point 6b)) | To Do | dependency TASK-211 is To Do; touches overlap In Progress TASK-032; touches overlap In Progress TASK-319 |
+| TASK-325 (Epic 2 discover: keep search results as it goes, so a stopped search phase resumes without repeating requests) | Triage | triage; touches overlap In Progress TASK-206 |
 | TASK-212 (Decide: ultrasound sample encounter rate threshold, from the histogram of the first index run (DEC-081 outcome D2)) | Parked | a decision to unpark it; dependency TASK-211 is To Do; dependency TASK-324 is To Do; label needs-decision |
 | TASK-200 (Roboflow API check for epic 2: per-image listing with image ids and URLs, per-image embedding vectors, similar-project suggestions; client methods, README findings, synthetic tests (DEC-081)) | Done | - |
 | TASK-202 (Rule and guard texts for DEC-082: CLAUDE.md plain-data exception for scraped Universe data, command-policy D1, patient-data hook check, services.md, scraping package docstring, m-4 milestone text) | Done | - |
@@ -75,8 +75,9 @@ Table: points of epic 2.
 | TASK-235 (Decide: epic 2 retrieval path - routes for image listing, per-image metadata and embedding, labels, original unaugmented images and similar projects; any undocumented route at all (DEC-090 point 5)) | Done | - |
 | TASK-247 (Scraping config: max_pages_per_query 30 exceeds the documented 10-page cap of Universe search; align the config and the discover loop (found in TASK-234.06)) | Done | - |
 | TASK-252 (Roboflow fingerprint step: dHash also on the EXIF-orientation-applied image, image format from the first bytes (TASK-234.05 finding)) | Done | - |
+| TASK-323 (Epic 2 query list: echocardiogram and disease names of the label taxonomy in eight languages, relevance rule for disease-query hits, hits per query and language (DEC-135)) | Done | - |
 
-*Table: the 29 board tasks labelled epic2, 14 open and 15 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 30 board tasks labelled epic2, 14 open and 16 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -84,7 +85,7 @@ Table: points of epic 2.
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-323 (Epic 2 query list: echocardiogram and disease names of the label taxonomy in eight languages, relevance rule for disease-query hits, hits per query and language (DEC-135)) | dev01 | claude/dev01/method-t323-query-list | 2026-12-01 01:50 | no | no board note yet |
+| TASK-206 (Epic 2 datasource index: keyword and similar-project discovery, partial image index with np_md5_c3, dHash, embedding and image URL, versioned index tables under the scraping root; synthetic tests (DEC-081)) | dev01 | none found | - | - | - |
 
 *Table: work in progress on epic 2, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
