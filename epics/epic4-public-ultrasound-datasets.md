@@ -75,7 +75,7 @@ Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasoun
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
 | TASK-338 (Download the four epic 4 fatty liver public ultrasound sets to the common box public folder, with one record each (DEC-141)) | @infra | claude/dev02/infra-t338-fatty-liver-download | 2026-12-01 12:19 | yes, not local | no next step in the last note; it begins: [dev02/lead] check.sh: all passed (fast mode) on 2d17928 after pytest-xdist 3.8.0 was installed in the default venv (use... |
-| TASK-339 (Download the epic 4 disease-label public ultrasound sets to the common box public folder, with one record each (DEC-142)) | @infra | claude/dev02/infra-t339-disease-sets-download | 2026-12-01 13:41 | yes | no next step in the last note; it begins: [dev02/infra-t339-disease-sets-download] Review fixes done: leftover aria2 temp files removed in aul_liver_masses; AUL m... |
+| TASK-339 (Download the epic 4 disease-label public ultrasound sets to the common box public folder, with one record each (DEC-142)) | @infra | claude/dev02/infra-t339-disease-sets-download | 2026-12-01 13:41 | yes, not local | no next step in the last note; it begins: [dev02/infra-t339-disease-sets-download] Review fixes done: leftover aria2 temp files removed in aul_liver_masses; AUL m... |
 
 *Table: work in progress on epic 4, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
