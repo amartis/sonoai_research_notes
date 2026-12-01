@@ -59,9 +59,10 @@ Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasoun
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
+| TASK-338 (Download the four epic 4 fatty liver public ultrasound sets to the common box public folder, with one record each (DEC-141)) | To Do | nothing (ready) |
 | TASK-307 (Epic status page for epic 4 (public ultrasound datasets) from DEC-117 and the epic 4 records; links from the epic 1 and epic 3 pages (DEC-123)) | Done | - |
 
-*Table: the 1 board tasks labelled epic4, 0 open and 1 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 2 board tasks labelled epic4, 1 open and 1 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
