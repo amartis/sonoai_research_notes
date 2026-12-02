@@ -138,7 +138,7 @@ State: open (point B); the user discusses it in a later session. Steatosis grade
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-379 (Epic 6 steatosis grade count on 261023 index v2: grades 0 to 3 per policy, datasource group and labeling project, grade gaps between gradings, co-labels with other diffuse diseases; dataset record (DEC-161)) | dev02 | claude/dev02/data-t379-steatosis-counts | 2026-12-02 18:35 | no | no board note yet |
+| TASK-379 (Epic 6 steatosis grade count on 261023 index v2: grades 0 to 3 per policy, datasource group and labeling project, grade gaps between gradings, co-labels with other diffuse diseases; dataset record (DEC-161)) | dev02 | claude/dev02/data-t379-steatosis-counts | 2026-12-02 18:39 | no | no next step in the last note; it begins: [dev02/data-t379-steatosis-counts] Step 1 and 2: done. Record committed in research_notes (main, 99a91d6, not pushed: sh... |
 
 *Table: work in progress on epic 6, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
