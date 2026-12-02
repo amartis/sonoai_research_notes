@@ -2,8 +2,8 @@
 
 | Header | |
 |---|---|
-| State | active; task form, benchmark, split and metrics decided; model choice and optimisation next |
-| Last updated | 2026-12-02, lead session: count record, task form, benchmark, split and metrics decided |
+| State | active; all six topics decided; code, split and first round of runs next |
+| Last updated | 2026-12-02, lead session: all six topics decided |
 | Mission DEC | [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md) (mission of epic 7), accepted 2026-12-01 |
 | Terms file | `docs/glossary/epic7-gallbladder-diseases.md` (no terms yet) |
 | Board label | `epic7`; topic labels `topic-task`, `topic-data`, `topic-metrics`, `topic-model`, `topic-optim` ([DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md), page sections per topic) and the new `topic-bench` (benchmark, [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md) rule 7) |
@@ -37,8 +37,8 @@ Six topics ([DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md
 | Model task definition | decided 2026-12-02 | [DEC-149](../decisions/DEC-149-epic7-task-form-spot-softmax-allowed-sets-cholecystitis-sigmoid-joint.md) (task form) |
 | Dataset preparation and splitting | decided 2026-12-02 | [DEC-153](../decisions/DEC-153-epic7-split-searched-whole-group-split-gallbladder-visible-negatives.md) (split) |
 | Metrics | decided 2026-12-02 | [DEC-155](../decisions/DEC-155-epic7-metrics-scores-bar-joint-no-worse-margins-tumor-reports.md) (metrics) |
-| Training model choice | open | - |
-| Optimisation | open | - |
+| Training model choice | decided 2026-12-02 | [DEC-157](../decisions/DEC-157-epic7-model-dinov3-convnext-b-unet-decoder-pretrained-start.md) (model) |
+| Optimisation | decided 2026-12-02 | [DEC-158](../decisions/DEC-158-epic7-optimisation-epic3-recipe-three-seed0-runpod-runs.md) (recipe and first round) |
 | Benchmark | decided 2026-12-02 (the user put it before splitting) | [DEC-150](../decisions/DEC-150-epic7-benchmark-independent-report-uidatagb-unmapped-local-models.md) (independent report) |
 
 Table: state of the six epic 7 topics.
@@ -69,7 +69,7 @@ State: decided 2026-12-02 ([DIS-089](../discussions/DIS-089-epic7-metrics-epic3-
 
 ### Training model choice
 
-State: open. To decide: backbone and decoder, the same for the three models or not; start from an epic 1 or epic 3 checkpoint or from the pretrained backbone. References: [DEC-077](../decisions/DEC-077-epic1-model-choice-six-recipes.md) (epic 1 six recipes), [DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md) (epic 3 model and optimisation). Records: none yet.
+State: decided 2026-12-02 ([DIS-090](../discussions/DIS-090-epic7-training-model-choice-epic3-model-from-pretrained-backbone.md), [DEC-157](../decisions/DEC-157-epic7-model-dinov3-convnext-b-unet-decoder-pretrained-start.md)). Epic 3's DINOv3 ConvNeXt-B with the U-Net-style decoder for all three models, from the pretrained backbone; no epic 1 or epic 3 checkpoint (their training images may be in epic 7 test).
 
 <!-- epic-status:topic-model:begin -->
 *Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
@@ -77,7 +77,7 @@ State: open. To decide: backbone and decoder, the same for the three models or n
 
 ### Optimisation
 
-State: open. To decide: balancing of the rare classes; loss and optimiser; augmentation; precision, epochs and machine; run plan and seeds for three models. References: [DEC-080](../decisions/DEC-080-epic1-optimisation-strategy.md) (epic 1 optimisation), [DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md) (epic 3 model and optimisation), [DEC-134](../decisions/DEC-134-epic3-48gb-runpod-cards.md) (48 GB RunPod cards). Records: none yet.
+State: decided 2026-12-02 ([DIS-091](../discussions/DIS-091-epic7-optimisation-epic3-recipe-three-seed0-runs-on-runpod.md), [DEC-158](../decisions/DEC-158-epic7-optimisation-epic3-recipe-three-seed0-runpod-runs.md)). Epic 3's recipe; sampler over polyp, stone, tumor and cholecystitis; joint losses summed 1 and 1. First round: three seed-0 runs (spot-only, diffuse-only, joint) on one RunPod 48 GB card, each approved by the user, resize mode from epic 3's comparison. Tasks: [TASK-373](../../backlog/tasks/task-373%20-%20Epic-7-recipes-spot-only-diffuse-only-and-joint-configs-on-epic-3s-model-and-recipe-sampler-over-the-four-classes-joint-loss-weights-1-and-1-DEC-157-DEC-158.md) (recipes), [TASK-374](../../backlog/tasks/task-374%20-%20Epic-7-first-round-on-RunPod-spot-only-diffuse-only-and-joint-seed-0-strict_v1-one-48-GB-card-each-run-approved-by-the-user-EXP-records-and-the-joint-model-verdict-DEC-158.md) (first round).
 
 <!-- epic-status:topic-optim:begin -->
 *Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
@@ -133,8 +133,9 @@ State: decided 2026-12-02 ([DIS-085](../discussions/DIS-085-epic7-benchmark-inde
 
 ## Next
 
-1. Consult on training model choice ([TASK-344](../../backlog/tasks/task-344%20-%20Decide-epic-7-training-model-choice-backbone-and-decoder-the-same-for-the-three-models-or-not-start-from-an-epic-1-or-epic-3-checkpoint-or-from-the-pretrained-backbone-DEC-144.md)), then optimisation ([TASK-345](../../backlog/tasks/task-345%20-%20Decide-epic-7-optimisation-balancing-loss-optimiser-augmentation-precision-run-length-machine-seeds-DEC-144.md)).
-2. Agent work, To Do: [TASK-357](../../backlog/tasks/task-357%20-%20Epic-7-task-seg_gb_v1-spot-softmax-with-allowed-class-sets-polyp-and-tumor-shared-stone-takes-its-overlap-cholecystitis-sigmoid-layer-joint-model-with-both-layers-synthetic-tests-DEC-149.md) (task code), TASK-366 (split code), [TASK-358](../../backlog/tasks/task-358%20-%20Epic-7-benchmark-candidates-open-weight-models-for-gallbladder-lesions-that-run-on-machine01-and-published-UIdataGB-results-DEC-150.md) (benchmark candidates); then TASK-367 (split run, table list waits for the user's ok) and TASK-369 (metrics report).
+1. Agent work, To Do now: TASK-357 (task code), TASK-366 (split code), TASK-358 (benchmark candidates).
+2. Then TASK-367 (split run; its table list waits for the user's ok), TASK-369 (metrics report), TASK-373 (recipes).
+3. Then TASK-374 (first round on RunPod, each run approved by the user), and TASK-359 (UIdataGB test) once models exist.
 
 ## Open issues
 
@@ -147,7 +148,7 @@ State: decided 2026-12-02 ([DIS-085](../discussions/DIS-085-epic7-benchmark-inde
 Read in this order.
 
 1. Mission: [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md); discussion [DIS-079](../discussions/DIS-079-epic7-gallbladder-diseases-mission-output-models-topics.md).
-2. Accepted decisions of the epic: [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md) (mission), [DEC-149](../decisions/DEC-149-epic7-task-form-spot-softmax-allowed-sets-cholecystitis-sigmoid-joint.md) (task form), [DEC-150](../decisions/DEC-150-epic7-benchmark-independent-report-uidatagb-unmapped-local-models.md) (benchmark), [DEC-153](../decisions/DEC-153-epic7-split-searched-whole-group-split-gallbladder-visible-negatives.md) (split), [DEC-155](../decisions/DEC-155-epic7-metrics-scores-bar-joint-no-worse-margins-tumor-reports.md) (metrics). Page layout: [DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md).
+2. Accepted decisions of the epic: [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md) (mission), [DEC-149](../decisions/DEC-149-epic7-task-form-spot-softmax-allowed-sets-cholecystitis-sigmoid-joint.md) (task form), [DEC-150](../decisions/DEC-150-epic7-benchmark-independent-report-uidatagb-unmapped-local-models.md) (benchmark), [DEC-153](../decisions/DEC-153-epic7-split-searched-whole-group-split-gallbladder-visible-negatives.md) (split), [DEC-155](../decisions/DEC-155-epic7-metrics-scores-bar-joint-no-worse-margins-tumor-reports.md) (metrics), [DEC-157](../decisions/DEC-157-epic7-model-dinov3-convnext-b-unet-decoder-pretrained-start.md) (model), [DEC-158](../decisions/DEC-158-epic7-optimisation-epic3-recipe-three-seed0-runpod-runs.md) (optimisation). Page layout: [DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md).
 3. Dataset records: [sample-label presence](../datasets/261023/sample_label_presence.md), [sample-label index v2](../datasets/261023/sample_label_index_v2.md), [choice against polygon check](../datasets/261023/choice_polygon_check.md).
 4. Terms: `docs/glossary/epic7-gallbladder-diseases.md` (none yet).
 5. Code and configs: none yet; epic 3's are the starting point (its page, Scope map point 5).
