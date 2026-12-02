@@ -61,9 +61,9 @@ Table: decision points of epic 8.
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-370 (Epic 8 data catalog core: catalog spec YAML and doc, append-only part-file writer with spec and privacy-zone checks, current-state and history views, compact with lock, check and report commands; synthetic tests (DEC-156)) | To Do | nothing (ready) |
-| TASK-371 (Epic 8 data catalog relation views: exact and near image matches, datasource containment with Wilson interval, overlap and datasource groups; synthetic tests (DEC-154 point 8)) | To Do | dependency TASK-370 is To Do |
-| TASK-372 (Epic 8 data access layer: open_image and open_bytes by catalog URI from the plain copy on machine01 or the enc1 store in memory; synthetic tests (DEC-156 point 8)) | To Do | dependency TASK-370 is To Do |
+| TASK-370 (Epic 8 data catalog core: catalog spec YAML and doc, append-only part-file writer with spec and privacy-zone checks, current-state and history views, compact with lock, check and report commands; synthetic tests (DEC-156)) | In Progress | its work |
+| TASK-371 (Epic 8 data catalog relation views: exact and near image matches, datasource containment with Wilson interval, overlap and datasource groups; synthetic tests (DEC-154 point 8)) | To Do | dependency TASK-370 is In Progress; touches overlap In Progress TASK-370 |
+| TASK-372 (Epic 8 data access layer: open_image and open_bytes by catalog URI from the plain copy on machine01 or the enc1 store in memory; synthetic tests (DEC-156 point 8)) | To Do | dependency TASK-370 is In Progress; touches overlap In Progress TASK-370 |
 
 *Table: the 3 board tasks labelled epic8, 3 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
@@ -71,7 +71,11 @@ Table: decision points of epic 8.
 ## Active work
 
 <!-- epic-status:active:begin -->
-No task of epic 8 is In Progress, in Review or claimed.
+| Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
+| --- | --- | --- | --- | --- | --- |
+| TASK-370 (Epic 8 data catalog core: catalog spec YAML and doc, append-only part-file writer with spec and privacy-zone checks, current-state and history views, compact with lock, check and report commands; synthetic tests (DEC-156)) | dev02 | none found | - | - | - |
+
+*Table: work in progress on epic 8, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
 
 ## Next
