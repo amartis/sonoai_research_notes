@@ -49,5 +49,5 @@ labels of dataset 261023.
   set is the one steatosis set still missing (OSF request and signed agreement, the user's).
 - The four TASK-338 records still say "licence not checked"; a small edit can add "usable under DEC-143".
 - On 2026-12-02 `scripts/check.sh` failed on master: the epic 7 page (gallbladder diseases) names a
-  TASK-346 that is not on the board yet (another session's work, outside epic 4). The shared-master
+  `TASK-346` that is not on the board yet (another session's work, outside epic 4). The shared-master
   push of TASK-347 waits until that passes.
