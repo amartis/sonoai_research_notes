@@ -67,7 +67,7 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | TASK-295 (Route the general evaluation entry point to the epic 3 spot score for tasks that name it) | Parked | a decision to unpark it |
 | TASK-297 (Epic 3 contested table by labeling project: the sample file names no project that gave a contested label (DEC-103 rule 5)) | Parked | a decision to unpark it |
 | TASK-298 (Epic 3 validation AUC for checkpoint selection leaves out positives without an outline, which DEC-110 rule 4 scores at image level) | Parked | a decision to unpark it |
-| TASK-301 (Record peak GPU memory per epoch in the training loop (max memory reserved and allocated) so the epic 3 timing run can report it (DEC-115 rule 7)) | Parked | a decision to unpark it; touches overlap In Progress TASK-361; touches overlap In Progress TASK-370 |
+| TASK-301 (Record peak GPU memory per epoch in the training loop (max memory reserved and allocated) so the epic 3 timing run can report it (DEC-115 rule 7)) | Parked | a decision to unpark it; touches overlap In Progress TASK-370 |
 | TASK-364 (Decide the epic 3 loose_v1 label runs: loose train labels in a new sample file version and its enc1 copy, then runs on the chosen resize mode (seeds 0 and 1)) | Parked | a decision to unpark it; label needs-decision |
 | TASK-262 (Labeling-group skip (group_skip) in the fact relations config, the sample-label index and the policies' shared reading; index tag in presence table names; tests on synthetic tables (DEC-101)) | Done | - |
 | TASK-263 (Decide: epic 3 points 5 and 6 - which negatives count, contested labels of projects 35 and 36, and whether quality skips of other organs' projects (R19) set aside liver labels (DIS-056)) | Done | - |
@@ -98,9 +98,9 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
 | TASK-319 (Epic 3 first full run on RunPod (stretch, strict_v1, seed 0): readiness check, fetch checkpoints, mean epoch time, EXP record) | dev02 | claude/dev01/consult-t319-l40s | 2026-12-01 00:02 | yes, not local | no board note yet |
-| TASK-319 (Epic 3 first full run on RunPod (stretch, strict_v1, seed 0): readiness check, fetch checkpoints, mean epoch time, EXP record) | dev02 | claude/dev01/exp-t319-first-run | 2026-12-01 01:35 | yes | no next step in the last note; it begins: [dev01/exp-t319-first-run] Step 1: changed. The user answered ok on 2026-11-30 to three questions (relayed by the lead):... |
+| TASK-319 (Epic 3 first full run on RunPod (stretch, strict_v1, seed 0): readiness check, fetch checkpoints, mean epoch time, EXP record) | dev02 | claude/dev01/exp-t319-first-run | 2026-12-01 12:23 | yes, differs from local | no next step in the last note; it begins: [dev02/exp-t319-first-run] Take-over: from dev01 at commit b6f8c0e; claim moved (forced release when it was held); conti... |
 | TASK-356 (Epic 3 second full run on RunPod (fit-scale, strict_v1, seed 0, L40S): L40S fit plan, fetch checkpoints, mean epoch time, EXP record compared with the stretch run) | dev01 | none found | - | - | - |
-| TASK-362 (Epic 3 seed 1 runs on RunPod (stretch and fit-scale, strict_v1, L40S): seed 1 recipe variants and plans, two runs, fetch, EXP record per run) | dev01 | claude/dev01/exp-t362-seed1-runs | 2026-12-02 13:28 | yes | no board note yet |
+| TASK-362 (Epic 3 seed 1 runs on RunPod (stretch and fit-scale, strict_v1, L40S): seed 1 recipe variants and plans, two runs, fetch, EXP record per run) | dev01 | claude/dev01/exp-t362-seed1-runs | 2026-12-02 13:28 | yes, not local | no board note yet |
 | TASK-321 (Epic 3 RunPod machine profiles and stretch plans for 48 GB cards (L40S, RTX 6000 Ada, A40); run.sh takes the machine from the plan) | @infra | none found | - | - | - |
 
 *Table: work in progress on epic 3, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
