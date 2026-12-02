@@ -145,6 +145,35 @@ Reading: polyp and stone are almost always separate objects. Polyp and tumor are
 lesion named differently by two labelings** (46 of 50 overlap by more than half); this is 38% of the
 tumor positives (50 of 133). Stone and tumor overlap in most of their 10 samples.
 
+### Polyp and tumor size relative to the gallbladder (added 2026-12-02)
+
+Asked by the user: a reviewer's comment says polyp and tumor look alike on ultrasound, size tells them
+apart, and enlarged images make size hard to judge. Same tables as the overlap check (approved
+2026-12-02). Each lesion's outline area (union per class per sample, 400 by 400 grid) is given as a
+share of the crop and as a share of the gallbladder outline on the same sample (a share of the
+gallbladder does not change with zoom). The gallbladder's share of the crop serves as a rough zoom
+measure (it also depends on the crop box and the gallbladder's own size).
+
+| Group (strict_v1) | n | Lesion / crop, median (IQR) | Lesion / gallbladder, median (IQR) | Gallbladder / crop, median (IQR) |
+|---|---|---|---|---|
+| polyp only | 197 | 0.004 (0.003 to 0.006) | 0.13 (0.07 to 0.22) | 0.031 (0.020 to 0.052) |
+| polyp outline, polyp and tumor | 50 | 0.018 (0.008 to 0.029) | 0.24 (0.15 to 0.38) | 0.068 (0.042 to 0.122) |
+| tumor outline, polyp and tumor | 50 | 0.029 (0.018 to 0.047) | 0.45 (0.28 to 0.65) | 0.068 (0.042 to 0.122) |
+| tumor only | 82 (67 with a gallbladder outline) | 0.022 (0.009 to 0.054) | 0.61 (0.42 to 0.93) | 0.051 (0.023 to 0.123) |
+
+Table 8. Lesion size by group. Tumor-only against polyp-only, lesion / gallbladder: Mann-Whitney
+p = 4e-27; gallbladder / crop: p = 0.001. Polyps per labeling project, lesion / gallbladder median:
+project 15 0.22 (n = 69), 26 0.13 (n = 145), 38 0.07 (n = 33). Tumors: 116 of 133 from project 28
+(lesion / gallbladder median 0.54); the 16 others have no gallbladder outline and are small in the crop
+(median 0.003).
+
+Reading: sizes are ordered polyp only < lesions named both < tumor only, so the doubly named lesions
+are the middle sizes, as the comment predicts. Their images are also more enlarged (the gallbladder
+fills twice the crop share of polyp-only images), which fits the comment's point on enlarged images.
+Tumor-only lesions fill a median 61% of the gallbladder: mostly masses, not misjudged small polyps. On
+a doubly named lesion the tumor outline is about twice the polyp outline: the two labelings drew the
+lesion's extent differently. Size alone cannot say which name is right; no pathology is recorded.
+
 ## Reading
 
 - **Any spot class and cholecystitis have enough positives for the DEC-144 rule 5 bar** (sensitivity
