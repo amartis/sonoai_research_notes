@@ -100,6 +100,8 @@ State: decided 2026-12-02 ([DIS-085](../discussions/DIS-085-epic7-benchmark-inde
 | TASK-341 (Decide: epic 7 model task definition - spot layer form and the pixel two spot labels share, cholecystitis pixel target and image score, the joint model's two layers and loss weights, side classes, targets of positives without a polygon (DEC-144)) | Review | the user's review |
 | TASK-342 (Decide: epic 7 dataset preparation and splitting - policies, negatives, split by whole groups with enough tumor in test, input size (DEC-144)) | Review | the user's review |
 | TASK-343 (Decide: epic 7 metrics - image score, final bar, intervals, no worse for the joint model, checkpoint selection (DEC-144)) | Review | the user's review |
+| TASK-344 (Decide: epic 7 training model choice - backbone and decoder, the same for the three models or not, start from an epic 1 or epic 3 checkpoint or from the pretrained backbone (DEC-144)) | Review | the user's review |
+| TASK-345 (Decide: epic 7 optimisation - balancing, loss, optimiser, augmentation, precision, run length, machine, seeds (DEC-144)) | Review | the user's review |
 | TASK-346 (Decide: epic 7 benchmark - public sets and class mapping, other solutions on our test groups, report form (DEC-144)) | Review | the user's review |
 | TASK-357 (Epic 7 task seg_gb_v1: spot softmax with allowed-class sets (polyp and tumor shared, stone takes its overlap), cholecystitis sigmoid layer, joint model with both layers; synthetic tests (DEC-149)) | To Do | touches overlap In Progress TASK-356; touches overlap In Progress TASK-361; touches overlap In Progress TASK-362 |
 | TASK-358 (Epic 7 benchmark candidates: open-weight models for gallbladder lesions that run on machine01, and published UIdataGB results (DEC-150)) | To Do | nothing (ready) |
@@ -107,10 +109,10 @@ State: decided 2026-12-02 ([DIS-085](../discussions/DIS-085-epic7-benchmark-inde
 | TASK-366 (Epic 7 split code: candidate table of the four gallbladder labels and a whole-group split search with minimum counts that keeps the most tumor in training; synthetic tests (DEC-153)) | To Do | touches overlap In Progress TASK-361 |
 | TASK-367 (Epic 7 split on 261023: build the candidate table, run the searched whole-group split, freeze the sample file and its enc1 copy, dataset record per part and class (DEC-153)) | To Do | dependency TASK-366 is To Do |
 | TASK-369 (Epic 7 metrics report: image scores, bar verdicts, joint model no-worse verdict, tumor three ways, intervals over groups, from per-sample records; synthetic tests (DEC-155)) | To Do | dependency TASK-357 is To Do; touches overlap In Progress TASK-361 |
-| TASK-344 (Decide: epic 7 training model choice - backbone and decoder, the same for the three models or not, start from an epic 1 or epic 3 checkpoint or from the pretrained backbone (DEC-144)) | Parked | a decision to unpark it; dependency TASK-340 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
-| TASK-345 (Decide: epic 7 optimisation - balancing, loss, optimiser, augmentation, precision, run length, machine, seeds (DEC-144)) | Parked | a decision to unpark it; dependency TASK-340 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
+| TASK-373 (Epic 7 recipes: spot-only, diffuse-only and joint configs on epic 3's model and recipe, sampler over the four classes, joint loss weights 1 and 1 (DEC-157, DEC-158)) | To Do | dependency TASK-357 is To Do; touches overlap In Progress TASK-361; touches overlap In Progress TASK-362 |
+| TASK-374 (Epic 7 first round on RunPod: spot-only, diffuse-only and joint, seed 0, strict_v1, one 48 GB card, each run approved by the user; EXP records and the joint model verdict (DEC-158)) | To Do | dependency TASK-373 is To Do; dependency TASK-367 is To Do; dependency TASK-369 is To Do; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 
-*Table: the 13 board tasks labelled epic7, 13 open and 0 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 15 board tasks labelled epic7, 15 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -122,6 +124,8 @@ State: decided 2026-12-02 ([DIS-085](../discussions/DIS-085-epic7-benchmark-inde
 | TASK-341 (Decide: epic 7 model task definition - spot layer form and the pixel two spot labels share, cholecystitis pixel target and image score, the joint model's two layers and loss weights, side classes, targets of positives without a polygon (DEC-144)) | - | none found | - | - | - |
 | TASK-342 (Decide: epic 7 dataset preparation and splitting - policies, negatives, split by whole groups with enough tumor in test, input size (DEC-144)) | - | none found | - | - | - |
 | TASK-343 (Decide: epic 7 metrics - image score, final bar, intervals, no worse for the joint model, checkpoint selection (DEC-144)) | - | none found | - | - | - |
+| TASK-344 (Decide: epic 7 training model choice - backbone and decoder, the same for the three models or not, start from an epic 1 or epic 3 checkpoint or from the pretrained backbone (DEC-144)) | - | none found | - | - | - |
+| TASK-345 (Decide: epic 7 optimisation - balancing, loss, optimiser, augmentation, precision, run length, machine, seeds (DEC-144)) | - | none found | - | - | - |
 | TASK-346 (Decide: epic 7 benchmark - public sets and class mapping, other solutions on our test groups, report form (DEC-144)) | - | none found | - | - | - |
 
 *Table: work in progress on epic 7, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
