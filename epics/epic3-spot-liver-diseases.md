@@ -63,7 +63,7 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | TASK-295 (Route the general evaluation entry point to the epic 3 spot score for tasks that name it) | Parked | a decision to unpark it |
 | TASK-297 (Epic 3 contested table by labeling project: the sample file names no project that gave a contested label (DEC-103 rule 5)) | Parked | a decision to unpark it |
 | TASK-298 (Epic 3 validation AUC for checkpoint selection leaves out positives without an outline, which DEC-110 rule 4 scores at image level) | Parked | a decision to unpark it |
-| TASK-301 (Record peak GPU memory per epoch in the training loop (max memory reserved and allocated) so the epic 3 timing run can report it (DEC-115 rule 7)) | Parked | a decision to unpark it |
+| TASK-301 (Record peak GPU memory per epoch in the training loop (max memory reserved and allocated) so the epic 3 timing run can report it (DEC-115 rule 7)) | Parked | a decision to unpark it; touches overlap In Progress TASK-352 |
 | TASK-262 (Labeling-group skip (group_skip) in the fact relations config, the sample-label index and the policies' shared reading; index tag in presence table names; tests on synthetic tables (DEC-101)) | Done | - |
 | TASK-263 (Decide: epic 3 points 5 and 6 - which negatives count, contested labels of projects 35 and 36, and whether quality skips of other organs' projects (R19) set aside liver labels (DIS-056)) | Done | - |
 | TASK-264 (Build the 261023 sample-label index v2 (labeling-group skip) and the strict_v1 and loose_v1 presence tables on it; dataset record with counts per class and state against v1 (DEC-101)) | Done | - |
