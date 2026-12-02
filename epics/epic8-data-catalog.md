@@ -2,8 +2,8 @@
 
 | Header | |
 |---|---|
-| State | active; steps 1 (concepts and terms) and 2 (data model) done, step 3 (storage and access) next |
-| Last updated | 2026-12-02, consult session on the epic 8 data model ([DIS-083](../discussions/DIS-083-epic8-data-model.md), epic 8 data model discussion) |
+| State | active; steps 1 to 3 (concepts, data model, storage and access) decided; code tasks [TASK-370](../../backlog/tasks/task-370%20-%20Epic-8-data-catalog-core-catalog-spec-YAML-and-doc-append-only-part-file-writer-with-spec-and-privacy-zone-checks-current-state-and-history-views-compact-with-lock-check-and-report-commands-synthetic-tests-DEC-156.md) to [TASK-372](../../backlog/tasks/task-372%20-%20Epic-8-data-access-layer-open_image-and-open_bytes-by-catalog-URI-from-the-plain-copy-on-machine01-or-the-enc1-store-in-memory-synthetic-tests-DEC-156-point-8.md) on the board; step 4 (protocol) next |
+| Last updated | 2026-12-02, consult session on epic 8 storage and access ([DIS-088](../discussions/DIS-088-epic8-storage-and-access.md), epic 8 storage and access discussion) |
 | Mission DEC | [DEC-147](../decisions/DEC-147-epic8-mission-data-catalog.md) (mission of epic 8), accepted 2026-12-02 |
 | Terms file | `docs/glossary/epic8-data-catalog.md` (eight epic terms); the six global terms are in the global glossary, section "Data catalog" |
 | Board label | `epic8` |
@@ -49,7 +49,7 @@ Table: outcomes of epic 8 ([DEC-147](../decisions/DEC-147-epic8-mission-data-cat
 | Epic 8 terms (catalog spec, given and computed attribute, catalog event, image membership, external labeling project, datasource containment and overlap) | approved 2026-12-02 | [DIS-082](../discussions/DIS-082-epic8-data-catalog-concepts.md), terms file |
 | Dedup as identity and similarity computed per image by the catalog; the drop-or-group choice per use | matching rules decided; moving epic 2 dedup onto them is step 4 | DIS-082 section 10, [DEC-154](../decisions/DEC-154-epic8-data-model.md) point 8 |
 | Step 2: data model (natural datasource keys, frozen registration hash for images, per-kind plus shared append-only tables, value lists, matching rules) | decided | [DEC-154](../decisions/DEC-154-epic8-data-model.md) |
-| Step 3: storage and access (append-only parquet per privacy zone read through DuckDB recommended; data access layer interface) | open | DIS-082 section 8 |
+| Step 3: storage and access (append-only parquet part files per privacy zone, DuckDB on machine01, data access layer through plain or enc1 copies, scraped-zone rows count as epic 2 index tables under [DEC-082](../decisions/DEC-082-scraped-universe-images-plain-in-a-private-s3-bucket.md)) | decided; code in TASK-370 (catalog core), [TASK-371](../../backlog/tasks/task-371%20-%20Epic-8-data-catalog-relation-views-exact-and-near-image-matches-datasource-containment-with-Wilson-interval-overlap-and-datasource-groups-synthetic-tests-DEC-154-point-8.md) (relation views), TASK-372 (data access layer) | [DEC-156](../decisions/DEC-156-epic8-storage-and-access.md) |
 | Step 4: protocol (who writes which rows, when) and the wider datasource group rule | open | - |
 | Step 5: first fill from existing tables and records | open | - |
 | Step 6: data tasks read the catalog | open | - |
@@ -59,7 +59,13 @@ Table: decision points of epic 8.
 ## Tasks
 
 <!-- epic-status:tasks:begin -->
-No board task carries the label epic8.
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-370 (Epic 8 data catalog core: catalog spec YAML and doc, append-only part-file writer with spec and privacy-zone checks, current-state and history views, compact with lock, check and report commands; synthetic tests (DEC-156)) | To Do | nothing (ready) |
+| TASK-371 (Epic 8 data catalog relation views: exact and near image matches, datasource containment with Wilson interval, overlap and datasource groups; synthetic tests (DEC-154 point 8)) | To Do | dependency TASK-370 is To Do |
+| TASK-372 (Epic 8 data access layer: open_image and open_bytes by catalog URI from the plain copy on machine01 or the enc1 store in memory; synthetic tests (DEC-156 point 8)) | To Do | dependency TASK-370 is To Do |
+
+*Table: the 3 board tasks labelled epic8, 3 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -70,9 +76,12 @@ No task of epic 8 is In Progress, in Review or claimed.
 
 ## Next
 
-1. A consult session on step 3 (storage and access): file form and places per privacy zone, the
-   data access layer interface, the merge rhythm of the append-only files.
-2. Then the board tasks for the catalog code (`sonoai.catalog`) and step 4 (protocol).
+1. `/lead` can take TASK-370 (epic 8 catalog core); TASK-371 (relation views) and TASK-372 (data
+   access layer) follow it.
+2. A consult session on step 4 (protocol): which step writes which rows and when, how epic 2's
+   dedup and the split code read the catalog, the encrypted extract for training machines
+   ([DEC-156](../decisions/DEC-156-epic8-storage-and-access.md) point 9), then the first fill
+   (step 5).
 
 ## Open issues
 
@@ -91,5 +100,7 @@ Read in this order.
    attributes Table 2, relations Table 3, scenarios Table 4, storage options Table 5).
 3. Data model: [DEC-154](../decisions/DEC-154-epic8-data-model.md), then
    [DIS-083](../discussions/DIS-083-epic8-data-model.md) (keys Table 1, tables Figure 1).
-4. Terms: global glossary section "Data catalog", then `docs/glossary/epic8-data-catalog.md`.
-5. Code and configs: none yet.
+4. Storage and access: [DEC-156](../decisions/DEC-156-epic8-storage-and-access.md), then
+   [DIS-088](../discussions/DIS-088-epic8-storage-and-access.md) (places Table 2, interfaces section 4).
+5. Terms: global glossary section "Data catalog", then `docs/glossary/epic8-data-catalog.md`.
+6. Code and configs: none yet; planned `src/sonoai/catalog/`, `configs/catalog/spec.yaml`, `docs/catalog/spec.md` (TASK-370).

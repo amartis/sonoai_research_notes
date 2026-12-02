@@ -1,9 +1,9 @@
 ---
 id: DIS-088
 title: Epic 8 step 3 - storage and access of the data catalog
-status: open
+status: concluded
 created: 2026-12-02
-outcomes: []
+outcomes: [DEC-156]
 related: [DEC-147, DEC-148, DEC-154, DIS-082, DIS-083, DEC-024, DEC-053, DEC-064, DEC-082, DEC-141, DEC-142, DEC-145]
 ---
 # DIS-088: Epic 8 step 3, storage and access of the data catalog
@@ -116,7 +116,7 @@ The encrypted extract (point 4 of section 4) and the first fill wait for step 4 
 
 ## Open questions
 
-For the user now:
+For the user in step 3 (all answered on 2026-12-02, see Conclusion):
 
 - **Q1. File form.** Option A of Table 1: append-only parquet part files, DuckDB on machine01 only
   (a new pinned dependency), pyarrow only in the data access layer. Default: yes.
@@ -132,4 +132,7 @@ interfaces of section 4, and the three tasks of Table 3.
 
 ## Conclusion
 
-Open.
+The user answered "ok" on 2026-12-02 to Q1 to Q3 and to everything proposed with the defaults:
+[DEC-156](../decisions/DEC-156-epic8-storage-and-access.md) (epic 8 storage and access, accepted).
+The three tasks of Table 3 are on the board with the label `epic8`. Next: step 4 (protocol) in a
+new consult session.
