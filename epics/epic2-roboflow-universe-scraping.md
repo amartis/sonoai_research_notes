@@ -48,7 +48,6 @@ Table: points of epic 2.
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | In Progress | its work |
-| TASK-361 (Epic 2 discover: workspace suggestions already carry the project metadata keys, so their metadata request may be skipped) | Review | the user's review |
 | TASK-213 (Epic 2 dedup and store run: fingerprint the project dataset images on machine01, dedup the eligible Universe datasources, store what is kept; dataset-style record with counts, licences and attribution (DEC-081 outcomes D3 to D5)) | To Do | dependency TASK-212 is Parked; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 | TASK-324 (Epic 2 spot-check of the ultrasound check: about 100 scraped images (half called ultrasound, half not) in a Label Studio project on machine01 for the user, agreement counts in a record (DEC-135 point 6b)) | To Do | dependency TASK-211 is In Progress; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 | TASK-368 (Epic 2 thumbnail check never measures workspace-listing suggestions, so their maybe-tier datasources stay pending and never pass the filters) | Triage | triage |
@@ -88,8 +87,9 @@ Table: points of epic 2.
 | TASK-354 (Epic 2 discover: one search query answered with HTTP 400 stops the whole discover run with a traceback; skip and count that query instead (seen on a Chinese disease query in TASK-211)) | Done | - |
 | TASK-355 (Epic 2 discover: filter search hits by relevance on the hit's own text before the metadata request, so loose disease-query hits do not cost one request each (TASK-211 volume finding)) | Done | - |
 | TASK-360 (Epic 2: count the datasources that pass the ultrasound check per candidate source and per discover query (last count of DEC-146 point 3)) | Done | - |
+| TASK-361 (Epic 2 discover: workspace suggestions already carry the project metadata keys, so their metadata request may be skipped) | Done | - |
 
-*Table: the 41 board tasks labelled epic2, 6 open and 35 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 41 board tasks labelled epic2, 5 open and 36 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -97,8 +97,7 @@ Table: points of epic 2.
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | dev01 | claude/dev01/exp-t211-index-run | 2026-12-02 11:13 | yes, not local | no next step in the last note; it begins: [dev01/exp-t211-index-run] Step 6: started early (part). While discover waits for a decision, the index listing (R7 only... |
-| TASK-361 (Epic 2 discover: workspace suggestions already carry the project metadata keys, so their metadata request may be skipped) | @method | claude/dev01/method-t361-workspace-r4 | 2026-12-02 14:03 | yes, not local | lead review and merge. |
+| TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | dev01 | claude/dev01/exp-t211-index-run | 2026-12-02 11:13 | yes | no next step in the last note; it begins: [dev01/exp-t211-index-run] Step 6: started early (part). While discover waits for a decision, the index listing (R7 only... |
 
 *Table: work in progress on epic 2, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
