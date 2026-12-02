@@ -128,7 +128,7 @@ loose_v1 gives the same picture (tumor median 11; cholecystitis negatives median
 Asked by the user for the model task definition ([TASK-341](../../../backlog/tasks/task-341%20-%20Decide-epic-7-model-task-definition-spot-layer-form-and-the-pixel-two-spot-labels-share-cholecystitis-pixel-target-and-image-score-the-joint-models-two-layers-and-loss-weights-side-classes-targets-of-positives-without-a-polygon-DEC-144.md), epic 7 model task definition): do spot
 outlines share pixels? Extra table read, approved by the user on 2026-12-02: `labels/polygons_df.pkl`
 (read only). On each sample positive for two spot classes (strict_v1), the outlines of each class were
-filled on a 400 by 400 grid in crop coordinates, and the overlap is given as a share of the smaller
+filled on a 400 by 400 grid in crop coordinates (code: `notebooks/data/gb-e7-outline-overlap-and-size.ipynb` in the code repo, TASK-340 branch), and the overlap is given as a share of the smaller
 outline (a share is unchanged by the crop's aspect ratio).
 
 | Pair | Samples | Both labels in one labeling task | Share 0 | (0, 0.5] | (0.5, 0.9] | above 0.9 | Median share |
