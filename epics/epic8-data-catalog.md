@@ -59,13 +59,25 @@ Table: decision points of epic 8.
 ## Tasks
 
 <!-- epic-status:tasks:begin -->
-No board task carries the label epic8.
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-370 (Epic 8 data catalog core: catalog spec YAML and doc, append-only part-file writer with spec and privacy-zone checks, current-state and history views, compact with lock, check and report commands; synthetic tests (DEC-156)) | In Progress | its work |
+| TASK-371 (Epic 8 data catalog relation views: exact and near image matches, datasource containment with Wilson interval, overlap and datasource groups; synthetic tests (DEC-154 point 8)) | To Do | dependency TASK-370 is In Progress; touches overlap In Progress TASK-370 |
+| TASK-372 (Epic 8 data access layer: open_image and open_bytes by catalog URI from the plain copy on machine01 or the enc1 store in memory; synthetic tests (DEC-156 point 8)) | To Do | dependency TASK-370 is In Progress; touches overlap In Progress TASK-370 |
+| TASK-375 (Epic 8 catalog ingest commands: ingest-dataset, ingest-roboflow adapter, ingest-public with a public sources list, ingest-sample-file, relate and review; repeatable writes; synthetic tests (DEC-159)) | To Do | dependency TASK-370 is In Progress; dependency TASK-371 is To Do; touches overlap In Progress TASK-370 |
+| TASK-376 (Epic 8 first fill of the data catalog on machine01: ingest dataset 261023, the epic 2 index and dedup tables and the epic 4 public sets, check, and a counts-only report including datasource groups by both rules (DEC-159)) | To Do | dependency TASK-375 is To Do; dependency TASK-372 is To Do; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211 |
+
+*Table: the 5 board tasks labelled epic8, 5 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
 
 <!-- epic-status:active:begin -->
-No task of epic 8 is In Progress, in Review or claimed.
+| Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
+| --- | --- | --- | --- | --- | --- |
+| TASK-370 (Epic 8 data catalog core: catalog spec YAML and doc, append-only part-file writer with spec and privacy-zone checks, current-state and history views, compact with lock, check and report commands; synthetic tests (DEC-156)) | dev02 | claude/dev02/method-t370-catalog-core | 2026-12-02 14:45 | yes, not local | no next step in the last note; it begins: [dev02/method-t370-catalog-core] Review fixes: done. (A) the zone rule also checks an asset table's own uri, so an asset... |
+
+*Table: work in progress on epic 8, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
 
 ## Next
