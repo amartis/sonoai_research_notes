@@ -37,3 +37,7 @@ docs/workflow.md) and changes whenever other tasks change.
 - Web UI edits of deps or labels show up at the next hook run, not at once.
 - Board task: [TASK-067](../../backlog/tasks/task-067%20-%20Derived-ready-label-on-board-tasks-synced-by-ready_tasks.py-DEC-038.md) (infra). It changes guards (`.claude/settings.json`, the `/lead`
   skill), so its merge waits for the user ([DEC-032](DEC-032-agent-roster-consult-and-lead-skills.md)).
+
+## Update 2026-12-02
+
+The automatic refresh described above was stopped by [DEC-160](DEC-160-stop-the-automatic-ready-label-refresh.md) (merge conflicts). The label is now refreshed only by hand.
