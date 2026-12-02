@@ -97,7 +97,7 @@ Table: points of epic 2.
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
 | TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | dev01 | claude/dev01/exp-t211-index-run | 2026-12-02 11:13 | yes | no next step in the last note; it begins: [dev01/exp-t211-index-run] Step 6: started early (part). While discover waits for a decision, the index listing (R7 only... |
-| TASK-330 (Roboflow discover with --refresh --suggest --skip-keywords saves an empty catalog over the old one) | dev01 | claude/dev01/method-t330-empty-catalog | 2026-12-02 13:18 | no | no next step in the last note; it begins: [dev01/lead] Triaged 2026-12-02 under the user's 'go autonomous' for epic 2: To Do, method. touches: src/sonoai/scraping... |
+| TASK-330 (Roboflow discover with --refresh --suggest --skip-keywords saves an empty catalog over the old one) | dev01 | claude/dev01/method-t330-empty-catalog | 2026-12-02 13:22 | yes | no next step in the last note; it begins: [dev01/method-t330-empty-catalog] Step 3: done (0b3b16a). One README line (src/sonoai/scraping/roboflow/README.md, disco... |
 
 *Table: work in progress on epic 2, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
