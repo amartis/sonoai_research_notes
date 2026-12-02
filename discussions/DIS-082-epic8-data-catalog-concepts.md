@@ -3,7 +3,7 @@ id: DIS-082
 title: Epic 8 data catalog - concepts, terms, relations, status, storage
 status: open
 created: 2026-12-02
-outcomes: [DEC-147]
+outcomes: [DEC-147, DEC-148]
 related: [DEC-002, DEC-044, DEC-053, DEC-074, DEC-081, DEC-082, DEC-117, DEC-131, DEC-141, DEC-142, DEC-073]
 ---
 # DIS-082: Epic 8 data catalog - concepts, terms, relations, status, storage
@@ -326,6 +326,45 @@ For later steps: the image key (`np_md5_c3` or `np_md5_c3_current`); one datasou
 versus re-keying at import (DEC-081 point 3, what one Roboflow datasource is, keys by Universe ref
 until import); the widened datasource group rule; the merge rhythm of the parquet files.
 
+## 10. Dedup as computed identity and similarity (user's point, 2026-12-02)
+
+The user proposed to redefine dedup as computing the similarity and identity between datasources.
+Proposal for step 2 (data model), not yet decided:
+
+1. **The computation belongs to the catalog; the action belongs to each use.** The catalog computes
+   and records duplicate and overlap relations once, for everyone (Table 3 relations
+   `near_duplicate_of` and the leak-marked lineage and identity rows). What to do about them differs
+   per use, so it stays with the step that uses them, and its choice is a catalog event with a
+   reason:
+   - store step (epic 2, epic 4): skip bytes the project already holds (drop);
+   - import into a dataset version: do not count one image twice (drop or link);
+   - split and labeling project building: keep related sources together (group, never drop).
+
+   Today's dedup of point 6 of DEC-081 (epic 2 dedup, with its `dedup_unit` parameter) does both in
+   one step; it would split into the catalog computation and a store-step decision.
+2. **Computed at image level, then summed up to datasources.** Datasource relations are inferred
+   from image-level identity (same `np_md5_c3`), near duplicates (dHash, embedding) and metadata
+   (dates, URLs). For two datasources A and B, let the containment of A in B be the share of A's
+   images found in B. Draft inference rules, thresholds to be set:
+
+   | Containment of A in B | Containment of B in A | Inferred relation (asserted until a person confirms) |
+   |---|---|---|
+   | about 1 | about 1 | `same_as` (same origin) or `republished_from` (the newer from the older) |
+   | about 1 | below 1 | B holds all of A: `revision_of` (same origin, later version) or `compiled_from` (B also holds other sources) |
+   | between 0 and 1 | between 0 and 1 | partial overlap: the count and shares only; marked leak |
+   | 0 | 0, but near duplicates or similar embeddings | `similar_to` (information only) |
+
+   Table 6. Draft rules that turn image-level overlap into datasource relations.
+3. **What a partial image index can show.** A 50-image shortlist (DEC-131, epic 2 index of 50
+   images, then all) gives the containment with a 95% CI of about plus or minus 14 points at a
+   share of 50% (normal approximation, 1.96 x sqrt(0.25/50) = 0.139; computed here). That is enough
+   to find large overlaps (re-uploads, compilations), not small ones; a small overlap needs the full
+   image index of the pair.
+
 ## Conclusion
 
-Open. Waiting for the user's answers to Q1 to Q3.
+Q1 to Q3 accepted by the user on 2026-12-02 ("ok" to all defaults):
+[DEC-148](../decisions/DEC-148-epic8-concept-terms-wider-datasource-catalog-depth.md) (six data
+catalog terms, every origin is a datasource, catalog depth). Terms filed in the global glossary on
+the consult branch. Still open: DEC-147 (epic 8 mission, proposed) and the dedup proposal of
+section 10, which goes into step 2 (data model).
