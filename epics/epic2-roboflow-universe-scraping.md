@@ -98,7 +98,7 @@ Table: points of epic 2.
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | dev01 | claude/dev01/exp-t211-index-run | 2026-12-02 18:32 | yes, not local | no next step in the last note; it begins: [dev01/exp-t211-index-run] Step 10: done. 8 requests (1 R3, 4 R4, 1 R1 search page; 0 image fetches). (a) TASK-361: 1 R3... |
+| TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | dev01 | claude/dev01/exp-t211-index-run | 2026-12-02 18:41 | yes, not local | no next step in the last note; it begins: [dev01/exp-t211-index-run] Step 10: done. 8 requests (1 R3, 4 R4, 1 R1 search page; 0 image fetches). (a) TASK-361: 1 R3... |
 | TASK-390 (Epic 2 discover: add the six English scan-quality queries of DEC-162 to the scraping config) | @method | claude/dev01/method-t390-scanq-queries | 2026-12-02 18:37 | yes, not local | lead review and merge. |
 
 *Table: work in progress on epic 2, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
