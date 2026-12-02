@@ -45,6 +45,7 @@ plt.rcParams.update({
     "axes.spines.top": False,
     "axes.spines.right": False,
     "svg.fonttype": "none",
+    "svg.hashsalt": "market-strategy-v2",  # stable ids, so that unchanged figures give unchanged files
     "figure.facecolor": "white",
     "axes.facecolor": "white",
     "savefig.facecolor": "white",
@@ -172,7 +173,7 @@ def fig_body_area(c, png_dir):
             ax.text(v + 0.6, i, str(v), va="center", fontsize=9, color=INK)
         else:
             ax.plot([0.35], [i], marker="o", markersize=6, color=PURPLE)
-            ax.text(1.4, i, "0  (none on the list)", va="center", fontsize=9, color=INK, fontweight="bold")
+            ax.text(1.4, i, "0  (no dedicated software on the list)", va="center", fontsize=9, color=INK, fontweight="bold")
     ax.set_xlabel("Clearances (count)")
     ax.xaxis.grid(True, color=GRID, linewidth=0.8)
     ax.set_axisbelow(True)
@@ -181,7 +182,7 @@ def fig_body_area(c, png_dir):
     ax.tick_params(axis="y", length=0)
     ax.set_xlim(0, 52)
     titles(fig, "Body area of ultrasound AI software cleared in the United States",
-           "Stand-alone or add-on software on the regulator's list to June 2026, n = 76")
+           "Software on the regulator's list to June 2026, n = 76. One platform entry also scores abdominal views.")
     fig.tight_layout(rect=(0, 0, 1, top_rect(fig)))
     save(fig, "fig2-ultrasound-ai-software-by-body-area", png_dir)
 
