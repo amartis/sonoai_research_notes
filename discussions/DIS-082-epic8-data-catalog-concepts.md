@@ -1,7 +1,7 @@
 ---
 id: DIS-082
 title: Epic 8 data catalog - concepts, terms, relations, status, storage
-status: open
+status: concluded
 created: 2026-12-02
 outcomes: [DEC-147, DEC-148]
 related: [DEC-002, DEC-044, DEC-053, DEC-074, DEC-081, DEC-082, DEC-117, DEC-131, DEC-141, DEC-142, DEC-073]
@@ -311,7 +311,7 @@ git; catalog rows never are.
 
 ## Open questions
 
-For the user now (step 1):
+For the user in step 1 (all answered on 2026-12-02, see Conclusion):
 
 - **Q1. Names.** Data asset (for "data item"), data catalog (the system), data access layer (for
   "DAI"), catalog URI, asset copy, privacy zone. Default: accept all six.
@@ -363,8 +363,20 @@ Proposal for step 2 (data model), not yet decided:
 
 ## Conclusion
 
-Q1 to Q3 accepted by the user on 2026-12-02 ("ok" to all defaults):
-[DEC-148](../decisions/DEC-148-epic8-concept-terms-wider-datasource-catalog-depth.md) (six data
-catalog terms, every origin is a datasource, catalog depth). Terms filed in the global glossary on
-the consult branch. Still open: DEC-147 (epic 8 mission, proposed) and the dedup proposal of
-section 10, which goes into step 2 (data model).
+Step 1 (concepts and terms) is done. The user agreed on 2026-12-02:
+
+- Q1 to Q3 ("ok" to all defaults):
+  [DEC-148](../decisions/DEC-148-epic8-concept-terms-wider-datasource-catalog-depth.md) (six global
+  data catalog terms, every origin is a datasource, catalog depth down to sample and labeling
+  project). Filed in the global glossary, section "Data catalog".
+- The epic 8 mission: [DEC-147](../decisions/DEC-147-epic8-mission-data-catalog.md), accepted.
+- The direction of section 10 (dedup as identity and similarity computed per image by the catalog,
+  summed up to datasources; the drop-or-group choice stays with each use). It is written into the
+  step 2 DEC (data model) with its thresholds; until then point 6 of DEC-081 (epic 2 dedup) holds.
+- The other new terms, as epic 8 terms (`docs/glossary/epic8-data-catalog.md`): catalog spec,
+  given attribute, computed attribute, catalog event, image membership, external labeling project,
+  datasource containment, datasource overlap. Relation type names are code names, not terms.
+
+Next: step 2 (data model), in a new consult session: tables and keys, the catalog URI form, the
+image key, when a datasource gets its `datasource_id`, value lists for status and relation types,
+the thresholds of Table 6.

@@ -1,7 +1,7 @@
 ---
 id: DEC-147
 title: Epic 8 mission - one data catalog of data assets, their copies, status and relations
-status: proposed
+status: accepted
 area: [datasets]
 created: 2026-12-02
 from: [DIS-082]
@@ -23,7 +23,7 @@ image hash), inside one project dataset. The user asked for one central index an
 
 ## Decision
 
-Proposed; the user has not accepted it yet.
+The user accepted this on 2026-12-02 (consult session, DIS-082).
 
 1. **Mission.** Build and keep a **data catalog** (proposed term, DIS-082 question Q1): one index of
    every data asset of the project (datasources, images, samples, dataset versions, labeling
@@ -70,4 +70,4 @@ Table 1. Outcomes of epic 8.
   (DIS-082 question Q2) needs its own DEC, as it changes [DEC-074](DEC-074-project-dataset-and-public-image-collection.md) point 1 (a public image
   collection is not a datasource).
 - The epic status page `research_notes/epics/epic8-data-catalog.md` and the terms file are made
-  when this DEC is accepted; tasks carry the board label `epic8`.
+  with this acceptance (`docs/glossary/epic8-data-catalog.md`); tasks carry the board label `epic8`.
