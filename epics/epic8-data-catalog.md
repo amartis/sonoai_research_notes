@@ -78,7 +78,7 @@ Table: decision points of epic 8.
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-370 (Epic 8 data catalog core: catalog spec YAML and doc, append-only part-file writer with spec and privacy-zone checks, current-state and history views, compact with lock, check and report commands; synthetic tests (DEC-156)) | dev02 | claude/dev02/method-t370-catalog-core | 2026-12-02 14:40 | yes | no next step in the last note; it begins: [dev02/method-t370-catalog-core] Step 7: done. scripts/check.sh passed in full mode on e5b1af2 (2840 passed, 3 skipped).... |
+| TASK-370 (Epic 8 data catalog core: catalog spec YAML and doc, append-only part-file writer with spec and privacy-zone checks, current-state and history views, compact with lock, check and report commands; synthetic tests (DEC-156)) | dev02 | claude/dev02/method-t370-catalog-core | 2026-12-02 14:45 | yes, not local | no next step in the last note; it begins: [dev02/method-t370-catalog-core] Review fixes: done. (A) the zone rule also checks an asset table's own uri, so an asset... |
 
 *Table: work in progress on epic 8, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
