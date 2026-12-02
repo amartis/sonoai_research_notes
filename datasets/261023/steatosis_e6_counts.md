@@ -72,7 +72,7 @@ task contradicts), 2,481 to 4,924 per grade.
 samples that have a state for some grade label, the number with no row for a given grade is, under
 strict_v1, 2,574 / 1,080 / 2,587 / 3,367 for grades 0 / 1 / 2 / 3 (the sum of unknown of every reason on
 graded samples), and under loose_v1 228 / 257 / 152 / 106. Index v1 had 55 samples with `grade_ignored`
-per grade label (sample_label_presence, Table 3 on v1); the v2 figure is not counted yet.
+per grade label (strict_v1 table of sample_label_presence); the v2 figure is not counted yet.
 
 ### Positives per datasource group (strict_v1)
 
@@ -97,8 +97,7 @@ shares differ by at most 0.001. Grade 3 has positives in 14 groups, and only one
 | `hepatic_steatosis__3` | 7: 80; 36: 14; 35: 12; 14: 10 | 12 | 35: 37; 36: 37 |
 
 Table 4. Labeling projects behind the positives and the mismatches. Grades 0 and 1 come mostly from
-project 14 (81% and 63%); grades 2 and 3 mostly from project 7 (61% and 77% of the positives; the share
-counts a double positive in both projects, so it is a share of the project sums). Grade mismatches
+project 14 (81% and 63%); grades 2 and 3 mostly from project 7 (61% and 77% of the positives). Grade mismatches
 sit almost entirely in the pair of projects 35 (choice pass) and 36 (polygon pass). Loose_v1 differs by at most 3.
 
 ### Grade gap between gradings of one sample
@@ -109,7 +108,7 @@ sit almost entirely in the pair of projects 35 (choice pass) and 36 (polygon pas
 | Within one project (repeat labeling) | 23 | <5 | not countable here | 25 |
 | All | 675 | 407 | not countable here | 1,082 |
 
-Table 5. Samples graded more than once by gap (DEC-060 section 3), strict_v1. Each gradings pair of
+Table 5. Samples graded more than once by gap (DEC-060 section 3), strict_v1. The projects of
 the 1,082 samples: projects 35 and 36 on 963 samples, projects 7 and 14 on 94, project 7 twice on 24, project 36
 twice on 1. Under loose_v1: between 653 / 405, within 22 / <5. All of these samples lie in 8 datasource
 groups (gap 1: 6 groups). The gradings of a sample's tasks were taken from the basis of its rows; one
@@ -117,7 +116,7 @@ sample shows one task only and is counted as within one project. Gap 2 or more i
 by DEC-060 both gradings are ignored, so the sample has only unknown (reason `grade_ignored`) pairs, which a
 presence table leaves out.
 
-Gap 1 is 38% of the 1,082 gradings pairs that can be counted (407), almost all between projects 35 and
+Gap 1 is 38% of the 1,082 samples (407), almost all between projects 35 and
 36. Of the 1,057 samples graded in two projects, 405 differ by one grade (38%); within one project 2 of 25
 differ.
 
@@ -131,9 +130,9 @@ differ.
 | `hepatic_steatosis__3` | 104 | 21 / 77 / 6 | 0 / 14 / 90 | 0 / 104 / 0 |
 | any of grades 1 to 3 | 8,379 | 35 / 8,263 / 81 | 0 / 360 / 8,019 | 20 / 8,282 / 77 |
 
-Table 6. Other diffuse labels on the positives of each grade. "Positive" includes `positive_grade_mismatch`
-(none occurs on these label pairs for the three others, as they have no grade). The count of a sample
-positive for two or more of grades 1 to 3 (a sample positive for several grades) is not a column. 20% of
+Table 6. Other diffuse labels on the positives of each grade. "Positive" of the other label includes
+its `positive_grade_mismatch` (none occurs). A sample positive for two grades is counted in both grade rows,
+but once in the "any of grades 1 to 3" row. 20% of
 grade 3 positives (21 of 104) are also cirrhosis positive, against 1% of grade 1 (<5 of 7,431); precirrhosis
 is known (negative) for few samples (it was labeled in few projects) and never positive on a steatosis
 positive. Loose_v1 gives the same except "no row" counts shrink (for example cirrhosis on grade 1: <5 positive, 7,426 negative, 6
