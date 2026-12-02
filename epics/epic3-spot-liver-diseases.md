@@ -57,6 +57,8 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | TASK-319 (Epic 3 first full run on RunPod (stretch, strict_v1, seed 0): readiness check, fetch checkpoints, mean epoch time, EXP record) | In Progress | its work |
 | TASK-356 (Epic 3 second full run on RunPod (fit-scale, strict_v1, seed 0, L40S): L40S fit plan, fetch checkpoints, mean epoch time, EXP record compared with the stretch run) | In Progress | its work |
 | TASK-321 (Epic 3 RunPod machine profiles and stretch plans for 48 GB cards (L40S, RTX 6000 Ada, A40); run.sh takes the machine from the plan) | Review | the user's review |
+| TASK-362 (Epic 3 seed 1 runs on RunPod (stretch and fit-scale, strict_v1, L40S): seed 1 recipe variants and plans, two runs, fetch, EXP record per run) | To Do | touches overlap In Progress TASK-319; touches overlap In Progress TASK-356 |
+| TASK-363 (Epic 3 comparison record: stretch against fit-scale resize over seeds 0 and 1 (four runs), seed spread and the gap between modes) | To Do | dependency TASK-319 is In Progress; dependency TASK-356 is In Progress; dependency TASK-362 is To Do; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356 |
 | TASK-283 (Epic 3 sigmoid comparison run, after the first softmax results: one sigmoid per class with an unknown class masked on the sample, on the chosen recipe (DEC-110 rule 7)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356 |
 | TASK-290 (Decide whether to try a two-head model for epic 3: segmentation plus an image-level classification head, as a comparison run after the first one-head run (DIS-065 idea A)) | Parked | a decision to unpark it; label needs-decision |
 | TASK-291 (Decide whether to try box detection plus segmentation (one score and one mask per lesion) for the epic 3 spot classes (DIS-065 idea B)) | Parked | a decision to unpark it; label needs-decision |
@@ -65,6 +67,7 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | TASK-297 (Epic 3 contested table by labeling project: the sample file names no project that gave a contested label (DEC-103 rule 5)) | Parked | a decision to unpark it |
 | TASK-298 (Epic 3 validation AUC for checkpoint selection leaves out positives without an outline, which DEC-110 rule 4 scores at image level) | Parked | a decision to unpark it |
 | TASK-301 (Record peak GPU memory per epoch in the training loop (max memory reserved and allocated) so the epic 3 timing run can report it (DEC-115 rule 7)) | Parked | a decision to unpark it; touches overlap In Progress TASK-355 |
+| TASK-364 (Decide the epic 3 loose_v1 label runs: loose train labels in a new sample file version and its enc1 copy, then runs on the chosen resize mode (seeds 0 and 1)) | Parked | a decision to unpark it; label needs-decision |
 | TASK-262 (Labeling-group skip (group_skip) in the fact relations config, the sample-label index and the policies' shared reading; index tag in presence table names; tests on synthetic tables (DEC-101)) | Done | - |
 | TASK-263 (Decide: epic 3 points 5 and 6 - which negatives count, contested labels of projects 35 and 36, and whether quality skips of other organs' projects (R19) set aside liver labels (DIS-056)) | Done | - |
 | TASK-264 (Build the 261023 sample-label index v2 (labeling-group skip) and the strict_v1 and loose_v1 presence tables on it; dataset record with counts per class and state against v1 (DEC-101)) | Done | - |
@@ -85,7 +88,7 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | TASK-312 (Faster epic 3 spot scoring: count the per-sample record on the GPU so a train evaluation costs less (DEC-125 rule 2)) | Done | - |
 | TASK-313 (Epic 3 metrics report: class-by-class confusion matrices, rows ground truth and columns prediction, six kinds (DEC-112 rule 8, DEC-126)) | Done | - |
 
-*Table: the 30 board tasks labelled epic3, 11 open and 19 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 33 board tasks labelled epic3, 14 open and 19 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
