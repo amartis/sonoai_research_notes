@@ -123,6 +123,28 @@ Table 6. Positives in a random test part of at least 15% of 15,257 samples, by w
 any spot class, median 2,519 (5th percentile 2,119); cholecystitis, median 173 (5th percentile 4).
 loose_v1 gives the same picture (tumor median 11; cholecystitis negatives median 806, 5th percentile 4).
 
+### Pixel overlap of spot outlines (added 2026-12-02)
+
+Asked by the user for the model task definition ([TASK-341](../../../backlog/tasks/task-341%20-%20Decide-epic-7-model-task-definition-spot-layer-form-and-the-pixel-two-spot-labels-share-cholecystitis-pixel-target-and-image-score-the-joint-models-two-layers-and-loss-weights-side-classes-targets-of-positives-without-a-polygon-DEC-144.md), epic 7 model task definition): do spot
+outlines share pixels? Extra table read, approved by the user on 2026-12-02: `labels/polygons_df.pkl`
+(read only). On each sample positive for two spot classes (strict_v1), the outlines of each class were
+filled on a 400 by 400 grid in crop coordinates, and the overlap is given as a share of the smaller
+outline (a share is unchanged by the crop's aspect ratio).
+
+| Pair | Samples | Both labels in one labeling task | Share 0 | (0, 0.5] | (0.5, 0.9] | above 0.9 | Median share |
+|---|---|---|---|---|---|---|---|
+| polyp and tumor | 50 | 0 | <5 | <5 | 21 | 25 | 0.90 |
+| stone and tumor | 10 | 0 | <5 | <5 | 5 | <5 | 0.64 |
+| polyp and stone | 18 | 0 | 11 | <5 | <5 | <5 | 0.00 |
+
+Table 7. Overlap of spot outlines on samples positive for two spot classes, strict_v1. Every outline
+was found. No pair comes from one labeling task: the two labels come from different tasks, so from
+different labelings of the same image.
+
+Reading: polyp and stone are almost always separate objects. Polyp and tumor are mostly **the same
+lesion named differently by two labelings** (46 of 50 overlap by more than half); this is 38% of the
+tumor positives (50 of 133). Stone and tumor overlap in most of their 10 samples.
+
 ## Reading
 
 - **Any spot class and cholecystitis have enough positives for the DEC-144 rule 5 bar** (sensitivity
