@@ -125,7 +125,7 @@ No task of epic 7 is In Progress, in Review or claimed.
 ## Next
 
 1. [TASK-340](../../backlog/tasks/task-340%20-%20Epic-7-gallbladder-count-on-261023-polyp-stone-tumor-and-cholecystitis-positives-and-negatives-per-policy-datasource-group-and-labeling-project-overlaps-of-the-four-negatives-with-the-gallbladder-visible-dataset-record-DEC-144.md) (epic 7 gallbladder count): the four labels on index v2 per policy, datasource group and labeling project, their overlaps, negatives with the gallbladder visible. To Do, for the data agent; table list approved 2026-12-01.
-2. Then consult sessions on the six Parked decision tasks TASK-341 to TASK-346 (one per topic, each blocked by TASK-340): model task definition and dataset preparation and splitting first, then training model choice, metrics, optimisation; benchmark when the user takes it up.
+2. Then consult sessions on the six Parked decision tasks [TASK-341](../../backlog/tasks/task-341%20-%20Decide-epic-7-model-task-definition-spot-layer-form-and-the-pixel-two-spot-labels-share-cholecystitis-pixel-target-and-image-score-the-joint-models-two-layers-and-loss-weights-side-classes-targets-of-positives-without-a-polygon-DEC-144.md) to [TASK-346](../../backlog/tasks/task-346%20-%20Decide-epic-7-benchmark-public-sets-and-class-mapping-other-solutions-on-our-test-groups-report-form-DEC-144.md) (one per topic, each blocked by TASK-340): model task definition and dataset preparation and splitting first, then training model choice, metrics, optimisation; benchmark when the user takes it up.
 
 ## Open issues
 
