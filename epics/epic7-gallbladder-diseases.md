@@ -2,8 +2,8 @@
 
 | Header | |
 |---|---|
-| State | active; mission accepted, first count to do |
-| Last updated | 2026-12-01, consult session on the epic 7 mission, page and discussion points; mission accepted and board tasks made ([DIS-079](../discussions/DIS-079-epic7-gallbladder-diseases-mission-output-models-topics.md)) |
+| State | active; first count done, task definition and benchmark decided, splitting next |
+| Last updated | 2026-12-02, lead session: count record, [DIS-084](../discussions/DIS-084-epic7-model-task-definition-spot-softmax-polyp-tumor-overlap.md) and [DIS-085](../discussions/DIS-085-epic7-benchmark-independent-uidatagb-local-models.md) |
 | Mission DEC | [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md) (mission of epic 7), accepted 2026-12-01 |
 | Terms file | `docs/glossary/epic7-gallbladder-diseases.md` (no terms yet) |
 | Board label | `epic7`; topic labels `topic-task`, `topic-data`, `topic-metrics`, `topic-model`, `topic-optim` ([DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md), page sections per topic) and the new `topic-bench` (benchmark, [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md) rule 7) |
@@ -34,18 +34,18 @@ Six topics ([DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md
 
 | Topic | State | Records |
 |---|---|---|
-| Model task definition | open | - |
-| Dataset preparation and splitting | open; first count to do ([TASK-340](../../backlog/tasks/task-340%20-%20Epic-7-gallbladder-count-on-261023-polyp-stone-tumor-and-cholecystitis-positives-and-negatives-per-policy-datasource-group-and-labeling-project-overlaps-of-the-four-negatives-with-the-gallbladder-visible-dataset-record-DEC-144.md), epic 7 gallbladder count) | - |
+| Model task definition | decided 2026-12-02 | [DEC-149](../decisions/DEC-149-epic7-task-form-spot-softmax-allowed-sets-cholecystitis-sigmoid-joint.md) (task form) |
+| Dataset preparation and splitting | open, next; count done ([gallbladder_e7_counts](../datasets/261023/gallbladder_e7_counts.md)) | - |
 | Metrics | open; provisional bar in DEC-144 rule 5 | - |
 | Training model choice | open | - |
 | Optimisation | open | - |
-| Benchmark | open; plan decided later (the user, 2026-12-01) | - |
+| Benchmark | decided 2026-12-02 (the user put it before splitting) | [DEC-150](../decisions/DEC-150-epic7-benchmark-independent-report-uidatagb-unmapped-local-models.md) (independent report) |
 
 Table: state of the six epic 7 topics.
 
 ### Model task definition
 
-State: open. To decide: the spot layer (one softmax with allowed-class sets, or a sigmoid per class; which class takes a pixel two labels share); the diffuse layer's pixel target and image score; the joint model's two layers and their loss weights; side classes (gallbladder organ, adenoma and cancer choices, size states, wall signs); targets of positives without a polygon. References: [DEC-066](../decisions/DEC-066-epic1-model-task-label-set-softmax.md) (epic 1 task), [DEC-110](../decisions/DEC-110-epic3-task-form-allowed-class-sets-stone-takes-the-overlap.md) (epic 3 task form). Records: none yet.
+State: decided 2026-12-02 ([DIS-084](../discussions/DIS-084-epic7-model-task-definition-spot-softmax-polyp-tumor-overlap.md), [DEC-149](../decisions/DEC-149-epic7-task-form-spot-softmax-allowed-sets-cholecystitis-sigmoid-joint.md)). Spot classes in one softmax with allowed-class sets; where a polyp and a tumor outline share pixels, either class is right (46 of the 50 samples positive for both overlap by more than half: one lesion named differently by two labelings), and tumor is reported with and without these samples; a stone takes its overlap; cholecystitis is its own sigmoid layer with its outline as target; the joint model has both layers; no side classes. Code: [TASK-357](../../backlog/tasks/task-357%20-%20Epic-7-task-seg_gb_v1-spot-softmax-with-allowed-class-sets-polyp-and-tumor-shared-stone-takes-its-overlap-cholecystitis-sigmoid-layer-joint-model-with-both-layers-synthetic-tests-DEC-149.md).
 
 <!-- epic-status:topic-task:begin -->
 *Written by scripts/epic_status.py once [TASK-332](../../backlog/tasks/task-332%20-%20Epic-status-script-one-generated-task-table-per-topic-board-label-on-pages-with-topic-markers-other-pages-unchanged-DEC-140.md) (topic blocks) is done; until then see the Tasks block.*
@@ -94,7 +94,7 @@ State: open. To decide: balancing of the rare classes; loss and optimiser; augme
 
 ### Benchmark
 
-State: open; plan decided later (the user, 2026-12-01). To decide: which public sets (UIdataGB; GBCU only after the user signs its agreement) and how their classes map to ours; which other solutions (published results, a public medical segmentation model, a vision-language model) run on our test groups; the report form. Public sets are never trained on without a new DEC. No public set with gallbladder disease masks was found on 2026-12-01, so a public benchmark compares image-level results, not outlines ([DIS-079](../discussions/DIS-079-epic7-gallbladder-diseases-mission-output-models-topics.md) Table 3). References: [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) (epic 4 mission), [DEC-142](../decisions/DEC-142-epic4-disease-label-public-sets-common-box.md) (epic 4 disease-label sets). Records: none yet.
+State: decided 2026-12-02 ([DIS-085](../discussions/DIS-085-epic7-benchmark-independent-uidatagb-local-models.md), [DEC-150](../decisions/DEC-150-epic7-benchmark-independent-report-uidatagb-unmapped-local-models.md)). An independent report with no bar that does not shape the split, metrics or bar. UIdataGB runs unmapped (folder names unused); a table of folder against predicted class follows, and the user relates folders to classes after it. One or two open-weight models run on our test groups on machine01 only; published UIdataGB results listed for context. Tasks: [TASK-358](../../backlog/tasks/task-358%20-%20Epic-7-benchmark-candidates-open-weight-models-for-gallbladder-lesions-that-run-on-machine01-and-published-UIdataGB-results-DEC-150.md) (candidates), [TASK-359](../../backlog/tasks/task-359%20-%20Epic-7-UIdataGB-independent-test-each-epic-7-model-on-all-images-unmapped-then-folder-against-predicted-class-table-and-score-spread-per-folder-DEC-150.md) (UIdataGB test).
 
 <!-- epic-status:topic-bench:begin -->
 *Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
@@ -133,21 +133,22 @@ State: open; plan decided later (the user, 2026-12-01). To decide: which public 
 
 ## Next
 
-1. [TASK-340](../../backlog/tasks/task-340%20-%20Epic-7-gallbladder-count-on-261023-polyp-stone-tumor-and-cholecystitis-positives-and-negatives-per-policy-datasource-group-and-labeling-project-overlaps-of-the-four-negatives-with-the-gallbladder-visible-dataset-record-DEC-144.md) (epic 7 gallbladder count): the four labels on index v2 per policy, datasource group and labeling project, their overlaps, negatives with the gallbladder visible. To Do, for the data agent; table list approved 2026-12-01.
-2. Then consult sessions on the six Parked decision tasks [TASK-341](../../backlog/tasks/task-341%20-%20Decide-epic-7-model-task-definition-spot-layer-form-and-the-pixel-two-spot-labels-share-cholecystitis-pixel-target-and-image-score-the-joint-models-two-layers-and-loss-weights-side-classes-targets-of-positives-without-a-polygon-DEC-144.md) to [TASK-346](../../backlog/tasks/task-346%20-%20Decide-epic-7-benchmark-public-sets-and-class-mapping-other-solutions-on-our-test-groups-report-form-DEC-144.md) (one per topic, each blocked by TASK-340): model task definition and dataset preparation and splitting first, then training model choice, metrics, optimisation; benchmark when the user takes it up.
+1. Consult on dataset preparation and splitting ([TASK-342](../../backlog/tasks/task-342%20-%20Decide-epic-7-dataset-preparation-and-splitting-policies-negatives-split-by-whole-groups-with-enough-tumor-in-test-input-size-DEC-144.md)): label policy, which negatives count, a split by whole groups with minimum positives and negatives per class in test.
+2. TASK-357 (epic 7 task code) and TASK-358 (benchmark candidates) are To Do for agents.
+3. Then metrics, training model choice, optimisation ([TASK-343](../../backlog/tasks/task-343%20-%20Decide-epic-7-metrics-image-score-final-bar-intervals-no-worse-for-the-joint-model-checkpoint-selection-DEC-144.md) to [TASK-345](../../backlog/tasks/task-345%20-%20Decide-epic-7-optimisation-balancing-loss-optimiser-augmentation-precision-run-length-machine-seeds-DEC-144.md)).
 
 ## Open issues
 
-- `gallbladder_tumor` is the weakest class: 126 strict_v1 positives on index v1, three labeling projects; test groups may hold too few for a per-class result ([DIS-079](../discussions/DIS-079-epic7-gallbladder-diseases-mission-output-models-topics.md), said once by the analyst).
+- `gallbladder_tumor` is the weakest class: 133 strict_v1 positives on index v2, 87% from one labeling project, 59% in one datasource group; a random 15% test part by whole groups holds a median of 11 ([gallbladder_e7_counts](../datasets/261023/gallbladder_e7_counts.md)). 50 of its positives are also outlined as polyp.
 - Polyp per-image choices are confirmed by a polyp polygon in only 65.4% of regions (95% interval 51.8 to 76.8), against 87.4% for cholecystitis and 94.1% for stone ([choice_polygon_check](../datasets/261023/choice_polygon_check.md)).
-- Benchmark plan: later; no public set with gallbladder disease masks found.
+- Cholecystitis negatives sit in few datasource groups: a random test part can hold almost none ([gallbladder_e7_counts](../datasets/261023/gallbladder_e7_counts.md) Table 6).
 
 ## Scope map
 
 Read in this order.
 
 1. Mission: [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md); discussion [DIS-079](../discussions/DIS-079-epic7-gallbladder-diseases-mission-output-models-topics.md).
-2. Accepted decisions of the epic: [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md) (mission). Page layout: [DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md).
-3. Dataset records: [sample-label presence](../datasets/261023/sample_label_presence.md), [sample-label index v2](../datasets/261023/sample_label_index_v2.md), [choice against polygon check](../datasets/261023/choice_polygon_check.md).
+2. Accepted decisions of the epic: [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md) (mission), [DEC-149](../decisions/DEC-149-epic7-task-form-spot-softmax-allowed-sets-cholecystitis-sigmoid-joint.md) (task form), [DEC-150](../decisions/DEC-150-epic7-benchmark-independent-report-uidatagb-unmapped-local-models.md) (benchmark). Page layout: [DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md).
+3. Dataset records: [gallbladder_e7_counts](../datasets/261023/gallbladder_e7_counts.md) (epic 7 count), [sample-label presence](../datasets/261023/sample_label_presence.md), [sample-label index v2](../datasets/261023/sample_label_index_v2.md), [choice against polygon check](../datasets/261023/choice_polygon_check.md).
 4. Terms: `docs/glossary/epic7-gallbladder-diseases.md` (none yet).
 5. Code and configs: none yet; epic 3's are the starting point (its page, Scope map point 5).
