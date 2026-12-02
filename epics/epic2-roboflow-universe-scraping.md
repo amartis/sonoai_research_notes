@@ -48,12 +48,11 @@ Table: points of epic 2.
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | In Progress | its work |
-| TASK-354 (Epic 2 discover: one search query answered with HTTP 400 stops the whole discover run with a traceback; skip and count that query instead (seen on a Chinese disease query in TASK-211)) | In Progress | its work |
+| TASK-325 (Epic 2 discover: keep search results as it goes, so a stopped search phase resumes without repeating requests) | In Progress | its work |
 | TASK-213 (Epic 2 dedup and store run: fingerprint the project dataset images on machine01, dedup the eligible Universe datasources, store what is kept; dataset-style record with counts, licences and attribution (DEC-081 outcomes D3 to D5)) | To Do | dependency TASK-212 is Parked; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356 |
 | TASK-324 (Epic 2 spot-check of the ultrasound check: about 100 scraped images (half called ultrasound, half not) in a Label Studio project on machine01 for the user, agreement counts in a record (DEC-135 point 6b)) | To Do | dependency TASK-211 is In Progress; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356 |
-| TASK-325 (Epic 2 discover: keep search results as it goes, so a stopped search phase resumes without repeating requests) | To Do | dependency TASK-354 is In Progress; touches overlap In Progress TASK-354 |
-| TASK-330 (Roboflow discover with --refresh --suggest --skip-keywords saves an empty catalog over the old one) | To Do | dependency TASK-355 is To Do; touches overlap In Progress TASK-354 |
-| TASK-355 (Epic 2 discover: filter search hits by relevance on the hit's own text before the metadata request, so loose disease-query hits do not cost one request each (TASK-211 volume finding)) | To Do | dependency TASK-325 is To Do; touches overlap In Progress TASK-354 |
+| TASK-330 (Roboflow discover with --refresh --suggest --skip-keywords saves an empty catalog over the old one) | To Do | dependency TASK-355 is To Do; touches overlap In Progress TASK-325 |
+| TASK-355 (Epic 2 discover: filter search hits by relevance on the hit's own text before the metadata request, so loose disease-query hits do not cost one request each (TASK-211 volume finding)) | To Do | dependency TASK-325 is In Progress; touches overlap In Progress TASK-325 |
 | TASK-212 (Decide: ultrasound sample encounter rate threshold, from the histogram of the first index run (DEC-081 outcome D2)) | Parked | a decision to unpark it; dependency TASK-211 is In Progress; dependency TASK-324 is To Do; label needs-decision |
 | TASK-200 (Roboflow API check for epic 2: per-image listing with image ids and URLs, per-image embedding vectors, similar-project suggestions; client methods, README findings, synthetic tests (DEC-081)) | Done | - |
 | TASK-201 (Private S3 bucket for scraped Universe images by CloudFormation: all Block Public Access settings, server-side encryption, TLS-only policy, access for claude-agent only (DEC-082)) | Done | - |
@@ -85,8 +84,9 @@ Table: points of epic 2.
 | TASK-351 (Epic 2 GPU-box Qwen server: Qwen3-VL-8B quantised behind an OpenAI-compatible server on the GPU box localhost, SSH tunnel script on machine01, VRAM and seconds per image on synthetic images (DEC-145)) | Done | - |
 | TASK-352 (Epic 2 Qwen check: a local backend (api_base on localhost, always image bytes, no OpenRouter privacy block), backend recorded in the run record; synthetic tests with a fake server (DEC-145)) | Done | - |
 | TASK-353 (Rule and guard texts for DEC-145: the GPU box as an inference-only place for scraped Universe images (CLAUDE.md DEC-082 paragraph, command-policy D1, services.md)) | Done | - |
+| TASK-354 (Epic 2 discover: one search query answered with HTTP 400 stops the whole discover run with a traceback; skip and count that query instead (seen on a Chinese disease query in TASK-211)) | Done | - |
 
-*Table: the 38 board tasks labelled epic2, 8 open and 30 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 38 board tasks labelled epic2, 7 open and 31 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -94,8 +94,8 @@ Table: points of epic 2.
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | dev01 | claude/dev01/exp-t211-index-run | 2026-12-02 11:13 | yes | no next step in the last note; it begins: [dev01/exp-t211-index-run] Step 6: started early (part). While discover waits for a decision, the index listing (R7 only... |
-| TASK-354 (Epic 2 discover: one search query answered with HTTP 400 stops the whole discover run with a traceback; skip and count that query instead (seen on a Chinese disease query in TASK-211)) | dev01 | claude/dev01/method-t354-skip-failing-query | 2026-12-02 12:14 | yes | no next step in the last note; it begins: [dev01/method-t354-skip-failing-query] Review fix: notes and Final Summary reworded after the terms review (references w... |
+| TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | dev01 | claude/dev01/exp-t211-index-run | 2026-12-02 11:13 | yes, not local | no next step in the last note; it begins: [dev01/exp-t211-index-run] Step 6: started early (part). While discover waits for a decision, the index listing (R7 only... |
+| TASK-325 (Epic 2 discover: keep search results as it goes, so a stopped search phase resumes without repeating requests) | dev01 | none found | - | - | - |
 
 *Table: work in progress on epic 2, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
