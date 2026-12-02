@@ -64,9 +64,10 @@ Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasoun
 | --- | --- | --- |
 | TASK-338 (Download the four epic 4 fatty liver public ultrasound sets to the common box public folder, with one record each (DEC-141)) | Review | the user's review |
 | TASK-339 (Download the epic 4 disease-label public ultrasound sets to the common box public folder, with one record each (DEC-142)) | Review | the user's review |
+| TASK-347 (Later epic 4 downloads: public ultrasound sets skipped or behind an agreement in TASK-338 and TASK-339 (DEC-142)) | Parked | a decision to unpark it; label needs-decision |
 | TASK-307 (Epic status page for epic 4 (public ultrasound datasets) from DEC-117 and the epic 4 records; links from the epic 1 and epic 3 pages (DEC-123)) | Done | - |
 
-*Table: the 3 board tasks labelled epic4, 2 open and 1 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 4 board tasks labelled epic4, 3 open and 1 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
