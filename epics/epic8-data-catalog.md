@@ -85,7 +85,7 @@ Table: decision points of epic 8.
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-375 (Epic 8 catalog ingest commands: ingest-dataset, ingest-roboflow adapter, ingest-public with a public sources list, ingest-sample-file, relate and review; repeatable writes; synthetic tests (DEC-159)) | dev02 | claude/dev02/method-t375-catalog-ingest | 2026-12-02 18:21 | yes | no next step in the last note; it begins: [dev02/method-t375-catalog-ingest] Step 5: done. sonoai.catalog.ingest_sample_file: sample file (name and version from t... |
+| TASK-375 (Epic 8 catalog ingest commands: ingest-dataset, ingest-roboflow adapter, ingest-public with a public sources list, ingest-sample-file, relate and review; repeatable writes; synthetic tests (DEC-159)) | @method | claude/dev02/method-t375-catalog-ingest | 2026-12-02 18:29 | yes | no next step in the last note; it begins: [dev02/method-t375-catalog-ingest] Step 8: done. scripts/check.sh passed in the worktree at commit 4b49aee (2915 passed,... |
 
 *Table: work in progress on epic 8, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
