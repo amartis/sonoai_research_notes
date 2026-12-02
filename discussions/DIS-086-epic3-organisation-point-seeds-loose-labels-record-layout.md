@@ -35,7 +35,7 @@ record, with 20 epochs kept: None (epic 3 run plan). Board: [TASK-362](../../bac
 [TASK-363](../../backlog/tasks/task-363%20-%20Epic-3-comparison-record-stretch-against-fit-scale-resize-over-seeds-0-and-1-four-runs-seed-spread-and-the-gap-between-modes.md) (comparison record), [TASK-364](../../backlog/tasks/task-364%20-%20Decide-the-epic-3-loose_v1-label-runs-loose-train-labels-in-a-new-sample-file-version-and-its-enc1-copy-then-runs-on-the-chosen-resize-mode-seeds-0-and-1.md) (loose labels, Parked).
 
 Train evaluation: the user chose every epoch for runs after the seed series and kept every 5 epochs
-for the four runs of the series, so they stay comparable: [DEC-152](../decisions/DEC-152-epic3-train-evaluation-every-epoch-after-the-seed-1-series.md); board TASK-365 (recipe change).
+for the four runs of the series, so they stay comparable: [DEC-152](../decisions/DEC-152-epic3-train-evaluation-every-epoch-after-the-seed-1-series.md); board [TASK-365](../../backlog/tasks/task-365%20-%20Epic-3-recipe-train-evaluation-every-epoch-for-runs-after-the-seed-1-series-existing-variants-unchanged-DEC-152.md) (recipe change).
 
 ## Open questions
 
