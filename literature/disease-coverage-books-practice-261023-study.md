@@ -12,10 +12,14 @@
   [label_taxonomy.yaml](../../configs/data/label_taxonomy.yaml), label to category and organ),
   read with code. No table under the data root was read and no image was opened.
 - **The books were not downloaded.** Both are commercial textbooks with no free legal copy, and
-  no unlicensed copy was looked for. So the book side rests on their contents lists only
-  (Section 7, limits).
-- **"Kamiya" is read as Kamaya** (Aya Kamaya, *Diagnostic Ultrasound: Abdomen and Pelvis*). No
-  ultrasound textbook by an author spelled Kamiya was found. This is an assumption to confirm.
+  no unlicensed copy was looked for. On 2026-12-02 the user pointed to two PDF files of the
+  books. Both turned out to be previews from e-book reseller sites, not the books: the Kamaya
+  file (129 pages) holds the front matter and the complete contents list; the Rumack file (206
+  pages, 5th edition) holds a few pages of the physics chapter and unrelated filler. Their text
+  was extracted with `pdftotext`; no page was rendered and the reseller links were not followed.
+  So the book side still rests on contents lists only (Section 8, limits).
+- **"Kamiya" is Kamaya** (Aya Kamaya, *Diagnostic Ultrasound: Abdomen and Pelvis*), confirmed by
+  the user on 2026-12-02.
 - Status: a study. It proposes, it decides nothing, and no doctor has checked it.
 
 **Evidence marks** (labels of this study only):
@@ -33,13 +37,13 @@
      261023 has one `pregnancy` label and no paediatric, vessel or transplant labels.
    - **Splitting level** is the largest cause inside the organs 261023 does cover. The books split
      a finding by cause and tissue type; 261023 and everyday reports do not. Example: in Kamaya's
-     liver list, about 13 of 35 entries are finer splits of something 261023 holds as one label,
-     and 8 match a 261023 label one to one (Table 3) [A].
+     liver list, 13 of 34 entries are finer splits of something 261023 holds as one label, and 8
+     match a 261023 label one to one (Table 3) [A].
    - **Rarity** explains the rest of the tail. A reference book aims to be complete, not to
      follow frequency. In a screening population five findings carry most of the abnormal
      results (Table 4).
 2. **Everyday practice is much closer to 261023 than to the books.** A Japanese screening manual
-   allows about 11 report terms for the liver; Kamaya lists about 35 liver entries; 261023 has 9
+   allows about 11 report terms for the liver; Kamaya lists 34 liver entries; 261023 has 9
    liver disease concepts (Table 2).
 3. **261023 differs from practice in three ways.**
    - It names diagnoses (`hepatoma`, `renal_carcinoma`) where a first-line report names an
@@ -48,6 +52,10 @@
      where practice sees more cysts and haemangiomas than cancers (Table 5).
    - It lacks some findings that are common in practice: enlarged spleen, pancreas findings,
      gallbladder adenomyomatosis, sludge, bile duct dilation, a liver mass of unknown type.
+4. **Against a hospital, the list is not too small in length but uneven in coverage**
+   (Section 6). Two hospital series list 14 and 20 kinds of finding. Labels of 261023 with at
+   least 100 crops cover 9 kinds in each, which is 72% and 59% of the findings by count. What is
+   missing is about ten findings, not the 120 or more book-only entries.
 
 ## 2. What the two books contain
 
@@ -69,11 +77,16 @@ reading of the 261023 label list [A].
 | VI Paediatric | 12 | brain, spine, chest, abdomen, pelvis, joints | none |
 
 **Kamaya and Wong-You-Cheong, *Diagnostic Ultrasound: Abdomen and Pelvis*, 2nd edition, Elsevier
-2021** [S, [publisher's contents list](https://shop.elsevier.com/books/diagnostic-ultrasound-abdomen-and-pelvis/kamaya/978-0-323-79402-2)].
-One short chapter per diagnosis, so its contents list is a disease list: about 175 diagnosis
-entries for the abdomen and pelvis alone, plus a section of differential diagnoses by appearance
-("cystic liver lesion", "echogenic liver mass", "diffuse gallbladder wall thickening"). The counts
-per organ are in Table 2. They are a reading of a flat list and are approximate [S, A].
+2021** [P for the contents list, from the preview file; it agrees with the
+[publisher's contents list](https://shop.elsevier.com/books/diagnostic-ultrasound-abdomen-and-pelvis/kamaya/978-0-323-79402-2)].
+One short chapter per diagnosis, so its contents list is a disease list. It has two levels:
+
+- **Part II, diagnoses: 176 chapters** for the abdomen and pelvis (my count, overview chapters
+  left out) [A]. The counts per organ are in Table 2.
+- **Part III, differential diagnoses: 49 chapters named by appearance**, such as "cystic liver
+  lesion", "echogenic liver mass", "solid renal mass", "dilated renal pelvis", "echogenic material
+  in gallbladder lumen" [A for the count]. This is the level a first-line report works at, and it
+  is the book's own short list: 49 appearances lead to 176 diagnoses.
 
 ## 3. What everyday practice records
 
@@ -101,8 +114,8 @@ Three kinds of source, from most to least constrained:
   thickening, intraluminal findings", "calculi, masses"), not a disease list.
 
 Practice also uses fixed risk scales for a suspicious spot instead of a tissue diagnosis (liver,
-thyroid, breast and ovary each have one) [M]. Kamaya's contents list itself includes chapters on
-the liver and ovary scales [S].
+thyroid, breast and ovary each have one) [M]. Kamaya's contents list itself includes two chapters
+on the liver scale [P].
 
 **Not found:** a study that counts ultrasound findings for hospital inpatients or emergency
 patients. The practice numbers below are a clinic and a health checkup only.
@@ -114,22 +127,22 @@ crops, 10 on at least 1,000 crops. Merging the steatosis grades and duplicates l
 disease concepts [A, counted from [labels-261023.md](../../docs/labels-261023.md)].
 
 Table 2. Number of disease entries per organ in Kamaya's book, in practice-level sources and in
-dataset version 261023. Kamaya: approximate counts from the contents list [S, A]. Screening
+dataset version 261023. Kamaya: diagnosis chapters counted from the contents list [P, A]. Screening
 manual: report terms in the organ's table [P]. Riyadh: rows of the findings table of the
 outpatient study (n = 1,113) [S]. 261023: disease concepts among the polygon labels, steatosis
 grades counted once [A]. "-" means not covered by that source or not read.
 
 | Organ | Kamaya entries | Screening manual report terms | Riyadh table rows | 261023 disease concepts | Common in practice, no 261023 label |
 |---|---:|---:|---:|---:|---|
-| Liver | about 35 | 11 | 6 | 9 (steatosis in 4 grades) | liver mass of unknown type (only `tumor`, any organ, 50 crops), enlarged liver, calcification, bile duct dilation inside the liver |
-| Gallbladder and bile ducts | about 16 | 8 gallbladder, 5 bile duct | 3 | 6 (4 with polygons) | adenomyomatosis, sludge, bile duct dilation and stones, state after gallbladder removal |
-| Kidney and urinary tract | about 30, plus about 8 for transplants | about 11 | 5 | 5 | benign solid mass (angiomyolipoma), cyst with solid parts, polycystic kidney, small or deformed kidney |
-| Pancreas | about 11 | about 8 | 0 | 0 | every pancreas finding (mass, cyst, duct dilation, stone) |
+| Liver | 34 | 11 | 6 | 9 (steatosis in 4 grades) | liver mass of unknown type (only `tumor`, any organ, 50 crops), enlarged liver, calcification, bile duct dilation inside the liver |
+| Gallbladder and bile ducts | 16 | 8 gallbladder, 5 bile duct | 3 | 6 (4 with polygons) | adenomyomatosis, sludge, bile duct dilation and stones, state after gallbladder removal |
+| Kidney and ureter | 29, plus 9 for transplants | about 11 | 5 | 5 | benign solid mass (angiomyolipoma), cyst with solid parts, polycystic kidney, small or deformed kidney |
+| Pancreas | 9, plus 2 for transplants | about 8 | 0 | 0 | every pancreas finding (mass, cyst, duct dilation, stone) |
 | Spleen | 4 | - | 1 | 0 | enlarged spleen |
 | Bladder | 6 | - | - | 3 | - |
 | Prostate | 2 | - | - | 5 | enlargement has a choice label only (5 crops) |
-| Uterus and ovary | about 33 | - | - | 5 | - |
-| Adrenal, bowel, peritoneum and abdominal wall, scrotum | about 32 | - | - | 2 (`ascites`, `gastric_tumor`) | - |
+| Uterus and ovary | 32 | - | - | 5 | - |
+| Adrenal, bowel, peritoneum and abdominal wall, scrotum | 33 | - | - | 2 (`ascites`, `gastric_tumor`) | - |
 
 Reading of Table 2:
 
@@ -144,16 +157,16 @@ Reading of Table 2:
 - **In a few places 261023 is coarser than practice.** `lung_disease_1` and `lung_disease_2` have
   no known meaning; `tumor` and `cyst` do not say which organ.
 
-Table 3. Why Kamaya's liver list (about 35 entries) is longer than the 9 liver disease concepts of
+Table 3. Why Kamaya's liver list (34 diagnosis chapters) is longer than the 9 liver disease concepts of
 dataset version 261023: each entry put in one group. The grouping is mine, from entry names only
-[A]; the names are from the publisher's contents list [S].
+[A]; the names are from the book's contents list [P].
 
 | Group | Entries | Examples | Cause |
 |---|---:|---|---|
 | Same level as a 261023 label | 8 | steatosis, cirrhosis, fibrosis, acute hepatitis, simple cyst, haemangioma, liver cell cancer, bacterial abscess | none |
-| Finer split of one 261023 label | about 13 | abscess by cause (amoebic, tiny multiple); cyst-like spots by type (bile duct malformations, bile collection, parasitic cyst, cystic tumor); solid masses by tissue (benign nodule types, spread from another cancer, lymphoma) | splitting level |
-| Topic 261023 does not label | about 6 | blocked portal vein, blocked liver veins, gas in the portal vein, high portal pressure, artery bulge | scope, partly rarity |
-| Not a disease, or a special setting | about 8 | two reporting scales, a shunt device, four transplant complications, an overview chapter | scope |
+| Finer split of one 261023 label | 13 | abscess by cause (amoebic, tiny multiple); cyst-like spots by type (bile duct malformations, bile collection, parasitic cyst, cystic tumor); solid masses by tissue (benign nodule types, spread from another cancer, lymphoma) | splitting level |
+| Topic 261023 does not label | 6 | blocked portal vein, blocked liver veins, gas in the portal vein, high portal pressure, artery bulge | scope, partly rarity |
+| Not a disease, or a special setting | 7 | two reporting scales, a shunt device, four transplant complications | scope |
 
 One caution on "finer split": several of the split-off types are not rare. Spread of another
 cancer to the liver is common in hospital practice [M], and 261023 has no label for it. A spot
@@ -185,7 +198,7 @@ health checkup, n = 715, published 1991, abstract only [S,
 | Liver cirrhosis | - | 0.4% |
 
 Reading of Table 4: a handful of findings carries almost everything. The Riyadh study needs 15
-rows for all its findings, against about 175 entries in Kamaya's book for the same body region.
+rows for all its findings, against 176 diagnosis chapters in Kamaya's book for the same body region.
 The two studies also disagree by a factor of three to four on the same finding (fatty liver 49.7%
 against 15.2%), so the mix depends strongly on country, decade and who is sent for a scan.
 
@@ -210,7 +223,68 @@ mix will not predict how a model behaves in a clinic. Also, 9 labels hold 82% an
 94% of all disease polygon crops (26,793 label and crop pairs, steatosis grade 0 left out), so
 261023 has its own long tail.
 
-## 6. What this suggests for the label set (proposals, nothing decided)
+## 6. Hospital comparison: is the 261023 disease list too small?
+
+**Short answer: no in length, yes in a few places.** A hospital findings table is short (14 to 20
+kinds of finding), and 261023 has about 50 disease concepts. The gap is in which findings, and in
+how many crops each label has.
+
+Two hospital-based series were available with a full findings table:
+
+- **Riyadh**, academic hospital, scans asked for by its family physicians, n = 1,113 (Section 3).
+- **Biratnagar, Nepal**, radiology department of a teaching hospital, patients with abdominal
+  pain sent from outpatient clinics (71.2%) and the emergency room (28.8%), n = 250, 2021;
+  67.6% had an abnormal finding [S, Mulmi et al. 2021,
+  [doi:10.31729/jnma.7008](https://doi.org/10.31729/jnma.7008)].
+
+Table 6. How much of two hospital findings tables dataset version 261023 covers. A finding counts
+as covered when a 261023 disease label of the same meaning has polygons on at least 100 crops
+(matching by name, mine [A]). Share by count: covered findings divided by all listed findings
+(Riyadh: counts of findings, 949 of 1,319, the row "gallbladder already removed" left out; Nepal:
+sum of percentages, 37.2 of 63.2 points). In brackets: the value if `nephritis` is taken to mean
+the series' "bright kidney" or "renal parenchymal disease" row.
+
+| Series | Kinds of finding listed | Covered by 261023 | Share of findings covered, by count |
+|---|---:|---:|---:|
+| Riyadh, n = 1,113 | 14 | 9 (10) | 72% (75%) |
+| Nepal, n = 250 | 20 | 9 (10) | 59% (60%) |
+
+Table 7. Findings of the two hospital series that dataset version 261023 does not cover, with
+their share of patients, most frequent first. "-" means the series has no such row.
+
+| Finding | Riyadh (n = 1,113) | Nepal (n = 250) | Closest in 261023 |
+|---|---:|---:|---|
+| Enlarged liver | 20.1% | - | organ outline `liver` only |
+| Stone in the ureter | - | 8.0% | `renal_calculus` is for the kidney |
+| Liver spot of unknown type | 6.4% | 1.2% ("lump", organ not stated) | `tumor`, any organ, 50 crops |
+| Enlarged uterus | - | 3.2% | organ outline `uterus` only |
+| Enlarged prostate | - | 2.8% | choice label `prostatomegaly`, 5 crops |
+| Appendicitis | - | 2.8% | none |
+| Enlarged lymph nodes in the abdomen | - | 2.4% | none |
+| Enlarged spleen | 2.2% | 1.2% | organ outline `spleen` only |
+| Pancreatitis | - | 1.6% | none (organ outline only, 82 crops) |
+| Spared area in a fatty liver | 1.5% | - | none; see [diffuse-disease-uneven.md](../../docs/medical/diffuse-disease-uneven.md) |
+| Polycystic ovaries | - | 1.2% | none |
+| Hernia at the navel | - | 0.8% | none |
+
+Reading of Tables 6 and 7:
+
+- **The list is not too short.** 261023 names more disease concepts (about 50) than either
+  hospital table has rows. Growing it towards the 176 book diagnoses would add entries no
+  hospital table here contains.
+- **It is uneven.** Coverage is good for liver, gallbladder and kidney and thin elsewhere. Four of
+  the twelve missing findings are organ size (liver, uterus, prostate, spleen). Size is a
+  measurement on the organ outline, not a new disease outline, and it needs the image scale in
+  centimetres [A].
+- **The tighter limit is crops per label, not the number of labels.** 30 of the 58 disease polygon
+  labels have fewer than 100 crops, among them every prostate, thyroid and spine label.
+- **Not answered: inpatients, cancer centres and intensive care.** No series with a findings
+  table was read for them. There, spread of cancer to the liver, blocked bile ducts, blocked
+  vessels and transplant checks matter more [M], and 261023 has no label for any of them. One
+  teaching hospital series (Port Harcourt, n = 681) was found but could not be read; only its
+  group shares are known (liver disorders 25.4%, urinary and genital 21.0%) [S, search summary].
+
+## 7. What this suggests for the label set (proposals, nothing decided)
 
 1. **Do not grow the label list towards the books.** The book-only entries are either tissue
    types that a single still image cannot settle, or settings 261023 does not hold (transplant,
@@ -226,12 +300,14 @@ mix will not predict how a model behaves in a clinic. Also, 9 labels hold 82% an
 These touch labels and metrics, so each needs the user's decision and a doctor's view before it
 becomes a task.
 
-## 7. Limits
+## 8. Limits
 
 - The books were not read, only their contents lists. Rumack's disease count per chapter is
-  unknown. Kamaya's counts are approximate.
-- Two practice studies, one country each, one from 1991 and known only by its abstract. No
-  hospital inpatient or emergency data.
+  unknown. Kamaya's chapter counts are exact for the contents list, but which chapter counts as
+  a diagnosis is my reading.
+- Three practice series, one country each (Saudi Arabia, Nepal, Japan), one from 1991 and known
+  only by its abstract. No inpatient, cancer centre or intensive care data. The less common
+  diagnoses of the Nepal series are in a figure that was not read.
 - The screening manual read is the English version (file dated 2019); the 2021 revision was not
   readable online. Its spleen table was not read.
 - The mapping between 261023 labels and book or manual terms is by name. No doctor checked it.
