@@ -143,7 +143,7 @@ State: open; plan decided later (the user, 2026-12-01). To decide: which public 
 Read in this order.
 
 1. Mission: [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md); discussion [DIS-079](../discussions/DIS-079-epic7-gallbladder-diseases-mission-output-models-topics.md).
-2. Accepted decisions of the epic: [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md) (mission). Page layout: [DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md), [DEC-153](../decisions/DEC-153-epic7-split-searched-whole-group-split-gallbladder-visible-negatives.md) (split), [DEC-155](../decisions/DEC-155-epic7-metrics-scores-bar-joint-no-worse-margins-tumor-reports.md) (metrics).
+2. Accepted decisions of the epic: [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md) (mission), [DEC-149](../decisions/DEC-149-epic7-task-form-spot-softmax-allowed-sets-cholecystitis-sigmoid-joint.md) (task form), [DEC-150](../decisions/DEC-150-epic7-benchmark-independent-report-uidatagb-unmapped-local-models.md) (benchmark), [DEC-153](../decisions/DEC-153-epic7-split-searched-whole-group-split-gallbladder-visible-negatives.md) (split), [DEC-155](../decisions/DEC-155-epic7-metrics-scores-bar-joint-no-worse-margins-tumor-reports.md) (metrics). Page layout: [DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md).
 3. Dataset records: [sample-label presence](../datasets/261023/sample_label_presence.md), [sample-label index v2](../datasets/261023/sample_label_index_v2.md), [choice against polygon check](../datasets/261023/choice_polygon_check.md).
 4. Terms: `docs/glossary/epic7-gallbladder-diseases.md` (none yet).
 5. Code and configs: none yet; epic 3's are the starting point (its page, Scope map point 5).
