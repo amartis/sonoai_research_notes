@@ -59,6 +59,7 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | TASK-362 (Epic 3 seed 1 runs on RunPod (stretch and fit-scale, strict_v1, L40S): seed 1 recipe variants and plans, two runs, fetch, EXP record per run) | In Progress | its work |
 | TASK-321 (Epic 3 RunPod machine profiles and stretch plans for 48 GB cards (L40S, RTX 6000 Ada, A40); run.sh takes the machine from the plan) | Review | the user's review |
 | TASK-363 (Epic 3 comparison record: stretch against fit-scale resize over seeds 0 and 1 (four runs), seed spread and the gap between modes) | To Do | dependency TASK-319 is In Progress; dependency TASK-356 is In Progress; dependency TASK-362 is In Progress; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
+| TASK-365 (Epic 3 recipe: train evaluation every epoch for runs after the seed 1 series, existing variants unchanged (DEC-152)) | To Do | dependency TASK-362 is In Progress; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 | TASK-283 (Epic 3 sigmoid comparison run, after the first softmax results: one sigmoid per class with an unknown class masked on the sample, on the chosen recipe (DEC-110 rule 7)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 | TASK-290 (Decide whether to try a two-head model for epic 3: segmentation plus an image-level classification head, as a comparison run after the first one-head run (DIS-065 idea A)) | Parked | a decision to unpark it; label needs-decision |
 | TASK-291 (Decide whether to try box detection plus segmentation (one score and one mask per lesion) for the epic 3 spot classes (DIS-065 idea B)) | Parked | a decision to unpark it; label needs-decision |
@@ -88,7 +89,7 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | TASK-312 (Faster epic 3 spot scoring: count the per-sample record on the GPU so a train evaluation costs less (DEC-125 rule 2)) | Done | - |
 | TASK-313 (Epic 3 metrics report: class-by-class confusion matrices, rows ground truth and columns prediction, six kinds (DEC-112 rule 8, DEC-126)) | Done | - |
 
-*Table: the 33 board tasks labelled epic3, 14 open and 19 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 34 board tasks labelled epic3, 15 open and 19 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -99,7 +100,7 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | TASK-319 (Epic 3 first full run on RunPod (stretch, strict_v1, seed 0): readiness check, fetch checkpoints, mean epoch time, EXP record) | dev02 | claude/dev01/consult-t319-l40s | 2026-12-01 00:02 | yes, not local | no board note yet |
 | TASK-319 (Epic 3 first full run on RunPod (stretch, strict_v1, seed 0): readiness check, fetch checkpoints, mean epoch time, EXP record) | dev02 | claude/dev01/exp-t319-first-run | 2026-12-01 01:35 | yes | no next step in the last note; it begins: [dev01/exp-t319-first-run] Step 1: changed. The user answered ok on 2026-11-30 to three questions (relayed by the lead):... |
 | TASK-356 (Epic 3 second full run on RunPod (fit-scale, strict_v1, seed 0, L40S): L40S fit plan, fetch checkpoints, mean epoch time, EXP record compared with the stretch run) | dev01 | none found | - | - | - |
-| TASK-362 (Epic 3 seed 1 runs on RunPod (stretch and fit-scale, strict_v1, L40S): seed 1 recipe variants and plans, two runs, fetch, EXP record per run) | dev01 | claude/dev01/exp-t362-seed1-runs | 2026-12-02 13:15 | no | no board note yet |
+| TASK-362 (Epic 3 seed 1 runs on RunPod (stretch and fit-scale, strict_v1, L40S): seed 1 recipe variants and plans, two runs, fetch, EXP record per run) | dev01 | claude/dev01/exp-t362-seed1-runs | 2026-12-02 13:20 | yes | no board note yet |
 | TASK-321 (Epic 3 RunPod machine profiles and stretch plans for 48 GB cards (L40S, RTX 6000 Ada, A40); run.sh takes the machine from the plan) | @infra | none found | - | - | - |
 
 *Table: work in progress on epic 3, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
