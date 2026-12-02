@@ -3,7 +3,7 @@
 | Header | |
 |---|---|
 | State | ongoing |
-| Last updated | 2026-11-30, consult session on epic 2 ([DIS-075](../discussions/DIS-075-epic2-image-index-ultrasound-check-licences.md): image index, ultrasound check, licences) |
+| Last updated | 2026-12-02, consult session on epic 2 ([DIS-080](../discussions/DIS-080-epic2-qwen-check-on-gpu-box.md): Qwen check on the GPU box) |
 | Mission DEC | [DEC-081](../decisions/DEC-081-epic2-mission-roboflow-universe-ultrasound-scraper.md) (mission of epic 2) |
 | Terms file | [epic2-roboflow-universe-scraping.md](../../docs/glossary/epic2-roboflow-universe-scraping.md) |
 | Board label | `epic2` |
@@ -37,6 +37,7 @@ No record states that this epic serves or draws on another epic. Its boundary wi
 | Ultrasound check: Qwen3-VL-8B by a pay-per-call API that gets the public image URL; amends DEC-082 point 2 | decided | [DEC-132](../decisions/DEC-132-epic2-ultrasound-check-qwen3-vl-8b-pay-per-call-api-url-only.md) |
 | Licences and labels: every licence stored and flagged, labels as R8 JSON | decided | [DEC-133](../decisions/DEC-133-epic2-licences-store-all-flagged-r8-json-labels.md) |
 | Query list in eight languages from the label taxonomy (no mammography), 5-then-50 ultrasound check, validation by a proxy and the user's spot-check | decided | [DEC-135](../decisions/DEC-135-epic2-query-list-staged-ultrasound-check-validation.md) |
+| Qwen check on a GPU-box local server (image bytes from machine01, in memory only); amends DEC-132 point 10 and DEC-082 point 2; OpenRouter stays a config choice | decided | [DEC-145](../decisions/DEC-145-epic2-qwen-check-on-gpu-box-local-server.md) |
 | Threshold on the ultrasound share (D2) | parked until the first index run | [TASK-212](../../backlog/tasks/task-212%20-%20Decide-ultrasound-sample-encounter-rate-threshold-from-the-histogram-of-the-first-index-run-DEC-081-outcome-D2.md) |
 
 Table: points of epic 2.
@@ -47,14 +48,14 @@ Table: points of epic 2.
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | In Progress | its work |
+| TASK-354 (Epic 2 discover: one search query answered with HTTP 400 stops the whole discover run with a traceback; skip and count that query instead (seen on a Chinese disease query in TASK-211)) | In Progress | its work |
 | TASK-351 (Epic 2 GPU-box Qwen server: Qwen3-VL-8B quantised behind an OpenAI-compatible server on the GPU box localhost, SSH tunnel script on machine01, VRAM and seconds per image on synthetic images (DEC-145)) | Review | the user's review |
 | TASK-352 (Epic 2 Qwen check: a local backend (api_base on localhost, always image bytes, no OpenRouter privacy block), backend recorded in the run record; synthetic tests with a fake server (DEC-145)) | Review | the user's review |
 | TASK-353 (Rule and guard texts for DEC-145: the GPU box as an inference-only place for scraped Universe images (CLAUDE.md DEC-082 paragraph, command-policy D1, services.md)) | Review | the user's review |
 | TASK-213 (Epic 2 dedup and store run: fingerprint the project dataset images on machine01, dedup the eligible Universe datasources, store what is kept; dataset-style record with counts, licences and attribution (DEC-081 outcomes D3 to D5)) | To Do | dependency TASK-212 is Parked; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319 |
 | TASK-324 (Epic 2 spot-check of the ultrasound check: about 100 scraped images (half called ultrasound, half not) in a Label Studio project on machine01 for the user, agreement counts in a record (DEC-135 point 6b)) | To Do | dependency TASK-211 is In Progress; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319 |
-| TASK-325 (Epic 2 discover: keep search results as it goes, so a stopped search phase resumes without repeating requests) | To Do | dependency TASK-354 is To Do |
-| TASK-354 (Epic 2 discover: one search query answered with HTTP 400 stops the whole discover run with a traceback; skip and count that query instead (seen on a Chinese disease query in TASK-211)) | To Do | nothing (ready) |
-| TASK-355 (Epic 2 discover: filter search hits by relevance on the hit's own text before the metadata request, so loose disease-query hits do not cost one request each (TASK-211 volume finding)) | To Do | dependency TASK-325 is To Do |
+| TASK-325 (Epic 2 discover: keep search results as it goes, so a stopped search phase resumes without repeating requests) | To Do | dependency TASK-354 is In Progress; touches overlap In Progress TASK-354 |
+| TASK-355 (Epic 2 discover: filter search hits by relevance on the hit's own text before the metadata request, so loose disease-query hits do not cost one request each (TASK-211 volume finding)) | To Do | dependency TASK-325 is To Do; touches overlap In Progress TASK-354 |
 | TASK-326 (Add pyarrow to the main requirements and pyproject: the epic 2 image index writes parquet tables) | Triage | triage |
 | TASK-330 (Roboflow discover with --refresh --suggest --skip-keywords saves an empty catalog over the old one) | Triage | triage; no touches: line |
 | TASK-348 (Scraper package dependency: pyarrow for the Roboflow index step (parquet tables), so a fresh install of sonoai runs index without a manual install (found in the TASK-210 test run)) | Triage | triage; no touches: line |
@@ -94,7 +95,8 @@ Table: points of epic 2.
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | dev01 | claude/dev01/exp-t211-index-run | 2026-12-02 11:13 | yes, not local | no next step in the last note; it begins: [dev01/exp-t211-index-run] Step 6: started early (part). While discover waits for a decision, the index listing (R7 only... |
+| TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | dev01 | claude/dev01/exp-t211-index-run | 2026-12-02 11:13 | yes | no next step in the last note; it begins: [dev01/exp-t211-index-run] Step 6: started early (part). While discover waits for a decision, the index listing (R7 only... |
+| TASK-354 (Epic 2 discover: one search query answered with HTTP 400 stops the whole discover run with a traceback; skip and count that query instead (seen on a Chinese disease query in TASK-211)) | dev01 | none found | - | - | - |
 | TASK-351 (Epic 2 GPU-box Qwen server: Qwen3-VL-8B quantised behind an OpenAI-compatible server on the GPU box localhost, SSH tunnel script on machine01, VRAM and seconds per image on synthetic images (DEC-145)) | @infra | claude/dev01/infra-t351-qwen-server | 2026-12-02 10:51 | yes, not local | no next step in the last note; it begins: [dev01/infra-t351-qwen-server] Step 2: done. Server ran on the box under the run lock (taken and freed by gpu train/stop... |
 | TASK-352 (Epic 2 Qwen check: a local backend (api_base on localhost, always image bytes, no OpenRouter privacy block), backend recorded in the run record; synthetic tests with a fake server (DEC-145)) | @method | claude/dev01/method-t352-local-backend | 2026-12-02 10:46 | yes, not local | no next step in the last note; it begins: [dev01/method-t352-local-backend] Review fixes: done. Terms review: the README section uses Qwen check backend (values o... |
 | TASK-353 (Rule and guard texts for DEC-145: the GPU box as an inference-only place for scraped Universe images (CLAUDE.md DEC-082 paragraph, command-policy D1, services.md)) | @infra | claude/dev01/infra-t353-guard-texts | 2026-12-02 10:53 | yes, not local | no next step in the last note; it begins: [dev01/infra-t353-guard-texts] Step 2: changed per lead review: plain row name, DEC-145 gist, added no-LAN-port and no-b... |
@@ -112,7 +114,7 @@ Table: points of epic 2.
 
 - [DIS-041](../discussions/DIS-041-epic2-roboflow-universe-scraping.md) (epic 2 discussion) is still open.
 - Terms Q6 (missing licence) and Q7 (non-commercial use) are not answered: DEC-133 (licences) stores and flags instead, until a datasource is brought into a project dataset.
-- Whether the model API provider can fetch Roboflow image URLs, and its data terms, are checked in TASK-207 (DEC-132).
+- Whether the model API provider can fetch Roboflow image URLs is checked only if a run uses the OpenRouter backend (DEC-132); the GPU-box backend always sends bytes (DEC-145).
 - The boundary with epic 4 (public ultrasound datasets) is not decided: [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 4 (open points of the epic 4 mission) says its study left Roboflow-hosted datasets to epic 2.
 - Whether epic 2's datasources will serve epic 1 or epic 3 is not stated by any record.
 
