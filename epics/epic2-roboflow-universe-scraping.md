@@ -48,12 +48,12 @@ Table: points of epic 2.
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | In Progress | its work |
+| TASK-351 (Epic 2 GPU-box Qwen server: Qwen3-VL-8B quantised behind an OpenAI-compatible server on the GPU box localhost, SSH tunnel script on machine01, VRAM and seconds per image on synthetic images (DEC-145)) | In Progress | its work |
+| TASK-352 (Epic 2 Qwen check: a local backend (api_base on localhost, always image bytes, no OpenRouter privacy block), backend recorded in the run record; synthetic tests with a fake server (DEC-145)) | In Progress | its work |
 | TASK-213 (Epic 2 dedup and store run: fingerprint the project dataset images on machine01, dedup the eligible Universe datasources, store what is kept; dataset-style record with counts, licences and attribution (DEC-081 outcomes D3 to D5)) | To Do | dependency TASK-212 is Parked; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319 |
 | TASK-324 (Epic 2 spot-check of the ultrasound check: about 100 scraped images (half called ultrasound, half not) in a Label Studio project on machine01 for the user, agreement counts in a record (DEC-135 point 6b)) | To Do | dependency TASK-211 is In Progress; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319 |
-| TASK-351 (Epic 2 GPU-box Qwen server: Qwen3-VL-8B quantised behind an OpenAI-compatible server on the GPU box localhost, SSH tunnel script on machine01, VRAM and seconds per image on synthetic images (DEC-145)) | To Do | nothing (ready) |
-| TASK-352 (Epic 2 Qwen check: a local backend (api_base on localhost, always image bytes, no OpenRouter privacy block), backend recorded in the run record; synthetic tests with a fake server (DEC-145)) | To Do | nothing (ready) |
 | TASK-353 (Rule and guard texts for DEC-145: the GPU box as an inference-only place for scraped Universe images (CLAUDE.md DEC-082 paragraph, command-policy D1, services.md)) | To Do | nothing (ready) |
-| TASK-325 (Epic 2 discover: keep search results as it goes, so a stopped search phase resumes without repeating requests) | Triage | triage |
+| TASK-325 (Epic 2 discover: keep search results as it goes, so a stopped search phase resumes without repeating requests) | Triage | triage; touches overlap In Progress TASK-352 |
 | TASK-326 (Add pyarrow to the main requirements and pyproject: the epic 2 image index writes parquet tables) | Triage | triage |
 | TASK-330 (Roboflow discover with --refresh --suggest --skip-keywords saves an empty catalog over the old one) | Triage | triage; no touches: line |
 | TASK-348 (Scraper package dependency: pyarrow for the Roboflow index step (parquet tables), so a fresh install of sonoai runs index without a manual install (found in the TASK-210 test run)) | Triage | triage; no touches: line |
@@ -94,6 +94,8 @@ Table: points of epic 2.
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
 | TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | dev01 | claude/dev01/exp-t211-index-run | 2026-12-02 09:58 | yes | no next step in the last note; it begins: [dev01/exp-t211-index-run] Step 1: done. Go from the user (via the lead, 2026-12-02) for the fetching run on machine01 (... |
+| TASK-351 (Epic 2 GPU-box Qwen server: Qwen3-VL-8B quantised behind an OpenAI-compatible server on the GPU box localhost, SSH tunnel script on machine01, VRAM and seconds per image on synthetic images (DEC-145)) | dev01 | none found | - | - | - |
+| TASK-352 (Epic 2 Qwen check: a local backend (api_base on localhost, always image bytes, no OpenRouter privacy block), backend recorded in the run record; synthetic tests with a fake server (DEC-145)) | dev01 | none found | - | - | - |
 
 *Table: work in progress on epic 2, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
