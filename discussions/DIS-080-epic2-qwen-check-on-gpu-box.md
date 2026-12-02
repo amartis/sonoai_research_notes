@@ -1,7 +1,7 @@
 ---
 id: DIS-080
 title: Epic 2 Qwen check on the GPU box, and the scraping deployment
-status: open
+status: concluded
 created: 2026-12-02
 outcomes: [DEC-145]
 related: [DEC-132, DEC-082, DEC-081, DEC-096, DIS-075]
@@ -42,13 +42,12 @@ the tables to the bucket and running store on EC2 is the job of [TASK-213](../..
 
 ## Conclusion
 
-DEC-145 (Qwen check on a GPU-box local server) is proposed, not accepted. Its four board tasks wait
-for the decision task. TASK-211 goes on with discover, the thumbnail check and the image listing,
-which need no Qwen.
+The user accepted DEC-145 (Qwen check on a GPU-box local server) on 2026-12-02 and gave the lead
+the go-ahead to build it: [TASK-351](../../backlog/tasks/task-351%20-%20Epic-2-GPU-box-Qwen-server-Qwen3-VL-8B-quantised-behind-an-OpenAI-compatible-server-on-the-GPU-box-localhost-SSH-tunnel-script-on-machine01-VRAM-and-seconds-per-image-on-synthetic-images-DEC-145.md) (server), [TASK-352](../../backlog/tasks/task-352%20-%20Epic-2-Qwen-check-a-local-backend-api_base-on-localhost-always-image-bytes-no-OpenRouter-privacy-block-backend-recorded-in-the-run-record-synthetic-tests-with-a-fake-server-DEC-145.md) (check code) and [TASK-353](../../backlog/tasks/task-353%20-%20Rule-and-guard-texts-for-DEC-145-the-GPU-box-as-an-inference-only-place-for-scraped-Universe-images-CLAUDE.md-DEC-082-paragraph-command-policy-D1-services.md.md) (rule and guard
+texts). TASK-211 goes on with discover, the thumbnail check and the image listing, which need no
+Qwen. OpenRouter stays a config choice.
 
 ## Open questions
 
-- Does the user accept DEC-145, change it, or keep OpenRouter? This waits on the whole deployment
-  plan.
 - Should a later run show DEC-081 outcome D5 (one logged run on machine01 and one on EC2) by
   running discover and store on EC2?

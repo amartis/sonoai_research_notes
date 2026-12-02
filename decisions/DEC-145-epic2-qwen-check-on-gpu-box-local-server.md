@@ -1,7 +1,7 @@
 ---
 id: DEC-145
 title: Epic 2 Qwen check on a GPU-box local server, image bytes from machine01 in memory only; amends DEC-132 point 10 and DEC-082 point 2
-status: proposed
+status: accepted
 area: [datasets, data-security, infra]
 created: 2026-12-02
 from: [DIS-080]
@@ -23,9 +23,11 @@ On 2026-12-02, while [TASK-211](../../backlog/tasks/task-211%20-%20Epic-2-first-
 (first index run) was starting on machine01, the user asked to run Qwen on the GPU box instead.
 They agreed to have this drafted, and said the whole scraping deployment is not fixed yet
 ([DIS-080](../discussions/DIS-080-epic2-qwen-check-on-gpu-box.md), Qwen check on the GPU box).
-So this record stays proposed until the user accepts it.
+The user accepted it the same day.
 
-## Decision (proposed)
+## Decision
+
+The user accepted this on 2026-12-02 (consult session, DIS-080).
 
 1. **Local backend.** The Qwen check may run on the GPU box (the Windows box with one 12 GB card,
    reached from machine01 over SSH). It uses Qwen3-VL-8B-Instruct in a quantised form that fits the
@@ -53,7 +55,7 @@ So this record stays proposed until the user accepts it.
 
 ## Consequences
 
-- Board tasks, all waiting for the user to accept this record:
+- Board tasks:
   - [TASK-350](../../backlog/tasks/task-350%20-%20Decide-accept-change-or-drop-DEC-145-epic-2-Qwen-check-on-a-GPU-box-local-server-instead-of-OpenRouter.md), the decision task (accept, change or drop this record);
   - [TASK-351](../../backlog/tasks/task-351%20-%20Epic-2-GPU-box-Qwen-server-Qwen3-VL-8B-quantised-behind-an-OpenAI-compatible-server-on-the-GPU-box-localhost-SSH-tunnel-script-on-machine01-VRAM-and-seconds-per-image-on-synthetic-images-DEC-145.md), the server task (`infra`): the local server, the tunnel script, VRAM and speed on synthetic
     images;
@@ -63,7 +65,7 @@ So this record stays proposed until the user accepts it.
     `docs/command-policy.md` rule D1 and `docs/services.md`. The user merges it
     ([DEC-032](DEC-032-agent-roster-consult-and-lead-skills.md)).
 - TASK-211 runs discover, the thumbnail check and the image listing now. Its Qwen check waits for
-  this record, or for the user's OpenRouter key under DEC-132.
+  TASK-351, TASK-352 and TASK-353.
 - Fetching the bytes on machine01 counts against the 2,000 MB daily image cap of DEC-096 point 10.
   This may add days to the run (unverified until the server task measures it).
 - The 4-bit model may answer differently from the bf16 model behind OpenRouter. The user's
