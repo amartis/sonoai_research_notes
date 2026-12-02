@@ -95,7 +95,7 @@ Table: points of epic 2.
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
 | TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | dev01 | claude/dev01/exp-t211-index-run | 2026-12-02 11:13 | yes | no next step in the last note; it begins: [dev01/exp-t211-index-run] Step 6: started early (part). While discover waits for a decision, the index listing (R7 only... |
-| TASK-355 (Epic 2 discover: filter search hits by relevance on the hit's own text before the metadata request, so loose disease-query hits do not cost one request each (TASK-211 volume finding)) | dev01 | none found | - | - | - |
+| TASK-355 (Epic 2 discover: filter search hits by relevance on the hit's own text before the metadata request, so loose disease-query hits do not cost one request each (TASK-211 volume finding)) | @method | claude/dev01/method-t355-hit-text-relevance | 2026-12-02 13:10 | yes, differs from local | lead review and merge. |
 
 *Table: work in progress on epic 2, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
