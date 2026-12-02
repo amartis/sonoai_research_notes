@@ -1,9 +1,9 @@
 ---
 id: DIS-092
 title: Epic 8 step 4 - protocol of the data catalog (who writes which rows, when; how data tasks read it)
-status: open
+status: concluded
 created: 2026-12-02
-outcomes: []
+outcomes: [DEC-159]
 related: [DEC-147, DEC-154, DEC-156, DIS-082, DIS-083, DIS-088, DEC-044, DEC-053, DEC-081, DEC-082]
 ---
 # DIS-092: Epic 8 step 4, protocol of the data catalog
@@ -92,7 +92,7 @@ Table 2. Tasks of step 5 (first fill). Milestone: none fits; left out.
 
 ## Open questions
 
-For the user now:
+For the user in step 4 (all answered on 2026-12-02, see Conclusion):
 
 - **Q1. Project-zone place.** Option A above: allow `$SONOAI_DATA_FILES_ROOT/catalog/` as the one
   place outside `derived/` for catalog tables (a DEC now, and a CLAUDE.md line you approve). Default:
@@ -108,4 +108,11 @@ tasks of Table 2 (the table list of the first fill task is your table approval, 
 
 ## Conclusion
 
-Open.
+The user answered on 2026-12-02: "ok" to Q1 (the catalog folder under the data root as the one
+place outside `derived/`), Q2 (epic 2 through an adapter), the writers, the write rules and the
+tasks. On Q3 the user said splitting is not this epic's concern: each training epic or task decides
+its split; epic 8 may give a recommendation note, not an always-follow rule. So the Parked task of
+Table 2 (decide the split switch) is not created, and section 3 point 1 becomes a recommendation.
+Recorded in [DEC-159](../decisions/DEC-159-epic8-catalog-protocol.md) (epic 8 catalog protocol,
+accepted), which also amends point 2 and outcome D4 of DEC-147 (epic 8 mission). Next: step 5 (first
+fill) through the board tasks.
