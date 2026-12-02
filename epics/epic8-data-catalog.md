@@ -3,7 +3,7 @@
 | Header | |
 |---|---|
 | State | active; steps 1 to 4 (concepts, data model, storage and access, protocol) decided; code and first-fill tasks on the board |
-| Last updated | 2026-12-02, consult session on the epic 8 protocol ([DIS-092](../discussions/DIS-092-epic8-catalog-protocol.md), epic 8 protocol discussion) |
+| Last updated | 2026-12-02, epic 6 consult session: [TASK-382](../../backlog/tasks/task-382%20-%20Epic-8-feed-the-epic-6-public-image-match-table-into-the-data-catalog-as-image-match-relations-and-compare-it-with-the-catalogs-own-exact-and-near-matches-DEC-161-rule-6-DEC-159.md) (catalog feed of the epic 6 public match) added under Serves and uses; 2026-12-02, consult session on the epic 8 protocol ([DIS-092](../discussions/DIS-092-epic8-catalog-protocol.md), epic 8 protocol discussion) |
 | Mission DEC | [DEC-147](../decisions/DEC-147-epic8-mission-data-catalog.md) (mission of epic 8), accepted 2026-12-02 |
 | Terms file | `docs/glossary/epic8-data-catalog.md` (eight epic terms); the six global terms are in the global glossary, section "Data catalog" |
 | Board label | `epic8` |
@@ -36,8 +36,13 @@ Table: outcomes of epic 8 ([DEC-147](../decisions/DEC-147-epic8-mission-data-cat
 - **Uses [epic 4](epic4-public-ultrasound-datasets.md)** (public ultrasound datasets): its public set
   records become registered datasources; serves its stage 2 (dedup against 261023, the super-dataset
   of point 3 of [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md), epic 4 mission).
+- **Uses [epic 6](epic6-hepatic-steatosis.md)** (hepatic steatosis): its fingerprint match of the four
+  fatty liver public sets to the 261023 images ([TASK-380](../../backlog/tasks/task-380%20-%20Epic-6-fingerprint-match-of-the-four-epic-4-fatty-liver-public-sets-to-the-261023-images-and-datasources-np_md5_c3-exact-and-dHash-near-match-table-in-derived-for-the-epic-8-catalog-counts-record-DEC-161-rule-6.md), epic 6 public match) is fed into the catalog
+  by TASK-382 (epic 8 catalog feed), after the ingest commands and the first fill
+  ([DEC-161](../decisions/DEC-161-epic6-mission-hepatic-steatosis.md) rule 6, epic 6 mission; asked by
+  the user on 2026-12-02).
 - **Serves epics [1](epic1-upper-abdomen-anatomy.md), [3](epic3-spot-liver-diseases.md),
-  [5](epic5-liver-hepatitis.md) and [7](epic7-gallbladder-diseases.md)** (the training epics): it
+  [5](epic5-liver-hepatitis.md), [6](epic6-hepatic-steatosis.md) and [7](epic7-gallbladder-diseases.md)** (the training epics): it
   offers the catalog's datasource groups (also joined by near matches and leak-flagged relations) as
   a view. Each training epic decides its own split; epic 8 only recommends considering these groups
   when a split mixes origins ([DEC-159](../decisions/DEC-159-epic8-catalog-protocol.md) point 5, not

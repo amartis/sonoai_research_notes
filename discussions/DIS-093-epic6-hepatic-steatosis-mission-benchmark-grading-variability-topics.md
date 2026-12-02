@@ -1,10 +1,10 @@
 ---
 id: DIS-093
 title: Epic 6 - hepatic steatosis - mission, benchmark on public sets, grading variability, topics
-status: open
+status: concluded
 created: 2026-12-02
 outcomes: [DEC-161]
-related: [DEC-060, DEC-100, DEC-101, DEC-139, DEC-140, DEC-141, DEC-143, DEC-144, DEC-150, DIS-077, DIS-079]
+related: [DEC-053, DEC-159, DEC-060, DEC-100, DEC-101, DEC-139, DEC-140, DEC-141, DEC-143, DEC-144, DEC-150, DIS-077, DIS-079]
 ---
 # DIS-093: Epic 6 - hepatic steatosis
 
@@ -77,7 +77,8 @@ which does not map to steatosis grades.
 | 3 | Bar | None in the mission; the metrics topic sets the 261023 bar (epic 3's numbers as the start), the benchmark topic says what is reported on Byra | A bar on Byra now: wins if Byra is the main claim; with 55 patients its interval is wide |
 | 4 | Grading variability | Its own topic (`topic-gradevar`), discussed later with the user; DEC-060 grade rules hold until then | Folded into dataset preparation: wins if it turns out to be only a label policy choice |
 
-Table 3. Questions settled by DEC-161 (epic 6 mission), proposed. The user has not answered yet.
+Table 3. Questions settled by DEC-161 (epic 6 mission). The user accepted every recommendation on
+2026-12-02.
 
 ## Discussion points per topic
 
@@ -108,16 +109,44 @@ row are the analyst's list of options, not checked against literature.
 
 ## Conclusion
 
-Proposed, waiting for the user: [DEC-161](../decisions/DEC-161-epic6-mission-hepatic-steatosis.md)
-(epic 6 mission: steatosis grade score on 261023, Byra held out). Page:
-[epic 6](../epics/epic6-hepatic-steatosis.md). No board task yet: the first count and one Parked
-decision task per topic are created once the user accepts DEC-161.
+The user answered on 2026-12-02 ("ok" to the three questions put):
+
+| Question put | Answer |
+|---|---|
+| Accept DEC-161 (epic 6 mission) as proposed | yes |
+| First plot with Byra (the request was cut off) | the default: Byra fat value per patient against its class 0/1; our model's score against the fat value later |
+| Bangladesh set and Kaggle upload | the default: the Bangladesh set is not a steatosis benchmark; the Kaggle upload is reported only, marked low trust |
+
+Table 5. The user's answers of 2026-12-02.
+
+The user added: match the public sets to the 261023 datasources with `np_md5_c3`-style fingerprints,
+save the match result, and feed it into the epic 8 data catalog later. This is rule 6 of
+[DEC-161](../decisions/DEC-161-epic6-mission-hepatic-steatosis.md) (epic 6 mission), accepted the same
+day. The analyst added the dHash near match (as epic 2's dedup does) beside the exact hash, because
+public copies are often re-encoded or resized and then no longer match exactly.
+
+Board, all labelled `epic6` except the catalog feed (`epic8`):
+
+| Task | What | Status |
+|---|---|---|
+| [TASK-379](../../backlog/tasks/task-379%20-%20Epic-6-steatosis-grade-count-on-261023-index-v2-grades-0-to-3-per-policy-datasource-group-and-labeling-project-grade-gaps-between-gradings-co-labels-with-other-diffuse-diseases-dataset-record-DEC-161.md) | first count of the steatosis grades on index v2, with grade gaps | To Do |
+| [TASK-380](../../backlog/tasks/task-380%20-%20Epic-6-fingerprint-match-of-the-four-epic-4-fatty-liver-public-sets-to-the-261023-images-and-datasources-np_md5_c3-exact-and-dHash-near-match-table-in-derived-for-the-epic-8-catalog-counts-record-DEC-161-rule-6.md) | fingerprint match of the four fatty liver sets to the 261023 images; match table in `derived/` | To Do |
+| [TASK-381](../../backlog/tasks/task-381%20-%20Epic-6-first-Byra-plot-fat-value-per-patient-against-the-class-0-1-and-what-the-class-and-the-fat-value-mean-from-the-Byra-paper-DEC-161.md) | first Byra plot: fat value against class; class meaning from the paper | To Do |
+| [TASK-382](../../backlog/tasks/task-382%20-%20Epic-8-feed-the-epic-6-public-image-match-table-into-the-data-catalog-as-image-match-relations-and-compare-it-with-the-catalogs-own-exact-and-near-matches-DEC-161-rule-6-DEC-159.md) | epic 8: feed the match table into the catalog (after [TASK-375](../../backlog/tasks/task-375%20-%20Epic-8-catalog-ingest-commands-ingest-dataset-ingest-roboflow-adapter-ingest-public-with-a-public-sources-list-ingest-sample-file-relate-and-review-repeatable-writes-synthetic-tests-DEC-159.md) and [TASK-376](../../backlog/tasks/task-376%20-%20Epic-8-first-fill-of-the-data-catalog-on-machine01-ingest-dataset-261023-the-epic-2-index-and-dedup-tables-and-the-epic-4-public-sets-check-and-a-counts-only-report-including-datasource-groups-by-both-rules-DEC-159.md), catalog ingest and first fill) | To Do |
+| [TASK-383](../../backlog/tasks/task-383%20-%20Decide-epic-6-model-task-definition-ordered-grade-score-four-class-softmax-or-binary-heads-at-grade-1-and-grade-2-image-level-head-or-pixel-target-read-as-an-image-score-side-classes-DEC-161.md) to [TASK-389](../../backlog/tasks/task-389%20-%20Decide-epic-6-grading-variability-its-name-how-to-measure-it-within-and-between-labeling-projects-agreement-with-Byra-the-training-style-for-gradings-that-differ-DEC-161.md) | one Parked decision task per topic: model task, data, metrics, model choice, optimisation, benchmark, grading variability | Parked |
+
+Table 6. Board tasks from this discussion.
+
+Page: [epic 6](../epics/epic6-hepatic-steatosis.md). Point B (grading variability) is discussed with
+the user in its own session (TASK-389).
 
 ## Open questions
 
-- The user's request for plots was cut off: "correlation between Byra M and ... (also correlation ...)".
-  What is plotted against what is not known yet.
+- The user's cut-off request for plots may have meant more than the first plot (TASK-381); the
+  second "correlation" the user named is not known.
 - The meaning of Byra's class 0 and 1 and the unit of its fat value (read the paper).
 - Whether [epic 4](../epics/epic4-public-ultrasound-datasets.md) (public ultrasound datasets) should
   fetch more fatty liver sets (the Saudi NAFLD set waits for the user's signed agreement, DEC-141).
 - The name of point B is a proposed epic term, settled in the grading variability session.
+- Whether a 261023 sample that matches Byra or BEHSOF takes its whole datasource group out of
+  training: the dataset preparation topic, from the TASK-380 counts.
