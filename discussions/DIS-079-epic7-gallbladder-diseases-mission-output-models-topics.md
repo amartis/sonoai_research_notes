@@ -117,7 +117,7 @@ Table 4. Discussion points of epic 7 per topic, with the reference records of ep
 Accepted by the user on 2026-12-01, with the table list of [TASK-340](../../backlog/tasks/task-340%20-%20Epic-7-gallbladder-count-on-261023-polyp-stone-tumor-and-cholecystitis-positives-and-negatives-per-policy-datasource-group-and-labeling-project-overlaps-of-the-four-negatives-with-the-gallbladder-visible-dataset-record-DEC-144.md) (epic 7 gallbladder
 count): [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md) (epic 7 mission:
 gallbladder spot and diffuse diseases). Page: [epic 7](../epics/epic7-gallbladder-diseases.md).
-Board: TASK-340 (first count of the four labels on index v2, To Do) and TASK-341 to TASK-346 (one
+Board: TASK-340 (first count of the four labels on index v2, To Do) and [TASK-341](../../backlog/tasks/task-341%20-%20Decide-epic-7-model-task-definition-spot-layer-form-and-the-pixel-two-spot-labels-share-cholecystitis-pixel-target-and-image-score-the-joint-models-two-layers-and-loss-weights-side-classes-targets-of-positives-without-a-polygon-DEC-144.md) to [TASK-346](../../backlog/tasks/task-346%20-%20Decide-epic-7-benchmark-public-sets-and-class-mapping-other-solutions-on-our-test-groups-report-form-DEC-144.md) (one
 Parked decision task per topic, benchmark included), all labelled `epic7`. Terms file:
 `docs/glossary/epic7-gallbladder-diseases.md` (no terms yet).
 
