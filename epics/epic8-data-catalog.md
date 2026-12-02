@@ -70,7 +70,7 @@ Table: decision points of epic 8.
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-375 (Epic 8 catalog ingest commands: ingest-dataset, ingest-roboflow adapter, ingest-public with a public sources list, ingest-sample-file, relate and review; repeatable writes; synthetic tests (DEC-159)) | In Progress | its work |
-| TASK-376 (Epic 8 first fill of the data catalog on machine01: ingest dataset 261023, the epic 2 index and dedup tables and the epic 4 public sets, check, and a counts-only report including datasource groups by both rules (DEC-159)) | To Do | dependency TASK-375 is In Progress; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211 |
+| TASK-376 (Epic 8 first fill of the data catalog on machine01: ingest dataset 261023, the epic 2 index and dedup tables and the epic 4 public sets, check, and a counts-only report including datasource groups by both rules (DEC-159)) | To Do | dependency TASK-375 is In Progress; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-379 |
 | TASK-382 (Epic 8: feed the epic 6 public image match table into the data catalog as image match relations, and compare it with the catalog's own exact and near matches (DEC-161 rule 6, DEC-159)) | To Do | dependency TASK-380 is To Do; dependency TASK-375 is In Progress; dependency TASK-376 is To Do |
 | TASK-378 (Epic 8 catalog rules: tag-to-tag mapping with versions, privacy level per datasource with allowed, flagged and refused places, and the loosest zone per origin (DEC-156)) | Triage | triage; no touches: line |
 | TASK-370 (Epic 8 data catalog core: catalog spec YAML and doc, append-only part-file writer with spec and privacy-zone checks, current-state and history views, compact with lock, check and report commands; synthetic tests (DEC-156)) | Done | - |
@@ -85,7 +85,7 @@ Table: decision points of epic 8.
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-375 (Epic 8 catalog ingest commands: ingest-dataset, ingest-roboflow adapter, ingest-public with a public sources list, ingest-sample-file, relate and review; repeatable writes; synthetic tests (DEC-159)) | @method | claude/dev02/method-t375-catalog-ingest | 2026-12-02 18:29 | yes, not local | no next step in the last note; it begins: [dev02/method-t375-catalog-ingest] Step 8: done. scripts/check.sh passed in the worktree at commit 4b49aee (2915 passed,... |
+| TASK-375 (Epic 8 catalog ingest commands: ingest-dataset, ingest-roboflow adapter, ingest-public with a public sources list, ingest-sample-file, relate and review; repeatable writes; synthetic tests (DEC-159)) | @method | claude/dev02/method-t375-catalog-ingest | 2026-12-02 18:37 | yes, not local | no next step in the last note; it begins: [dev02/method-t375-catalog-ingest] Review fixes: done at c449294. (1) An ingest now compares each event with the last ev... |
 
 *Table: work in progress on epic 8, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
