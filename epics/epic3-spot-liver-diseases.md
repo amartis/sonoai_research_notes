@@ -106,10 +106,10 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 
 ## Next
 
-1. The fit-scale seed 0 run (TASK-356), then the seed 1 runs of both resize modes (TASK-362), on one RunPod L40S ([DEC-151](../decisions/DEC-151-epic3-run-plan-seed-1-both-modes-records-per-run-and-comparison.md), epic 3 run plan).
-2. One experiment record per run (TASK-319, TASK-356, TASK-362), then the comparison record of stretch against fit-scale over two seeds (TASK-363); a seed 2 only if the gap between modes is not larger than the gap between seeds (DEC-151 rule 2).
-3. The user's decision on the loose_v1 label runs (TASK-364, Parked) after the comparison record, and on evaluating train every epoch.
-4. After the first softmax results: TASK-283 (comparison run with one sigmoid per class).
+1. The fit-scale seed 0 run ([TASK-356](../../backlog/tasks/task-356%20-%20Epic-3-second-full-run-on-RunPod-fit-scale-strict_v1-seed-0-L40S-L40S-fit-plan-fetch-checkpoints-mean-epoch-time-EXP-record-compared-with-the-stretch-run.md)), then the seed 1 runs of both resize modes ([TASK-362](../../backlog/tasks/task-362%20-%20Epic-3-seed-1-runs-on-RunPod-stretch-and-fit-scale-strict_v1-L40S-seed-1-recipe-variants-and-plans-two-runs-fetch-EXP-record-per-run.md)), on one RunPod L40S ([DEC-151](../decisions/DEC-151-epic3-run-plan-seed-1-both-modes-records-per-run-and-comparison.md), epic 3 run plan).
+2. One experiment record per run ([TASK-319](../../backlog/tasks/task-319%20-%20Epic-3-first-full-run-on-RunPod-stretch-strict_v1-seed-0-readiness-check-fetch-checkpoints-mean-epoch-time-EXP-record.md), TASK-356, TASK-362), then the comparison record of stretch against fit-scale over two seeds ([TASK-363](../../backlog/tasks/task-363%20-%20Epic-3-comparison-record-stretch-against-fit-scale-resize-over-seeds-0-and-1-four-runs-seed-spread-and-the-gap-between-modes.md)); a seed 2 only if the gap between modes is not larger than the gap between seeds (DEC-151 rule 2).
+3. The user's decision on the loose_v1 label runs ([TASK-364](../../backlog/tasks/task-364%20-%20Decide-the-epic-3-loose_v1-label-runs-loose-train-labels-in-a-new-sample-file-version-and-its-enc1-copy-then-runs-on-the-chosen-resize-mode-seeds-0-and-1.md), Parked) after the comparison record, and on evaluating train every epoch.
+4. After the first softmax results: [TASK-283](../../backlog/tasks/task-283%20-%20Epic-3-sigmoid-comparison-run-after-the-first-softmax-results-one-sigmoid-per-class-with-an-unknown-class-masked-on-the-sample-on-the-chosen-recipe-DEC-110-rule-7.md) (comparison run with one sigmoid per class).
 
 ## Open issues
 
