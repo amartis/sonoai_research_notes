@@ -34,7 +34,7 @@ Bar, per image on test groups, threshold fixed on validation, for "any spot clas
 | Confusion matrices: layout, six kinds, per-sample records | decided: [DEC-126](../decisions/DEC-126-confusion-matrix-layout-rows-ground-truth-plots-transposed.md) (layout and six kinds), [DEC-125](../decisions/DEC-125-per-sample-confusion-records-every-train-epoch.md) (probability sums; train every epoch is decided after a measured time) | [DEC-126](../decisions/DEC-126-confusion-matrix-layout-rows-ground-truth-plots-transposed.md), [DEC-125](../decisions/DEC-125-per-sample-confusion-records-every-train-epoch.md) |
 | Model and optimisation | decided | [DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md) |
 | Brightness shift test with the fit-scale resize mode | decided | [DEC-116](../decisions/DEC-116-shift-test-fit-scale-levels-on-crop-pixels-grid-name-kept.md) |
-| Organisation: run plan, seeds, experiment record layout | open | [DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md) rule 8 leaves it for later |
+| Organisation: run plan, seeds, experiment record layout | decided | [DEC-151](../decisions/DEC-151-epic3-run-plan-seed-1-both-modes-records-per-run-and-comparison.md) (seed 1 of both resize modes; records per run and per comparison; loose labels parked) |
 
 Table: points of epic 3; the order of the later points is [DEC-100](../decisions/DEC-100-epic3-mission-spot-liver-diseases.md) rule 7.
 
@@ -56,15 +56,19 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | --- | --- | --- |
 | TASK-319 (Epic 3 first full run on RunPod (stretch, strict_v1, seed 0): readiness check, fetch checkpoints, mean epoch time, EXP record) | In Progress | its work |
 | TASK-356 (Epic 3 second full run on RunPod (fit-scale, strict_v1, seed 0, L40S): L40S fit plan, fetch checkpoints, mean epoch time, EXP record compared with the stretch run) | In Progress | its work |
+| TASK-362 (Epic 3 seed 1 runs on RunPod (stretch and fit-scale, strict_v1, L40S): seed 1 recipe variants and plans, two runs, fetch, EXP record per run) | In Progress | its work |
 | TASK-321 (Epic 3 RunPod machine profiles and stretch plans for 48 GB cards (L40S, RTX 6000 Ada, A40); run.sh takes the machine from the plan) | Review | the user's review |
-| TASK-283 (Epic 3 sigmoid comparison run, after the first softmax results: one sigmoid per class with an unknown class masked on the sample, on the chosen recipe (DEC-110 rule 7)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356 |
+| TASK-363 (Epic 3 comparison record: stretch against fit-scale resize over seeds 0 and 1 (four runs), seed spread and the gap between modes) | To Do | dependency TASK-319 is In Progress; dependency TASK-356 is In Progress; dependency TASK-362 is In Progress; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
+| TASK-365 (Epic 3 recipe: train evaluation every epoch for runs after the seed 1 series, existing variants unchanged (DEC-152)) | To Do | dependency TASK-362 is In Progress; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
+| TASK-283 (Epic 3 sigmoid comparison run, after the first softmax results: one sigmoid per class with an unknown class masked on the sample, on the chosen recipe (DEC-110 rule 7)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 | TASK-290 (Decide whether to try a two-head model for epic 3: segmentation plus an image-level classification head, as a comparison run after the first one-head run (DIS-065 idea A)) | Parked | a decision to unpark it; label needs-decision |
 | TASK-291 (Decide whether to try box detection plus segmentation (one score and one mask per lesion) for the epic 3 spot classes (DIS-065 idea B)) | Parked | a decision to unpark it; label needs-decision |
-| TASK-294 (Epic 3 one-epoch timing run on RunPod: peak memory at micro-batch 32 in bf16, step time, minutes per epoch and cost of the stretch recipe (DEC-115 rule 7)) | Parked | a decision to unpark it; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356 |
+| TASK-294 (Epic 3 one-epoch timing run on RunPod: peak memory at micro-batch 32 in bf16, step time, minutes per epoch and cost of the stretch recipe (DEC-115 rule 7)) | Parked | a decision to unpark it; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 | TASK-295 (Route the general evaluation entry point to the epic 3 spot score for tasks that name it) | Parked | a decision to unpark it |
 | TASK-297 (Epic 3 contested table by labeling project: the sample file names no project that gave a contested label (DEC-103 rule 5)) | Parked | a decision to unpark it |
 | TASK-298 (Epic 3 validation AUC for checkpoint selection leaves out positives without an outline, which DEC-110 rule 4 scores at image level) | Parked | a decision to unpark it |
-| TASK-301 (Record peak GPU memory per epoch in the training loop (max memory reserved and allocated) so the epic 3 timing run can report it (DEC-115 rule 7)) | Parked | a decision to unpark it; touches overlap In Progress TASK-325 |
+| TASK-301 (Record peak GPU memory per epoch in the training loop (max memory reserved and allocated) so the epic 3 timing run can report it (DEC-115 rule 7)) | Parked | a decision to unpark it; touches overlap In Progress TASK-360 |
+| TASK-364 (Decide the epic 3 loose_v1 label runs: loose train labels in a new sample file version and its enc1 copy, then runs on the chosen resize mode (seeds 0 and 1)) | Parked | a decision to unpark it; label needs-decision |
 | TASK-262 (Labeling-group skip (group_skip) in the fact relations config, the sample-label index and the policies' shared reading; index tag in presence table names; tests on synthetic tables (DEC-101)) | Done | - |
 | TASK-263 (Decide: epic 3 points 5 and 6 - which negatives count, contested labels of projects 35 and 36, and whether quality skips of other organs' projects (R19) set aside liver labels (DIS-056)) | Done | - |
 | TASK-264 (Build the 261023 sample-label index v2 (labeling-group skip) and the strict_v1 and loose_v1 presence tables on it; dataset record with counts per class and state against v1 (DEC-101)) | Done | - |
@@ -85,7 +89,7 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | TASK-312 (Faster epic 3 spot scoring: count the per-sample record on the GPU so a train evaluation costs less (DEC-125 rule 2)) | Done | - |
 | TASK-313 (Epic 3 metrics report: class-by-class confusion matrices, rows ground truth and columns prediction, six kinds (DEC-112 rule 8, DEC-126)) | Done | - |
 
-*Table: the 30 board tasks labelled epic3, 11 open and 19 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 34 board tasks labelled epic3, 15 open and 19 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -94,8 +98,9 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
 | TASK-319 (Epic 3 first full run on RunPod (stretch, strict_v1, seed 0): readiness check, fetch checkpoints, mean epoch time, EXP record) | dev02 | claude/dev01/consult-t319-l40s | 2026-12-01 00:02 | yes, not local | no board note yet |
-| TASK-319 (Epic 3 first full run on RunPod (stretch, strict_v1, seed 0): readiness check, fetch checkpoints, mean epoch time, EXP record) | dev02 | claude/dev01/exp-t319-first-run | 2026-12-01 12:23 | yes, differs from local | no next step in the last note; it begins: [dev02/exp-t319-first-run] Take-over: from dev01 at commit b6f8c0e; claim moved (forced release when it was held); conti... |
+| TASK-319 (Epic 3 first full run on RunPod (stretch, strict_v1, seed 0): readiness check, fetch checkpoints, mean epoch time, EXP record) | dev02 | claude/dev01/exp-t319-first-run | 2026-12-01 01:35 | yes | no next step in the last note; it begins: [dev01/exp-t319-first-run] Step 1: changed. The user answered ok on 2026-11-30 to three questions (relayed by the lead):... |
 | TASK-356 (Epic 3 second full run on RunPod (fit-scale, strict_v1, seed 0, L40S): L40S fit plan, fetch checkpoints, mean epoch time, EXP record compared with the stretch run) | dev01 | none found | - | - | - |
+| TASK-362 (Epic 3 seed 1 runs on RunPod (stretch and fit-scale, strict_v1, L40S): seed 1 recipe variants and plans, two runs, fetch, EXP record per run) | dev01 | claude/dev01/exp-t362-seed1-runs | 2026-12-02 13:28 | yes | no board note yet |
 | TASK-321 (Epic 3 RunPod machine profiles and stretch plans for 48 GB cards (L40S, RTX 6000 Ada, A40); run.sh takes the machine from the plan) | @infra | none found | - | - | - |
 
 *Table: work in progress on epic 3, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
@@ -103,11 +108,10 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 
 ## Next
 
-1. The first full run, to get a checkpoint: [TASK-319](../../backlog/tasks/task-319%20-%20Epic-3-first-full-run-on-RunPod-stretch-strict_v1-seed-0-readiness-check-fetch-checkpoints-mean-epoch-time-EXP-record.md) (first full run), without a separate timing run ([DEC-129](../decisions/DEC-129-epic3-first-full-run-without-timing-run.md)).
-2. The experiment record of that run, and the user's decision on evaluating train every epoch.
-3. A consult session on the organisation point: stretch against fit-scale resize, the two label policies (strict first, then loose), seeds, experiment record layout.
-4. Further runs.
-5. After the first softmax results: [TASK-283](../../backlog/tasks/task-283%20-%20Epic-3-sigmoid-comparison-run-after-the-first-softmax-results-one-sigmoid-per-class-with-an-unknown-class-masked-on-the-sample-on-the-chosen-recipe-DEC-110-rule-7.md) (comparison run with one sigmoid per class).
+1. The fit-scale seed 0 run ([TASK-356](../../backlog/tasks/task-356%20-%20Epic-3-second-full-run-on-RunPod-fit-scale-strict_v1-seed-0-L40S-L40S-fit-plan-fetch-checkpoints-mean-epoch-time-EXP-record-compared-with-the-stretch-run.md)), then the seed 1 runs of both resize modes ([TASK-362](../../backlog/tasks/task-362%20-%20Epic-3-seed-1-runs-on-RunPod-stretch-and-fit-scale-strict_v1-L40S-seed-1-recipe-variants-and-plans-two-runs-fetch-EXP-record-per-run.md)), on one RunPod L40S ([DEC-151](../decisions/DEC-151-epic3-run-plan-seed-1-both-modes-records-per-run-and-comparison.md), epic 3 run plan).
+2. One experiment record per run ([TASK-319](../../backlog/tasks/task-319%20-%20Epic-3-first-full-run-on-RunPod-stretch-strict_v1-seed-0-readiness-check-fetch-checkpoints-mean-epoch-time-EXP-record.md), TASK-356, TASK-362), then the comparison record of stretch against fit-scale over two seeds ([TASK-363](../../backlog/tasks/task-363%20-%20Epic-3-comparison-record-stretch-against-fit-scale-resize-over-seeds-0-and-1-four-runs-seed-spread-and-the-gap-between-modes.md)); a seed 2 only if the gap between modes is not larger than the gap between seeds (DEC-151 rule 2).
+3. The user's decision on the loose_v1 label runs ([TASK-364](../../backlog/tasks/task-364%20-%20Decide-the-epic-3-loose_v1-label-runs-loose-train-labels-in-a-new-sample-file-version-and-its-enc1-copy-then-runs-on-the-chosen-resize-mode-seeds-0-and-1.md), Parked) after the comparison record, and on evaluating train every epoch.
+4. After the first softmax results: [TASK-283](../../backlog/tasks/task-283%20-%20Epic-3-sigmoid-comparison-run-after-the-first-softmax-results-one-sigmoid-per-class-with-an-unknown-class-masked-on-the-sample-on-the-chosen-recipe-DEC-110-rule-7.md) (comparison run with one sigmoid per class).
 
 ## Open issues
 
