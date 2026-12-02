@@ -94,7 +94,7 @@ Table: points of epic 2.
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | dev01 | claude/dev01/exp-t211-index-run | 2026-12-02 11:13 | yes | no next step in the last note; it begins: [dev01/exp-t211-index-run] Step 6: started early (part). While discover waits for a decision, the index listing (R7 only... |
+| TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | dev01 | claude/dev01/exp-t211-index-run | 2026-12-02 11:13 | yes, not local | no next step in the last note; it begins: [dev01/exp-t211-index-run] Step 6: started early (part). While discover waits for a decision, the index listing (R7 only... |
 | TASK-325 (Epic 2 discover: keep search results as it goes, so a stopped search phase resumes without repeating requests) | dev01 | none found | - | - | - |
 
 *Table: work in progress on epic 2, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
