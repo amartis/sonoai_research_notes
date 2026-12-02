@@ -3,7 +3,7 @@ id: DIS-086
 title: Epic 3 organisation point - seeds, loose labels, record layout
 status: concluded
 created: 2026-12-02
-outcomes: [DEC-151]
+outcomes: [DEC-151, DEC-152]
 related: [DEC-100, DEC-109, DEC-114, DEC-115, DEC-129, DEC-134]
 ---
 # DIS-086: Epic 3 organisation point - seeds, loose labels, record layout
@@ -33,6 +33,9 @@ three of the four selection labels, so one seed may not separate the two resize 
 The user chose seed 1 of both modes, parking the loose labels, and records per run plus a comparison
 record, with 20 epochs kept: None (epic 3 run plan). Board: [TASK-362](../../backlog/tasks/task-362%20-%20Epic-3-seed-1-runs-on-RunPod-stretch-and-fit-scale-strict_v1-L40S-seed-1-recipe-variants-and-plans-two-runs-fetch-EXP-record-per-run.md) (seed 1 runs),
 [TASK-363](../../backlog/tasks/task-363%20-%20Epic-3-comparison-record-stretch-against-fit-scale-resize-over-seeds-0-and-1-four-runs-seed-spread-and-the-gap-between-modes.md) (comparison record), [TASK-364](../../backlog/tasks/task-364%20-%20Decide-the-epic-3-loose_v1-label-runs-loose-train-labels-in-a-new-sample-file-version-and-its-enc1-copy-then-runs-on-the-chosen-resize-mode-seeds-0-and-1.md) (loose labels, Parked).
+
+Train evaluation: the user chose every epoch for runs after the seed series and kept every 5 epochs
+for the four runs of the series, so they stay comparable: [DEC-152](../decisions/DEC-152-epic3-train-evaluation-every-epoch-after-the-seed-1-series.md); board TASK-365 (recipe change).
 
 ## Open questions
 
