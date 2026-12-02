@@ -48,10 +48,12 @@ Table: points of epic 2.
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | In Progress | its work |
-| TASK-355 (Epic 2 discover: filter search hits by relevance on the hit's own text before the metadata request, so loose disease-query hits do not cost one request each (TASK-211 volume finding)) | In Progress | its work |
+| TASK-355 (Epic 2 discover: filter search hits by relevance on the hit's own text before the metadata request, so loose disease-query hits do not cost one request each (TASK-211 volume finding)) | Review | the user's review |
 | TASK-213 (Epic 2 dedup and store run: fingerprint the project dataset images on machine01, dedup the eligible Universe datasources, store what is kept; dataset-style record with counts, licences and attribution (DEC-081 outcomes D3 to D5)) | To Do | dependency TASK-212 is Parked; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 | TASK-324 (Epic 2 spot-check of the ultrasound check: about 100 scraped images (half called ultrasound, half not) in a Label Studio project on machine01 for the user, agreement counts in a record (DEC-135 point 6b)) | To Do | dependency TASK-211 is In Progress; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
-| TASK-330 (Roboflow discover with --refresh --suggest --skip-keywords saves an empty catalog over the old one) | To Do | dependency TASK-355 is In Progress; touches overlap In Progress TASK-355 |
+| TASK-330 (Roboflow discover with --refresh --suggest --skip-keywords saves an empty catalog over the old one) | To Do | dependency TASK-355 is Review |
+| TASK-360 (Epic 2: count the datasources that pass the ultrasound check per candidate source and per discover query (last count of DEC-146 point 3)) | Triage | triage |
+| TASK-361 (Epic 2 discover: workspace suggestions already carry the project metadata keys, so their metadata request may be skipped) | Triage | triage |
 | TASK-212 (Decide: ultrasound sample encounter rate threshold, from the histogram of the first index run (DEC-081 outcome D2)) | Parked | a decision to unpark it; dependency TASK-211 is In Progress; dependency TASK-324 is To Do; label needs-decision |
 | TASK-200 (Roboflow API check for epic 2: per-image listing with image ids and URLs, per-image embedding vectors, similar-project suggestions; client methods, README findings, synthetic tests (DEC-081)) | Done | - |
 | TASK-201 (Private S3 bucket for scraped Universe images by CloudFormation: all Block Public Access settings, server-side encryption, TLS-only policy, access for claude-agent only (DEC-082)) | Done | - |
@@ -86,7 +88,7 @@ Table: points of epic 2.
 | TASK-353 (Rule and guard texts for DEC-145: the GPU box as an inference-only place for scraped Universe images (CLAUDE.md DEC-082 paragraph, command-policy D1, services.md)) | Done | - |
 | TASK-354 (Epic 2 discover: one search query answered with HTTP 400 stops the whole discover run with a traceback; skip and count that query instead (seen on a Chinese disease query in TASK-211)) | Done | - |
 
-*Table: the 38 board tasks labelled epic2, 6 open and 32 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 40 board tasks labelled epic2, 8 open and 32 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
