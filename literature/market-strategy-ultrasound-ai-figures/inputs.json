@@ -8,7 +8,7 @@
     "software_by_area": [
       ["Heart", 47], ["Pregnancy and fertility", 9], ["Breast and thyroid", 7],
       ["Several areas or platform", 6], ["Muscle, bone, nerve", 2], ["Bladder", 2],
-      ["Lung", 1], ["Prostate", 1], ["Vessels", 1], ["Liver, kidney, gallbladder, abdomen", 0]
+      ["Lung", 1], ["Prostate", 1], ["Vessels", 1], ["Liver, kidney, gallbladder (dedicated)", 0]
     ],
     "review_days": [
       ["All AI-enabled devices", 730, 99, 144, 212, 265],

@@ -1,5 +1,10 @@
 # Market and strategy study: ultrasound AI and radiology AI, and a staged plan from dataset to sales
 
+> **Replaced on 2026-12-02 by [version 2](market-strategy-ultrasound-ai-study-v2.md)**, which rests on
+> primary data and corrects two statements of this version: on Saudi Arabia's reliance route and on
+> the abdominal AI of the large machine makers. This version is kept unchanged below as the record
+> of 2026-12-01.
+
 - Date: 2026-12-01. Written by Claude (Fable 5.2) at the user's request, in the role of market and
   business strategist of the team (an AI vendor that has invested in an ultrasound dataset and has
   computer-vision experience).

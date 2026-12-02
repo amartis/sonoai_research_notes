@@ -26,8 +26,10 @@ to be similar to.
   general imaging codes that I checked by name one by one (heart ultrasound software, breast and
   thyroid ultrasound diagnosis aids, scan-guidance software and so on): 76 entries. A software
   product with no ultrasound word in its name may have been missed, so every count is "at least".
-- **Clearance summaries.** Twelve public summaries were downloaded and read for study sizes and
-  predicates (Section 6). They are in the document index
+- **Clearance summaries.** 27 public summaries were downloaded: 12 read for study sizes and
+  predicates (Section 6), 12 of the large makers' machines, searched for abdominal AI functions
+  ([note 06](06-competitors-abdominal-liver.md), competitors), and 3 of one handheld maker's AI
+  platform. They are in the document index
   ([papers README](../market-strategy-ultrasound-ai-papers/README.md)).
 - Scripts and raw files are in the session's temporary folder, not in the repo.
 
@@ -83,12 +85,14 @@ entries, 29 applicants).
 | Muscle, bone and nerve | 2 | Medo, Clarius |
 | Bladder | 2 | Exo, Clarius |
 | Lung, prostate, vessels | 1 each | Exo, Clarius, See-Mode |
-| **Liver, kidney, gallbladder, general abdomen** | **0** | none |
+| **Liver, kidney, gallbladder (dedicated software)** | **0** | none; one platform entry (Exo, 2026-02-24) scores the quality of abdominal views |
 
-**Finding 1. No stand-alone abdominal ultrasound AI software is on the list.** Liver appears only
-inside dedicated devices (Table 6). The database search of 2026-12-01 for liver, kidney,
-gallbladder and abdomen words in device names since 2019 confirms it: the hits are bladder
-scanners, CT and MRI software, and the liver devices of Table 6.
+**Finding 1. No software on the list is dedicated to liver, kidney or gallbladder.** The abdomen
+appears in one platform entry: Exo's AI Platform 2.2 (cleared 2026-02-24) extends its live quality
+score to abdominal upper-quadrant and pelvic views on the maker's own handheld. Liver appears
+otherwise only inside dedicated devices (Table 7). The database search of 2026-12-01 for liver,
+kidney, gallbladder and abdomen words in device names since 2019 agrees: the hits are bladder
+scanners, CT and MRI software, and the liver devices of Table 7.
 
 Table 4. Country of the applicant for ultrasound AI entries with a 510(k) number (n = 212; the
 other 5 entries are De Novo or full-approval decisions).
@@ -167,12 +171,14 @@ Table 6. Study sizes stated in the public clearance summaries of comparable ultr
 | Lung Guidance (GE), K261042, 2026 | Guides staff to take lung views | n/s | 63 patients, 2 US sites, 14 users; bench test on 3,078 frames from 20 patients |
 | Lung AI (Exo), K243239, 2025 | Detection aid for fluid and consolidation | data from 1,036 patients (Canada, US, South America) | Reader study: 6 readers, 748 cases each; AUC for fluid 0.93 unaided, 0.96 aided |
 | Clarius AI, K222406, 2023 | Outlines and measures a tendon | 20,287 images | 73 subjects |
+| AI Platform 2.2 (Exo), K260217, 2026 | Live quality score for abdominal views (upper quadrants, pelvic), added to heart and lung | n/s | 184 patients, 200 clips, 29,371 frames, several makers' machines; agreement with experienced sonographers 0.94 for frames and 0.95 for clips (intraclass correlation). The earlier version was also tested in live use by 26 users, 18 of them novices with two hours of training |
 | Velacur ONE, K251728, 2025 | Liver stiffness, attenuation, fat fraction; optional machine-learning overlay showing the liver | n/s | Bench comparison with the maker's earlier device; fat fraction validated against MRI fat fraction |
 | FattaLab (Eieling), K253221, 2026 | Liver attenuation measurement | none (not AI) | Comparison with the maker's earlier device |
 
 **Finding 5. The evidence scales with the claim.**
 
 - A tool that outlines and measures (product code QIH): tens of subjects (73 in the Clarius case).
+- A tool that scores scan quality (QIH): 184 patients and 200 clips (Exo).
 - A tool that guides scanning (QJU): 63 to about 600 patients, 2 to 5 sites, 8 to 14 users.
 - A tool that helps detect a finding (MYN): about 750 cases and a reader study with 6 readers.
 - A number that claims to measure fat: comparison with MRI fat fraction.
