@@ -46,13 +46,14 @@ Table: points of epic 2.
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-210 (Epic 2 scraper EC2 instance: CloudFormation instance and role with access to the scrape bucket only, Roboflow API key in a secret store, start and stop through the aws agent, one test run (DEC-081 point 7, DEC-082)) | To Do | claimed by dev01 (ID ledger) |
+| TASK-210 (Epic 2 scraper EC2 instance: CloudFormation instance and role with access to the scrape bucket only, Roboflow API key in a secret store, start and stop through the aws agent, one test run (DEC-081 point 7, DEC-082)) | In Progress | its work |
 | TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | To Do | touches overlap In Progress TASK-032; touches overlap In Progress TASK-319 |
-| TASK-213 (Epic 2 dedup and store run: fingerprint the project dataset images on machine01, dedup the eligible Universe datasources, store what is kept; dataset-style record with counts, licences and attribution (DEC-081 outcomes D3 to D5)) | To Do | dependency TASK-210 is To Do; dependency TASK-212 is Parked; touches overlap In Progress TASK-032; touches overlap In Progress TASK-319 |
+| TASK-213 (Epic 2 dedup and store run: fingerprint the project dataset images on machine01, dedup the eligible Universe datasources, store what is kept; dataset-style record with counts, licences and attribution (DEC-081 outcomes D3 to D5)) | To Do | dependency TASK-210 is In Progress; dependency TASK-212 is Parked; touches overlap In Progress TASK-032; touches overlap In Progress TASK-319 |
 | TASK-324 (Epic 2 spot-check of the ultrasound check: about 100 scraped images (half called ultrasound, half not) in a Label Studio project on machine01 for the user, agreement counts in a record (DEC-135 point 6b)) | To Do | dependency TASK-211 is To Do; touches overlap In Progress TASK-032; touches overlap In Progress TASK-319 |
 | TASK-325 (Epic 2 discover: keep search results as it goes, so a stopped search phase resumes without repeating requests) | Triage | triage |
 | TASK-326 (Add pyarrow to the main requirements and pyproject: the epic 2 image index writes parquet tables) | Triage | triage |
 | TASK-330 (Roboflow discover with --refresh --suggest --skip-keywords saves an empty catalog over the old one) | Triage | triage; no touches: line |
+| TASK-348 (Scraper package dependency: pyarrow for the Roboflow index step (parquet tables), so a fresh install of sonoai runs index without a manual install (found in the TASK-210 test run)) | Triage | triage; no touches: line |
 | TASK-212 (Decide: ultrasound sample encounter rate threshold, from the histogram of the first index run (DEC-081 outcome D2)) | Parked | a decision to unpark it; dependency TASK-211 is To Do; dependency TASK-324 is To Do; label needs-decision |
 | TASK-200 (Roboflow API check for epic 2: per-image listing with image ids and URLs, per-image embedding vectors, similar-project suggestions; client methods, README findings, synthetic tests (DEC-081)) | Done | - |
 | TASK-201 (Private S3 bucket for scraped Universe images by CloudFormation: all Block Public Access settings, server-side encryption, TLS-only policy, access for claude-agent only (DEC-082)) | Done | - |
@@ -79,7 +80,7 @@ Table: points of epic 2.
 | TASK-320 (Rule and guard texts for DEC-132: the epic 2 model API as a place that sees scraped Universe images (CLAUDE.md DEC-082 paragraph, command-policy D1, services.md, scraping README)) | Done | - |
 | TASK-323 (Epic 2 query list: echocardiogram and disease names of the label taxonomy in eight languages, relevance rule for disease-query hits, hits per query and language (DEC-135)) | Done | - |
 
-*Table: the 32 board tasks labelled epic2, 8 open and 24 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 33 board tasks labelled epic2, 9 open and 24 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -87,7 +88,7 @@ Table: points of epic 2.
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-210 (Epic 2 scraper EC2 instance: CloudFormation instance and role with access to the scrape bucket only, Roboflow API key in a secret store, start and stop through the aws agent, one test run (DEC-081 point 7, DEC-082)) | dev01 | claude/dev01/aws-t210-scraper-instance | 2026-12-01 12:35 | yes, not local | no board note yet |
+| TASK-210 (Epic 2 scraper EC2 instance: CloudFormation instance and role with access to the scrape bucket only, Roboflow API key in a secret store, start and stop through the aws agent, one test run (DEC-081 point 7, DEC-082)) | @aws | claude/dev01/aws-t210-scraper-instance | 2026-12-02 08:00 | yes | no next step in the last note; it begins: [dev01/aws-t210-scraper-instance] Phase 2 done: stack sonoai-scraper deployed (t3a.small, price unverified: pricing API ... |
 
 *Table: work in progress on epic 2, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
