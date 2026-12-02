@@ -2,8 +2,8 @@
 
 | Header | |
 |---|---|
-| State | active; step 1 (concepts and terms) done, step 2 (data model) next |
-| Last updated | 2026-12-02, consult session on the epic 8 concepts ([DIS-082](../discussions/DIS-082-epic8-data-catalog-concepts.md), epic 8 concepts discussion) |
+| State | active; steps 1 (concepts and terms) and 2 (data model) done, step 3 (storage and access) next |
+| Last updated | 2026-12-02, consult session on the epic 8 data model ([DIS-083](../discussions/DIS-083-epic8-data-model.md), epic 8 data model discussion) |
 | Mission DEC | [DEC-147](../decisions/DEC-147-epic8-mission-data-catalog.md) (mission of epic 8), accepted 2026-12-02 |
 | Terms file | `docs/glossary/epic8-data-catalog.md` (eight epic terms); the six global terms are in the global glossary, section "Data catalog" |
 | Board label | `epic8` |
@@ -47,8 +47,8 @@ Table: outcomes of epic 8 ([DEC-147](../decisions/DEC-147-epic8-mission-data-cat
 | Mission and the six steps | decided | [DEC-147](../decisions/DEC-147-epic8-mission-data-catalog.md) |
 | Step 1: concepts, six global terms, every origin is a datasource, catalog depth | decided | [DEC-148](../decisions/DEC-148-epic8-concept-terms-wider-datasource-catalog-depth.md) |
 | Epic 8 terms (catalog spec, given and computed attribute, catalog event, image membership, external labeling project, datasource containment and overlap) | approved 2026-12-02 | [DIS-082](../discussions/DIS-082-epic8-data-catalog-concepts.md), terms file |
-| Dedup as identity and similarity computed per image by the catalog; the drop-or-group choice per use | direction agreed; to be decided in step 2 | DIS-082 section 10 |
-| Step 2: data model (tables, keys, catalog URI form, image key, `datasource_id` timing, value lists, containment thresholds) | open | - |
+| Dedup as identity and similarity computed per image by the catalog; the drop-or-group choice per use | matching rules decided; moving epic 2 dedup onto them is step 4 | DIS-082 section 10, [DEC-154](../decisions/DEC-154-epic8-data-model.md) point 8 |
+| Step 2: data model (natural datasource keys, frozen registration hash for images, per-kind plus shared append-only tables, value lists, matching rules) | decided | [DEC-154](../decisions/DEC-154-epic8-data-model.md) |
 | Step 3: storage and access (append-only parquet per privacy zone read through DuckDB recommended; data access layer interface) | open | DIS-082 section 8 |
 | Step 4: protocol (who writes which rows, when) and the wider datasource group rule | open | - |
 | Step 5: first fill from existing tables and records | open | - |
@@ -70,17 +70,16 @@ No task of epic 8 is In Progress, in Review or claimed.
 
 ## Next
 
-1. A consult session on step 2 (data model): the open items in the Points table, tested against the
-   twelve scenarios of DIS-082 Table 4.
-2. Then step 3 (storage and access), and the board tasks for the catalog code (`sonoai.catalog`).
+1. A consult session on step 3 (storage and access): file form and places per privacy zone, the
+   data access layer interface, the merge rhythm of the append-only files.
+2. Then the board tasks for the catalog code (`sonoai.catalog`) and step 4 (protocol).
 
 ## Open issues
 
-- When a datasource gets its `datasource_id`: at registration, or at import as point 3 of DEC-081
-  (what one Roboflow datasource is) says today.
-- Which image hash is the key: `np_md5_c3` or `np_md5_c3_current` (they can differ; plain style spec).
 - Epic 2's store run ([TASK-213](../../backlog/tasks/task-213%20-%20Epic-2-dedup-and-store-run-fingerprint-the-project-dataset-images-on-machine01-dedup-the-eligible-Universe-datasources-store-what-is-kept-dataset-style-record-with-counts-licences-and-attribution-DEC-081-outcomes-D3-to-D5.md), epic 2 dedup and store run) may come before the catalog exists; it
-  keeps the dedup of DEC-081 point 6 until step 2 decides.
+  keeps the dedup of point 6 of DEC-081 (epic 2 dedup) until step 4 moves it onto the catalog.
+- The wider datasource group (DEC-154 point 8 rule 4: near matches and all registered datasources)
+  reaches splits only after step 4 decides how splits read the catalog.
 
 ## Scope map
 
@@ -90,5 +89,7 @@ Read in this order.
 2. Concepts: [DEC-148](../decisions/DEC-148-epic8-concept-terms-wider-datasource-catalog-depth.md),
    then [DIS-082](../discussions/DIS-082-epic8-data-catalog-concepts.md) (draft UML in Figure 1,
    attributes Table 2, relations Table 3, scenarios Table 4, storage options Table 5).
-3. Terms: global glossary section "Data catalog", then `docs/glossary/epic8-data-catalog.md`.
-4. Code and configs: none yet.
+3. Data model: [DEC-154](../decisions/DEC-154-epic8-data-model.md), then
+   [DIS-083](../discussions/DIS-083-epic8-data-model.md) (keys Table 1, tables Figure 1).
+4. Terms: global glossary section "Data catalog", then `docs/glossary/epic8-data-catalog.md`.
+5. Code and configs: none yet.

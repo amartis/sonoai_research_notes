@@ -1,9 +1,9 @@
 ---
 id: DIS-083
 title: Epic 8 step 2 - data model of the data catalog
-status: open
+status: concluded
 created: 2026-12-02
-outcomes: []
+outcomes: [DEC-154]
 related: [DEC-147, DEC-148, DIS-082, DEC-044, DEC-053, DEC-081, DEC-131]
 ---
 # DIS-083: Epic 8 step 2, data model of the data catalog
@@ -213,7 +213,7 @@ Table 2. Four scenarios of DIS-082 Table 4 walked through the draft tables.
 
 ## Open questions
 
-For the user now:
+For the user in step 2 (all answered on 2026-12-02, see Conclusion):
 
 - **Q1. Datasource key.** Natural key `<origin>/<external ref>`; `datasource_id` stays a 4-digit
   number given at import (DEC-081 point 3 unchanged). Default: yes.
@@ -230,4 +230,6 @@ append-only files are merged.
 
 ## Conclusion
 
-Open.
+The user answered "ok" on 2026-12-02 to Q1 to Q3 and to the value lists, matching rules and prose
+name proposed with them: [DEC-154](../decisions/DEC-154-epic8-data-model.md) (epic 8 data model,
+accepted). Next: step 3 (storage and access) in a new consult session.
