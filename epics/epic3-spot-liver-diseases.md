@@ -34,7 +34,7 @@ Bar, per image on test groups, threshold fixed on validation, for "any spot clas
 | Confusion matrices: layout, six kinds, per-sample records | decided: [DEC-126](../decisions/DEC-126-confusion-matrix-layout-rows-ground-truth-plots-transposed.md) (layout and six kinds), [DEC-125](../decisions/DEC-125-per-sample-confusion-records-every-train-epoch.md) (probability sums; train every epoch is decided after a measured time) | [DEC-126](../decisions/DEC-126-confusion-matrix-layout-rows-ground-truth-plots-transposed.md), [DEC-125](../decisions/DEC-125-per-sample-confusion-records-every-train-epoch.md) |
 | Model and optimisation | decided | [DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md) |
 | Brightness shift test with the fit-scale resize mode | decided | [DEC-116](../decisions/DEC-116-shift-test-fit-scale-levels-on-crop-pixels-grid-name-kept.md) |
-| Organisation: run plan, seeds, experiment record layout | open | [DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md) rule 8 leaves it for later |
+| Organisation: run plan, seeds, experiment record layout | decided | [DEC-151](../decisions/DEC-151-epic3-run-plan-seed-1-both-modes-records-per-run-and-comparison.md) (seed 1 of both resize modes; records per run and per comparison; loose labels parked) |
 
 Table: points of epic 3; the order of the later points is [DEC-100](../decisions/DEC-100-epic3-mission-spot-liver-diseases.md) rule 7.
 
@@ -103,11 +103,10 @@ Table: key counts, from the [split record](../datasets/261023/spot_e3_split.md) 
 
 ## Next
 
-1. The first full run, to get a checkpoint: [TASK-319](../../backlog/tasks/task-319%20-%20Epic-3-first-full-run-on-RunPod-stretch-strict_v1-seed-0-readiness-check-fetch-checkpoints-mean-epoch-time-EXP-record.md) (first full run), without a separate timing run ([DEC-129](../decisions/DEC-129-epic3-first-full-run-without-timing-run.md)).
-2. The experiment record of that run, and the user's decision on evaluating train every epoch.
-3. A consult session on the organisation point: stretch against fit-scale resize, the two label policies (strict first, then loose), seeds, experiment record layout.
-4. Further runs.
-5. After the first softmax results: [TASK-283](../../backlog/tasks/task-283%20-%20Epic-3-sigmoid-comparison-run-after-the-first-softmax-results-one-sigmoid-per-class-with-an-unknown-class-masked-on-the-sample-on-the-chosen-recipe-DEC-110-rule-7.md) (comparison run with one sigmoid per class).
+1. The fit-scale seed 0 run (TASK-356), then the seed 1 runs of both resize modes (TASK-362), on one RunPod L40S ([DEC-151](../decisions/DEC-151-epic3-run-plan-seed-1-both-modes-records-per-run-and-comparison.md), epic 3 run plan).
+2. One experiment record per run (TASK-319, TASK-356, TASK-362), then the comparison record of stretch against fit-scale over two seeds (TASK-363); a seed 2 only if the gap between modes is not larger than the gap between seeds (DEC-151 rule 2).
+3. The user's decision on the loose_v1 label runs (TASK-364, Parked) after the comparison record, and on evaluating train every epoch.
+4. After the first softmax results: TASK-283 (comparison run with one sigmoid per class).
 
 ## Open issues
 
