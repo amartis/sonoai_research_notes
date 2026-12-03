@@ -74,9 +74,9 @@ readout is above 80%.
 ## Consequences
 
 - [docs/agents.md](../../docs/agents.md) and `.claude/rules/agents-skills.md` gain the session type;
-  CLAUDE.md needs one sentence for point 5, under "Ask before you touch a table". It is a guard file and
-  the session's edit of it was blocked, so the lead adds it. Until it is there CLAUDE.md wins and
-  `/assist` asks for the table list as every session does (the skill says so).
+  CLAUDE.md carries one sentence for point 5, under "Ask before you touch a table", added on the lead's
+  instruction on 2026-12-03. If that sentence is ever removed, CLAUDE.md wins and `/assist` asks for the
+  table list as every session does (the skill says so).
 - The agent files are not changed. `method` and `exp` still run on the session's model when
   `/lead` or `/autodecide` start them from a Fable session; pinning them is a separate choice.
 - The skill sets no `model:` field. The Claude Code docs describe it as the model for the turn that
