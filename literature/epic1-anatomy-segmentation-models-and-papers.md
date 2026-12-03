@@ -276,6 +276,8 @@ Table 1 can only be settled by our own runs.
 
 ## References
 
+Each entry: its number within the group, then in bold the number cited in the text.
+
 Checked on 2026-11-18 at the source named. arXiv: e-print server; Europe PMC: literature
 database with publisher metadata.
 
@@ -284,120 +286,120 @@ PDF copies: 35 of the 38 references are saved on machine01 in
 with the reference number; the PDFs are not in git). Not saved: [6] journal version and [10]
 (paywalled); [22] and [38] (open access, but scripted downloads were refused).
 
-1. Radhachandran A, Tupper A, Gagné C, Speier W. UltraBench 2: towards robust evaluation of
+1. **[1]** Radhachandran A, Tupper A, Gagné C, Speier W. UltraBench 2: towards robust evaluation of
    vision foundation models on ultrasound. ML4H 2026 (PMLR 346). arXiv:2609.28610 (v2).
    [doi:10.48550/arXiv.2609.28610](https://doi.org/10.48550/arXiv.2609.28610) (arXiv HTML v2)
-2. Siméoni O, et al. DINOv3. arXiv:2508.10104, 2025.
+2. **[2]** Siméoni O, et al. DINOv3. arXiv:2508.10104, 2025.
    [arxiv.org/abs/2508.10104](https://arxiv.org/abs/2508.10104). Weights:
    [timm/convnext_base.dinov3_lvd1689m](https://huggingface.co/timm/convnext_base.dinov3_lvd1689m);
    licence: [DINOv3 License](https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md)
    (arXiv; Hugging Face; GitHub)
-3. Liu Z, et al. A ConvNet for the 2020s. CVPR 2022.
+3. **[3]** Liu Z, et al. A ConvNet for the 2020s. CVPR 2022.
    [arxiv.org/abs/2201.03545](https://arxiv.org/abs/2201.03545) (arXiv)
-4. Isensee F, et al. nnU-Net: a self-configuring method for deep learning-based biomedical
+4. **[4]** Isensee F, et al. nnU-Net: a self-configuring method for deep learning-based biomedical
    image segmentation. Nat Methods 2021;18:203–211.
    [doi:10.1038/s41592-020-01008-z](https://doi.org/10.1038/s41592-020-01008-z) (Europe PMC)
-5. Isensee F, et al. nnU-Net Revisited: a call for rigorous validation in 3D medical image
+5. **[5]** Isensee F, et al. nnU-Net Revisited: a call for rigorous validation in 3D medical image
    segmentation. MICCAI 2024. [arxiv.org/abs/2404.09556](https://arxiv.org/abs/2404.09556);
    presets: [resenc_presets.md](https://github.com/MIC-DKFZ/nnUNet/blob/master/documentation/resenc_presets.md)
    (arXiv; GitHub)
-6. Chen J, et al. TransUNet: transformers make strong encoders for medical image segmentation.
+6. **[6]** Chen J, et al. TransUNet: transformers make strong encoders for medical image segmentation.
    [arxiv.org/abs/2102.04306](https://arxiv.org/abs/2102.04306), 2021; journal version: Med
    Image Anal 2024;97:103280.
    [doi:10.1016/j.media.2024.103280](https://doi.org/10.1016/j.media.2024.103280) (arXiv; Europe PMC)
-7. Xie E, et al. SegFormer: simple and efficient design for semantic segmentation with
+7. **[7]** Xie E, et al. SegFormer: simple and efficient design for semantic segmentation with
    transformers. NeurIPS 2021. [arxiv.org/abs/2105.15203](https://arxiv.org/abs/2105.15203) (arXiv)
-8. Addo N, Narang K, Sinha R, et al. (10 authors). Development and evaluation of automated
+8. **[8]** Addo N, Narang K, Sinha R, et al. (10 authors). Development and evaluation of automated
    organ segmentation models for abdominal ultrasound in injured children. medRxiv, posted
    2026-10-29. [doi:10.64898/2026.10.27.26366648](https://doi.org/10.64898/2026.10.27.26366648);
    per-model results: [Kornblith-Lab/US-AbdomenSeg](https://github.com/Kornblith-Lab/US-AbdomenSeg)
    (Sciety record; GitHub)
-9. Singla R, et al. The Open Kidney Ultrasound Data Set.
+9. **[9]** Singla R, et al. The Open Kidney Ultrasound Data Set.
    [arxiv.org/abs/2206.06657](https://arxiv.org/abs/2206.06657), 2022 (arXiv)
-10. Wang X, et al. Deep learning-based standard section recognition and multi-organ
+10. **[10]** Wang X, et al. Deep learning-based standard section recognition and multi-organ
     segmentation in upper abdominal ultrasound. Ultrasound Med Biol 2026;52(9):2088–2096.
     [doi:10.1016/j.ultrasmedbio.2026.06.003](https://doi.org/10.1016/j.ultrasmedbio.2026.06.003) (Europe PMC)
-11. Xiao T, et al. Unified perceptual parsing for scene understanding (UPerNet). ECCV 2018.
+11. **[11]** Xiao T, et al. Unified perceptual parsing for scene understanding (UPerNet). ECCV 2018.
     [arxiv.org/abs/1807.10221](https://arxiv.org/abs/1807.10221) (arXiv). A decoder
     alternative to [7].
-12. Kumar A, Raghunathan A, Jones R, Ma T, Liang P. Fine-tuning can distort pretrained features
+12. **[12]** Kumar A, Raghunathan A, Jones R, Ma T, Liang P. Fine-tuning can distort pretrained features
     and underperform out-of-distribution. ICLR 2022.
     [arxiv.org/abs/2202.10054](https://arxiv.org/abs/2202.10054) (arXiv)
-13. Gulrajani I, Lopez-Paz D. In search of lost domain generalization. ICLR 2021.
+13. **[13]** Gulrajani I, Lopez-Paz D. In search of lost domain generalization. ICLR 2021.
     [arxiv.org/abs/2007.01434](https://arxiv.org/abs/2007.01434) (arXiv; venue from the ICLR
     2021 site in search results)
-14. Cha J, et al. SWAD: domain generalization by seeking flat minima. NeurIPS 2021.
+14. **[14]** Cha J, et al. SWAD: domain generalization by seeking flat minima. NeurIPS 2021.
     [arxiv.org/abs/2102.08604](https://arxiv.org/abs/2102.08604) (arXiv)
-15. Wortsman M, et al. Robust fine-tuning of zero-shot models. CVPR 2022.
+15. **[15]** Wortsman M, et al. Robust fine-tuning of zero-shot models. CVPR 2022.
     [arxiv.org/abs/2109.01903](https://arxiv.org/abs/2109.01903) (arXiv)
-16. Zhang L, et al. Generalizing deep learning for medical image segmentation to unseen
+16. **[16]** Zhang L, et al. Generalizing deep learning for medical image segmentation to unseen
     domains via deep stacked transformation. IEEE Trans Med Imaging 2020;39:2531–2540.
     [doi:10.1109/TMI.2020.2973595](https://doi.org/10.1109/TMI.2020.2973595); figures from
     [arxiv.org/abs/1906.03347](https://arxiv.org/abs/1906.03347) (Europe PMC; arXiv)
-17. Tupper A, Gagné C. Revisiting data augmentation for ultrasound images. TMLR 2025.
+17. **[17]** Tupper A, Gagné C. Revisiting data augmentation for ultrasound images. TMLR 2025.
     [arxiv.org/abs/2501.13193](https://arxiv.org/abs/2501.13193); code:
     [adamtupper/ultrasound-augmentation](https://github.com/adamtupper/ultrasound-augmentation) (arXiv)
-18. Cekmeceli K, et al. Do vision foundation models enhance domain generalization in medical
+18. **[18]** Cekmeceli K, et al. Do vision foundation models enhance domain generalization in medical
     image segmentation? [arxiv.org/abs/2409.07960](https://arxiv.org/abs/2409.07960), 2024 (arXiv)
-19. Wei Z, et al. Stronger, fewer, & superior: harnessing vision foundation models for domain
+19. **[19]** Wei Z, et al. Stronger, fewer, & superior: harnessing vision foundation models for domain
     generalized semantic segmentation (Rein). CVPR 2024.
     [arxiv.org/abs/2312.04265](https://arxiv.org/abs/2312.04265) (arXiv; CVF open access in
     search results)
-20. Fidon L, et al. Label-set loss functions for partial supervision: application to fetal
+20. **[20]** Fidon L, et al. Label-set loss functions for partial supervision: application to fetal
     brain 3D MRI parcellation. MICCAI 2021.
     [doi:10.1007/978-3-030-87196-3_60](https://doi.org/10.1007/978-3-030-87196-3_60) (arXiv
     record and ar5iv full text)
-21. Jiao J, et al. USFM: a universal ultrasound foundation model generalized to tasks and
+21. **[21]** Jiao J, et al. USFM: a universal ultrasound foundation model generalized to tasks and
     organs towards label efficient image analysis. Med Image Anal 2024;96:103202.
     [doi:10.1016/j.media.2024.103202](https://doi.org/10.1016/j.media.2024.103202); code:
     [openmedlab/USFM](https://github.com/openmedlab/USFM) (Europe PMC; GitHub)
-22. Kang Q, et al. URFM: a general ultrasound representation foundation model for advancing
+22. **[22]** Kang Q, et al. URFM: a general ultrasound representation foundation model for advancing
     ultrasound image diagnosis. iScience 2025;28:112917.
     [doi:10.1016/j.isci.2025.112917](https://doi.org/10.1016/j.isci.2025.112917) (Europe PMC full text)
-23. Lin X, et al. Beyond adapting SAM: towards end-to-end ultrasound image segmentation via
+23. **[23]** Lin X, et al. Beyond adapting SAM: towards end-to-end ultrasound image segmentation via
     auto prompting (SAMUS). MICCAI 2024.
     [arxiv.org/abs/2309.06824](https://arxiv.org/abs/2309.06824); code:
     [xianlin7/SAMUS](https://github.com/xianlin7/SAMUS) (arXiv; GitHub)
-24. Meyer A, et al. UltraSam: a foundation model for ultrasound using large open-access
+24. **[24]** Meyer A, et al. UltraSam: a foundation model for ultrasound using large open-access
     segmentation datasets. Int J Comput Assist Radiol Surg 2025.
     [doi:10.1007/s11548-025-03517-8](https://doi.org/10.1007/s11548-025-03517-8); code:
     [CAMMA-public/UltraSam](https://github.com/CAMMA-public/UltraSam) (arXiv; GitHub)
-25. Zheng X, et al. OpenUS: a fully open-source foundation model for ultrasound image analysis
+25. **[25]** Zheng X, et al. OpenUS: a fully open-source foundation model for ultrasound image analysis
     via self-adaptive masked contrastive learning.
     [arxiv.org/abs/2511.11510](https://arxiv.org/abs/2511.11510), 2025; code:
     [XZheng0427/OpenUS](https://github.com/XZheng0427/OpenUS) (arXiv; GitHub)
-26. Megahed Y, et al. USF-MAE: ultrasound self-supervised foundation model with masked
+26. **[26]** Megahed Y, et al. USF-MAE: ultrasound self-supervised foundation model with masked
     autoencoding. [arxiv.org/abs/2510.22990](https://arxiv.org/abs/2510.22990), 2025; code:
     [Yusufii9/USF-MAE](https://github.com/Yusufii9/USF-MAE) (search results; GitHub)
-27. Zhang H, et al. A fully open and generalizable foundation model for ultrasound clinical
+27. **[27]** Zhang H, et al. A fully open and generalizable foundation model for ultrasound clinical
     applications (EchoCare). [arxiv.org/abs/2509.11752](https://arxiv.org/abs/2509.11752),
     2025 (arXiv)
-28. Jiang Y, et al. From pretraining to privacy: federated ultrasound foundation model with
+28. **[28]** Jiang Y, et al. From pretraining to privacy: federated ultrasound foundation model with
     self-supervised learning (UltraFedFM). npj Digit Med 2025.
     [doi:10.1038/s41746-025-02085-0](https://doi.org/10.1038/s41746-025-02085-0) (arXiv record)
-29. Ambsdorf J, et al. General methods make great domain-specific foundation models: a
+29. **[29]** Ambsdorf J, et al. General methods make great domain-specific foundation models: a
     case-study on fetal ultrasound. MICCAI 2025.
     [arxiv.org/abs/2506.19552](https://arxiv.org/abs/2506.19552) (arXiv)
-30. Bi Y, et al. MI-SegNet: mutual information-based US segmentation for unseen domain
+30. **[30]** Bi Y, et al. MI-SegNet: mutual information-based US segmentation for unseen domain
     generalization. MICCAI 2023. [arxiv.org/abs/2303.12649](https://arxiv.org/abs/2303.12649) (arXiv)
-31. Wei Z, Wu C, Du H, Yu R, Du B, Xu Y. Noise-robust tuning of SAM for domain generalized
+31. **[31]** Wei Z, Wu C, Du H, Yu R, Du B, Xu Y. Noise-robust tuning of SAM for domain generalized
     ultrasound image segmentation (Nora). MICCAI 2025.
     [papers.miccai.org 1075](https://papers.miccai.org/miccai-2025/paper/1075_paper.pdf); code:
     [wkklavis/Nora](https://github.com/wkklavis/Nora) (MICCAI open-access PDF)
-32. Maier-Hein L, et al. Metrics reloaded: recommendations for image analysis validation. Nat
+32. **[32]** Maier-Hein L, et al. Metrics reloaded: recommendations for image analysis validation. Nat
     Methods 2024;21:195–212.
     [doi:10.1038/s41592-023-02151-z](https://doi.org/10.1038/s41592-023-02151-z) (Europe PMC)
-33. Reinke A, et al. Understanding metric-related pitfalls in image analysis validation. Nat
+33. **[33]** Reinke A, et al. Understanding metric-related pitfalls in image analysis validation. Nat
     Methods 2024;21:182–194.
     [doi:10.1038/s41592-023-02150-0](https://doi.org/10.1038/s41592-023-02150-0) (Europe PMC)
-34. Kirillov A, et al. Segment anything. 2023.
+34. **[34]** Kirillov A, et al. Segment anything. 2023.
     [arxiv.org/abs/2304.02643](https://arxiv.org/abs/2304.02643) (arXiv)
-35. Ravi N, et al. SAM 2: segment anything in images and videos. 2024.
+35. **[35]** Ravi N, et al. SAM 2: segment anything in images and videos. 2024.
     [arxiv.org/abs/2408.00714](https://arxiv.org/abs/2408.00714) (arXiv)
-36. Ma J, et al. Segment anything in medical images (MedSAM). Nat Commun 2024;15:654.
+36. **[36]** Ma J, et al. Segment anything in medical images (MedSAM). Nat Commun 2024;15:654.
     [doi:10.1038/s41467-024-44824-z](https://doi.org/10.1038/s41467-024-44824-z) (Europe PMC)
-37. Xu B, et al. UltraSAM3: a concept-driven foundation model for universal ultrasound image
+37. **[37]** Xu B, et al. UltraSAM3: a concept-driven foundation model for universal ultrasound image
     segmentation. [arxiv.org/abs/2607.29200](https://arxiv.org/abs/2607.29200), 2026 (arXiv)
-38. Mei X, et al. RadImageNet: an open radiologic deep learning research dataset for effective
+38. **[38]** Mei X, et al. RadImageNet: an open radiologic deep learning research dataset for effective
     transfer learning. Radiol Artif Intell 2022;4:e210315.
     [doi:10.1148/ryai.210315](https://doi.org/10.1148/ryai.210315) (Europe PMC)

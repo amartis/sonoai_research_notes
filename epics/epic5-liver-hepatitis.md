@@ -3,7 +3,7 @@
 | Header | |
 |---|---|
 | State | ongoing |
-| Last updated | 2026-12-01, consult session on the epic 5 mission and the page per topic; DEC-139 and DEC-140 accepted the same day ([DIS-077](../discussions/DIS-077-epic5-liver-hepatitis-mission-label-meaning-output-topics.md)) |
+| Last updated | 2026-12-03, the user accepted a consult session on the [liver disease continuum study](../literature/epic5-liver-disease-continuum-label-ambiguity-study.md) (literature on the labeler lbld01's comment that a diagnosis can lie between two diseases); before that 2026-12-01, consult session on the epic 5 mission ([DIS-077](../discussions/DIS-077-epic5-liver-hepatitis-mission-label-meaning-output-topics.md)) |
 | Mission DEC | [DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md) (mission of epic 5) |
 | Terms file | [epic5-liver-hepatitis.md](../../docs/glossary/epic5-liver-hepatitis.md) |
 | Board label | `epic5`; topic labels `topic-task`, `topic-data`, `topic-metrics`, `topic-model`, `topic-optim` ([DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md), page sections per topic) |
@@ -110,6 +110,7 @@ No task of epic 5 is In Progress, in Review or claimed.
 1. [TASK-331](../../backlog/tasks/task-331%20-%20Epic-5-hepatitis-count-on-261023-positives-negatives-and-left-out-samples-the-two-labeling-passes-disagree-per-datasource-group-labeling-project-and-policy-co-labels-with-other-diffuse-diseases-dataset-record-DEC-139.md) (epic 5 hepatitis count) and [TASK-332](../../backlog/tasks/task-332%20-%20Epic-status-script-one-generated-task-table-per-topic-board-label-on-pages-with-topic-markers-other-pages-unchanged-DEC-140.md) (topic blocks in the script), in parallel; the user accepted DEC-139, DEC-140 and the TASK-331 table list on 2026-12-01.
 2. If the count shows too few positives for a bar, the mission comes back to the user ([DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md), consequences).
 3. Consult sessions on the topics: model task definition and dataset preparation and splitting first, then training model choice, metrics, optimisation.
+4. A consult session on the [liver disease continuum study](../literature/epic5-liver-disease-continuum-label-ambiguity-study.md) (accepted by the user on 2026-12-03), once two things are in: the answers of the labeler lbld01 to the six questions of the study's Section 7, and TASK-331 (epic 5 hepatitis count) with its co-labels. The session writes a discussion record, links the study in the topic sections here, takes up whether rule 4 of [DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md) (disagreeing samples left out) changes for training, and names the study as also serving [epic 6](epic6-hepatic-steatosis.md) (hepatic steatosis, [DEC-161](../decisions/DEC-161-epic6-mission-hepatic-steatosis.md)), whose grading variability topic uses the same evidence. Asking lbld01 is the user's step.
 
 ## Open issues
 
@@ -117,6 +118,7 @@ No task of epic 5 is In Progress, in Review or claimed.
 - Whether the samples left out by [DEC-139](../decisions/DEC-139-epic5-mission-liver-hepatitis.md) rule 4 are the 441 contested positives of strict_v1: assumption, checked by TASK-331 (epic 5 hepatitis count).
 - No record says whether [epic 4](epic4-public-ultrasound-datasets.md) (public ultrasound datasets) serves epic 5.
 - A side class beside hepatitis (for example cirrhosis, reported without a bar): left for the model task definition topic by the user.
+- The [liver disease continuum study](../literature/epic5-liver-disease-continuum-label-ambiguity-study.md) finds that hepatitis, precirrhosis and cirrhosis are likely neighbours on one scale on B-mode images, and that the samples left out by DEC-139 rule 4 (epic 5 mission) are likely the in-between cases. Literature and an assumption about what readers meant; nothing decided; see Next, point 4 (consult session on the study).
 
 ## Scope map
 
