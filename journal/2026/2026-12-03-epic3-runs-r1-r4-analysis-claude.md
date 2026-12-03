@@ -191,11 +191,92 @@ ranking itself is also too weak.
   0.907, the pretrained TransUNet 0.891, the two models from scratch 0.776 and 0.836. Pretraining mattered,
   the architecture little.
 
+### 4.8 How short the data is (added 2026-12-03)
+
+| Class | Train positives (groups; effective groups) | Validation | Test |
+|---|---|---|---|
+| hepatoma | 967 (9; 3.1) | 193 (2; 1.8) | 257 (7; 2.9) |
+| hemangioma | 103 (9; 3.1) | 22 (2; 1.7) | 79 (2; 1.2) |
+| hepatic cyst | 64 (8; 3.0) | 19 (2; 1.2) | 33 (2; 1.4) |
+| hepatic stone | 184 (20; 6.8) | 31 (8; 5.1) | 83 (10; 3.7) |
+| any spot class | 1,243 (20; 3.9) | 261 (8; 2.2) | 440 (11; 3.0) |
+
+Table 7. Image-level positives per split, the datasource groups that hold them and the effective number of
+groups: 1 divided by the sum of the squared group shares, so the positives are spread as if they came
+equally from that many groups.
+
+- The shortage is in groups more than in images: hepatoma has 967 train positives, spread like 3 groups.
+- 10 of the 30 train groups (318 samples) hold no spot positive at all.
+- Negatives are not short: 9,821 train samples are negative for all four spot classes.
+- The 3 train groups in which at least half the samples are hepatoma positive (rates 0.61, 0.70, 0.85)
+  hold 962 samples and only 267 hepatoma negatives.
+
+### 4.9 The hepatoma score sits at a different level in each validation group (added 2026-12-03)
+
+Validation only, assessor checkpoint; ranges over R1 to R4. Thresholds were 0.002 to 0.113.
+
+| Validation group | Hepatoma positives / negatives | Median score of positives | Median score of negatives | AUC inside the group | Sensitivity / specificity at the threshold |
+|---|---|---|---|---|---|
+| lesion-rich group | 132 / 61 | 0.97 to 0.99 | 0.27 to 0.65 | 0.72 to 0.80 | 0.95 to 0.99 / 0.13 to 0.21 |
+| largest group | 61 / 1,431 | 0.002 to 0.042 | 0.000 to 0.004 | 0.75 to 0.79 | 0.39 to 0.49 / 0.86 to 0.92 |
+| other 12 groups | 0 / 670 | none | 0.000 to 0.009 | none | none / 0.72 to 0.89 |
+
+Table 8. Hepatoma score per validation group.
+
+- Inside each group the score ranks positives above negatives about equally well. What differs is the
+  level: a lesion-free image of the lesion-rich group scores above a true hepatoma of the largest group.
+- Among negatives only, the hepatoma score tells "is from the lesion-rich group" with AUC 0.90 to 0.95.
+- The pooled validation AUC (0.89 to 0.91) is therefore higher than the AUC inside a group; part of it
+  comes from telling groups apart. This refines 4.1: in the largest group the model does not rank worse,
+  it scores lower.
+- Two explanations that this analysis cannot separate: a shortcut learned from the lesion-rich train
+  groups (4.8, last point), or harder negatives. Of the 61 negatives of the lesion-rich validation group,
+  36 are cirrhosis negatives and 18 are positive for another spot class.
+
+### 4.10 Samples that all four runs get wrong (added 2026-12-03)
+
+Validation and test at the checkpoint pair, train at epoch 20 (the last train evaluation).
+
+| Error made by all four runs | Train | Validation | Test |
+|---|---|---|---|
+| hepatoma positive missed (score under the run's threshold) | 0 of 967 (0%) | 23 of 193 (11.9%) | 8 of 257 (3.1%) |
+| hepatoma outline with Dice under 0.1 | 0 of 967 (0%) | 52 of 193 (26.9%) | 25 of 257 (9.7%) |
+| hepatoma negative flagged | 145 of 10,139 (1.4%) | 133 of 2,162 (6.2%) | 232 of 2,005 (11.6%) |
+| any-spot negative flagged | 343 of 9,821 (3.5%) | 160 of 2,070 (7.7%) | 298 of 1,765 (16.9%) |
+
+Table 9. Samples wrong in all four runs. If the runs erred independently, every hepatoma cell would be at
+most 0.5% and the any-spot test cell 2.7%.
+
+- Of one run's false alarms, 34% to 43% are shared by all four runs; of one run's missed hepatomas, 61%
+  on validation and 34% on test. Rank correlation of the hepatoma score between two runs: 0.73 to 0.87 on
+  positives, 0.58 to 0.61 on validation and test negatives, 0.32 on train negatives.
+- Rare-class outlines on test with Dice under 0.1 in all four runs: 34 of 78 hemangiomas, 8 of 31 cysts,
+  20 of 83 stones.
+- Train positives: every labelled lesion is fitted at epoch 20, so a wrong positive label would be
+  memorised and cannot be found this way.
+- Train negatives: 190 samples negative for all four spot classes keep an any-spot score of 0.5 or more
+  in all four runs. The leading class is hepatic stone for 152 of them (hepatoma 17, cyst 16, hemangioma
+  5), the same class in all four runs for 90%; the predicted spot is tiny (median 0.06% of the image).
+  Train has 184 labelled stones. These are unlabelled stones or look-alikes; only a reader can tell.
+- Missed hepatomas on validation are a group effect: 47 score under 0.5 in all four runs, 40 of them in
+  the largest group (66% of its 61 positives); their outlines are not small (median 3.4% of the image
+  against 1.4%).
+- Common false alarms on validation are mostly hard negatives: of the 30 hepatoma negatives that score
+  0.5 or more in all four runs, 47% are cirrhosis negatives (3% of all negatives) and 30% are positive
+  for another spot class. On test, 18 hepatoma negatives (0.9%) get a hepatoma drawing of at least 0.5%
+  of the image in all four runs.
+- Limit: the four runs share data, model and recipe. A common error shows a systematic cause, not
+  necessarily a wrong label.
+- Follow-up: a review list of the 190 train negatives with 60 control samples was written as a table
+  (dataset record [spot_e3_flagged_negatives.md](../../datasets/261023/spot_e3_flagged_negatives.md));
+  [TASK-396](../../../backlog/tasks/task-396%20-%20Epic-3-reader-review-of-the-train-negatives-that-all-four-runs-flag-Label-Studio-project-of-kind-spot_review-on-machine01-host-pull-the-result-dataset-record.md) (reader review of the train negatives that all four runs flag) carries the review. Test and
+  validation samples are not on the list.
+
 ## Scripts
 
 In the code repo, folder [scripts/analysis/epic3_r1_r4/](../../../scripts/analysis/epic3_r1_r4/README.md);
 its README says which script is the source of which table or section. They read the run folders and, for
-three of them, the sample file, and print aggregates only.
+six of them, the sample file, and print aggregates only; `review_list.py --write` also wrote one table.
 
 | Part of this note | Script |
 |---|---|
@@ -206,6 +287,8 @@ three of them, the sample file, and print aggregates only.
 | Section 2 text; pixel confusion in 4.5 | `persample.py` |
 | Section 4.3: the loss on a small false blob (synthetic tensors) | `loss_blob_check.py` |
 | Section 4.7 | `late_start.py` |
+| Sections 4.8 and 4.9 | `groups.py` |
+| Section 4.10 | `agreement.py`; the review list: `review_list.py` |
 
 Table 6. Source script of each part. Checked on 2026-12-03: the saved scripts gave the same output as the
 session's working scripts (`deep.py`, `sizes.py`, and `persample.py` and `false_alarms.py` for R1 to R3,

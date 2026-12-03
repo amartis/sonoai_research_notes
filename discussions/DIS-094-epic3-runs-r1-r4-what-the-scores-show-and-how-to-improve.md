@@ -4,7 +4,7 @@ title: Epic 3 runs R1 to R4 - what the scores show and how to improve
 status: open
 created: 2026-12-03
 outcomes: []
-related: [DEC-100, DEC-108, DEC-109, DEC-111, DEC-112, DEC-114, DEC-115, DEC-151, DEC-152, EXP-005, DIS-086]
+related: [DEC-100, DEC-108, DEC-109, DEC-111, DEC-112, DEC-114, DEC-115, DEC-134, DEC-151, DEC-152, EXP-005, DIS-086]
 ---
 # DIS-094: Epic 3 runs R1 to R4 - what the scores show and how to improve
 
@@ -16,6 +16,13 @@ both resize modes) finished on RunPod. The user asked Claude, in one session and
 1. What do the scores of these runs mean, and how can they be improved?
 2. Can single-class training (one model per disease) solve most of the problems?
 3. What about trying other models, and sample balancing, so that the rare classes do not learn late?
+
+On 2026-12-03 the user asked three more questions, answered in the sections "Data shortage" and
+"Agreement between the four runs" below:
+
+4. Was the degree of the data shortage analysed, and how did it affect the training?
+5. Does the gap between the two validation groups with hepatomas mean the model prefers some groups?
+6. Is there a common set of samples that all four runs handle badly, and does it point to bad samples?
 
 This record keeps Claude's analysis, views and suggestions as given in that session. It holds no
 decision. The user said "I like your suggestions" and asked on 2026-12-03 to save the analysis, the code
@@ -158,17 +165,135 @@ Order of work Claude proposed after the user's third question:
 Withdrawn: Claude's first reply suggested a longer schedule (for example 40 epochs). The curves show
 overfitting from about epoch 10, so this was withdrawn in the second reply.
 
+## Data shortage: grade, effect, and how to measure the amount needed
+
+Numbers: sections 4.8 and 4.9 of the note. The grades are Claude's own scale (none, mild, moderate,
+severe), not a project term: severe means the positives are spread like about 3 datasource groups or
+fewer, or there are fewer than about 100 of them.
+
+| What | Amount | Grade |
+|---|---|---|
+| Images without a spot lesion (negatives) | 9,821 in train | none |
+| Hepatoma: images | 967 in train | mild |
+| Hepatoma: datasource groups | 9 in train, spread like 3.1; validation 2; test 7 | severe |
+| Hepatic stone | 184 in train, 20 groups, spread like 6.8 | moderate; the labels may be incomplete (see below) |
+| Hemangioma | 103 in train, spread like 3.1 groups; validation 22; test in 2 groups | severe |
+| Hepatic cyst | 64 in train, spread like 3.0 groups; validation 19; test in 2 groups | severe (the worst) |
+| Validation set, as a measuring tool | hepatoma positives in 2 groups | severe |
+
+Table 3. Grade of the data shortage per item. "Spread like N groups" is the effective number of groups:
+1 divided by the sum of the squared group shares.
+
+What the shortage does to the training, in simple words:
+
+1. **The model learns the sources, not only the lesions.** Most hepatomas come from a few sources in
+   which most images show one. The score then sits high for every image that looks like such a source
+   and low elsewhere: on validation a lesion-free image of the lesion-rich group scored above a true
+   hepatoma of the largest group (medians 0.27 to 0.65 against 0.002 to 0.042). Inside one group the
+   model ranks about equally well (AUC 0.72 to 0.80). So one threshold cannot fit all groups.
+2. **It memorises the few rare examples.** Hemangioma train Dice was 0.87 to 0.91, test Dice 0.11 to 0.33.
+3. **Runs differ by chance.** With 64 cyst outlines, one seed (R3) learned cysts under the hemangioma
+   output; seed gaps were 0.03 to 0.05 in AUC.
+4. **We cannot measure well.** With validation hepatomas in 2 groups, the threshold landed far too low
+   for test and the checkpoint choice moved specificity between 0.70 and 0.86.
+5. **Not caused by the shortage:** the tiny false blobs that the loss hardly penalises (finding 4), and
+   possibly incomplete stone labels (next section). More data alone would not fix these.
+
+How sure: the amounts are measured. The effects are read from symptoms; no run tested them, and "too few
+images" cannot be separated from "too few groups" with the four runs.
+
+**How to measure the amount needed.** The user proposed to train with different dataset sizes (on the
+GPU box, since it is not urgent), measure each, and extrapolate. Claude agrees with the method (a
+learning curve) and recommends these design points:
+
+1. **Vary the sources, not only the image count.** Two series: (a) fewer images from every group (25%,
+   50%, 100%); (b) fewer lesion-holding groups (for example 3, 6 and all 9 hepatoma groups, two random
+   picks for each smaller size). If series (a) is flat and series (b) still rises, more sources are
+   needed and more images from the present sources will not help. This is the most useful result, and
+   it does not depend on the extrapolation.
+2. **Validation and test stay as they are; test is not read.** In series (b) the train groups left out
+   of a run are unseen by that run, so they can serve as extra evaluation groups. That eases the "2
+   validation groups" problem at no cost.
+3. **The same number of optimiser steps for every size**, so a small set does not also train less. The
+   steps of 12 full epochs are enough: three of the four runs chose their assessor checkpoint at epoch
+   10 or 11.
+4. **At least 2 seeds per point**, because the seed gap (0.03 to 0.05 in AUC) is about as large as the
+   steps of the curve may be.
+5. **Read ranking and outline scores, not the bar verdict:** AUC inside a group and pooled, specificity
+   at sensitivity 0.80, Dice on positives. The bar verdict also depends on the threshold problem.
+6. **Extrapolate on the effective number of groups, with a range.** Fit a curve in which the error falls
+   as a power of the amount (a common choice for learning curves; no reference checked), and give the
+   range from refitting with each point left out. Expect an order of magnitude ("about twice" or "about
+   ten times" the groups), not a number: there are 3 sizes, the points are noisy, and the answer lies far
+   outside the measured range.
+7. **Choose the subset by a seed in the recipe, not by new tables.** A recipe option such as "keep k
+   lesion-holding groups, pick seed s" needs no new sample file, no enc1 copy for the GPU box, and puts
+   no group number into committed text. It is new code (a method task with synthetic tests).
+8. **The loss.** The curve measures the recipe it is run with. It can start with the present recipe, as
+   the GPU box is free; the full-size point should be repeated after the loss change of Table 2 row 1.
+
+What is not known yet: the GPU box has one 12 GB card, and the epic 3 recipe was planned for 48 GB cards
+with micro-batch 32 ([DEC-134](../decisions/DEC-134-epic3-48gb-runpod-cards.md), epic 3 training on a 48 GB RunPod card). There is no GPU box plan for this
+recipe. A plan with a smaller micro-batch and accumulation, and a one-epoch timing run, come first;
+whether a smaller micro-batch changes the result (normalisation layers of the decoder) is not checked.
+Claude's guess, not measured: 6 to 10 hours per run, so about 14 runs (series a: 4, series b: 8, the
+full-size point on the GPU box: 2) take 4 to 6 days of GPU box time; series (b) alone with one pick is 6
+runs. On RunPod the same 14 runs would cost about $15 to $25 at about $1.80 per 20-epoch run.
+
+The design changes what a run trains on, so it needs a proposed decision that the user accepts, then
+tasks (recipe option, GPU box plan and timing run, the runs, the record).
+
+## Agreement between the four runs, and the reader review
+
+Numbers: section 4.10 of the note.
+
+- **There is a common core of errors.** All four runs flag the same 232 of 2,005 hepatoma negatives on
+  test (11.6%; 0.5% if the runs erred independently) and miss the same 8 of 257 hepatomas (3.1%). Of one
+  run's false alarms, 34% to 43% are shared by all four.
+- **Mostly it does not point to bad samples.** The missed validation hepatomas sit in one group (40 of
+  47), and the common false alarms are mostly hard negatives (cirrhosis negatives, samples positive for
+  another spot class). The runs share data, model and recipe, so they share biases.
+- **One set does look like a label question.** 190 train images that are negative for all four spot
+  classes keep an any-spot score of 0.5 or more in all four runs at epoch 20, although every labelled
+  train lesion is fitted by then. 152 of them are flagged as hepatic stone; train has 184 labelled
+  stones. They are unlabelled stones or look-alikes.
+
+Action taken on 2026-12-03, with the user's yes:
+
+- A review list was written as a new table of dataset 261023 (dataset record
+  [spot_e3_flagged_negatives.md](../datasets/261023/spot_e3_flagged_negatives.md)): the 190 flagged train
+  negatives, 30 control negatives that no run flags and 30 labelled stones, in shuffled order. Train
+  only: picking validation or test samples for review by model error would bias those sets.
+- A new Label Studio project kind (`spot_review`) and the project definition were added to the code
+  repo. A task shows the frame with the crop box and says nothing about why the sample is listed, so the
+  reader cannot tell flagged samples from controls.
+- [TASK-396](../../backlog/tasks/task-396%20-%20Epic-3-reader-review-of-the-train-negatives-that-all-four-runs-flag-Label-Studio-project-of-kind-spot_review-on-machine01-host-pull-the-result-dataset-record.md) (reader review of the train negatives that all four runs flag) carries the rest: create the
+  project on the Label Studio of machine01-host, the reading, the result table and its record. The
+  project itself is not created yet: Label Studio runs on machine01-host only, and this session ran on
+  machine01-senior.
+
 ## Conclusion
 
-None yet; the record stays open. The user liked the suggestions and has not chosen among them. Nothing
-was changed in the recipe, the split, the metrics or the board. Each step above changes a recorded
-decision (Table 2), so it needs a proposed decision that the user accepts before a task is made.
+No decision yet; the record stays open. The user liked the suggestions and has not chosen among them.
+Nothing was changed in the recipe, the split, the metrics or the labels. Each step of Table 2 and the
+learning curve change a recorded decision or what a run trains on, so each needs a proposed decision that
+the user accepts before a task is made. The one action taken is the review list and TASK-396 (reader
+review of the flagged train negatives), which changes no label by itself.
 
 ## Open questions
 
 - Start a consult session on steps 1 to 3 now, or wait for the comparison record of TASK-363 (stretch
   against fit-scale) and plan every step on the chosen resize mode? Claude recommended starting now,
   since the steps do not depend on the resize mode.
+- The learning curve: which series (images, groups or both), how many sizes and seeds, GPU box or RunPod,
+  present recipe or after the loss change. Claude recommends series (b), groups, first, on the GPU box,
+  after a timing run.
+- The reader review of TASK-396: who reads, and on which server (the Label Studio of machine01-host, as
+  the project definition says, or aws-labelstud, the Label Studio on EC2). If the unaided review finds
+  too little, the model's location of each spot can be added as a proposal box (it needs a prediction
+  run with a checkpoint).
+- If the reader finds unlabelled stones: a new version of the sample file, and whether the validation
+  and test labels then need the same check by a rule that does not use model errors.
 - New recipe choices must be made on validation, and validation has hepatoma positives in only 2 groups
   (22 hemangioma and 19 cyst positives). Without step 2, a gain on the rare classes below roughly 0.1
   Dice cannot be told from noise (Claude's estimate, not computed).
@@ -177,6 +302,7 @@ decision (Table 2), so it needs a proposed decision that the user accepts before
 - Claims not verified, to be checked before a record relies on them: a correction of the logits by the
   class prior as a known method for the late start (no reference checked); an encoder pretrained on
   ultrasound (no candidate checked); about 2.25 times the compute for input 768 (Claude's estimate from
-  the pixel count); the numbering R1 to R4 by start time.
+  the pixel count); the power-law form of the learning curve (no reference checked); the run time on the
+  GPU box (a guess); the numbering R1 to R4 by start time.
 - Whether the model uses the look of a datasource group (device, burnt-in marks) is not proven; images
   were not opened.
