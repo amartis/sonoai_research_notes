@@ -74,6 +74,7 @@ session with the recommended options and asking for a self-stop of an idle pod.
   from a running `train.py`.
 - `docs/command-policy.md` rule E2 changes (point 7); only the user changes the policy, so the
   coord task's change waits for the user's review ([DEC-032](DEC-032-agent-roster-consult-and-lead-skills.md)).
-- Tasks: a method task (key holder, `sonoai-run`, key from a pipe; synthetic tests), an infra
-  task (pueue and hooks in the RunPod image and on the GPU box, the self-stop check, READMEs),
-  and a coord task (policy rule E2, the exp agent's instructions, `docs/services.md`).
+- Tasks: [TASK-397](../../backlog/tasks/task-397%20-%20Key-holder-sonoai-keyhold-and-keyed-runner-sonoai-run-for-unattended-runs-DEC-165-points-1-to-3.md) (key holder, `sonoai-run`, key from a pipe; synthetic tests; method), then
+  [TASK-398](../../backlog/tasks/task-398%20-%20pueue-queue-and-hooks-on-RunPod-and-the-GPU-box-idle-pod-self-stop-check-runbooks-DEC-165-points-4-to-6-and-8.md) (pueue and hooks in the RunPod image and on the GPU box, the self-stop check,
+  READMEs; infra), then [TASK-399](../../backlog/tasks/task-399%20-%20Command-policy-exp-agent-and-services-text-for-queued-unattended-runs-DEC-165-points-7-and-9.md) (policy rule E2, the exp agent's instructions,
+  `docs/services.md`, the DEC-005 note; coord, reviewed by the user).

@@ -47,7 +47,8 @@ The user accepted A generalized on 2026-12-03 (consult session), with the queue 
 the key only for listed project commands, the GPU box included, the exp agent allowed to queue
 runs listed in its task, and an idle pod that stops itself. Recorded in
 [DEC-165](../decisions/DEC-165-key-holder-and-job-queue-for-unattended-runs.md). Board tasks:
-TASK numbers in DEC-165, "Consequences".
+[TASK-397](../../backlog/tasks/task-397%20-%20Key-holder-sonoai-keyhold-and-keyed-runner-sonoai-run-for-unattended-runs-DEC-165-points-1-to-3.md) (key holder and `sonoai-run`), [TASK-398](../../backlog/tasks/task-398%20-%20pueue-queue-and-hooks-on-RunPod-and-the-GPU-box-idle-pod-self-stop-check-runbooks-DEC-165-points-4-to-6-and-8.md) (pueue, hooks, runbooks) and [TASK-399](../../backlog/tasks/task-399%20-%20Command-policy-exp-agent-and-services-text-for-queued-unattended-runs-DEC-165-points-7-and-9.md)
+(command policy and exp agent text).
 
 The user asked whether RunPod has an "auto stop after idle" setting. Checked with the RunPod
 plugin's concept rules (rule `pod.scheduled-stop`, docs.runpod.io/pods/manage-pods, seen
