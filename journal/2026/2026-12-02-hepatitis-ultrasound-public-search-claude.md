@@ -25,8 +25,10 @@ them; none was reproduced. Project facts are aggregates from committed records, 
 This holds for Sections 1 to 7. Section 8 reports three later steps of the same day, done after
 the user approved them: there, one set was downloaded and files were counted on disk. Section 9
 (from 2026-12-03) reports further approved steps: files were counted on disk and in archive
-listings, and one more project table was read by script. In no step was an image opened or a
-report text read.
+listings, and one more project table was read by script. In no step was an image opened. No
+report text was read, with one exception that the user approved (Section 9, second entry of
+2026-12-03): a script counted, in the liver reports of one set, the reports that contain each of
+five words, and printed only the counts; no report text was shown, quoted or stored.
 
 Terms. **B-mode**: the ordinary grey-scale ultrasound image. **Hepatitis**: inflammation of the
 liver. **Fibrosis stage F0 to F4**: the amount of scar tissue as scored on a biopsy (METAVIR
@@ -79,6 +81,13 @@ paper. **Kappa**: agreement between two readings beyond chance (0 = chance, 1 = 
    intact: its liver part has 3,577 images of 1,784 report numbers; its reports were not read.
    The work is now a board task of epic 4, TASK-392 (public hepatitis ultrasound dataset search
    and follow-up), and this note is its journal.
+8. **Second journal entry of 2026-12-03 (Section 9).** The liver reports of the report set of
+   the PLA General Hospital do not name hepatitis: 0 of 1,394 reports contain the Chinese word
+   for it, 0 the words for cirrhosis and for fatty liver, 1 the word for diffuse and 2 the words
+   for a coarsened echo (counted by script, counts only, with the user's approval). The public
+   file holds the findings of each report and, most likely, not its diagnosis (inference from
+   these counts). So this set gives no hepatitis label either, and point 1 holds for it too. Its
+   liver part is unpacked: 3,577 images, of which 2,784 have a report.
 
 ## 1. Why no such set exists
 
@@ -104,7 +113,7 @@ says how far the label is from hepatitis. No row holds a hepatitis label.
 | 2 | "Liver Fibrosis Severity Prediction", Kaggle, two parts (label files; images named "Medical Image Prediction 1_1") [11] | Train: 1,438 images of 422 subjects; test: 334 images. Three views in train: intercostal 490, liver with right kidney 478, subcostal hepatic vein 470. Images: 4.6 GB of PNG | SWE stage (F0-1 1,212; F2 146; F3 17; F4 30; missing 33) and FibroScan stiffness (2.4 to 46.0 kPa) with its stage (F0 1,022; F1 191; F2 84; F3 54; F4 87), train part | Fibrosis by elastography; cause of disease unknown | Open; Apache 2.0 set by the uploader; no description, no paper, source unknown; the label part has 9 downloads | New: not in the census. B-mode is inferred from the view names |
 | 3 | Saudi NAFLD set [12] | 10,352 images of 384 patients | Fat grade and fibrosis stage from biopsy | Fatty liver patients; the paper diagnosed NASH from the biopsy score, but the atlas entry says raw scores are not released [7] (files not opened) | Signed agreement, non-commercial research only | Held back in [TASK-347](../../../backlog/tasks/task-347%20-%20Later-epic-4-downloads-public-ultrasound-sets-skipped-or-behind-an-agreement-in-TASK-338-and-TASK-339-DEC-142.md) (later epic 4 downloads: sets behind an agreement) |
 | 4 | BEHSOF | 1,669 images of 113 people (census) | Fatty liver with FibroScan-based fat and fibrosis grades, as a 2026 study used it (95 patients with 1,328 images and 18 patients with 185 images) [13] | Fatty liver patients | Open (third-party copy) | On disk ([record](../../../docs/datasets/public/behsof-kaggle.md)) |
-| 5 | Two sets of images with Chinese reports: (a) PLA General Hospital [14]; (b) Union Hospital, Wuhan [15] | (a) liver part: 1,395 patients in the paper, 1,394 records in the public archive, two images and one free-text finding each [7]. (b) 9,695 images in 4,109 examinations of thyroid, breast and liver; liver share not stated | Free-text findings written by the examining doctor | The same kind of label as epic 5's (a reader's words). Whether the liver reports name hepatitis or diffuse change was not checked: it needs the download | (a) Google Drive, no licence stated, usable under [DEC-143](../../decisions/DEC-143-public-sets-no-licence-usable.md) (public sets with no licence stated are usable). (b) IEEE DataPort, CC BY 4.0; download terms not checked | In the census (stage 1 notes; [round 6](2026-12-02-epic4-census-gap-search-round6-claude.md)); not downloaded |
+| 5 | Two sets of images with Chinese reports: (a) PLA General Hospital [14]; (b) Union Hospital, Wuhan [15] | (a) liver part: 1,395 patients in the paper, 1,394 records in the public archive, two images and one free-text finding each [7]. (b) 9,695 images in 4,109 examinations of thyroid, breast and liver; liver share not stated | Free-text findings written by the examining doctor | The same kind of label as epic 5's (a reader's words). Whether the liver reports name hepatitis or diffuse change was not checked: it needs the download. Checked on 2026-12-03 for (a): no liver report names hepatitis (Section 9, second entry of 2026-12-03) | (a) Google Drive, no licence stated, usable under [DEC-143](../../decisions/DEC-143-public-sets-no-licence-usable.md) (public sets with no licence stated are usable). (b) IEEE DataPort, CC BY 4.0; download terms not checked | In the census (stage 1 notes; [round 6](2026-12-02-epic4-census-gap-search-round6-claude.md)); not downloaded |
 | 6 | Figures of open-access papers | 556 open-access articles (710 with closed ones) have figure legends with "hepatitis" and an ultrasound word (Europe PMC; counted per article, the two words may sit in different legends). Open-i lists 1,175 ultrasound-type figures matching "hepatitis" | The legend text | Upper bounds; how many show a liver with hepatitis was not checked | Per article licence | Not collected; opening journal figures and saving them in the shared literature folder each need the user's approval per task |
 | 7 | OpenMultiModalLiverCirrhosisDataset, Zenodo [16] | 1,080 cases with MRI, CT and ultrasound volumes, F0 to F4 | None: "fully synthetic" by its author's own page | Not usable as real data | Open, CC BY 4.0 | New; listed so it is not mistaken for patient data |
 | 8 | Hospital cohorts of chronic hepatitis B (Table 1, reason 2) | Hundreds of patients each | Biopsy fibrosis stage; inflammation grade in [4] | The only data with an inflammation label | "On request" from the authors | Not asked |
@@ -174,7 +183,9 @@ Table 3. Sources searched on 2026-12-02 and what they returned. "Hits" counts re
    [DEC-142](../../decisions/DEC-142-epic4-disease-label-public-sets-common-box.md), the epic 4
    list of disease-label sets) and find its source.
 3. **Download row 5(a) of Table 2 and count the liver reports** that name hepatitis or a diffuse
-   change of the liver texture. The word list needs a reader of Chinese medical reports.
+   change of the liver texture. The word list needs a reader of Chinese medical reports. Done on
+   2026-12-03 with a starting list of five words; the result is negative (Section 9, second
+   entry of 2026-12-03).
 4. **Search Roboflow Universe through the epic 2 index**, after the user's ok for its tables, and
    add the word to the next discovery run if it was not a keyword.
 5. **Write to the authors of the hepatitis B cohorts** (row 8 of Table 2) only if an inflammation
@@ -379,6 +390,8 @@ their results. n is given with each count.
    the set's folder; its removal waits for the user's ok.
    **Not known:** whether the liver reports name hepatitis or a diffuse change. That needs the
    unpacked report file and the user's decision whether a script may count reports by word.
+   Both came later the same day: the count is in the second entry of 2026-12-03 below, and the
+   temporary file is deleted.
 5. **Records and board.** On master since 2026-12-03: the corrected
    [record of the F0 to F4 set](../../../docs/datasets/public/liver-fibrosis-f0-f4-kaggle.md),
    the [record of the new Kaggle set](../../../docs/datasets/public/kaggle-liver-fibrosis-severity.md)
@@ -396,4 +409,79 @@ their results. n is given with each count.
    the liver reports, after the user's answers), 12 (follow the candidates of the hepatitis
    queries through the ultrasound check of
    [TASK-211](../../../backlog/tasks/task-211%20-%20Epic-2-first-index-run-discover-image-index-and-ultrasound-check-over-Universe-aggregate-report-with-the-histogram-of-the-ultrasound-sample-encounter-rate-for-the-user-DEC-081-outcome-D1.md),
-   the first index run of epic 2).
+   the first index run of epic 2). Step 11 was done later the same day (second entry below).
+
+### 2026-12-03, second entry: plan step 11, the liver part of the report set
+
+The user answered "ok" to the three questions that followed the first entry: (1) unpack the liver
+part of the report set of the PLA General Hospital (Table 2 row 5a) and update its record; (2)
+let a script count the liver reports that contain a word of a list of five words, and print only
+the counts; (3) delete the temporary file of the download tool and remove the working copy of
+the merged records branch. Answer (2) is an exception, for this task, to point 5 (report text) of
+[DEC-142](../../decisions/DEC-142-epic4-disease-label-public-sets-common-box.md) (the epic 4 list
+of disease-label sets), which says that agents count report files but do not read, quote or
+summarise report text. No image was opened. No report text was shown, quoted or stored: the
+script printed counts, and the names and kinds of the five fields of a report entry.
+
+Table 6. Plan step 11 of TASK-392 (the board task of this work) on 2026-12-03, by part, with
+results. n is given with each count.
+
+| Part | What was done | Result | How checked |
+|---|---|---|---|
+| Unpack | The liver image folder and the liver report file were unpacked into a new folder beside the archive, with the system library libarchive | 3,578 files, 68,178,517 bytes: 3,577 images and one report file; 45.5 GiB stay free in the common box public folder | Size and CRC-32 of every file against the archive's own listing, while it was written and when read back from disk; first bytes of every image file |
+| Structure of the liver report file | Read by script: groups, fields and image references | 1,394 report entries in three groups; two image references each; 2,784 of the 3,577 liver images have a report, 793 have none | Counts by script; every image reference names a file of the image folder |
+| Word count | A script counted the entries whose findings text contains each of five words and one control word | Hepatitis 0, cirrhosis 0, fatty liver 0, diffuse 1, coarsened echo 2 (n = 1,394); the control word for liver is in all 1,394 | The control word; no entry holds white space that could split a word |
+| Clean-up | The 164-byte temporary file of the download tool was deleted; the working copy of the merged records branch was removed | The set's folder holds the archive and the unpacked folder | Folder listing |
+
+1. **The public liver reports do not name hepatitis.** Of the 1,394 report entries, 0 contain
+   肝炎 (hepatitis), 0 contain 肝硬化 (cirrhosis), 0 contain 脂肪肝 (fatty liver), 1 contains 弥漫
+   (diffuse) and 2 contain 回声增粗 (coarsened echo); 3 entries contain any of the five. The
+   control word 肝 (liver) is in all 1,394, and no entry holds white space, so the matching
+   works on this text. The three diagnosis words are absent from 1,394 reports of liver
+   examinations of a hospital, and the file has one text field per entry, the findings. So the
+   public file most likely holds what the doctor saw and not the diagnosis part of the report
+   (my inference from the counts and from the name the authors' code uses for the field; no
+   text was read). **Limits:** the five words are my own starting list, which no reader of
+   Chinese ultrasound reports has checked; they were counted in simplified writing only; words
+   that describe the liver texture in other terms (for example coarse, increased, fine or
+   uneven) were not counted, because a wider list needs the user's yes.
+2. **The report file explains the count difference of the first entry.** The file has three
+   groups, the authors' own split: 975 train, 140 validation and 279 test entries (n = 1,394).
+   That is the atlas's count [7] and one fewer than the paper's 1,395 liver patients [14]. An
+   entry has a report number (unique), the findings text (not empty in any entry), two image
+   references, a cluster label and the name of its group. Every reference names a file of the
+   image folder and carries the entry's own report number. 1,394 of the folder's 1,784 report
+   numbers have an entry; the other 390 report numbers (789 images) have no report in the
+   file. 4 entries name the same file twice (the 4 report numbers with one image), and 4 third
+   images of report numbers with an entry are not named. So 2,784 of the 3,577 liver images
+   have a report, and 793 have none. No report number is in two groups.
+3. **The cluster label is not a diagnosis.** It has 18 values with 19 to 356 entries each (the
+   largest four: 356, 149, 133, 132). By the authors' public code on their GitHub page [14],
+   read on 2026-12-03, it is most likely a cluster number of the report text made without
+   supervision (word counts of the segmented text, a projection to two dimensions, K-means;
+   the settings file gives 18 clusters for the liver), which the paper uses as guidance for its
+   report generator (my reading of the code; the paper's text on this step was not re-read).
+   What each cluster stands for is not known without the report text.
+4. **Unpacking and integrity.** A short script used libarchive, as the archive test of the
+   first entry did; no software was installed. It writes only into a new folder, writes
+   regular files only and refuses unsafe paths. All 3,578 files have the size and the CRC-32 of
+   the archive's listing, both while written and when read back; the folder holds no other
+   file. By their first bytes the 3,577 images are JPEG files. The breast and thyroid parts and
+   the small text file stay packed.
+5. **What this changes in Sections 2 and 6, and what is open.** Table 2 row 5(a): the question
+   in its "Relation" cell is answered for this set: no liver report names hepatitis, and 3 of
+   1,394 contain a word for a diffuse change from the list. Proposal 3 is done with the
+   starting list; its result is negative. Summary point 1 (no public ultrasound set with a
+   hepatitis label) now also holds for this set. The set stays usable as 2,784 liver images
+   with a findings text each, under the trust notes of its record. Open: whether a wider word
+   list is counted (the user's decision, better with a reader of Chinese ultrasound reports);
+   row 5(b) of Table 2 (the report set of the Union Hospital) is not downloaded; plan steps 9,
+   10 and 12 of TASK-392 (the board task of this work).
+6. **Records and board.** The
+   [record of the report set](../../../docs/datasets/public/chinese-us-reports-li2024.md) is
+   updated on the task's branch `claude/dev02/infra-t392-hepatitis-sets` of the code repo
+   (pushed to the team's Gogs server; not merged into master on 2026-12-03, because the merge
+   waits for the user's go-ahead): location of the unpacked liver part, structure of the liver
+   report file, the word counts. The list of public sources of the data catalog (epic 8) names
+   the unpacked folder on that branch, so after the merge the next ingest of public sets will
+   register the 3,577 liver images. TASK-392 holds the step note of step 11 on the same branch.
