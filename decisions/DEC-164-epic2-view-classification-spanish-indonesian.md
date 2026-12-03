@@ -39,6 +39,6 @@ recommendation.
 - Relevance for these queries is by the ultrasound word (DEC-162 point 1). The relevance include
   list holds `usg\b` but no Spanish ultrasound word (`ultrasonido`, `ecografía`), so Spanish hits
   pass the hit-text check ([DEC-146](DEC-146-epic2-relevance-on-search-hit-text-before-metadata.md))
-  only if their text also has a word the list knows. The run reports how many fail; a triage task
+  only if their text also has a word the list knows. The run reports how many fail; [TASK-394](../../backlog/tasks/task-394%20-%20Epic-2-relevance-the-ultrasound-include-list-has-no-non-English-ultrasound-words-ecograf%C3%ADa-ultrasonido-%C3%A9chographie-ultrassom-...-so-translated-general-queries-may-fail-the-hit-text-check.md) (non-English ultrasound words in the relevance list, Triage)
   asks whether the include list needs non-English ultrasound words.
 - Alternative not taken: no translations.
