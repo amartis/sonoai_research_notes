@@ -52,6 +52,7 @@ Table: points of epic 2.
 | TASK-324 (Epic 2 spot-check of the ultrasound check: about 100 scraped images (half called ultrasound, half not) in a Label Studio project on machine01 for the user, agreement counts in a record (DEC-135 point 6b)) | To Do | dependency TASK-211 is In Progress; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
 | TASK-394 (Epic 2 relevance: the ultrasound include list has no non-English ultrasound words (ecografía, ultrasonido, échographie, ultrassom, ...), so translated general queries may fail the hit-text check) | Triage | triage |
 | TASK-395 (Epic 2 discover: general queries are all tagged English, so the Spanish and Indonesian view-classification queries of DEC-164 are reported as English) | Triage | triage |
+| TASK-411 (Epic 2 index run: run the breast queries of the query list (discover and partial image index) and report the breast datasources by class names, annotation type, licence and image count, for the epic 9 data decision (DEC-081, DEC-168)) | Triage | triage; no touches: line |
 | TASK-212 (Decide: ultrasound sample encounter rate threshold, from the histogram of the first index run (DEC-081 outcome D2)) | Parked | a decision to unpark it; dependency TASK-211 is In Progress; dependency TASK-324 is To Do; label needs-decision |
 | TASK-200 (Roboflow API check for epic 2: per-image listing with image ids and URLs, per-image embedding vectors, similar-project suggestions; client methods, README findings, synthetic tests (DEC-081)) | Done | - |
 | TASK-201 (Private S3 bucket for scraped Universe images by CloudFormation: all Block Public Access settings, server-side encryption, TLS-only policy, access for claude-agent only (DEC-082)) | Done | - |
@@ -93,7 +94,7 @@ Table: points of epic 2.
 | TASK-390 (Epic 2 discover: add the six English scan-quality queries of DEC-162 to the scraping config) | Done | - |
 | TASK-393 (Epic 2 discover: add the Spanish and Indonesian view-classification queries of DEC-164 to the scraping config) | Done | - |
 
-*Table: the 45 board tasks labelled epic2, 6 open and 39 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 46 board tasks labelled epic2, 7 open and 39 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -101,7 +102,7 @@ Table: points of epic 2.
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | dev01 | claude/dev01/exp-t211-index-run | 2026-12-03 16:09 | yes, not local | no next step in the last note; it begins: [dev01/exp-t211-index-run] Step 3: changed (queue stopped). Kidney chunk at 30 s spacing got HTTP 429 on search (api.rob... |
+| TASK-211 (Epic 2 first index run: discover, image index and ultrasound check over Universe; aggregate report with the histogram of the ultrasound sample encounter rate for the user (DEC-081 outcome D1)) | dev01 | claude/dev01/exp-t211-index-run | 2026-12-03 19:21 | yes, not local | no next step in the last note; it begins: [dev01/exp-t211-index-run] Step 4: done (first part, while search waits). Thumbnail check 15:56 to 16:18 UTC, scratch co... |
 
 *Table: work in progress on epic 2, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
