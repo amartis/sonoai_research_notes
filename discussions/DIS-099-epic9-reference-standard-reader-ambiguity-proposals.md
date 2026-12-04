@@ -1,7 +1,7 @@
 ---
 id: DIS-099
 title: Epic 9 proposals - reference standard and reader ambiguity - what each label layer is the reference for, results by reference type, the 28 skipped tasks, BI-RADS and an uncertain band as reporting tools
-status: open
+status: concluded
 created: 2026-12-04
 outcomes: [DEC-173]
 related: [DIS-096, DIS-098, DEC-168, DEC-171, DEC-172, DEC-066]
@@ -9,9 +9,9 @@ related: [DIS-096, DIS-098, DEC-168, DEC-171, DEC-172, DEC-066]
 # DIS-099: Epic 9 proposals - reference standard and reader ambiguity
 
 Written by a research assistant session (`/assist`, theory mode, scope: epic 9) on 2026-12-04, for the
-user to decide. **Nothing here is decided.** Every proposal carries a recommendation; the proposed
-rules are in [DEC-173](../decisions/DEC-173-epic9-reference-standard-reader-ambiguity.md) (epic 9
-reference standard and reader ambiguity; proposed).
+user to decide. Every proposal carries a recommendation. **The user answered on 2026-12-04 (see
+Conclusion)**; the rules are in [DEC-173](../decisions/DEC-173-epic9-reference-standard-reader-ambiguity.md) (epic 9
+reference standard and reader ambiguity; accepted).
 
 ## Question
 
@@ -210,7 +210,7 @@ the reader's category. The metrics topic ([TASK-406](../../backlog/tasks/task-40
 C**; it wins if the reports should stay at AUC and one operating point. **Cost to reverse:** none;
 it is reporting only.
 
-## Suggestion (not in the proposed DEC): a check on the left-out samples
+## Suggestion: a check on the left-out samples
 
 H7 shows that leaving out the unclear samples removes 16.6% of the malignant and 9.8% of the benign
 samples with a source class, and keeps the malignant images in which a general labeler saw a
@@ -218,12 +218,22 @@ tumor. The test may be easier than the datasource group really is. A cheap check
 one more line with the model's malignancy AUC on the left-out samples that have a source class
 (162 over the five datasource groups), against the source class, with its interval and the warning
 that some of these images may show no lesion. No training change. It needs the user's yes, because
-rule 2 of DEC-172 says "not scored" and that a later use needs a new DEC. If the user agrees, it
-becomes one more rule of DEC-173.
+rule 2 of DEC-172 says "not scored" and that a later use needs a new DEC. The user agreed on
+2026-12-04; it is rule 10 of DEC-173.
 
 ## Conclusion
 
-Open: waits for the user's answers.
+The user answered on 2026-12-04: "ok. And accept suggestion."
+
+- **Proposal 1** (what each label layer is the reference for): rules 1 to 3 of
+  [DEC-173](../decisions/DEC-173-epic9-reference-standard-reader-ambiguity.md) (epic 9 reference
+  standard and reader ambiguity; accepted). The follow-on data task, the labeler's outline against
+  the masks of the public set BUSI on the copied images, is on the board.
+- **Proposal 2** (reference type): option A, the recommendation. Rules 4 and 5.
+- **Proposal 3** (the 28 skipped tasks): option A, the recommendation. Rule 6.
+- **Proposal 4** (BI-RADS, candidate sets, an uncertain band): the three recommendations. Rules 7
+  to 9.
+- **The suggestion** (a check line on the left-out samples): accepted. Rule 10.
 
 ## Open questions
 

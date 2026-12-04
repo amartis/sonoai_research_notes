@@ -5,7 +5,7 @@ status: accepted
 area: [training]
 created: 2026-12-03
 from: [DIS-098]
-related: [DEC-168, DEC-172, DEC-066, DEC-110, DEC-112, DEC-149, DIS-094, DIS-096]
+related: [DEC-168, DEC-172, DEC-173, DEC-066, DEC-110, DEC-112, DEC-149, DIS-094, DIS-096]
 superseded_by:
 ---
 # DEC-171: Epic 9 model task definition and disease scope
@@ -71,7 +71,8 @@ shape this decision:
      They are unknown for both outputs by rule 2 of DEC-172 (epic 9 no questions to the labeler: a
      disagreement is unknown); a later use needs a new DEC.
    - Not trained and not scored until the reference standard and reader ambiguity topic decides by
-     its own DEC: the 28 skipped tasks (rule 3 of DEC-172).
+     its own DEC: the 28 skipped tasks (rule 3 of DEC-172). (Added 2026-12-04: decided by rule 6 of
+     [DEC-173](DEC-173-epic9-reference-standard-reader-ambiguity.md), epic 9 reference standard and reader ambiguity: unknown for both outputs.)
 4. **The malignancy score is tested on lesions only.** Its test set is the images with a source
    class benign or malignant. Normal images are not negatives of the malignancy score; they test the
    lesion-present score.

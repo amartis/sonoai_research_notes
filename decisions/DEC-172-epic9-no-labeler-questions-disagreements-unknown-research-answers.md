@@ -5,7 +5,7 @@ status: accepted
 area: [labeling, datasets, training]
 created: 2026-12-03
 from: [DIS-098]
-related: [DEC-168, DEC-171, DIS-096]
+related: [DEC-168, DEC-171, DEC-173, DIS-096]
 superseded_by:
 ---
 # DEC-172: Epic 9 - no questions to the labeler, disagreements are unknown, answers to the seven research questions
@@ -42,10 +42,13 @@ and no decision here depends on it.
    and the 2 samples with a tumor outline together with "no breast disease", are unknown for both
    outputs (outline and malignancy score): not trained, not scored, and counted apart in every
    report. This is fixed here and no longer waits for the reference standard and reader ambiguity
-   topic. A later use of these samples needs a new DEC.
+   topic. A later use of these samples needs a new DEC. (Added 2026-12-04: rule 10 of [DEC-173](DEC-173-epic9-reference-standard-reader-ambiguity.md), epic 9
+   reference standard and reader ambiguity, is such a use: one check line in the reports, outside
+   the main score.)
 3. **The 28 skipped tasks** stay out of training and of every score until the reference standard
    and reader ambiguity topic decides on them (they have a source class and no answer of the
-   labeler; Assumption: the user's choice names the disagreements, not the skips).
+   labeler; Assumption: the user's choice names the disagreements, not the skips). (Added
+   2026-12-04: decided by rule 6 of DEC-173, the skipped tasks are unknown for both outputs.)
 
 **Dataset preparation ([TASK-405](../../backlog/tasks/task-405%20-%20Decide-epic-9-dataset-preparation-and-splitting-public-sets-admitted-for-training-the-source-class-of-261023-as-a-table-joined-sources-leave-one-source-out-and-patient-grouping-duplicates-where-the-mixed-pool-is-stored-DEC-168.md), decide: dataset preparation and splitting)**
 

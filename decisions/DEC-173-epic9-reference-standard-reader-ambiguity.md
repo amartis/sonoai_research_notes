@@ -1,7 +1,7 @@
 ---
 id: DEC-173
 title: Epic 9 reference standard and reader ambiguity - the source class is the only reference of the malignancy score, results carry a reference type tag, the 28 skipped tasks are unknown, BI-RADS and an uncertain band are reporting tools
-status: proposed
+status: accepted
 area: [labeling, training]
 created: 2026-12-04
 from: [DIS-099]
@@ -10,10 +10,12 @@ superseded_by:
 ---
 # DEC-173: Epic 9 reference standard and reader ambiguity
 
-**Status: proposed.** Drafted by a research assistant session (`/assist`, theory mode) on
+**Status: accepted** by the user on 2026-12-04: "ok" to the three questions of DIS-099 (the epic 9
+proposals on the reference standard: reference type, the 28 skipped tasks, BI-RADS and an uncertain
+band), and yes to the check line of its suggestion (rule 10). Drafted by a research assistant session (`/assist`, theory mode) on
 2026-12-04 for
 [TASK-410](../../backlog/tasks/task-410%20-%20Decide-epic-9-reference-standard-and-reader-ambiguity-what-each-label-layer-is-worth-samples-where-source-and-labelers-disagree-BI-RADS-as-an-ordered-side-target-candidate-sets-an-uncertain-band-DEC-168.md)
-(decide: epic 9 reference standard and reader ambiguity). Not accepted by the user yet. Lines marked
+(decide: epic 9 reference standard and reader ambiguity). Lines marked
 "Assumption" are the session's.
 
 ## Context
@@ -88,6 +90,19 @@ proposals: reference standard and reader ambiguity). The facts that shape this d
    to the human reader's values where a set holds the reader's category. The metrics topic sets the
    two thresholds.
 
+**The left-out samples**
+
+10. **A check line on the left-out samples.** Every report that gives the malignancy AUC on a
+    held-out datasource group of 261023 gives one more line: the AUC of the malignancy score on the
+    left-out samples of that datasource group that have a source class benign or malignant (162
+    over the five datasource groups: 134 disagreements and 28 skips), against the source class,
+    with its 95% interval, the count per class, and the warning that some of these images may show
+    no lesion. The line has no bar and enters neither the main score nor the choice of a checkpoint
+    or a threshold. Where a datasource group has too few left-out samples for an interval, the
+    line gives the counts and no AUC (Assumption: the metrics topic sets the minimum). This is the
+    later use for which rule 2 of DEC-172 (a disagreement is unknown) asks a new DEC; the samples
+    stay untrained and out of the main score.
+
 ## Consequences
 
 - The reference type tag becomes a column of the source class table of 261023 and of each public
@@ -100,7 +115,8 @@ proposals: reference standard and reader ambiguity). The facts that shape this d
   the datasource group of 261023 that copies BUSI (about 480 samples, if the match confirms the
   copy). It measures what the outlines of 261023 are worth, which DEC-172 states only as a limit.
 - 16.6% of the malignant and 9.8% of the benign class samples of 261023 are in the left-out pool
-  (fact H7 of DIS-099), so the malignancy test on 261023 may be easier than the datasource groups
-  are. DIS-099 suggests a check line on the left-out samples; it is not a rule here and needs the
-  user's yes, because rule 2 of DEC-172 says "not scored".
-- No new method code and no new labels follow from this decision.
+  (fact H7 of DIS-099, the epic 9 proposals on the reference standard), so the malignancy test on
+  261023 may be easier than the datasource groups are. Rule 10 makes this visible in every report.
+  Its line is a note for the metrics topic, which builds the report.
+- No new training code and no new labels follow from this decision; rule 10 adds one line to the
+  evaluation report.
