@@ -24,9 +24,8 @@ T402-1; 16,043 rows, 14 columns). Nothing was decoded to disk; BUS-CoT was read 
   within Hamming distance 4, smallest of four distances kept (near image match, T371-1). A public image is **exact**
   if any breast image of 261023 is exact, **near only** if it has near matches but no exact one, **none** otherwise.
   `match_public` is a copy of the cell of the epic 6 notebook, unchanged.
-- **Public images** (n = 15,289; undecodable: 2 BUS-CoT images): masks and crops are left out. BUS-BRA 1,875 images;
-  BUSI (Kaggle copy) 780; BUSI_WHU 927; BrEaST 270 (256 case images and 14 further images of cases); BUS-CoT 11,437 of 11,439
-  original ("raw") images; its cropped copies and lesion crops (derived from those) are not fingerprinted. Class: from each
+- **Public images** (n = 15,289; undecodable: <5 BUS-CoT images): masks and crops are left out. BUS-BRA 1,875 images;
+  BUSI (Kaggle copy) 780; BUSI_WHU 927; BrEaST 270 (256 case images and 14 further images of cases); BUS-CoT 11,437 of its original ("raw") images; its cropped copies and lesion crops (derived from those) are not fingerprinted. Class: from each
   set's own table (BUSI: from the folder name).
 - **261023 breast side**: rows of labeling project 29 of the taskcrops table: 2,958 crops, 2,958 images, 2,958 samples
   (a sample is one image hash plus crop box, [DEC-044](../../decisions/DEC-044-cirrhosis-sample-set-quality-filter-and-split.md)
@@ -48,7 +47,7 @@ T402-1; 16,043 rows, 14 columns). Nothing was decoded to disk; BUS-CoT was read 
 | BUSI | malignant | 210 | 210 | 0 | 0 |
 | BUSI_WHU | benign | 560 | 0 | 0 | 560 |
 | BUSI_WHU | malignant | 367 | 0 | 0 | 367 |
-| BrEaST | normal | 4 | 0 | 0 | 4 |
+| BrEaST | normal | <5 | 0 | 0 | <5 |
 | BrEaST | benign | 168 | 0 | 0 | 168 |
 | BrEaST | malignant | 98 | 0 | 0 | 98 |
 | BUS-CoT | Benign | 4,856 | 546 | 28 | 4,282 |
@@ -63,7 +62,7 @@ Caption: public breast images by match to the breast images of 261023 (n = 15,28
 classes are the pathology field of its description file (as spelled there); "no class given" is an empty field.
 
 **BUS-CoT by the sub-dataset field of its description file** (it states where each image came from; n = 11,437): the 943 exact
-images are 780 of the 780 images labelled BUSI and 163 of the 163 labelled BUDIAT (a public breast set not downloaded
+images are 780 of the 780 images labelled BUSI and 163 of the 163 labelled UDIAT (BUS-CoT field name BUDIAT; a public breast set not downloaded
 here); BUS-CoT's 1,875 images labelled BUS-BRA hold the BUS-BRA images (exact match among public sets, Table 4) and none is in 261023.
 The 162 near-only images are almost all (all but <5) in the TUHD part (886 images). The remaining parts (web data,
 TFUSL, PMC, figure sets, others) have no match.
@@ -78,14 +77,14 @@ TFUSL, PMC, figure sets, others) have no match.
 | 4 | 261 | 0 | none | 0 |
 | 5 | 250 | 0 | none | 0 |
 | 6 | 228 | 0 | none | 88 (38.6%), BUS-CoT |
-| 7 | 159 | 159 (100%) | BUS-CoT (its BUDIAT part) | 159 (100%) |
+| 7 | 159 | 159 (100%) | BUS-CoT (its UDIAT part) | 159 (100%) |
 | 8 | 57 | 57 (100%) | BUSI, BUS-CoT | 57 (100%) |
 | All | 2,958 | 938 (31.7%) | | 1,026 (34.7%) |
 
 Caption: breast samples of 261023 matched to a public image, per datasource group (each group is one datasource here;
-n = 8 groups). Exact and near adds the samples near to a public image. BUSI covers 779 samples (722 + 57; two BUSI
+n = 8 groups). Exact and near adds the samples near to a public image. BUSI covers 779 samples (722 + 57; a few BUSI
 images share a hash), BUS-CoT 938 on exact and 1,026 with near. BUS-BRA, BUSI_WHU and BrEaST match no sample, exact or near.
-Three groups are copies (100% exact): two of BUSI (and so of the BUSI part of BUS-CoT), one of the BUDIAT part of BUS-CoT. A fourth group has
+Three groups are copies (100% exact): two of BUSI (and so of the BUSI part of BUS-CoT), one of the UDIAT part of BUS-CoT. A fourth group has
 38.6% of its samples near (candidates, see Table 3). Groups 1, 3, 4, 5 have no match with any of the five public sets.
 
 ## Table 3: near pairs (public image, breast image of 261023) by Hamming distance
@@ -107,15 +106,15 @@ pairs between different pixel hashes still exist (same image resaved or scaled, 
 | Pair (A in B) | Exact | Near only | Reverse exact | Reverse near only |
 |---|---|---|---|---|
 | BUS-BRA in BUS-CoT | 1,875 | 0 | 1,875 | 0 |
-| BUSI in BUS-CoT | 780 | 0 | 780 | 1 |
-| BrEaST in BUS-CoT | 0 | 4 | 0 | 28 |
+| BUSI in BUS-CoT | 780 | 0 | 780 | <5 |
+| BrEaST in BUS-CoT | 0 | <5 | 0 | 28 |
 | BUS-BRA, BUSI, BUSI_WHU, BrEaST: the other six pairs | 0 | 0 | 0 | 0 |
 | BUSI_WHU in BUS-CoT | 0 | 0 | 0 | 0 |
 
 | Public set | Images | Distinct `np_md5_c3` | Images sharing a hash inside the set |
 |---|---|---|---|
 | BUS-BRA | 1,875 | 1,875 | 0 |
-| BUSI | 780 | 779 | 2 |
+| BUSI | 780 | 779 | <5 |
 | BUSI_WHU | 927 | 927 | 0 |
 | BrEaST | 270 | 270 | 0 |
 | BUS-CoT | 11,437 | 10,200 | 2,014 |
@@ -128,11 +127,11 @@ repeats inside each set. BUS-CoT holds every BUS-BRA and BUSI image and no BUSI_
 
 - **Unseen by 261023 (exact and near): BUS-BRA (1,875 images), BUSI_WHU (927) and BrEaST (270).** None of their images has
   an exact or near match in the 2,958 breast samples. So BrEaST, the proposed sealed external test set (rule 5), is not
-  inside 261023 by this match. **Caveat**: 4 BrEaST images are near (not exact) to BUS-CoT images (28 BUS-CoT images near to
-  BrEaST). If a model trains on BUS-CoT, BrEaST is not sealed from it by exact copies, and the 4 and 28 near candidates are to be
+  inside 261023 by this match. **Caveat**: <5 BrEaST images are near (not exact) to BUS-CoT images (28 BUS-CoT images near to
+  BrEaST). If a model trains on BUS-CoT, BrEaST is not sealed from it by exact copies, and the <5 and 28 near candidates are to be
   checked; this match did not decide which BUS-CoT images they are. BUSI (780 of 780) is entirely inside 261023, in line with rule 5
-  (BUSI is never a test set); BUS-CoT is 943 of 11,437 inside 261023 (all of BUSI and BUDIAT).
-- **Sources rule 4 joins into one datasource group** (each public set is one datasource, 261023 breast groups are
+  (BUSI is never a test set); BUS-CoT is 943 of 11,437 inside 261023 (all of BUSI and UDIAT).
+- **Datasources (or public sets) that DEC-168 (epic 9 mission) rule 4 joins into one datasource group** (each public set is one datasource, 261023 breast groups are
   datasources): on exact matches, BUSI, BUS-CoT and BUS-BRA (BUS-CoT holds all its images) with 3 of the 8 breast datasources of 261023
   (ranks 2, 7, 8): 3 + 3 = 6 datasources in one datasource group, holding 938 breast samples (31.7% of the breast part).
   With near matches, the rank 6 group joins too (via BUS-CoT, 88 samples), and BrEaST joins through its near matches to BUS-CoT. Whether near matches join is the
@@ -146,4 +145,4 @@ repeats inside each set. BUS-CoT holds every BUS-BRA and BUSI image and no BUSI_
 - **Not decided here**: the near-match rule, the split and which public set is sealed (benchmark topic, [TASK-409](../../../backlog/tasks/task-409%20-%20Decide-epic-9-benchmark-the-sealed-external-set-and-its-download-published-results-under-matching-splits-open-weight-models-on-machine01-the-reader-line-from-BI-RADS-against-biopsy-the-BUSI-leak-report-DEC-168.md)), and what
   the exact-match sample classes are used for (dataset preparation topic, [TASK-405](../../../backlog/tasks/task-405%20-%20Decide-epic-9-dataset-preparation-and-splitting-public-sets-admitted-for-training-the-source-class-of-261023-as-a-table-joined-sources-leave-one-source-out-and-patient-grouping-duplicates-where-the-mixed-pool-is-stored-DEC-168.md)). The label of the matched 261023 samples is not read here.
 
-Reporting checklists (CLAIM, STARD): not applicable, no model is trained or evaluated.
+Reporting checklists (CLAIM and STARD, for AI studies in medical imaging and for diagnostic accuracy studies): not applicable, no model is trained or evaluated.
