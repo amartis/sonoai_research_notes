@@ -139,7 +139,7 @@ State: open. The source class and the labelers of 261023 disagree on 142 samples
 
 ## Next
 
-1. The user: ok on three data actions that the acceptance of DEC-168 (epic 9 mission) did not name: the download of BrEaST (rule 5, the proposed sealed external test set), unpacking the BUS-CoT archive (inside TASK-401, the public breast sets inventory), and the table list of TASK-402 (fingerprint match: one new match table in `derived/`).
+1. The user's ok of 2026-12-03 covers three data actions: the download of the public set BrEaST to the common box public folder (rule 5 of DEC-168, the epic 9 mission; the proposed sealed external test set; its download task under the rules of epic 4 is still to be created), unpacking the BUS-CoT archive in the common box public folder (for TASK-401, the public breast sets inventory), and the table list of TASK-402 (fingerprint match: it writes one new match table, as pkl and xlsx, in `derived/` of `261023_plain`, and changes no existing table).
 2. Agent work that every mission option needs: TASK-400 (breast count record) and TASK-401 (public breast sets inventory) now; TASK-402 (fingerprint match) after [TASK-380](../../backlog/tasks/task-380%20-%20Epic-6-fingerprint-match-of-the-four-epic-4-fatty-liver-public-sets-to-the-261023-images-and-datasources-np_md5_c3-exact-and-dHash-near-match-table-in-derived-for-the-epic-8-catalog-counts-record-DEC-161-rule-6.md) (epic 6 fingerprint match, whose code and fingerprint table it reuses) and the user's ok on its table list.
 3. The user: the questions for the labelers (TASK-403).
 4. Then the seven topic sessions, in this order: reference standard and ambiguity, task definition, dataset preparation, benchmark, metrics, model, optimisation.
