@@ -134,10 +134,10 @@ State: open. `nephritis` has no written meaning, 319 of its crops are contested 
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-416 (Epic 10 kidney count on 261023 index v2: five findings and finding-free kidneys per policy and datasource group, pairs of findings, whole-group folds; dataset record (DEC-170)) | dev02 | none found | - | - | - |
-| TASK-417 (Epic 10 geometry of the kidney finding outlines against the kidney outlines: share inside, area ratio, stone size, nephritis against hydronephrosis; dataset record (DEC-170)) | dev02 | none found | - | - | - |
-| TASK-418 (Epic 10 inventory of the downloaded public kidney stone set: images per class, image size, copies inside the set, what its own description states (DEC-170)) | dev02 | none found | - | - | - |
-| TASK-419 (Epic 10: download the public set URI-CAD (kidney findings, Madrid) to the common box public folder as the sealed external test set, with its dataset record (DEC-170 rule 6)) | dev02 | none found | - | - | - |
+| TASK-416 (Epic 10 kidney count on 261023 index v2: five findings and finding-free kidneys per policy and datasource group, pairs of findings, whole-group folds; dataset record (DEC-170)) | dev02 | claude/dev02/data-t416-kidney-counts | 2026-12-04 07:21 | no | no next step in the last note; it begins: [dev02/assist-epic10] 2026-12-03, after an independent second opinion on DEC-170 (the epic 10 mission): scope item 6 als... |
+| TASK-417 (Epic 10 geometry of the kidney finding outlines against the kidney outlines: share inside, area ratio, stone size, nephritis against hydronephrosis; dataset record (DEC-170)) | dev02 | claude/dev02/data-t417-outline-geometry | 2026-12-04 07:21 | no | no board note yet |
+| TASK-418 (Epic 10 inventory of the downloaded public kidney stone set: images per class, image size, copies inside the set, what its own description states (DEC-170)) | dev02 | claude/dev02/data-t418-public-kidney-inventory | 2026-12-04 07:21 | no | no board note yet |
+| TASK-419 (Epic 10: download the public set URI-CAD (kidney findings, Madrid) to the common box public folder as the sealed external test set, with its dataset record (DEC-170 rule 6)) | dev02 | claude/dev02/infra-t419-uricad-download | 2026-12-04 07:21 | no | no next step in the last note; it begins: [dev02/assist-epic10] 2026-12-04: the user accepted DEC-170 (the epic 10 mission) and gave the ok for this task's data a... |
 
 *Table: work in progress on epic 10, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
