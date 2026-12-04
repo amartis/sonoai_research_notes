@@ -1,7 +1,7 @@
 ---
 id: DIS-096
 title: Epic 9 - breast ultrasound diagnosis - mission, data sources, reference standard, benchmark, topics
-status: open
+status: concluded
 created: 2026-12-03
 outcomes: [DEC-168]
 related: [DEC-053, DEC-063, DEC-066, DEC-100, DEC-108, DEC-112, DEC-117, DEC-140, DEC-141, DEC-142, DEC-143, DEC-144, DEC-147, DEC-150, DEC-159, DEC-161, DIS-093, DIS-094]
@@ -266,7 +266,7 @@ is the section above and the mission.
 
 ## Conclusion
 
-Proposed, not yet accepted: option C, as [DEC-168](../decisions/DEC-168-epic9-mission-breast-lesion-diagnosis.md)
+Accepted by the user on 2026-12-03: option C, as [DEC-168](../decisions/DEC-168-epic9-mission-breast-lesion-diagnosis.md)
 (epic 9 mission). The epic page is
 [epic9-breast-ultrasound-diagnosis.md](../epics/epic9-breast-ultrasound-diagnosis.md).
 
@@ -275,9 +275,18 @@ three data tasks that every option needs (the breast count record on 261023, the
 downloaded public breast sets, the fingerprint match), one task with questions for the labelers of
 the breast labeling project, and one "Decide" task per topic of Table 4.
 
-Three choices in DEC-168 are the user's and are asked in the session's report: training on public
-sets (rule 3), the claim and provisional bar (rules 1 and 7), and the download of BrEaST with the
-unpacking of BUS-CoT (rule 5).
+The user's answer (2026-12-03): the decisions of DEC-168 are accepted, the bar of rule 7 as
+provisional; the epic goes on to train its own model; the human-reader line (rule 10: the BI-RADS
+category of a public set's own human reader against its biopsy results) is wanted; the effect of the
+copied images of BUSI on a random split is a separate, later analysis. Still asked of the user, since
+the acceptance did not name them: the download of BrEaST (rule 5), unpacking the BUS-CoT archive, and
+the table list of the fingerprint match task. The open questions below are carried by the board
+tasks of the epic.
+
+Words: this record says "source" for what the global glossary calls a datasource (one origin of
+images; a public set is one datasource) or, after matching, a datasource group; "test part" for the
+test split; and "reader" for a human reader (a physician who interprets the examination). DEC-168
+uses the glossary's terms.
 
 ## Open questions
 
