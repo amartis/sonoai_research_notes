@@ -8,7 +8,7 @@ Terms: a *public set* is a collection published by others and kept apart from th
 
 ## Summary
 
-1. **The BUS-BRA `ID` column is per image (1,875 unique values for 1,875 rows); the `Case` column is the patient grouping (1,064 values).** The 2026 benchmark that counted 1,875 unique ids ([study](../literature/epic9-breast-ultrasound-public-sets-benchmark-study.md), section B3 (patient leakage)) read the `ID` column. Whether one `Case` is exactly one person rests on the set's authors (Zenodo record, DOI 10.5281/zenodo.8231412): the table holds no second key to check it.
+1. **The BUS-BRA `ID` column is per image (1,875 unique values for 1,875 rows); the `Case` column is the patient grouping (1,064 values).** The 2026 benchmark that counted 1,875 unique ids ([study](../../literature/epic9-breast-ultrasound-public-sets-benchmark-study.md), section B3 (patient leakage)) read the `ID` column. Whether one `Case` is exactly one person rests on the set's authors (Zenodo record, DOI 10.5281/zenodo.8231412): the table holds no second key to check it.
 2. **The shipped test folds are by patient, the validation lists are not.** In the 5-fold and the 10-fold file, 0 of 1,064 cases have images in more than one test fold. Inside the training part, the validation flags split cases: 201 to 216 of about 851 cases (5-fold) and 221 to 245 of about 958 cases (10-fold) have images in both training and validation. Use the test folds as given; make validation by case.
 3. **BUSI_WHU has a usable patient index** (816 patients, 927 images, no patient with both classes). **BUSI (Kaggle copy) has no patient column.**
 4. **BUS-CoT is a mixture of 11 datasources and holds copies of BUS-BRA (1,875 images, 1,064 patients), BUSI (780) and UDIAT (163).** 2,818 of its 11,439 images come from public sets of this table or the epic 9 candidate list. Datasource grouping must treat BUS-CoT's parts as their original datasources, or the leave-one-datasource-out test leaks.
@@ -99,7 +99,7 @@ Caption: Table 4. BUSI (Kaggle copy) files per class folder (folder listing). 17
 | Objection "multiclass" (an image in two class folders) | 8 rows, 19 images |
 | Images with an objection (axilla, needle, multiclass; no overlap) | 96 |
 
-Caption: Table 5. BUSI audit list counts (audit CSV, n = 780 images). The study's numbers (155 copies, 70 axilla, 7 needle, at least 19 questionable labels; [study](../literature/epic9-breast-ultrasound-public-sets-benchmark-study.md), section B1) agree for axilla (70), needle (7) and questionable labels (19). My 346 images in 153 groups equal the preprint's count given there; "155 copies" does not equal my 193 images beyond the first of a group, and I did not reconcile the two. The list also marks image annotations (text, measurement, pictogram, overlay, Doppler) in 151 of 587 rows; not used here.
+Caption: Table 5. BUSI audit list counts (audit CSV, n = 780 images). The study's numbers (155 copies, 70 axilla, 7 needle, at least 19 questionable labels; [study](../../literature/epic9-breast-ultrasound-public-sets-benchmark-study.md), section B1) agree for axilla (70), needle (7) and questionable labels (19). My 346 images in 153 groups equal the preprint's count given there; "155 copies" does not equal my 193 images beyond the first of a group, and I did not reconcile the two. The list also marks image annotations (text, measurement, pictogram, overlay, Doppler) in 151 of 587 rows; not used here.
 
 ## BUS-CoT
 
@@ -140,7 +140,7 @@ Caption: Table 7. BUS-CoT images by the datasource field (`BUS-Expert` JSON, n =
 
 **BI-RADS.** Per lesion report in `BUS-Expert` (n = 10,019 lesions): 2: 368; 3: 2,360; 4A: 1,859; 4B: 1,227; 4C: 865; 5: 357; missing 2,983. In the lesion crops (n = 5,163): 2: 277; 3: 1,920; 4A: 1,322; 4B: 871; 4C: 562; 5: 202; missing 9. No category 1 or 6. The 4A, 4B, 4C subdivisions differ from BUS-BRA's plain 4.
 
-**Patient ids and splitting.** In the lesion crops, 0 of 2,555 patients have crops in both the trainval and the test split, so that split is by patient in effect (the paper says lesion level; [study](../literature/epic9-breast-ultrasound-public-sets-benchmark-study.md), section B3). Patient ids are real only for the parts that carry them (BUS-BRA part, and the other parts as far as their ids repeat); BUSI and UDIAT parts have one id per image.
+**Patient ids and splitting.** In the lesion crops, 0 of 2,555 patients have crops in both the trainval and the test split, so that split is by patient in effect (the paper says lesion level; [study](../../literature/epic9-breast-ultrasound-public-sets-benchmark-study.md), section B3). Patient ids are real only for the parts that carry them (BUS-BRA part, and the other parts as far as their ids repeat); BUSI and UDIAT parts have one id per image.
 
 **What waits for the user's ok to unpack (not asked again).** Nothing in the counts above needs the unpacking. What stays open: the image pixel content (never read by an agent), a check by perceptual hash that the BUS-BRA, BUSI and UDIAT parts equal the originals (needs images), and the 99 versus 108 category-name difference, which the JSON does not explain. The reasoning text was not read.
 
