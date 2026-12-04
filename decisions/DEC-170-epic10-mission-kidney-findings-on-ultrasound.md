@@ -1,7 +1,7 @@
 ---
 id: DEC-170
 title: Mission of epic 10 - one score and one outline per kidney finding, several findings per image, trained on 261023 and admitted public sets, tested on whole datasource groups and on a sealed public set read by other readers
-status: proposed
+status: accepted
 area: [training, datasets]
 created: 2026-12-03
 from: [DIS-097]
@@ -10,14 +10,22 @@ superseded_by:
 ---
 # DEC-170: Mission of epic 10 - kidney disease ultrasound diagnosis
 
-**Status: proposed.** Drafted by a research assistant session (`/assist`, theory mode) on
-2026-12-03. The user has not yet said yes. Lines marked "Assumption" are the session's. An
+**Status: accepted.** Drafted by a research assistant session (`/assist`, theory mode) on
+2026-12-03 and accepted by the user on 2026-12-04 ("ok" to the session's three questions, each
+asked with its recommendation as the default). The three answers: (1) this record is accepted, and
+the bar of rule 8 stays provisional until the metrics topic sets it; (2) two data actions are
+allowed, the download of URI-CAD to the common box public folder with unpacking there and reading
+its label file, and the writing of one new match table in `derived/` of 261023 by the fingerprint
+match of rule 5, which changes no existing table; (3) scraped Roboflow Universe kidney datasources
+are admitted for training, never for testing (rule 4), and new labels by the user's labelers are
+decided after the labelers have answered the questions of the labeler task (rule 10). Lines marked
+"Assumption" are the session's. An
 independent second opinion (one Opus agent that saw the draft and the evidence, not the session's
 reasoning) changed rules 3, 4, 6, 7, 8, 10 and 11 the same day; DIS-097 (the epic 10 mission
-discussion) lists what it found. An
-acceptance of this record does not cover four data actions, each of which needs the user's own ok:
-the download of a public set (rules 4 and 6), a registration in the user's name (Open Kidney),
-unpacking an archive, and writing a table in `derived/` (rule 5).
+discussion) lists what it found. The
+acceptance covers no other data action: the download or unpacking of any further public set
+(rule 4), a registration in the user's name (Open Kidney), and any other table written in
+`derived/` each still need the user's own ok.
 
 **Words.** "Datasource" (one origin of images; a public set is one datasource) and "datasource
 group" (datasources joined because they share an image; the unit that a split keeps whole) are
@@ -82,10 +90,9 @@ and options are in
    Candidates (DIS-097, the epic 10 mission discussion, Table 2): the downloaded stone set, the
    Dhaka abdominal organ set, Open Kidney (kidney compartments; needs a registration). None of them
    adds a trainable disease type: the stone set has stone only, Open Kidney has no disease label,
-   and "abnormal" in the Dhaka set is not defined. **Asked of the user as its own question:**
-   whether scraped Roboflow Universe kidney datasources (epic 2) may be admitted for training (never
-   for testing) under the same one-by-one rule, once epic 2's kidney queries have run. Without the
-   user's yes they are not part of this mission.
+   and "abnormal" in the Dhaka set is not defined. **Answered by the user on 2026-12-04:**
+   scraped Roboflow Universe kidney datasources (epic 2) may be admitted for training (never
+   for testing) under the same one-by-one rule, once epic 2's kidney queries have run.
 5. **Match before anything else.** Before any split, training run or benchmark, every image of the
    public kidney sets is matched to the kidney images of 261023 and to the other public sets by
    fingerprint (the pixel hash for exact copies, the dHash for near copies, reported apart), as
@@ -152,8 +159,9 @@ and options are in
     261023 and "any finding". Stage 2, opened by a DEC of the task definition topic: the kidney
     compartments of Open Kidney as outlines, and new disease types from the two routes that can
     really add them: new labels on crops of 261023 (for example angiomyolipoma, cyst with solid
-    parts, polycystic kidney, a hydronephrosis grade on a sample), and scraped Roboflow Universe
-    kidney datasources if the user admits them (rule 4). The public sets found add no trainable
+    parts, polycystic kidney, a hydronephrosis grade on a sample; the user decides on this route
+    after the labelers have answered the labeler task), and scraped Roboflow Universe
+    kidney datasources, which the user admitted for training on 2026-12-04 (rule 4). The public sets found add no trainable
     disease type. The **area ratio** (the area of the hydronephrosis outline over the area of the
     kidney outline) is measured by a data task, since both outlines exist. A published index of
     the same kind orders the Society for Fetal Urology grades (mean 89.3, 83.9, 73.0 and 54.6 for

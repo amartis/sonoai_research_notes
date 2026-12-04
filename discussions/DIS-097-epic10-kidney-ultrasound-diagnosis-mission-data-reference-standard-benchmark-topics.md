@@ -1,7 +1,7 @@
 ---
 id: DIS-097
 title: Epic 10 - kidney disease ultrasound diagnosis - mission, data, reference standard, benchmark, topics
-status: open
+status: concluded
 created: 2026-12-03
 outcomes: [DEC-170]
 related: [DEC-034, DEC-053, DEC-060, DEC-063, DEC-101, DEC-108, DEC-112, DEC-117, DEC-140, DEC-141, DEC-142, DEC-143, DEC-149, DEC-150, DEC-157, DEC-159, DEC-161, DEC-168, DIS-001, DIS-049, DIS-093, DIS-094, DIS-096, EXP-005]
@@ -267,14 +267,14 @@ own topic; "benchmarking" is its own topic; "unique aspect and strategy" is the 
 
 ## Conclusion
 
-Proposed, not yet accepted: option C, as
+Accepted by the user on 2026-12-04: option C, as
 [DEC-170](../decisions/DEC-170-epic10-mission-kidney-findings-on-ultrasound.md) (epic 10 mission).
 The epic page is [epic10-kidney-ultrasound-diagnosis.md](../epics/epic10-kidney-ultrasound-diagnosis.md).
 
 Board tasks created with this record (label `epic10`, milestone m-1; the IDs are on the epic page):
 three data tasks that every option needs (the kidney count record on 261023, the geometry of the
 finding outlines against the kidney outlines, the inventory of the downloaded public kidney set);
-the fingerprint match, the URI-CAD download and a decision on further public sets, which wait for the user's ok; one task with questions
+the fingerprint match and the URI-CAD download (the user's ok for both came on 2026-12-04) and a decision on further public sets, which waits for the user; one task with questions
 for the labelers of the five kidney finding projects; and one "Decide" task per topic of Table 3.
 
 ## Open questions
@@ -288,8 +288,9 @@ for the labelers of the five kidney finding projects; and one "Decide" task per 
 - How many positives per finding URI-CAD holds, and how its findings map to the five finding
   labels. Its label file answers it after the download.
 - Whether the user's labelers can give new labels (a hydronephrosis grade on a sample, new types, a
-  second read), and whether scraped Roboflow Universe kidney datasources may be admitted for
-  training. These are the two routes to more diagnosis types.
+  second read); the user decides after the labelers have answered the labeler task. The other route
+  to more diagnosis types is settled: on 2026-12-04 the user admitted scraped Roboflow Universe
+  kidney datasources for training, never for testing.
 - The relation to epic 6 (hepatic steatosis): a kidney finding score could flag images where the
   liver-against-kidney comparison is unreliable. No page names this relation; it is not acted on.
 - Whether the images carry a pixel size, which a kidney length or cortical thickness output needs.
