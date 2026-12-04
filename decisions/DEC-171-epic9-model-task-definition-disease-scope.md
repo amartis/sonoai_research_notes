@@ -5,14 +5,18 @@ status: proposed
 area: [training]
 created: 2026-12-03
 from: [DIS-098]
-related: [DEC-168, DEC-066, DEC-110, DEC-112, DEC-149, DIS-094, DIS-096]
+related: [DEC-168, DEC-172, DEC-066, DEC-110, DEC-112, DEC-149, DIS-094, DIS-096]
 superseded_by:
 ---
 # DEC-171: Epic 9 model task definition and disease scope
 
-**Status: proposed.** Drafted by a research assistant session (`/assist`, theory mode) on 2026-12-03
+**Status: proposed, accepted in part.** On 2026-12-03 the user accepted the form of the model
+(rules 1, 2 and 7) and, with one change, the training target per label state (rule 3: the samples
+where the label layers disagree are unknown by the user's decision, [DEC-172](DEC-172-epic9-no-labeler-questions-disagreements-unknown-research-answers.md),
+epic 9 no questions to the labeler, rule 2). Rules 4, 5, 6 and 8 have no answer yet, so the record
+stays proposed. Drafted by a research assistant session (`/assist`, theory mode) on 2026-12-03
 for [TASK-404](../../backlog/tasks/task-404%20-%20Decide-epic-9-model-task-definition-and-disease-scope-outline-and-malignancy-score-in-one-model-or-two-stages-abscess-and-normal-as-side-classes-lesion-types-beyond-benign-and-malignant-DEC-168.md)
-(decide: epic 9 model task definition and disease scope). Not accepted: the user has not answered.
+(decide: epic 9 model task definition and disease scope).
 Lines marked "Assumption" are the session's.
 
 ## Context
@@ -63,9 +67,11 @@ shape this decision:
    - Outside every outline of a sample with an outline: background, plus the classes that are
      unknown for the sample (DEC-066 rule 3, allowed-class sets).
    - Not trained and not scored, and counted apart in every report: the 142 samples where the source
-     class and the labelers disagree, the 28 skipped tasks and the 2 samples with a tumor outline
-     and "no breast disease", until the reference standard and reader ambiguity topic decides
-     otherwise by its own DEC.
+     class and the labeler disagree and the 2 samples with a tumor outline and "no breast disease".
+     They are unknown for both outputs by rule 2 of DEC-172 (epic 9 no questions to the labeler: a
+     disagreement is unknown); a later use needs a new DEC.
+   - Not trained and not scored until the reference standard and reader ambiguity topic decides by
+     its own DEC: the 28 skipped tasks (rule 3 of DEC-172).
 4. **The malignancy score is tested on lesions only.** Its test set is the images with a source
    class benign or malignant. Normal images are not negatives of the malignancy score; they test the
    lesion-present score.
