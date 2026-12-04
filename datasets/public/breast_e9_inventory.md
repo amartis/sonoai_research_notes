@@ -1,17 +1,17 @@
 # Epic 9 inventory of the downloaded public breast sets (images, patients, classes, BI-RADS, masks, reference standard)
 
-[TASK-401 (epic 9 inventory of the downloaded public breast sets)](../../../backlog/tasks/) for [DEC-168](../../decisions/DEC-168-epic9-mission-breast-lesion-diagnosis.md) (the epic 9 mission, breast ultrasound diagnosis: rule 3 admits public sets one by one, rule 9 opens lesion types after the categories are counted). Date: 2026-12-03. Agent: `dev02/data-t401-breast-inventory`.
+[TASK-401 (epic 9 inventory of the downloaded public breast sets)](../../../backlog/tasks/task-401%20-%20Epic-9-inventory-of-the-downloaded-public-breast-sets-images-patients-classes-BI-RADS-masks-and-reference-standard-from-each-sets-own-metadata-files-BUS-BRA-id-per-patient-or-per-image-BUS-CoT-categories-after-unpacking-DEC-168.md) for [DEC-168](../../decisions/DEC-168-epic9-mission-breast-lesion-diagnosis.md) (the epic 9 mission, breast ultrasound diagnosis: rule 3 admits public sets one by one, rule 9 opens lesion types after the categories are counted). Date: 2026-12-03. Agent: `dev02/data-t401-breast-inventory`.
 
-**Status: descriptive counts, complete counts of each set (no sample, so no confidence intervals); nothing is decided here.** Reporting checklists (CLAIM, STARD): not applicable, no model is trained or tested.
+**Status: descriptive counts, complete counts of each set (no sample, so no confidence intervals); nothing is decided here.** Reporting checklists (CLAIM, Checklist for Artificial Intelligence in Medical Imaging; STARD, Standards for Reporting of Diagnostic Accuracy; expansions from memory, unverified): not applicable, no model is trained or tested.
 
 Terms: a *public set* is a collection published by others and kept apart from the project datasets ([DEC-074](../../decisions/DEC-074-project-dataset-and-public-image-collection.md)); each public set is one *datasource* (global glossary: one origin of images). *Source class* is the class a datasource states for an image ([epic 9 terms](../../../docs/glossary/epic9-breast-ultrasound-diagnosis.md)). *Human reader* is a physician who interprets the examination.
 
 ## Summary
 
-1. **The BUS-BRA `ID` column is per image (1,875 unique values for 1,875 rows); the `Case` column is the patient grouping (1,064 values).** The 2026 benchmark that counted 1,875 unique ids ([study](../../literature/epic9-breast-ultrasound-public-sets-benchmark-study.md), section B3 (patient leakage)) read the `ID` column. Whether one `Case` is exactly one person rests on the set's authors (Zenodo record, DOI 10.5281/zenodo.8231412): the table holds no second key to check it.
+1. **The BUS-BRA `ID` column is per image (1,875 unique values for 1,875 rows); the `Case` column is the patient grouping (1,064 values).** The 2026 benchmark that counted 1,875 unique ids ([study](../../literature/epic9-breast-ultrasound-public-sets-benchmark-study.md), section B3 (patient leakage)) read the `ID` column. Whether one `Case` is exactly one person rests on the public set's authors (Zenodo record, DOI 10.5281/zenodo.8231412): the table holds no second key to check it.
 2. **The shipped test folds are by patient, the validation lists are not.** In the 5-fold and the 10-fold file, 0 of 1,064 cases have images in more than one test fold. Inside the training part, the validation flags split cases: 201 to 216 of about 851 cases (5-fold) and 221 to 245 of about 958 cases (10-fold) have images in both training and validation. Use the test folds as given; make validation by case.
 3. **BUSI_WHU has a usable patient index** (816 patients, 927 images, no patient with both classes). **BUSI (Kaggle copy) has no patient column.**
-4. **BUS-CoT is a mixture of 11 datasources and holds copies of BUS-BRA (1,875 images, 1,064 patients), BUSI (780) and UDIAT (163).** 2,818 of its 11,439 images come from public sets of this table or the epic 9 candidate list. Datasource grouping must treat BUS-CoT's parts as their original datasources, or the leave-one-datasource-out test leaks.
+4. **BUS-CoT is a mixture of 11 datasources and holds copies of BUS-BRA (1,875 images, 1,064 patients), BUSI (780) and UDIAT (163).** 2,818 of its 11,439 images come from public sets of this table or the epic 9 candidate list. Datasource grouping must treat the datasources inside BUS-CoT as their original datasources, or a test on whole datasource groups not seen in training leaks.
 5. **BUS-CoT file count explained:** 47,266 PNG files = 11,439 images x (raw + cropped) + 9,855 lesion masks + 9,322 mask visualisations (counts from the archive listing). Nothing is extracted; the unpacking still waits for the user's ok (see "What waits").
 
 ## Method and tables read
@@ -24,6 +24,8 @@ Terms: a *public set* is a collection published by others and kept apart from th
 | BUSI audit list | CSV of Pawlowska et al. (Mendeley DOI 10.17632/k8t3gnx9h6.1, 19,376 bytes) | fetched from the Mendeley public interface into the session scratch folder, not into the repo or a data root | scratch only |
 | BUS-CoT | zip central directory (member list), the README member, and 2 of the 6 JSON members (`BUS-Expert` and `lesion` files), read from the archive in memory | `zipfile`, nothing extracted; only keys, counts of short categorical fields and per-patient counts were printed; the reasoning text and captions were never printed or kept | none |
 | Chinese report set | its dataset record only | no report text read | none |
+
+Caption (unnumbered): the tables, listings and archive members read for this inventory, how each was read and what was written; 6 rows, one per public set or source.
 
 No image was opened, rendered or described. Counts below say their source in the caption (case table, fold list, folder listing, archive listing, JSON member).
 
@@ -55,9 +57,9 @@ Source: case table `bus_data.csv` (10 columns: `ID`, `Case`, `Histology`, `Patho
 | 5 | 4 | 153 | 157 |
 | all | 1,268 | 607 | 1,875 |
 
-Caption: Table 2. Class by BI-RADS category in BUS-BRA (case table, n = 1,875 images). 10 of 562 (1.8%) BI-RADS 2 images and 31 of 463 (6.7%) BI-RADS 3 images are malignant by the table's `Pathology`; 280 of 693 (40.4%) BI-RADS 4 images are benign. The BI-RADS category is the set's own human reader's category, so this is the data for the human-reader line of [TASK-412 (human-reader line on BUS-BRA)](../../../backlog/tasks/).
+Caption: Table 2. Class by BI-RADS category in BUS-BRA (case table, n = 1,875 images). 10 of 562 (1.8%) BI-RADS 2 images and 31 of 463 (6.7%) BI-RADS 3 images are malignant by the table's `Pathology`; 280 of 693 (40.4%) BI-RADS 4 images are benign. The BI-RADS category is the public set's own human reader's category, so this is the data for the human-reader line of [TASK-412 (human-reader line on BUS-BRA)](../../../backlog/tasks/).
 
-- **Devices (images / cases):** GE Logiq 7 902 / 488; GE Logiq 5 809 / 490; Toshiba Aplio 300 139 / 72; U-Systems 25 / 14 (each case has one device). Malignant share per device: 285 of 902 (31.6%), 243 of 809 (30.0%), 68 of 139 (48.9%), 11 of 25 (44%). Three of four devices have a similar share; Toshiba has a higher one. A device is a site proxy for leave-one-datasource-group-out only if the user defines it so (a research choice, not made here).
+- **Devices (images / cases):** GE Logiq 7 902 / 488; GE Logiq 5 809 / 490; Toshiba Aplio 300 139 / 72; U-Systems 25 / 14 (each case has one device). Malignant share per device: 285 of 902 (31.6%), 243 of 809 (30.0%), 68 of 139 (48.9%), 11 of 25 (44%). Three of four devices have a similar share; Toshiba has a higher one. A device is a site proxy for a test on whole datasource groups not seen in training only if the user defines it so (a research choice, not made here).
 - **Masks:** 1,875 mask files, one per image (record counts, folder listing).
 - **Fold lists (5-fold and 10-fold):** columns `ID`, `Pathology`, `kFold` (the test fold of an image), `valid_1` to `valid_k`. Per row, `valid_k` is empty for the images of test fold k, and 1 or 0 for the rest (about 80% are 0, 20% are 1; read as training and validation, an inference from the pattern, not stated in the file). Test fold sizes: 5-fold 376, 385, 366, 365, 383; 10-fold 181 to 193.
 - **By patient?** Test folds: yes, 0 of 1,064 cases in more than one fold, in both files. Validation flags: no (counts in the summary).
@@ -99,7 +101,7 @@ Caption: Table 4. BUSI (Kaggle copy) files per class folder (folder listing). 17
 | Objection "multiclass" (an image in two class folders) | 8 rows, 19 images |
 | Images with an objection (axilla, needle, multiclass; no overlap) | 96 |
 
-Caption: Table 5. BUSI audit list counts (audit CSV, n = 780 images). The study's numbers (155 copies, 70 axilla, 7 needle, at least 19 questionable labels; [study](../../literature/epic9-breast-ultrasound-public-sets-benchmark-study.md), section B1) agree for axilla (70), needle (7) and questionable labels (19). My 346 images in 153 groups equal the preprint's count given there; "155 copies" does not equal my 193 images beyond the first of a group, and I did not reconcile the two. The list also marks image annotations (text, measurement, pictogram, overlay, Doppler) in 151 of 587 rows; not used here.
+Caption: Table 5. BUSI audit list counts (audit CSV, n = 780 images). The study's numbers (155 copies, 70 axilla, 7 needle, at least 19 questionable labels; [study](../../literature/epic9-breast-ultrasound-public-sets-benchmark-study.md), section B1 (BUSI data quality)) agree for axilla (70), needle (7) and questionable labels (19). My 346 images in 153 groups equal the preprint's count given there; "155 copies" does not equal my 193 images beyond the first of a group, and I did not reconcile the two. The list also marks image annotations (text, measurement, pictogram, overlay, Doppler) in 151 of 587 rows; not used here.
 
 ## BUS-CoT
 
@@ -134,15 +136,15 @@ Caption: Table 6. BUS-CoT counts (archive listing and JSON members). Modality fi
 | ROCO (paper figures) | 72 | 72 | 8 / 13 (51 none) |
 | STU-Hospital | 42 | 42 | none |
 
-Caption: Table 7. BUS-CoT images by the datasource field (`BUS-Expert` JSON, n = 11,439). No patient id is shared between two datasources. In BUSI and UDIAT there is one patient id per image, so those ids are not patients. The BUS-BRA part keeps the 1,064 cases of the original. BUS-BRA, BUSI and UDIAT are public sets that this project holds or lists, so their images are duplicates of other public sets.
+Caption: Table 7. BUS-CoT images by the datasource field (`BUS-Expert` JSON, n = 11,439). No patient id is shared between two datasources. In BUSI and UDIAT there is one patient id per image, so those ids are not patients. The BUS-BRA datasource inside BUS-CoT keeps the 1,064 cases of the original. BUS-BRA, BUSI and UDIAT are public sets that this project holds or lists, so their images are duplicates of other public sets.
 
 **Histopathology categories.** The first-level category names of the `pathology_histology` field number 108 (benign group 51, malignant group 44, no group 11, "gene" group 6; 4 names appear in more than one group). The stated count is 99; I did not reconcile. Images with a pathology value: benign 4,856 (3,202 with a category, 1,654 without), malignant 4,514 (2,370 with, 2,144 without). Category sizes: 25 names have fewer than 10 images and 62 fewer than 50; the largest are fibroadenoma 1,047 images, invasive breast carcinoma of no special type 896 and cyst 387. In the 5,163 lesion crops: benign 2,694, malignant 2,469, 87 names, 32 with fewer than 10 lesions, 2,760 lesions with no category. Grouped counts for lesion types in [rule 9 (disease scope in stages) of DEC-168](../../decisions/DEC-168-epic9-mission-breast-lesion-diagnosis.md) can be built from these fields; which types to open is the user's choice ([TASK-404](../../../backlog/tasks/task-404%20-%20Decide-epic-9-model-task-definition-and-disease-scope-outline-and-malignancy-score-in-one-model-or-two-stages-abscess-and-normal-as-side-classes-lesion-types-beyond-benign-and-malignant-DEC-168.md) (epic 9 model task and disease scope)).
 
 **BI-RADS.** Per lesion report in `BUS-Expert` (n = 10,019 lesions): 2: 368; 3: 2,360; 4A: 1,859; 4B: 1,227; 4C: 865; 5: 357; missing 2,983. In the lesion crops (n = 5,163): 2: 277; 3: 1,920; 4A: 1,322; 4B: 871; 4C: 562; 5: 202; missing 9. No category 1 or 6. The 4A, 4B, 4C subdivisions differ from BUS-BRA's plain 4.
 
-**Patient ids and splitting.** In the lesion crops, 0 of 2,555 patients have crops in both the trainval and the test split, so that split is by patient in effect (the paper says lesion level; [study](../../literature/epic9-breast-ultrasound-public-sets-benchmark-study.md), section B3). Patient ids are real only for the parts that carry them (BUS-BRA part, and the other parts as far as their ids repeat); BUSI and UDIAT parts have one id per image.
+**Patient ids and splitting.** In the lesion crops, 0 of 2,555 patients have crops in both the trainval and the test split, so that split is by patient in effect (the paper says lesion level; [study](../../literature/epic9-breast-ultrasound-public-sets-benchmark-study.md), section B3). Patient ids are real only for the datasources inside BUS-CoT that carry them (the BUS-BRA datasource, and the others as far as their ids repeat); the BUSI and UDIAT datasources have one id per image.
 
-**What waits for the user's ok to unpack (not asked again).** Nothing in the counts above needs the unpacking. What stays open: the image pixel content (never read by an agent), a check by perceptual hash that the BUS-BRA, BUSI and UDIAT parts equal the originals (needs images), and the 99 versus 108 category-name difference, which the JSON does not explain. The reasoning text was not read.
+**What waits for the user's ok to unpack (not asked again).** Nothing in the counts above needs the unpacking. What stays open: the image pixel content (never read by an agent), a check by perceptual hash that the BUS-BRA, BUSI and UDIAT datasources inside BUS-CoT equal the originals (needs images), and the 99 versus 108 category-name difference, which the JSON does not explain. The reasoning text was not read.
 
 ## Chinese report set, breast part
 
@@ -150,5 +152,5 @@ From [its record](../../../docs/datasets/public/chinese-us-reports-li2024.md) on
 
 ## Open questions for the user
 
-1. Datasource grouping for BUS-CoT: treat the BUS-BRA, BUSI and UDIAT parts of BUS-CoT as copies and drop them from BUS-CoT, or keep BUS-CoT whole as one datasource group. Recommendation: drop them (2,818 images), since each is a public set already held or listed. Cost to reverse: low, a filter on the `dataset` field.
-2. Validation inside training for BUS-BRA: use the shipped test folds and make the validation by case (recommendation), or use the shipped `valid_k` flags (image level, leaks).
+1. Datasource grouping for BUS-CoT: treat the BUS-BRA, BUSI and UDIAT datasources inside BUS-CoT as copies and drop them from BUS-CoT, or keep BUS-CoT whole as one datasource group. Recommendation: drop them (2,818 images), since each is a public set already held or listed. Best alternative: keep BUS-CoT whole as one datasource group, which wins if the user wants BUS-CoT's own mixture tested as one unit. Cost to reverse: low, a filter on the `dataset` field.
+2. Validation inside training for BUS-BRA: use the shipped test folds and make the validation by case (recommendation), or use the shipped `valid_k` flags (image level, leaks). Best alternative: the shipped flags, which win only if the result must match the set authors' published protocol. Cost to reverse: low, a flag column.
