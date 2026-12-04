@@ -135,8 +135,17 @@ the dataset records and Table 1 of the public sets and benchmark study, which li
 - **Open point on BUS-BRA.** A 2026 benchmark (DOI 10.3390/diagnostics16101537) counted 1,875
   patient ids for its 1,875 images, against 1,064 patients on the set's own page. If the id is per
   image, the shipped fold lists may not be by patient. The set's own case table settles it.
-- Epic 2 (Roboflow Universe scraping) has breast queries in its query list and no index result
-  yet. Epic 8 (data catalog) lists the epic 4 sets as sources and holds no counts yet.
+- Epic 2 (Roboflow Universe scraping) has breast queries in its query list, and none of them has
+  been run: 0 of the 171 query records of its first index run (in progress, read on 2026-12-03)
+  hold a breast word. Its catalog of 808 datasources stores class names with a count per class,
+  the annotation type, the licence and the image count of each datasource. 6 of the 808 are
+  breast datasources, found by other queries (10,417 stated images, the largest 5,492): 5 with
+  image-level classes and 1 with boxes, none with outlines; 3 have a benign and a malignant
+  class, 1 has BI-RADS grades 3 to 5 as classes, 1 has lesion types (cyst, abscess, tumor,
+  normal); all CC BY 4.0. None states a biopsy reference or a patient id; 1 has the class sizes
+  of BUSI (a likely copy). The ultrasound check, the fingerprints and the duplicate removal of
+  epic 2 have not run on any datasource. So what Roboflow Universe holds for breast is not
+  known yet. Epic 8 (data catalog) lists the epic 4 sets as sources and holds no counts yet.
 
 ### F4. Clinical facts (from the clinical study; abstracts read)
 

@@ -31,7 +31,7 @@ Provisional bar (the session's proposal; the metrics topic sets it): on each hel
 - **Uses [epic 4](epic4-public-ultrasound-datasets.md)** (public ultrasound datasets): the five downloaded breast sets (BUS-BRA, BUSI Kaggle copy, BUSI_WHU, BUS-CoT, the breast part of the Chinese report set; [DEC-142](../decisions/DEC-142-epic4-disease-label-public-sets-common-box.md), disease-label sets in the common box public folder). A further download (BrEaST is proposed as the sealed set) follows epic 4's rules and the user's ok.
 - **Uses [epic 8](epic8-data-catalog.md)** (data catalog): match relations and joined datasource groups ([DEC-159](../decisions/DEC-159-epic8-catalog-protocol.md), catalog protocol); epic 9's match table is fed into the catalog.
 - **Uses [epic 3](epic3-spot-liver-diseases.md)** (spot liver diseases) and **[epic 7](epic7-gallbladder-diseases.md)** (gallbladder diseases): their methods and code for an outline with an image score. Epic 9 does not depend on their verdicts.
-- **[Epic 2](epic2-roboflow-universe-scraping.md)** (Roboflow Universe scraping) has breast queries and no index result yet. Scraped data is not part of the proposed mission; a later DEC may add it (DEC-168 rule 3).
+- **[Epic 2](epic2-roboflow-universe-scraping.md)** (Roboflow Universe scraping) has breast queries in its query list and has run none of them; its index holds 6 breast datasources found by other queries (10,417 stated images, no outlines, 3 with benign and malignant classes; fact F3 of DIS-096, the epic 9 mission discussion). Scraped data is not part of the proposed mission; a later DEC may add it (DEC-168 rule 3).
 
 ## Topics
 
