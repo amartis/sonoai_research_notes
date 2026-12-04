@@ -158,7 +158,7 @@ the image size 924 x 1232.
 | stone | 1,902 | 1,889 | 13 | 0.007 | 3 |
 | nephritis | 1,502 | 1,496 | 6 | 0.004 | 2 |
 | hydronephrosis | 1,268 | 1,257 | 11 | 0.009 | 2 |
-| cyst | 354 | 341 | 13 | 0.037 | 4 |
+| cyst | about 350 | about 340 | 13 | 0.037 | 4 |
 | carcinoma | 144 | not shown | <5 | not shown | 2 |
 
 Table 6. Separate outlines of one finding on one positive crop. One outline is the rule for every finding (96% to 99.6% for the four findings shown; carcinoma has fewer than 5 crops with more than one):
