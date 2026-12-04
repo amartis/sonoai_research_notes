@@ -10,7 +10,7 @@ labeling project).
 
 Computed on 2026-12-03 on `261023_plain` ([DEC-018](../../decisions/DEC-018-plain-style-for-local-research.md),
 plain style for local research), in memory, by `notebooks/data/e9-breast-counts.ipynb` in the code
-repo (branch `claude/dev02/data-t400-breast-counts`, commit 2c58f41). Read (table list approved by
+repo (branch `claude/dev02/data-t400-breast-counts`, commit 4cfc868; re-run on this commit, the counts are unchanged from the first run). Read (table list approved by
 the user for TASK-400): the project dataset's taskcrops table, the sample-label index v2, and the presence tables of
 the presence policies strict_v1 and loose_v1 on index v2 ([sample_label_presence](sample_label_presence.md)).
 No table was written; the source class stays in memory.
@@ -64,7 +64,7 @@ Table 1. The breast classes of 261023, index v2 (samples). The row "`breast_dise
 counts the samples with that answer; `breast_disease_no` is not a class of the presence table.
 `breast_cyst` has a label name and is
 never given; its 3,902 loose_v1 negatives are all "open negatives" (a word of this record: a negative given only because the sample has no positive, with no question asked) on images of other organs. No
-positive is a grade mismatch. Positives are the same under both presence policies. The 3 choice-only
+positive is a grade mismatch (a presence state for steatosis grade labels, where two gradings differ by one level; none here). Positives are the same under both presence policies (0 for `breast_cyst`). The 3 choice-only
 tumor positives lie in a labeling project of other organs (below), outside the breast labeling
 project. Two samples carry both a tumor outline and the answer "no breast disease" (the labelers
 contradict themselves); no abscess sample carries it. Closure answers left undecided in the breast
@@ -77,7 +77,7 @@ labeling project: 0.
 | `breast_abscess` positive | 140 | 0 |
 | `breast_abscess` negative | 283 | 0 |
 
-Table 2. Strict_v1 pairs per labeling project of the basis (a pair with basis in two projects would
+Table 2. Strict_v1 pairs per labeling project of the basis (the labeled tasks a presence row rests on; a pair with basis in two projects would
 count in both; none does here). Under loose_v1 the same positives stand, and the negatives split by
 labeling project as in Table 6.
 
@@ -233,8 +233,8 @@ Table 11. Differences from DIS-096 (epic 9 mission discussion) facts F1 and F2.
   (140, 5 datasource groups, 77% in rank 3, whose images are all 128 by 128 pixels) and "no breast disease"
   (283, 7 datasource groups, 76% in rank 2, Table 4) fall under 10 test positives in
   42.5% and 15.7% of draws: a whole-datasource-group test split cannot hold 10 test positives for them without a choice of
-  which group is in the test split. `breast_cyst` has no sample.
-- **Image size is a shortcut for abscess.** The datasource group that holds most abscess samples is the group with
+  which datasource group is in the test split. `breast_cyst` has no sample.
+- **Image size is a shortcut for abscess.** The datasource group that holds most abscess samples is the datasource group with
   the smallest, uniform images: a model could read image size for abscess. Rank 5 is small too.
 - **Source class.** It exists for 1,449 of 2,958 samples (49%), in 5 of 8 datasource groups, and
   disagrees with the labelers on 142 samples (5% of all; 10% of the 1,449 samples that have a source
