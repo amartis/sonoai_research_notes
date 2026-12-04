@@ -113,7 +113,7 @@ proposals: reference standard and reader ambiguity). The facts that shape this d
 - One follow-on data task, created with the acceptance and run after TASK-402 (fingerprint match):
   the overlap of the labeler's tumor outline with the masks of the public set BUSI on the images of
   the datasource group of 261023 that copies BUSI (about 480 samples, if the match confirms the
-  copy). It measures what the outlines of 261023 are worth, which DEC-172 states only as a limit.
+  copy). It measures what the outlines of 261023 are worth, which DEC-172 states only as a limit. It is [TASK-432](../../backlog/tasks/task-432%20-%20Epic-9-outline-agreement-the-labelers-tumor-outline-of-261023-against-the-masks-of-the-public-set-BUSI-on-the-copied-images-overlap-per-image-by-class-and-lesion-size-dataset-record-DEC-173-rule-1.md) (epic 9 outline agreement). Added on 2026-12-04, after the fingerprint match was merged: two datasource groups of 261023 are exact copies of BUSI (779 samples together), so about 530 samples have both outlines; a third datasource group is an exact copy of the UDIAT datasource inside the public set BUS-CoT (159 samples).
 - 16.6% of the malignant and 9.8% of the benign class samples of 261023 are in the left-out pool
   (fact H7 of DIS-099, the epic 9 proposals on the reference standard), so the malignancy test on
   261023 may be easier than the datasource groups are. Rule 10 makes this visible in every report.
