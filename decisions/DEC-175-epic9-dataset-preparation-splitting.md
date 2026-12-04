@@ -1,7 +1,7 @@
 ---
 id: DEC-175
 title: Epic 9 dataset preparation and splitting - datasource groups after the fingerprint match, clinical public sets admitted, leave one datasource group out with BUS-BRA first, validation on a whole datasource group, one sample table
-status: proposed
+status: accepted
 area: [datasets, training]
 created: 2026-12-04
 from: [DIS-101]
@@ -10,11 +10,13 @@ superseded_by:
 ---
 # DEC-175: Epic 9 dataset preparation and splitting
 
-**Status: proposed.** Drafted by a research assistant session (`/assist`, theory mode) on
-2026-12-04 for
+**Status: accepted** by the user on 2026-12-04 (consult session), with every recommendation of
+DIS-101. Drafted by a research assistant session (`/assist`, theory mode) on 2026-12-04 for
 [TASK-405](../../backlog/tasks/task-405%20-%20Decide-epic-9-dataset-preparation-and-splitting-public-sets-admitted-for-training-the-source-class-of-261023-as-a-table-joined-sources-leave-one-source-out-and-patient-grouping-duplicates-where-the-mixed-pool-is-stored-DEC-168.md)
-(decide: epic 9 dataset preparation and splitting). Not accepted by the user yet. Lines marked
-"Assumption" are the session's.
+(decide: epic 9 dataset preparation and splitting). Lines marked "Assumption" are the session's.
+Rules 3 and 4 carry the counts of
+[TASK-431](../datasets/public/breast_e9_buscot_datasources.md) (epic 9 count per datasource inside
+BUS-CoT), which came after DIS-101 was written and change no recommendation.
 
 ## Context
 
@@ -45,10 +47,13 @@ datasource groups of its Table 1.
 **Admitted data**
 
 3. **Admitted for training in stage 1:** the breast samples of 261023; BUS-BRA; BUSI_WHU; the
-   clinical datasources inside BUS-CoT (TFUSL, TUHD and the two small ones), if the count for the
-   datasources inside BUS-CoT confirms images with a mask and a class. All are CC BY 4.0. The public
-   copy of BUSI adds no image and is not a training datasource.
-4. **Not in the first runs:** the web and paper-figure datasources inside BUS-CoT (5,121 images).
+   clinical datasources TFUSL and TUHD inside BUS-CoT, with the images that have a lesion mask and a
+   class benign or malignant (TASK-431 count: TFUSL 2,397 images, 1,016 benign / 1,381 malignant;
+   TUHD 677, 325 / 352). All are CC BY 4.0. The two small clinical datasources inside BUS-CoT give
+   no usable image (Birads-ultrasound has no lesion mask, STU-Hospital no class) and are not used.
+   The public copy of BUSI adds no image and is not a training datasource.
+4. **Not in the first runs:** the web and paper-figure datasources inside BUS-CoT (5,121 images, of
+   which 2,131 have a lesion mask and a class: Web data 2,113, ROCO 18).
    One later paired run, with and without them, is a question of the optimisation topic.
 5. **Left out, besides the pool of rule 6 of [DEC-173](DEC-173-epic9-reference-standard-reader-ambiguity.md)** (the 172 samples of 261023 that are unknown
    for both outputs), and counted apart: a sample whose class by the path differs from the class of
@@ -65,7 +70,8 @@ datasource groups of its Table 1.
 
 8. **Leave one datasource group out.** A datasource group is a test split once if it has at least
    50 benign and 50 malignant images after everything left out (Assumption: the number). Candidates:
-   B, D, E, F, G, H, I, J. The other datasource groups only train.
+   B, D, E, F, G, H, I, J (J is TFUSL; F counts TUHD's 677 usable images). The other datasource
+   groups only train.
 9. **BUS-BRA is the first fold.** The other folds follow after its result; the number of folds and
    seeds is set by the optimisation topic.
 10. **Validation is one whole datasource group:** BUSI_WHU; in the fold that tests BUSI_WHU,
@@ -91,10 +97,11 @@ datasource groups of its Table 1.
 
 ## Consequences
 
-- Follow-on tasks, created with the acceptance: the data task that writes the sample table (after
-  the count for the datasources inside BUS-CoT); a method task for the fold maker (the split code
-  has no leave-one-group-out loop); a method task for reading public images and masks in the
-  segmentation path; an infra task that unpacks BUS-CoT.
+- Follow-on tasks, created with the acceptance on 2026-12-04: [TASK-435](../../backlog/tasks/task-435%20-%20Epic-9-sample-table-one-row-per-breast-sample-of-261023-and-per-admitted-public-image-with-datasource-group-source-class-reference-type-label-state-left-out-reason-duplicate-group-and-marks-dataset-record-DEC-175-rule-12.md) (epic 9 sample table, data);
+  [TASK-436](../../backlog/tasks/task-436%20-%20Epic-9-fold-maker-leave-one-datasource-group-out-validation-on-a-whole-named-datasource-group-duplicate-groups-kept-whole-a-minimum-per-class-for-a-test-split-synthetic-tests-DEC-175-rules-8-to-11-13.md) (fold maker, method: the split code has no leave-one-group-out loop); [TASK-437](../../backlog/tasks/task-437%20-%20Epic-9-segmentation-path-reads-public-images-and-masks-from-the-public-root-next-to-project-images-by-the-sample-tables-read-from-column-synthetic-tests-DEC-175-rule-14.md) (the
+  segmentation path reads public images and masks, method); [TASK-438](../../backlog/tasks/task-438%20-%20Epic-9-unpack-the-stage-1-members-of-the-public-set-BUS-CoT-in-the-common-box-public-folder-keeping-10-GB-free-update-its-public-set-record-DEC-175-rule-14.md) (unpack the stage 1 members of
+  BUS-CoT, infra); [TASK-440](../../backlog/tasks/task-440%20-%20Epic-9-fold-1-file-run-the-fold-maker-on-the-epic-9-sample-table-with-BUS-BRA-as-the-test-split-and-BUSI_WHU-as-the-validation-split-counts-per-role-class-and-datasource-group-DEC-175-rules-9-10-13.md) (fold 1 file, data, after TASK-435 and TASK-436); [TASK-439](../../backlog/tasks/task-439%20-%20Epic-9-reference-standard-of-UDIAT-and-of-the-TFUSL-and-TUHD-datasources-inside-BUS-CoT-from-their-papers-with-DOI-and-quoted-sentence-record-DIS-101-open-question-3-DEC-173-rule-4.md) (reference
+  standard of UDIAT, TFUSL and TUHD from their papers, data).
 - Up to 8 training runs per seed for the full design; one for the first result.
 - BUSI_WHU never trains: it is the validation split in 7 folds and the test split in one.
 - For the metrics topic: intervals resample cases or patients where a datasource has them and images

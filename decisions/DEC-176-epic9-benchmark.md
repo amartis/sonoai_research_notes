@@ -1,7 +1,7 @@
 ---
 id: DEC-176
 title: Epic 9 benchmark - BrEaST is the sealed external test set, stage 1 compares held-out results with published cross-set numbers and the human-reader line, an open-weight outline comparator and the BUSI copies report come after the first result
-status: proposed
+status: accepted
 area: [training, datasets]
 created: 2026-12-04
 from: [DIS-101]
@@ -10,10 +10,10 @@ superseded_by:
 ---
 # DEC-176: Epic 9 benchmark
 
-**Status: proposed.** Drafted by a research assistant session (`/assist`, theory mode) on
+**Status: accepted** by the user on 2026-12-04 (consult session), as written. Drafted by a research assistant session (`/assist`, theory mode) on
 2026-12-04 for
 [TASK-409](../../backlog/tasks/task-409%20-%20Decide-epic-9-benchmark-the-sealed-external-set-and-its-download-published-results-under-matching-splits-open-weight-models-on-machine01-the-reader-line-from-BI-RADS-against-biopsy-the-BUSI-leak-report-DEC-168.md)
-(decide: epic 9 benchmark). Not accepted by the user yet.
+(decide: epic 9 benchmark).
 
 ## Context
 

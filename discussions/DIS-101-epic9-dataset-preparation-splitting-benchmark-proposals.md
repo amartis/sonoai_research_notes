@@ -1,7 +1,7 @@
 ---
 id: DIS-101
 title: Epic 9 proposals - dataset preparation and splitting (datasource groups after the fingerprint match, admitted public sets, leave one datasource group out, the sample table) and the benchmark (sealed set, comparisons)
-status: open
+status: concluded
 created: 2026-12-04
 outcomes: [DEC-175, DEC-176]
 related: [DIS-096, DIS-098, DIS-099, DEC-168, DEC-171, DEC-172, DEC-173, DEC-108, DEC-153, DEC-063, DEC-150]
@@ -9,10 +9,10 @@ related: [DIS-096, DIS-098, DIS-099, DEC-168, DEC-171, DEC-172, DEC-173, DEC-108
 # DIS-101: Epic 9 proposals - dataset preparation and splitting, and the benchmark
 
 Written by a research assistant session (`/assist`, theory mode, scope: epic 9) on 2026-12-04, for the
-user to decide. **Nothing here is decided.** Every proposal carries a recommendation; the proposed
-rules are in [DEC-175](../decisions/DEC-175-epic9-dataset-preparation-splitting.md) (epic 9 dataset
-preparation and splitting; proposed) and
-[DEC-176](../decisions/DEC-176-epic9-benchmark.md) (epic 9 benchmark; proposed).
+user to decide. **Concluded on 2026-12-04: the user accepted every recommendation** (see
+Conclusion). The rules are in [DEC-175](../decisions/DEC-175-epic9-dataset-preparation-splitting.md) (epic 9 dataset
+preparation and splitting; accepted) and
+[DEC-176](../decisions/DEC-176-epic9-benchmark.md) (epic 9 benchmark; accepted).
 
 ## Question
 
@@ -227,7 +227,36 @@ reader studies are context. The benchmark is an independent report, as rule 1 of
 
 ## Conclusion
 
-Open: waits for the user's answers.
+The user answered "ok" on 2026-12-04 in a consult session, to three questions that restated the
+recommendations; DEC-175 and DEC-176 are accepted.
+
+- **Proposals 1a to 1d (data admitted and datasource groups): recommendations accepted.** Near
+  matches join for splitting and drop nothing; option A for training (261023, BUS-BRA, BUSI_WHU and
+  the clinical datasources inside BUS-CoT; web and paper figures later as one paired run); the
+  left-out list of 1c; normal images train with their datasource group.
+- **A fact changed before the answer.** The count per datasource inside BUS-CoT
+  ([record](../datasets/public/breast_e9_buscot_datasources.md), [TASK-431](../../backlog/tasks/task-431%20-%20Epic-9-count-per-datasource-inside-the-public-set-BUS-CoT-usable-images-with-mask-and-class-after-dropping-the-copies-lesion-types-against-the-100-lesion-gate-DEC-172-rule-4-DEC-171-rule-8.md)) came after this record
+  was written: the two small clinical datasources (group K) give no usable image (Birads-ultrasound
+  has no lesion mask, STU-Hospital has no class); usable images with a mask and a class are TFUSL
+  2,397 (1,016 benign / 1,381 malignant) and TUHD 677 (325 / 352); the web and paper-figure
+  datasources give 2,131, not 5,121. Written into rules 3, 4 and 8 of DEC-175 before acceptance; no
+  recommendation changes.
+- **Proposal 2 (test design and validation): recommendations accepted.** Leave one datasource group
+  out in stages, BUS-BRA first, at least 50 benign and 50 malignant images for a test split
+  (Assumption, kept); validation on the whole of BUSI_WHU (BUS-BRA in the fold that tests BUSI_WHU).
+- **Proposal 3 (sample table and pool): accepted**, with the table lists of the follow-on tasks.
+- **Proposal 4 (benchmark): recommendations accepted.** BrEaST sealed; stage 1 compares external
+  results only; open-weight outline comparator and the BUSI copies report after the first held-out
+  result.
+- **Open questions below.** 1 goes to TASK-406 (decide: epic 9 metrics) and 2 to TASK-408 (decide:
+  epic 9 optimisation), as written. 3: the reference standards become [TASK-439](../../backlog/tasks/task-439%20-%20Epic-9-reference-standard-of-UDIAT-and-of-the-TFUSL-and-TUHD-datasources-inside-BUS-CoT-from-their-papers-with-DOI-and-quoted-sentence-record-DIS-101-open-question-3-DEC-173-rule-4.md) (from the papers);
+  the 88 near pairs are not checked by eye (joining is already the safe choice, and the check means
+  a person looking at patient images). 4: the left-out pool per datasource group and class comes
+  from [TASK-435](../../backlog/tasks/task-435%20-%20Epic-9-sample-table-one-row-per-breast-sample-of-261023-and-per-admitted-public-image-with-datasource-group-source-class-reference-type-label-state-left-out-reason-duplicate-group-and-marks-dataset-record-DEC-175-rule-12.md) (epic 9 sample table); callipers and text outside BUSI stay uncounted.
+
+Follow-on tasks: TASK-435 (sample table), [TASK-436](../../backlog/tasks/task-436%20-%20Epic-9-fold-maker-leave-one-datasource-group-out-validation-on-a-whole-named-datasource-group-duplicate-groups-kept-whole-a-minimum-per-class-for-a-test-split-synthetic-tests-DEC-175-rules-8-to-11-13.md) (fold maker), [TASK-437](../../backlog/tasks/task-437%20-%20Epic-9-segmentation-path-reads-public-images-and-masks-from-the-public-root-next-to-project-images-by-the-sample-tables-read-from-column-synthetic-tests-DEC-175-rule-14.md) (segmentation path reads
+public images and masks), [TASK-438](../../backlog/tasks/task-438%20-%20Epic-9-unpack-the-stage-1-members-of-the-public-set-BUS-CoT-in-the-common-box-public-folder-keeping-10-GB-free-update-its-public-set-record-DEC-175-rule-14.md) (unpack BUS-CoT), TASK-439 (reference standards), [TASK-440](../../backlog/tasks/task-440%20-%20Epic-9-fold-1-file-run-the-fold-maker-on-the-epic-9-sample-table-with-BUS-BRA-as-the-test-split-and-BUSI_WHU-as-the-validation-split-counts-per-role-class-and-datasource-group-DEC-175-rules-9-10-13.md)
+(fold 1 file).
 
 ## Open questions
 
