@@ -139,7 +139,7 @@ State: open (point B); the user discusses it in a later session. Steatosis grade
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
 | TASK-379 (Epic 6 steatosis grade count on 261023 index v2: grades 0 to 3 per policy, datasource group and labeling project, grade gaps between gradings, co-labels with other diffuse diseases; dataset record (DEC-161)) | dev02 | claude/dev02/data-t379-steatosis-counts | 2026-12-02 18:43 | yes | no next step in the last note; it begins: [dev02/data-t379-steatosis-counts] Step 1 and 2: done. Record committed in research_notes (main, 99a91d6, not pushed: sh... |
-| TASK-380 (Epic 6 fingerprint match of the four epic 4 fatty liver public sets to the 261023 images and datasources: np_md5_c3 exact and dHash near, match table in derived/ for the epic 8 catalog, counts record (DEC-161 rule 6)) | dev02 | none found | - | - | - |
+| TASK-380 (Epic 6 fingerprint match of the four epic 4 fatty liver public sets to the 261023 images and datasources: np_md5_c3 exact and dHash near, match table in derived/ for the epic 8 catalog, counts record (DEC-161 rule 6)) | dev02 | claude/dev02/data-t380-public-match | 2026-12-04 02:49 | yes | no board note yet |
 
 *Table: work in progress on epic 6, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
