@@ -70,7 +70,7 @@ Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasoun
 | TASK-421 (Decide: epic 10 further public kidney sets for training - the Dhaka abdominal organ set (download) and Open Kidney (needs a registration in the user's name) (DEC-170 rule 4)) | Review | the user's review |
 | TASK-433 (Epic 10: download the Dhaka abdominal organ set to the common box public folder and count its kidney images from its own label files, with its dataset record (DEC-174)) | To Do | nothing (ready) |
 | TASK-414 (Epic 9: add BrEaST (public breast set, sealed external test set) to the catalog's list of public sources, after TASK-392 (epic 4 hepatitis public sets)) | Triage | triage; no touches: line |
-| TASK-347 (Later epic 4 downloads: public ultrasound sets skipped or behind an agreement in TASK-338 and TASK-339 (DEC-142)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-392; touches overlap In Progress TASK-418; touches overlap In Progress TASK-419 |
+| TASK-347 (Later epic 4 downloads: public ultrasound sets skipped or behind an agreement in TASK-338 and TASK-339 (DEC-142)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-392; touches overlap In Progress TASK-419 |
 | TASK-434 (Epic 10: download Open Kidney (kidney compartment outlines, Vancouver) after the user's registration, to the common box public folder under its strictest licence reading, with its dataset record (DEC-174)) | Parked | a decision to unpark it |
 | TASK-307 (Epic status page for epic 4 (public ultrasound datasets) from DEC-117 and the epic 4 records; links from the epic 1 and epic 3 pages (DEC-123)) | Done | - |
 
