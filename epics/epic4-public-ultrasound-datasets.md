@@ -65,7 +65,7 @@ Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasoun
 | TASK-392 (Epic 4: public hepatitis ultrasound dataset search and follow-up, with its journal: records of the nearest liver sets, Kaggle liver fibrosis severity upload, F0-F4 dedup, Chinese report set (DEC-142)) | In Progress | its work |
 | TASK-338 (Download the four epic 4 fatty liver public ultrasound sets to the common box public folder, with one record each (DEC-141)) | Review | the user's review |
 | TASK-339 (Download the epic 4 disease-label public ultrasound sets to the common box public folder, with one record each (DEC-142)) | Review | the user's review |
-| TASK-347 (Later epic 4 downloads: public ultrasound sets skipped or behind an agreement in TASK-338 and TASK-339 (DEC-142)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-392 |
+| TASK-347 (Later epic 4 downloads: public ultrasound sets skipped or behind an agreement in TASK-338 and TASK-339 (DEC-142)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-392; touches overlap In Progress TASK-401 |
 | TASK-307 (Epic status page for epic 4 (public ultrasound datasets) from DEC-117 and the epic 4 records; links from the epic 1 and epic 3 pages (DEC-123)) | Done | - |
 
 *Table: the 5 board tasks labelled epic4, 4 open and 1 Done; written by scripts/epic_status.py, do not edit.*
