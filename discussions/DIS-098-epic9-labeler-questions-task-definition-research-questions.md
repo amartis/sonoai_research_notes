@@ -1,7 +1,7 @@
 ---
 id: DIS-098
 title: Epic 9 proposals - the questions for the labelers, the model task definition and disease scope, and the seven research questions of the first data tasks
-status: open
+status: concluded
 created: 2026-12-03
 outcomes: [DEC-171, DEC-172]
 related: [DIS-096, DEC-168, DEC-066, DEC-112, DEC-149, DIS-094, DEC-053, DEC-108]
@@ -296,7 +296,7 @@ such a margin; on BrEaST it is not (G9).
 
 ## Conclusion
 
-The user answered on 2026-12-03, after reading this record.
+The user answered on 2026-12-03, after reading this record, and on 2026-12-04 for the part left open.
 
 - **Proposal 1 (questions for the labelers): option C.** No sheet and no second reading; every
   disagreement is unknown. Recorded as rules 1 to 3 of
@@ -319,7 +319,7 @@ The user answered on 2026-12-03, after reading this record.
   3 of DEC-171 is reworded to match. The 28 skipped tasks stay with that topic.
 - **Proposal 2, 2c to 2f** (normal images are not negatives of the malignancy score; abscess as its
   own class with no bar; the image as the scored unit; lesion types and a BI-RADS output not opened
-  now): no answer yet. DEC-171 stays proposed until the user answers.
+  now): accepted by the user on 2026-12-04, as written. DEC-171 is accepted with that.
 - **Proposal 3 (the seven research questions): all seven recommendations are accepted**, recorded
   as rules 2 and 4 to 10 of DEC-172. One recommendation changes with option C: the 2 samples of
   question 3 are unknown and are not read again.
@@ -330,7 +330,7 @@ The user answered on 2026-12-03, after reading this record.
 - Whether rank 2 of 261023 is BUSI image by image, and how many of its 97 disagreements are on the
   audit list (after TASK-402, the fingerprint match). With option C this no longer feeds a second
   reading; it would only describe the 97 samples that rule 2 of DEC-172 leaves out.
-- Proposal 2, 2c to 2f: the user's answer.
+- Answered 2026-12-04: Proposal 2, 2c to 2f (Conclusion).
 - The exact formula of the pooled malignancy score, and the level the outline must meet for the
   fallback rule of 2a (TASK-406, decide: metrics).
 - Cysts are benign and easy: a benign class rich in simple cysts raises the AUC. Whether the

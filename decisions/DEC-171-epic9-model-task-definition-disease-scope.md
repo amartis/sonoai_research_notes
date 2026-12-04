@@ -1,7 +1,7 @@
 ---
 id: DEC-171
 title: Epic 9 model task definition and disease scope - one softmax with benign lesion, malignant lesion and abscess, allowed-class sets, a malignancy score pooled over the predicted lesion, a two-stage fallback
-status: proposed
+status: accepted
 area: [training]
 created: 2026-12-03
 from: [DIS-098]
@@ -10,11 +10,11 @@ superseded_by:
 ---
 # DEC-171: Epic 9 model task definition and disease scope
 
-**Status: proposed, accepted in part.** On 2026-12-03 the user accepted the form of the model
-(rules 1, 2 and 7) and, with one change, the training target per label state (rule 3: the samples
-where the label layers disagree are unknown by the user's decision, [DEC-172](DEC-172-epic9-no-labeler-questions-disagreements-unknown-research-answers.md),
-epic 9 no questions to the labeler, rule 2). Rules 4, 5, 6 and 8 have no answer yet, so the record
-stays proposed. Drafted by a research assistant session (`/assist`, theory mode) on 2026-12-03
+**Status: accepted** by the user, in two steps. On 2026-12-03: the form of the model (rules 1, 2
+and 7) and, with one change, the training target per label state (rule 3: the samples where the
+label layers disagree are unknown by the user's decision, [DEC-172](DEC-172-epic9-no-labeler-questions-disagreements-unknown-research-answers.md),
+epic 9 no questions to the labeler, rule 2). On 2026-12-04: rules 4, 5, 6 and 8, as written.
+Drafted by a research assistant session (`/assist`, theory mode) on 2026-12-03
 for [TASK-404](../../backlog/tasks/task-404%20-%20Decide-epic-9-model-task-definition-and-disease-scope-outline-and-malignancy-score-in-one-model-or-two-stages-abscess-and-normal-as-side-classes-lesion-types-beyond-benign-and-malignant-DEC-168.md)
 (decide: epic 9 model task definition and disease scope).
 Lines marked "Assumption" are the session's.
@@ -104,5 +104,7 @@ shape this decision:
   the question of the training model topic.
 - Open for the metrics topic: the formula of the pooled score, the level of the outline in rule 7,
   and whether the malignancy AUC is also reported without cysts where the lesion type is known.
-- Follow-on board tasks are created when this DEC is accepted: the method task for the two code
-  changes, and the count of lesion types per datasource inside the public set BUS-CoT (rule 8).
+- Follow-on board tasks: the method task for the task kind with the open-class outline target, and
+  the count of lesion types per datasource inside the public set BUS-CoT (rule 8), created with the
+  acceptance. The task for the pooled malignancy score is created by the metrics topic, which sets
+  its formula.
