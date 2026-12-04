@@ -63,12 +63,13 @@ Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasoun
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-392 (Epic 4: public hepatitis ultrasound dataset search and follow-up, with its journal: records of the nearest liver sets, Kaggle liver fibrosis severity upload, F0-F4 dedup, Chinese report set (DEC-142)) | In Progress | its work |
+| TASK-413 (Epic 9: download the public set BrEaST (breast lesions, The Cancer Imaging Archive) to the common box public folder as the sealed external test set, with its dataset record (DEC-168 rule 5, DEC-141, DEC-142)) | In Progress | its work |
 | TASK-338 (Download the four epic 4 fatty liver public ultrasound sets to the common box public folder, with one record each (DEC-141)) | Review | the user's review |
 | TASK-339 (Download the epic 4 disease-label public ultrasound sets to the common box public folder, with one record each (DEC-142)) | Review | the user's review |
-| TASK-347 (Later epic 4 downloads: public ultrasound sets skipped or behind an agreement in TASK-338 and TASK-339 (DEC-142)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-392; touches overlap In Progress TASK-401 |
+| TASK-347 (Later epic 4 downloads: public ultrasound sets skipped or behind an agreement in TASK-338 and TASK-339 (DEC-142)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-392; touches overlap In Progress TASK-401; touches overlap In Progress TASK-413 |
 | TASK-307 (Epic status page for epic 4 (public ultrasound datasets) from DEC-117 and the epic 4 records; links from the epic 1 and epic 3 pages (DEC-123)) | Done | - |
 
-*Table: the 5 board tasks labelled epic4, 4 open and 1 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 6 board tasks labelled epic4, 5 open and 1 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -77,6 +78,7 @@ Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasoun
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
 | TASK-392 (Epic 4: public hepatitis ultrasound dataset search and follow-up, with its journal: records of the nearest liver sets, Kaggle liver fibrosis severity upload, F0-F4 dedup, Chinese report set (DEC-142)) | dev02 | claude/dev02/infra-t392-hepatitis-sets | 2026-12-03 16:54 | yes | step 10 (one file per distinct content of the F0-F4 copy), after the user's answer on how to do it (alone, or through the catalog fill of TASK-376, epic 8 first fill of the data catalog); the merge of |
+| TASK-413 (Epic 9: download the public set BrEaST (breast lesions, The Cancer Imaging Archive) to the common box public folder as the sealed external test set, with its dataset record (DEC-168 rule 5, DEC-141, DEC-142)) | dev02 | claude/dev02/infra-t413-breast-download | 2026-12-04 01:36 | no | no board note yet |
 | TASK-338 (Download the four epic 4 fatty liver public ultrasound sets to the common box public folder, with one record each (DEC-141)) | @infra | claude/dev02/infra-t338-fatty-liver-download | 2026-12-01 12:19 | yes, not local | no next step in the last note; it begins: [dev02/lead] check.sh: all passed (fast mode) on 2d17928 after pytest-xdist 3.8.0 was installed in the default venv (use... |
 | TASK-339 (Download the epic 4 disease-label public ultrasound sets to the common box public folder, with one record each (DEC-142)) | @infra | claude/dev02/infra-t339-disease-sets-download | 2026-12-01 13:41 | yes, not local | no next step in the last note; it begins: [dev02/infra-t339-disease-sets-download] Review fixes done: leftover aria2 temp files removed in aul_liver_masses; AUL m... |
 
