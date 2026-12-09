@@ -1,4 +1,4 @@
-# Liver ultrasound figures found by legend text (TASK-448.01, 2026-12-09)
+# Liver ultrasound figures found by legend text ([TASK-448.01](../../../backlog/tasks/task-448.01%20-%20Epic-4-count-liver-ultrasound-figures-with-a-hepatitis-or-a-normal-liver-indication-in-open-access-papers-from-legend-text-only-with-each-articles-licence-epic-5-hepatitis-test-request.md), 2026-12-09)
 
 Figures whose legend has an ultrasound word, a liver word and an image word, and is not a chart, scheme or
 animal figure (rule of the journal note, section 2). Grouped by article; legends are quoted from open-access

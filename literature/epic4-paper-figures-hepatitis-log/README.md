@@ -2,7 +2,7 @@
 
 - Date: 2026-12-09. Built by Claude (Opus 5.5, epic 4 lead session) from the files of the agent
   infra-t448-figure-count, which ran TASK-448.01 (count liver figures with a hepatitis or normal-liver
-  indication in open-access papers, from legend text only). TASK-448 is the epic 4 tracking task for images
+  indication in open-access papers, from legend text only). [TASK-448](../../../backlog/tasks/task-448%20-%20Epic-4-images-from-public-papers-tracking-task-for-using-figures-of-open-access-papers-as-a-source-of-public-ultrasound-images-first-use-epic-5-hepatitis-test-benchmark.md) is the epic 4 tracking task for images
   from public papers; epic 4 is the public ultrasound datasets epic, epic 5 the liver hepatitis epic.
 - Why: the user asked for a detailed log of what was fetched (papers, their metadata, figures and legends), to
   reuse in later research on collecting figures from papers and books.
