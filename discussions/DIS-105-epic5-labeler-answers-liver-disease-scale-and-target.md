@@ -1,7 +1,7 @@
 ---
 id: DIS-105
 title: Epic 5 - the labeler's answers on the liver disease scale, what the other labeling pass says on the 441 left-out samples, and whether the target stays "hepatitis"
-status: open
+status: concluded
 created: 2026-12-09
 outcomes: []
 related: [DIS-077, DIS-104, DEC-139, DEC-182, DEC-183, DEC-161, DEC-181]
@@ -99,8 +99,22 @@ maker code ([TASK-444](../../backlog/tasks/task-444%20-%20Epic-5-fold-maker-five
 
 ## Conclusion
 
-Open: the choice between A, B and C is with the user (asked on 2026-12-09). The fold file ([TASK-445](../../backlog/tasks/task-445%20-%20Epic-5-fold-file-on-261023-five-folds-of-whole-datasource-groups-for-hepatitis-sample-file-with-its-enc1-copy-and-dataset-record-with-counts-per-fold-DEC-183.md),
-epic 5 fold file) is not written until it is settled.
+The user decided on 2026-12-09: **the target stays "hepatitis"** (option A). The analyst had recommended
+option B ("hepatitis or harder"); the user kept the mission as it is. So nothing is superseded: DEC-139
+(epic 5 mission) rule 4 stands and the 441 samples stay out; DEC-182 (epic 5 task form) and DEC-183 (epic
+5 dataset preparation and split) stand; the fold sample file of [TASK-445](../../backlog/tasks/task-445%20-%20Epic-5-fold-file-on-261023-five-folds-of-whole-datasource-groups-for-hepatitis-sample-file-with-its-enc1-copy-and-dataset-record-with-counts-per-fold-DEC-183.md) (epic 5 fold file) is written
+for this target. No new decision record.
+
+What this discussion leaves for the open topics of epic 5:
+
+- Metrics ([TASK-335](../../backlog/tasks/task-335%20-%20Decide-epic-5-metrics-image-score-threshold-rule-final-bar-values-and-a-specificity-bar-on-cirrhosis-or-steatosis-negatives-intervals-over-groups-checkpoint-selection-per-sample-record-DEC-139.md), epic 5 metrics decision): with cirrhosis and precirrhosis as negatives, the
+  specificity on those negatives is where the weak line between the steps will show; Table 2 is the
+  evidence for reporting it separately.
+- The reading of results: 311 of the 351 positives come from one pass, and where a second pass exists it
+  confirms "exactly hepatitis" in 10.0% (n = 370) and 25.5% (n = 145) of cases. A sensitivity below the
+  bar may reflect the label as much as the model.
+- The liver disease continuum study also serves epic 6 (hepatic steatosis): its grading variability topic
+  uses the same evidence, and answer 5 ("poisonous liver" looks like steatosis) belongs there.
 
 ## Open questions
 
