@@ -76,7 +76,7 @@ reuses images of an open source (so adds nothing new). Phantom, RF and tabular s
 | Ovary and uterus | 1 (ovarian tumours v2) | 0 | 1 (ovarian tumours v1) | 1 (DBSAM, uterus HIFU part) |
 | Fetal | 1 (HC18 copy) | 0 | 0 | 0 |
 | Heart (echo, TEE) | 3 (CAMEO, mitral regurgitation Doppler, TEE) | 0 | 0 | 2 (EchoNet-Dynamic derived time series; synthetic echo images) |
-| Vessels (Doppler, TCD) | 2 (radial artery, EECP; neither lists a file) | 0 | 0 | TCD database: many DOIs, not re-read (census V9 calls it free account) |
+| Vessels (Doppler, TCD) | 2 (radial artery, EECP; neither lists a file) | 0 | 0 | TCD database: many DOIs, not re-read (row V9 of the [heart, lung and vessels census note](epic4-public-ultrasound-datasets-notes/heart_lung_vessels_datasets.md) calls it free account) |
 | Brain, spine (animal) | 2 (porcine brain with cotton balls; porcine spinal cord, 2 DOIs) | 0 | 0 | 0 |
 | Muscle, tendon, bone, nerve | 3 (fascicle/Hough, neck video, acupuncture video) | 0 | 3 (neck muscle segmentation, muscle-tendon junction, carpal tunnel) | 1 (knee bone models from US) |
 | Kidney | 1 (rat kidney, localization-microscopy demo, 0.9 MB, not a kidney image set) | 0 | 0 | 0 |
@@ -93,19 +93,19 @@ re-read them. Only one set is in the liver row besides Union Hospital.
 
 **Table 2. The IEEE DataPort ultrasound sets with human clinical images, read on 2026-12-09.** Size is the
 file size shown on the page. Images are from the DataCite abstract unless marked. Licence is the DataCite
-rights field (all CC BY 4.0). "Copy elsewhere" is from the epic 4 census or my web searches.
+rights field of each set (CC BY 4.0 for every row, read from each DataCite record 2026-12-09). "Copy elsewhere" is from the epic 4 census or my web searches.
 
 | DOI suffix | Set | Organ | Access | File size (page) | Images, labels | Copy elsewhere |
 |---|---|---|---|---|---|---|
 | g85n-vd10 | Ultrasonic report data (Union Hospital) | thyroid, breast, liver | Subscription | data hidden; one 13.5 kB document shown | 9,695 images, 4,109 exams, Chinese reports | none found (section 4) |
 | s2xg-mk22 | C2U | liver (US and CT) | Subscription | 90.01 MB | liver and lesion masks on US and CT; image count not stated (U); reports | none found |
-| 436j-4m39 | Breast-Cancer-Ultrasound-image-2025 | breast | Subscription | 623.51 MB | BUSI (benign, malignant, normal; masks) plus a private Beijing hospital part; count of the private part not stated (U) | BUSI part is open (census, breast note) |
-| sngn-4j95 | Abnormal thyroid ultrasound images | thyroid | Subscription | 1.1 MB | 34 images, subset of DDTI | DDTI on Kaggle (census T20) |
+| 436j-4m39 | Breast-Cancer-Ultrasound-image-2025 | breast | Subscription | 623.51 MB | BUSI (benign, malignant, normal; masks) plus a private Beijing hospital part; count of the private part not stated (U) | BUSI part is open ([breast and thyroid census note](epic4-public-ultrasound-datasets-notes/breast_thyroid_datasets.md)) |
+| sngn-4j95 | Abnormal thyroid ultrasound images | thyroid | Subscription | 1.1 MB | 34 images, subset of DDTI | DDTI on Kaggle (row T20 of the [breast and thyroid census note](epic4-public-ultrasound-datasets-notes/breast_thyroid_datasets.md)) |
 | 9t0p-b108 | Thyroid Nodule Ultrasound (TNUS) | thyroid | Subscription | no file listed on the page | 4,376 images with puncture boxes and 2,626 with masks (web search summary of the page, U) | none found |
 | j19a-g428 | ThyroidMTD | thyroid | page blocked | not read | 1,088 nodules, 938 patients, pathology-confirmed labels (DataCite text) | none found |
-| 6r9p-5x34 | Multi-modal ultrasound for ovarian tumours v2 | ovary | Subscription | 189.45 MB | 324 bags of B-mode and CEUS, 293 patients, histology labels | MMOTU is open (census, another set) |
-| fqws-9g10 | Automated measurement of fetal head circumference (HC18) | fetal | Subscription | 57.83 MB | 1,334 images | Zenodo, open (census HC18) |
-| kvaz-eh57 | CAMEO | heart (9 views) | Subscription | 7.43 GB | image count not stated | none found; census H27 already lists it as paid |
+| 6r9p-5x34 | Multi-modal ultrasound for ovarian tumours v2 | ovary | Subscription | 189.45 MB | 324 examination bags (each a set of B-mode and contrast-enhanced images of one tumour), 293 patients, histology labels | MMOTU is open (row 33 of the [fetal and gynaecology census note](epic4-public-ultrasound-datasets-notes/fetal_obgyn_datasets.md)) |
+| fqws-9g10 | Automated measurement of fetal head circumference (HC18) | fetal | Subscription | 57.83 MB | 1,334 images | Zenodo, open (row 1 of the [fetal census note](epic4-public-ultrasound-datasets-notes/fetal_obgyn_datasets.md)) |
+| kvaz-eh57 | CAMEO | heart (9 views) | Subscription | 7.43 GB | image count not stated | none found; row H27 of the [heart, lung and vessels census note](epic4-public-ultrasound-datasets-notes/heart_lung_vessels_datasets.md) already lists it as paid |
 | 69k1-hz81 | Mitral regurgitant ultrasound images | heart (color Doppler) | Subscription | 967.9 MB | 1,035 images, patients with MR | none found |
 | aj3n-pf63 | Transesophageal echocardiography dataset | heart (TEE) | Subscription | 318.76 MB | count not stated | none found |
 | 7mkz-3831 | medical processing | Doppler images for conception prediction | Subscription | 1.48 GB | count and labels not stated (U) | none found |
@@ -137,7 +137,7 @@ and its DataCite record, read 2026-12-09.
 | Image type | Not stated (B-mode or also Doppler); "ultrasound images" only | U |
 | Licence | CC BY 4.0 (DataCite rights field, SPDX cc-by-4.0) | V |
 | Download terms | No terms on the page beyond the subscription; owners keep copyright (subscribe page) | V |
-| Dates | Page created and last updated 2026-07-30 (DataCite: 2026-07-30); 164 views | V |
+| Dates | Page created and last updated 2026-07-30 (DataCite: 2026-07-30); the page shows 164 views (read from the page; DataCite viewCount is 0) | V |
 | Authors | Citation author Jie Yang; submitted by Puxiang Lai; no institution, e-mail or paper listed | V |
 | Paper | None found. 4 web searches for the set, the 4,109 and 9,695 counts and the submitter gave no paper; two 2026 arXiv papers on multi-image ultrasound report generation (2610.11610, 2607.01908) do not mention the set (their abstract pages read 2026-12-09) | U (negative result) |
 | Public sample | None. The only free file is the 13.5 kB document (its text was not read) | V |
@@ -171,14 +171,14 @@ labels that are not already open elsewhere. Counts are the page's or abstract's;
 | Liver | 2 (C2U, Union liver part) | ? (C2U), up to about 1,370 exams in Union (U) | lesion masks (C2U), reports (Union); hepatitis not labelled |
 | Thyroid | 2 or 3 (ThyroidMTD if the page opens, TNUS if files exist, Union thyroid part) | 1,088 nodules (ThyroidMTD, V); TNUS 4,376 + 2,626 (U) | TNUS lists no file, so it may be empty (U) |
 | Breast | 1 to 2 (private part of the Beijing set, Union mammary part) | ? | BUSI part is already open |
-| Ovary | 1 (v2) | 324 bags (V) | v2 is a larger version of v1 |
-| Heart | 3 (CAMEO, mitral regurgitation, TEE) | 1,035 (mitral, V); others ? | Doppler and TEE are outside epic 1 and epic 3 scope |
+| Ovary | 1 (v2) | 324 examinations (V) | v2 is a larger version of v1 |
+| Heart | 3 (CAMEO, mitral regurgitation, TEE) | 1,035 (mitral, V); others ? | Doppler and TEE are outside the scope of epic 1 (upper-abdomen anatomy segmentation) and epic 3 (spotting liver diseases) |
 | Fetal, kidney, gallbladder | 0 | 0 | HC18 is already open on Zenodo; no human kidney or gallbladder set |
-| Total | about 9 to 11 | not summable: most counts are not stated | |
+| Total | about 7 to 9 distinct sets (the Union set counted once, though it appears in 3 organ rows) | not summable: most counts are not stated | |
 
 1. **Hepatitis positives for epic 5: expect few, probably 0 to about 70 exams, not 250 to 300.** Confidence
    low: the liver share, the report wording and the existence of a hepatitis label are all invisible before payment.
-2. **What payment buys with certainty:** access to about 9 to 11 sets, mostly small, none with hepatitis
+2. **What payment buys with certainty:** access to about 7 to 9 distinct sets, mostly small, none with hepatitis
    labels; the larger value is the Union report set (9,695 images, thyroid, breast, liver).
 3. **Cheaper first step:** write to the submitter (name on the page) and ask for the liver share and whether
    a diagnosis field exists; or ask whether any team member has an IEEE Society membership (free access).
