@@ -126,9 +126,9 @@ Table: the four fatty liver sets of [DEC-141](../decisions/DEC-141-epic4-fatty-l
 <!-- epic-status:topic-bench:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
+| TASK-381 (Epic 6 first Byra plot: fat value per patient against the class 0/1, and what the class and the fat value mean, from the Byra paper (DEC-161)) | In Progress | its work |
 | TASK-380 (Epic 6 fingerprint match of the four epic 4 fatty liver public sets to the 261023 images and datasources: np_md5_c3 exact and dHash near, match table in derived/ for the epic 8 catalog, counts record (DEC-161 rule 6)) | Review | the user's review |
-| TASK-381 (Epic 6 first Byra plot: fat value per patient against the class 0/1, and what the class and the fat value mean, from the Byra paper (DEC-161)) | To Do | nothing (ready) |
-| TASK-388 (Decide: epic 6 benchmark - Byra and BEHSOF report form, per-patient score, cut-off mapping to Byra classes, the Kaggle upload report, other solutions (DEC-161)) | Parked | a decision to unpark it; dependency TASK-380 is Review; dependency TASK-381 is To Do; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+| TASK-388 (Decide: epic 6 benchmark - Byra and BEHSOF report form, per-patient score, cut-off mapping to Byra classes, the Kaggle upload report, other solutions (DEC-161)) | Parked | a decision to unpark it; dependency TASK-380 is Review; dependency TASK-381 is In Progress; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
 
 *Table: the 3 board tasks with labels epic6 and topic-bench, 3 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-bench:end -->
@@ -156,7 +156,8 @@ No board task has the label epic6 and no topic label of a topic block on this pa
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-379 (Epic 6 steatosis grade count on 261023 index v2: grades 0 to 3 per policy, datasource group and labeling project, grade gaps between gradings, co-labels with other diffuse diseases; dataset record (DEC-161)) | dev02 | claude/dev02/data-t379-steatosis-counts | 2026-12-02 18:43 | yes | no next step in the last note; it begins: [dev02/data-t379-steatosis-counts] Step 1 and 2: done. Record committed in research_notes (main, 99a91d6, not pushed: sh... |
+| TASK-379 (Epic 6 steatosis grade count on 261023 index v2: grades 0 to 3 per policy, datasource group and labeling project, grade gaps between gradings, co-labels with other diffuse diseases; dataset record (DEC-161)) | dev02 | claude/dev02/data-t379-steatosis-counts | 2026-12-09 07:09 | yes, differs from local | no next step in the last note; it begins: [dev02/data-t379-steatosis-counts] Step 1 and 2: done. Record committed in research_notes (main, 99a91d6, not pushed: sh... |
+| TASK-381 (Epic 6 first Byra plot: fat value per patient against the class 0/1, and what the class and the fat value mean, from the Byra paper (DEC-161)) | dev02 | claude/dev02/data-t381-byra-plot | 2026-12-09 07:06 | no | no board note yet |
 | TASK-380 (Epic 6 fingerprint match of the four epic 4 fatty liver public sets to the 261023 images and datasources: np_md5_c3 exact and dHash near, match table in derived/ for the epic 8 catalog, counts record (DEC-161 rule 6)) | @data | claude/dev02/data-t380-public-match | 2026-12-04 02:55 | yes, not local | no next step in the last note; it begins: [dev02/data-t380-public-match] Step 1: done. Project fingerprint table written (29,468 files, 0 unreadable, 660 s). Step... |
 
 *Table: work in progress on epic 6, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
