@@ -67,7 +67,7 @@ Table: what the records say about the hepatitis label before the epic 5 count; s
 | --- | --- | --- |
 | TASK-331 (Epic 5 hepatitis count on 261023: positives, negatives and left-out samples (the two labeling passes disagree) per datasource group, labeling project and policy, co-labels with other diffuse diseases; dataset record (DEC-139)) | Review | the user's review |
 | TASK-334 (Decide: epic 5 dataset preparation and splitting - label policies and their order, which negatives count and their report parts, input size and resize mode, split by whole datasource groups with its limits, reuse of the epic 3 test groups (DEC-139)) | Review | the user's review |
-| TASK-444 (Epic 5 fold maker: five folds of whole datasource groups with the most equal positives and minimum counts per fold, five rotations, hepatitis candidate table; synthetic tests (DEC-183)) | To Do | claimed by dev02 (ID ledger) |
+| TASK-444 (Epic 5 fold maker: five folds of whole datasource groups with the most equal positives and minimum counts per fold, five rotations, hepatitis candidate table; synthetic tests (DEC-183)) | To Do | nothing (ready) |
 | TASK-445 (Epic 5 fold file on 261023: five folds of whole datasource groups for hepatitis, sample file with its enc1 copy and dataset record with counts per fold (DEC-183)) | To Do | dependency TASK-444 is To Do |
 
 *Table: the 4 board tasks with labels epic5 and topic-data, 4 open and 0 Done; written by scripts/epic_status.py, do not edit.*
@@ -128,7 +128,6 @@ State: open. To decide: balancing; loss and optimiser; augmentation and the brig
 | TASK-332 (Epic status script: one generated task table per topic board label on pages with topic markers; other pages unchanged (DEC-140)) | - | claude/dev02/coord-t332-topic-blocks | 2026-12-09 06:56 | yes, not local | no next step in the last note; it begins: [dev02/coord-t332-topic-blocks] Done: topic blocks in scripts/epic_status.py, 3 new tests, workflow.md section. check.sh... |
 | TASK-333 (Decide: epic 5 model task definition - target form (image-level head, pixel target read as an image score as in epic 3, or both), a side class beside hepatitis, targets of positives without a polygon (DEC-139)) | - | none found | - | - | - |
 | TASK-334 (Decide: epic 5 dataset preparation and splitting - label policies and their order, which negatives count and their report parts, input size and resize mode, split by whole datasource groups with its limits, reuse of the epic 3 test groups (DEC-139)) | - | none found | - | - | - |
-| TASK-444 (Epic 5 fold maker: five folds of whole datasource groups with the most equal positives and minimum counts per fold, five rotations, hepatitis candidate table; synthetic tests (DEC-183)) | dev02 | claude/dev02/method-t444-fold-maker | 2026-12-09 09:18 | yes, not local | no next step in the last note; it begins: [dev02/method-t444-fold-maker] Step 1: done. New module hepatitis_e5_candidates: build (samples of the index with a know... |
 
 *Table: work in progress on epic 5, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
