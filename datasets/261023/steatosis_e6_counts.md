@@ -69,7 +69,7 @@ Table 2. The same under loose_v1 (16,972 samples with a state for at least one g
 differ from strict_v1 by 0 to 5; loose_v1 adds the "open" negatives (a task shows the label as open and no
 task contradicts), 2,481 to 4,924 per grade.
 
-**Unknown.** The presence tables keep no unknown rows; the unknown pairs are counted in Table 2a from index
+**Unknown.** The presence tables keep no unknown rows; the unknown sample-label pairs are counted in Table 2a from index
 v2, with the registered policies run in memory (see "Added on 2026-12-09"). Among the samples that have a
 state for some grade label, the number with no row for a given grade is, under strict_v1, 2,574 / 1,080 /
 2,587 / 3,367 for grades 0 / 1 / 2 / 3, and under loose_v1 228 / 257 / 152 / 106.
@@ -85,14 +85,15 @@ state for some grade label, the number with no row for a given grade is, under s
 | `hepatic_steatosis__2` | 56 | 2,516 | 92 | 0 | 0 | 5,911 | 8,575 | loose_v1 |
 | `hepatic_steatosis__3` | 56 | 2,516 | 41 | 0 | 0 | 5,916 | 8,529 | loose_v1 |
 
-Table 2a. Unknown pairs of each grade label by reason, on the 25,395 samples that have an index v2 row for
+Table 2a. Unknown sample-label pairs of each grade label by reason, on the 25,395 samples that have an index v2 row for
 a grade label (every such sample has a row for each of the four grades: kept rows plus unknown rows equal 25,395 for
 every label and policy; kept rows, the sums of positives, mismatches and negatives of Tables 1 and 2: strict_v1 12,735 / 14,229 /
 12,722 / 11,942, loose_v1 16,744 / 16,715 / 16,820 / 16,866 for grades 0 to 3). `grade_ignored` is apart: 56 samples, the same under both policies and for each grade, 30 of them with a gap of 2 or
-more between gradings and 26 with a grading task whose own grades disagree (two chosen grades, or a chosen grade that differs from
+more between gradings and 26 with a labeling task whose own grades disagree (two chosen grades, or a chosen grade that differs from
 the highest drawn one). The 56 compare with 55 in index v1. `sample_quality_skip` is 2,516 samples, set aside
-by a quality skip ([DEC-102](../../decisions/DEC-102-quality-skips-other-organ-projects-index-v2.md)). Reason names are those of the policies (`no_closure`: a task shows the label as open, strict_v1
-only).
+by a quality skip ([DEC-102](../../decisions/DEC-102-quality-skips-other-organ-projects-index-v2.md)). Reason names are those of the policies: `conflict` (one task gives the label, another answers closed or open), `conformance`
+(a task gives the label but breaks a conformance check on exclusive or implied tags; strict_v1 only), `no_closure` (a task shows the
+label as open, strict_v1 only), `no_answer` (no task gives, closes or opens the label, and no grade rule ignored an answer).
 
 ### Positives per datasource group (strict_v1)
 
@@ -128,7 +129,7 @@ sit almost entirely in the pair of projects 35 (choice pass) and 36 (polygon pas
 | Within one project (repeat labeling) | 23 | <5 | 0 | 25 |
 | All | 675 | 407 | 31 | 1,082 (with a presence row) |
 
-Table 5. Samples graded more than once by gap (DEC-060 section 3), strict_v1; the "Gap 2 or more" column was added on 2026-12-09
+Table 5. Samples graded more than once by gap (DEC-060 section 3 (grade gap rule: both gradings are ignored at a gap of 2 or more)), strict_v1; the "Gap 2 or more" column was added on 2026-12-09
 (31 samples between projects, none within one project; Table 5a). The projects of
 the 1,082 samples: projects 35 and 36 on 963 samples, projects 7 and 14 on 94, project 7 twice on 24, project 36
 twice on 1. Under loose_v1: between 653 / 405, within 22 / <5. All of these samples lie in 8 datasource
@@ -144,15 +145,15 @@ differ.
 
 | Gap | Samples | Projects of the two gradings | Pairs (4 grades each) |
 |---|---|---|---|
-| 2 | 30 | projects 35 and 36, 2 grading tasks each | 120, reason `grade_ignored` |
-| 3 | 1 | projects 35 and 36, 2 grading tasks | 4, reason `sample_quality_skip` |
+| 2 | 30 | projects 35 and 36, 2 labeling tasks with a grade each | 120, reason `grade_ignored` |
+| 3 | 1 | projects 35 and 36, 2 labeling tasks with a grade | 4, reason `sample_quality_skip` |
 | 2 or more, within one project | 0 | | |
 
 Table 5a. Samples with a grade gap of 2 or more (n = 31 of 25,395 samples with a grade row on index v2; same under
 strict_v1 and loose_v1). All lie between the choice pass (project 35) and the polygon pass (project 36); none comes from
 projects 7 or 14, and none from a repeat labeling in one project. Gap 2 or more is thus 31 against 1,082 samples with a gap of 0
 or 1 (2.8% of 1,113 samples graded more than once; 95% CI 2.0% to 3.9%, Wilson). The gap here is
-read from the grading tasks of each sample (all tasks with a grade, as DEC-060 section 3), not from the basis of the
+read from the labeling tasks with a grade of each sample (all labeling tasks with a grade, as DEC-060 section 3 (grade gap rule: both gradings are ignored at a gap of 2 or more)), not from the basis of the
 presence rows; with that reading the 1,082 samples of Table 5 split as 653 / 405 between projects and 22 / 2 within one project
 for gap 0 / 1 (Table 5 has 652 / 405 and 23 / <5: one sample is classed on the other side by the two readings, not traced; totals 675 and 407 agree). The
 existing cells of Table 5 are kept.
@@ -232,10 +233,10 @@ median 14, 5th percentile 0, 38% of draws below 10, 9.4% with none; grade 2: med
 
 The three parts left open on 2026-12-02 were counted on 2026-12-09, in memory, with the code of `master` at
 commit 3314fb1. Tables read (read only, under the standing ok of an assist session, [DEC-167](../../decisions/DEC-167-assist-session-type-research-assistant.md), for the task's list; no
-table written, no image opened): `derived/sample_label_index_v2_df.pkl` (unknown pairs by reason: the registered
+table written, no image opened): the sample-label index v2 table (unknown sample-label pairs by reason: the registered
 strict_v1 and loose_v1 policies were run in memory over its grade-label rows with
-`configs/data/fact_relations_261023_v2.yaml`, as the index v2 record did; gap 2 or more and its
-projects, from the grading tasks of each sample), and `labels/flags_df.pkl` with `images/taskcrops_df.pkl` (tasks that chose
+the fact relations config of 261023 for index v2, as the index v2 record did; gap 2 or more and its
+projects, from the labeling tasks with a grade of each sample), and the flags table with the taskcrops table (tasks that chose
 the tag `hepatorenal_contrast_impossible`, mapped to samples by `sonoai.data.label_facts.task_samples`). Check: the kept
 rows of this run equal Tables 1 and 2 (same positives, mismatches and negatives per grade), and the gap 0 and 1 totals
 equal Table 5 (675, 407). Added: Table 2a (unknown by reason), the "Gap 2 or more" column of Table 5 with Table 5a, and Table 6a
