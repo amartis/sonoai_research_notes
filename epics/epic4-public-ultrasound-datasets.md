@@ -3,7 +3,7 @@
 | Header | |
 |---|---|
 | State | ongoing |
-| Last updated | 2026-12-01, consult session of [DIS-078](../discussions/DIS-078-epic4-fatty-liver-public-datasets-download.md) (epic 4 fatty liver download) |
+| Last updated | 2026-12-09, consult session of [DIS-102](../discussions/DIS-102-epic4-storage-rule-and-epic2-boundary.md) (epic 4 storage rule and boundary with epic 2) |
 | Mission DEC | [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) (mission of epic 4) |
 | Terms file | none yet |
 | Board label | `epic4` |
@@ -21,14 +21,15 @@ Table: the two stages of [DEC-117](../decisions/DEC-117-epic4-mission-public-ult
 
 The mission records no score bar and no list of outcomes that ends the epic or a stage.
 
-Nothing is downloaded until the storage rule for public ultrasound images is decided, except the four fatty liver sets of [DEC-141](../decisions/DEC-141-epic4-fatty-liver-public-sets-common-box.md) (fatty liver sets in the common box public folder). Until then [DEC-063](../decisions/DEC-063-public-non-patient-datasets-root.md) (public non-patient datasets), [DEC-024](../decisions/DEC-024-plain-never-leaves-machine01-ec2-label-studio-decrypts-in-ram.md) (plain-style project data never leaves machine01) and [DEC-052](../decisions/DEC-052-privacy-covers-images-tables-readable-after-asking.md) (images are patient data) hold as they are, and no agent session opens or describes a public image ([DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md), Consequences).
+The storage rule is decided by [DEC-179](../decisions/DEC-179-epic4-public-ultrasound-sets-storage-rule.md) (storage rule for public ultrasound sets): plain in the common box public folder, a private S3 bucket and the EC2 download instance; training on the GPU box and RunPod; machine01 reaches the bucket with its existing AWS sign-in. Each download still needs a set list the user accepts, and official routes only ([DEC-141](../decisions/DEC-141-epic4-fatty-liver-public-sets-common-box.md) point 4). No agent session opens or describes a public image ([DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md), Consequences).
 
 ## Serves and uses
 
 - **Serves [epic 1](epic1-upper-abdomen-anatomy.md)** (upper-abdomen anatomy segmentation): [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 1 says the downloaded datasets can support it.
 - **Serves [epic 3](epic3-spot-liver-diseases.md)** (spot liver diseases): the same point. [DEC-111](../decisions/DEC-111-epic3-more-data-261023-only.md) (epic 3 data: 261023 only) postpones public liver sets, possibly to epic 4; each would need its record under [DEC-063](../decisions/DEC-063-public-non-patient-datasets-root.md) (public non-patient datasets).
 - [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) also names later research focuses on anatomical and pathological diagnosis across organs. It gives them no epic number.
-- No accepted decision states that this epic draws on another epic. Its boundary with epic 2 is under Open issues.
+- No accepted decision states that this epic draws on another epic.
+- **Boundary with [epic 2](epic2-roboflow-universe-scraping.md)** (Roboflow Universe scraping), [DEC-180](../decisions/DEC-180-epic4-epic2-boundary-by-download-host.md): epic 2 owns what is downloaded from Roboflow Universe; epic 4 owns every other host. For a set on both, epic 4 downloads the original and the Roboflow copy is linked as a duplicate in the data catalog (epic 8).
 
 ## Points
 
@@ -36,10 +37,10 @@ Nothing is downloaded until the storage rule for public ultrasound images is dec
 |---|---|---|
 | Mission and the two stages | decided | [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) |
 | Census of datasets, download plan and AWS design for stage 1 | studied; the study decides nothing | [stage 1 study](../literature/epic4-public-ultrasound-datasets-study.md) |
-| Storage rule for public ultrasound images | open | [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 4; study Section 7, question 1 |
+| Storage rule for public ultrasound sets, with the credential for machine01 | decided | [DEC-179](../decisions/DEC-179-epic4-public-ultrasound-sets-storage-rule.md) |
 | Commercial or non-commercial use, which decides the usable licences | open | [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 4; study Section 7, question 2 |
-| Long-lived credential for machine01 | open | [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 4; study Section 7, question 3 |
-| Boundary with epic 2 (Roboflow Universe scraping) | open | [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 4 |
+| Long-lived credential for machine01 | decided: the existing AWS sign-in, no new key | [DEC-179](../decisions/DEC-179-epic4-public-ultrasound-sets-storage-rule.md) point 7 |
+| Boundary with epic 2 (Roboflow Universe scraping): by download host | decided | [DEC-180](../decisions/DEC-180-epic4-epic2-boundary-by-download-host.md) |
 | Fatty liver sets (Byra, BEHSOF, a Bangladesh set, a Kaggle upload) go to the common box public folder ahead of the full storage rule; the Saudi NAFLD set waits for the user's signed agreement | decided | [DEC-141](../decisions/DEC-141-epic4-fatty-liver-public-sets-common-box.md) |
 | Sets matching the disease labels of dataset 261023 (liver lesions, fibrosis, gallbladder, kidney, ascites, breast, thyroid, uterus and ovary) go to the same folder; sets behind an agreement or larger than the free space are left out | decided | [DEC-142](../decisions/DEC-142-epic4-disease-label-public-sets-common-box.md) |
 | A published set with no licence stated, or one that could not be checked, is usable; stated licences still bind | decided | [DEC-143](../decisions/DEC-143-public-sets-no-licence-usable.md) |
@@ -68,13 +69,15 @@ Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasoun
 | TASK-413 (Epic 9: download the public set BrEaST (breast lesions, The Cancer Imaging Archive) to the common box public folder as the sealed external test set, with its dataset record (DEC-168 rule 5, DEC-141, DEC-142)) | Review | the user's review |
 | TASK-421 (Decide: epic 10 further public kidney sets for training - the Dhaka abdominal organ set (download) and Open Kidney (needs a registration in the user's name) (DEC-170 rule 4)) | Review | the user's review |
 | TASK-433 (Epic 10: download the Dhaka abdominal organ set to the common box public folder and count its kidney images from its own label files, with its dataset record (DEC-174)) | To Do | nothing (ready) |
+| TASK-441 (Private S3 bucket for public ultrasound sets by CloudFormation: Block Public Access, server-side encryption, TLS only, versioning and Object Lock governance 365 days, deletes denied, access for claude-agent only (DEC-179)) | To Do | nothing (ready) |
+| TASK-442 (Rule and guard texts for DEC-179: public ultrasound sets stored plain in the common box, the public-set bucket and the EC2 download instance (CLAUDE.md plain-data rule, command-policy D1, services.md)) | To Do | nothing (ready) |
 | TASK-414 (Epic 9: add BrEaST (public breast set, sealed external test set) to the catalog's list of public sources, after TASK-392 (epic 4 hepatitis public sets)) | Triage | triage; no touches: line |
 | TASK-347 (Later epic 4 downloads: public ultrasound sets skipped or behind an agreement in TASK-338 and TASK-339 (DEC-142)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-392 |
 | TASK-434 (Epic 10: download Open Kidney (kidney compartment outlines, Vancouver) after the user's registration, to the common box public folder under its strictest licence reading, with its dataset record (DEC-174)) | Parked | a decision to unpark it |
 | TASK-307 (Epic status page for epic 4 (public ultrasound datasets) from DEC-117 and the epic 4 records; links from the epic 1 and epic 3 pages (DEC-123)) | Done | - |
 | TASK-419 (Epic 10: download the public set URI-CAD (kidney findings, Madrid) to the common box public folder as the sealed external test set, with its dataset record (DEC-170 rule 6)) | Done | - |
 
-*Table: the 11 board tasks labelled epic4, 9 open and 2 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 13 board tasks labelled epic4, 11 open and 2 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -82,7 +85,7 @@ Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasoun
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-392 (Epic 4: public hepatitis ultrasound dataset search and follow-up, with its journal: records of the nearest liver sets, Kaggle liver fibrosis severity upload, F0-F4 dedup, Chinese report set (DEC-142)) | dev02 | claude/dev02/infra-t392-hepatitis-sets | 2026-12-03 16:54 | yes | step 10 (one file per distinct content of the F0-F4 copy), after the user's answer on how to do it (alone, or through the catalog fill of TASK-376, epic 8 first fill of the data catalog); the merge of |
+| TASK-392 (Epic 4: public hepatitis ultrasound dataset search and follow-up, with its journal: records of the nearest liver sets, Kaggle liver fibrosis severity upload, F0-F4 dedup, Chinese report set (DEC-142)) | dev02 | claude/dev02/infra-t392-hepatitis-sets | 2026-12-03 16:54 | yes, not local | step 10 (one file per distinct content of the F0-F4 copy), after the user's answer on how to do it (alone, or through the catalog fill of TASK-376, epic 8 first fill of the data catalog); the merge of |
 | TASK-338 (Download the four epic 4 fatty liver public ultrasound sets to the common box public folder, with one record each (DEC-141)) | @infra | claude/dev02/infra-t338-fatty-liver-download | 2026-12-01 12:19 | yes, not local | no next step in the last note; it begins: [dev02/lead] check.sh: all passed (fast mode) on 2d17928 after pytest-xdist 3.8.0 was installed in the default venv (use... |
 | TASK-339 (Download the epic 4 disease-label public ultrasound sets to the common box public folder, with one record each (DEC-142)) | @infra | claude/dev02/infra-t339-disease-sets-download | 2026-12-01 13:41 | yes, not local | no next step in the last note; it begins: [dev02/infra-t339-disease-sets-download] Review fixes done: leftover aria2 temp files removed in aul_liver_masses; AUL m... |
 | TASK-413 (Epic 9: download the public set BrEaST (breast lesions, The Cancer Imaging Archive) to the common box public folder as the sealed external test set, with its dataset record (DEC-168 rule 5, DEC-141, DEC-142)) | @infra | claude/dev02/infra-t413-breast-download | 2026-12-04 01:57 | yes, not local | no next step in the last note; it begins: [dev02/infra-t413-breast-download] Step 3: done. Correction to Step 2: free space is 46 GB of 176 GB on the common box v... |
@@ -98,7 +101,7 @@ The order is from Table 3 of the [relay note of 2026-11-26](../journal/2026/2026
 0. [TASK-338](../../backlog/tasks/task-338%20-%20Download-the-four-epic-4-fatty-liver-public-ultrasound-sets-to-the-common-box-public-folder-with-one-record-each-DEC-141.md) (download the four fatty liver sets of [DEC-141](../decisions/DEC-141-epic4-fatty-liver-public-sets-common-box.md), one record each). The Saudi NAFLD set follows once the user files the request on OSF and signs its agreement.
 0. [TASK-339](../../backlog/tasks/task-339%20-%20Download-the-epic-4-disease-label-public-ultrasound-sets-to-the-common-box-public-folder-with-one-record-each-DEC-142.md) (download the disease-label sets of [DEC-142](../decisions/DEC-142-epic4-disease-label-public-sets-common-box.md), one record each).
 0. [TASK-347](../../backlog/tasks/task-347%20-%20Later-epic-4-downloads-public-ultrasound-sets-skipped-or-behind-an-agreement-in-TASK-338-and-TASK-339-DEC-142.md) (later epic 4 downloads, Parked): sets skipped in TASK-339 (M2-US, TN3K, Karim and Ball, the Chinese report sets, B-mode-and-CEUS-Liver) and sets behind an agreement (Saudi NAFLD and six others); decide per set in the next download round.
-1. A consult session on the five open points. The storage rule becomes a new decision that amends the last bullet of [DEC-063](../decisions/DEC-063-public-non-patient-datasets-root.md) (public non-patient datasets). The same session files the two AWS security findings of the study (Table 9, row 17) as a Triage task.
+1. Done in part by [DIS-102](../discussions/DIS-102-epic4-storage-rule-and-epic2-boundary.md): storage rule and boundary decided. Follow-up tasks: [TASK-441](../../backlog/tasks/task-441%20-%20Private-S3-bucket-for-public-ultrasound-sets-by-CloudFormation-Block-Public-Access-server-side-encryption-TLS-only-versioning-and-Object-Lock-governance-365-days-deletes-denied-access-for-claude-agent-only-DEC-179.md) (public-set bucket, aws), [TASK-442](../../backlog/tasks/task-442%20-%20Rule-and-guard-texts-for-DEC-179-public-ultrasound-sets-stored-plain-in-the-common-box-the-public-set-bucket-and-the-EC2-download-instance-CLAUDE.md-plain-data-rule-command-policy-D1-services.md.md) (rule texts for DEC-179), [TASK-443](../../backlog/tasks/task-443%20-%20AWS-security-findings-of-the-epic-4-stage-1-study-the-agents-EC2-rights-cover-every-instance-and-the-SSM-tag-guard-is-weak-because-ec2-CreateTags-is-allowed-on-every-resource.md) (AWS security findings of the study, Triage). Still open: commercial or non-commercial use, and the retrieval rules.
 2. Research round 2 (study, Section 12): a draft of the download plan file, checks of the high-priority abdomen and liver items, skipped sources, terms of use and AWS prices.
 3. After steps 1 and 2, a consult session that creates the board tasks: plan file, bucket stack, downloader stack, host tests, first download run.
 4. A lead session for those tasks.
@@ -107,18 +110,17 @@ The order is from Table 3 of the [relay note of 2026-11-26](../journal/2026/2026
 ## Open issues
 
 - No record says when stage 1 or the epic is done.
-- The boundary with epic 2 (Roboflow Universe scraping) is not decided: the study left Roboflow-hosted datasets to epic 2 ([DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 4).
 - No epic 4 terms file exists in `docs/glossary/`. This page's file name follows the study's name; a terms file made later takes the same name ([DEC-123](../decisions/DEC-123-epic-status-pages-scope-rule-and-hand-over.md) point 1, one status page per epic).
 - The study has stated limits (Sections 9 and 11): no download was tried from AWS, some datasets and prices are unverified, and some of its research notes may miss their last self-checks.
 - The [relay note of 2026-11-26](../journal/2026/2026-11-26-epic4-relay-claude.md) says the epic 4 files are not committed. They are committed now; the note is a dated log and its text is not corrected.
-- The two AWS security findings of the study (Table 9, row 17) concern today's AWS setup, not only epic 4. A keyword search of the board's task files on 2026-11-30 found no task for them.
+- The two AWS security findings of the study (Table 9, row 17) concern today's AWS setup, not only epic 4; filed as TASK-443 (Triage) on 2026-12-09.
 
 ## Scope map
 
 Read in this order.
 
 1. Mission: [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md).
-2. Accepted decisions of epic 4: [DEC-141](../decisions/DEC-141-epic4-fatty-liver-public-sets-common-box.md) (fatty liver sets in the common box public folder), [DEC-142](../decisions/DEC-142-epic4-disease-label-public-sets-common-box.md) (disease-label sets in the same folder), [DEC-143](../decisions/DEC-143-public-sets-no-licence-usable.md) (sets with no licence stated are usable). Rules that hold until the storage rule is decided: [DEC-063](../decisions/DEC-063-public-non-patient-datasets-root.md), [DEC-024](../decisions/DEC-024-plain-never-leaves-machine01-ec2-label-studio-decrypts-in-ram.md), [DEC-052](../decisions/DEC-052-privacy-covers-images-tables-readable-after-asking.md).
+2. Accepted decisions of epic 4: [DEC-141](../decisions/DEC-141-epic4-fatty-liver-public-sets-common-box.md) (fatty liver sets in the common box public folder), [DEC-142](../decisions/DEC-142-epic4-disease-label-public-sets-common-box.md) (disease-label sets in the same folder), [DEC-143](../decisions/DEC-143-public-sets-no-licence-usable.md) (sets with no licence stated are usable), [DEC-179](../decisions/DEC-179-epic4-public-ultrasound-sets-storage-rule.md) (storage rule for public ultrasound sets), [DEC-180](../decisions/DEC-180-epic4-epic2-boundary-by-download-host.md) (boundary with epic 2). Rules that still hold: [DEC-063](../decisions/DEC-063-public-non-patient-datasets-root.md), [DEC-024](../decisions/DEC-024-plain-never-leaves-machine01-ec2-label-studio-decrypts-in-ram.md), [DEC-052](../decisions/DEC-052-privacy-covers-images-tables-readable-after-asking.md).
 3. Dataset records: the fatty liver set records in `docs/datasets/public/`, once [TASK-338](../../backlog/tasks/task-338%20-%20Download-the-four-epic-4-fatty-liver-public-ultrasound-sets-to-the-common-box-public-folder-with-one-record-each-DEC-141.md) (fatty liver download) writes them.
 4. Terms: no epic 4 terms file yet. The study defines its own labels at its top.
 5. Code and configs: none yet.
