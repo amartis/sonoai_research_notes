@@ -40,7 +40,11 @@ Table: state of the five epic 5 topics; references from epics 1 and 3 for each q
 State: open. To decide: target form (an image-level head, a pixel target read as an image score as in epic 3, or both); a side class beside hepatitis (the user, 2026-12-01: decide later); targets of positives without a polygon. References: [DEC-066](../decisions/DEC-066-epic1-model-task-label-set-softmax.md) (epic 1 task), [DEC-110](../decisions/DEC-110-epic3-task-form-allowed-class-sets-stone-takes-the-overlap.md) (epic 3 task form). Records: none yet.
 
 <!-- epic-status:topic-task:begin -->
-*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-333 (Decide: epic 5 model task definition - target form (image-level head, pixel target read as an image score as in epic 3, or both), a side class beside hepatitis, targets of positives without a polygon (DEC-139)) | Parked | a decision to unpark it; dependency TASK-331 is In Progress; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+
+*Table: the 1 board tasks with labels epic5 and topic-task, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-task:end -->
 
 ### Dataset preparation and splitting
@@ -56,7 +60,12 @@ State: open; the first count, [TASK-331](../../backlog/tasks/task-331%20-%20Epic
 Table: what the records say about the hepatitis label before the epic 5 count; sources in [DIS-077](../discussions/DIS-077-epic5-liver-hepatitis-mission-label-meaning-output-topics.md) Table 1.
 
 <!-- epic-status:topic-data:begin -->
-*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-331 (Epic 5 hepatitis count on 261023: positives, negatives and left-out samples (the two labeling passes disagree) per datasource group, labeling project and policy, co-labels with other diffuse diseases; dataset record (DEC-139)) | In Progress | its work |
+| TASK-334 (Decide: epic 5 dataset preparation and splitting - label policies and their order, which negatives count and their report parts, input size and resize mode, split by whole datasource groups with its limits, reuse of the epic 3 test groups (DEC-139)) | Parked | a decision to unpark it; dependency TASK-331 is In Progress; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+
+*Table: the 2 board tasks with labels epic5 and topic-data, 2 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-data:end -->
 
 ### Metrics
@@ -64,7 +73,11 @@ Table: what the records say about the hepatitis label before the epic 5 count; s
 State: open. To decide: image score; threshold rule; final bar values, and whether the positives allow a bar; own specificity bars on negatives with other diffuse disease; intervals over groups; checkpoint selection; per-sample record and confusion matrices. References: [DEC-076](../decisions/DEC-076-epic1-metrics-label-set-score-selection-ci-and-pass-rule.md) (epic 1 metrics), [DEC-112](../decisions/DEC-112-epic3-metrics-image-score-stone-scoring-cirrhosis-bar.md) (epic 3 metrics), [DEC-114](../decisions/DEC-114-checkpoint-selection-in-two-groups-assessors-and-drawers.md) (checkpoint selection), [DEC-125](../decisions/DEC-125-per-sample-confusion-records-every-train-epoch.md) and [DEC-126](../decisions/DEC-126-confusion-matrix-layout-rows-ground-truth-plots-transposed.md) (per-sample records, confusion matrices). Records: none yet.
 
 <!-- epic-status:topic-metrics:begin -->
-*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-335 (Decide: epic 5 metrics - image score, threshold rule, final bar values and a specificity bar on cirrhosis or steatosis negatives, intervals over groups, checkpoint selection, per-sample record (DEC-139)) | Parked | a decision to unpark it; dependency TASK-333 is Parked; dependency TASK-334 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+
+*Table: the 1 board tasks with labels epic5 and topic-metrics, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-metrics:end -->
 
 ### Training model choice
@@ -72,7 +85,11 @@ State: open. To decide: image score; threshold rule; final bar values, and wheth
 State: open. To decide: backbone and head; recipes to compare; start from an epic 3 checkpoint or from the pretrained backbone. References: [DEC-077](../decisions/DEC-077-epic1-model-choice-six-recipes.md) (epic 1 six recipes), [DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md) (epic 3 model and optimisation). Records: none yet.
 
 <!-- epic-status:topic-model:begin -->
-*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-336 (Decide: epic 5 training model choice - backbone and head, recipes to compare, start from an epic 1 or epic 3 checkpoint or from the pretrained backbone (DEC-139)) | Parked | a decision to unpark it; dependency TASK-333 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+
+*Table: the 1 board tasks with labels epic5 and topic-model, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-model:end -->
 
 ### Optimisation
@@ -80,7 +97,11 @@ State: open. To decide: backbone and head; recipes to compare; start from an epi
 State: open. To decide: balancing; loss and optimiser; augmentation and the brightness test; precision, epochs and machine; run plan and seeds. References: [DEC-080](../decisions/DEC-080-epic1-optimisation-strategy.md) (epic 1 optimisation), [DEC-079](../decisions/DEC-079-epic1-brightness-robustness-augmentation-percentile-norm-shift-test.md) (epic 1 brightness), [DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md) (epic 3 model and optimisation), [DEC-134](../decisions/DEC-134-epic3-48gb-runpod-cards.md) (48 GB RunPod cards). Records: none yet.
 
 <!-- epic-status:topic-optim:begin -->
-*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-337 (Decide: epic 5 optimisation - balancing, loss, optimiser, augmentation, precision, run length and machine (DEC-139)) | Parked | a decision to unpark it; dependency TASK-336 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+
+*Table: the 1 board tasks with labels epic5 and topic-optim, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-optim:end -->
 
 ## Tasks
@@ -88,15 +109,9 @@ State: open. To decide: balancing; loss and optimiser; augmentation and the brig
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-331 (Epic 5 hepatitis count on 261023: positives, negatives and left-out samples (the two labeling passes disagree) per datasource group, labeling project and policy, co-labels with other diffuse diseases; dataset record (DEC-139)) | In Progress | its work |
-| TASK-332 (Epic status script: one generated task table per topic board label on pages with topic markers; other pages unchanged (DEC-140)) | In Progress | its work |
-| TASK-333 (Decide: epic 5 model task definition - target form (image-level head, pixel target read as an image score as in epic 3, or both), a side class beside hepatitis, targets of positives without a polygon (DEC-139)) | Parked | a decision to unpark it; dependency TASK-331 is In Progress; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
-| TASK-334 (Decide: epic 5 dataset preparation and splitting - label policies and their order, which negatives count and their report parts, input size and resize mode, split by whole datasource groups with its limits, reuse of the epic 3 test groups (DEC-139)) | Parked | a decision to unpark it; dependency TASK-331 is In Progress; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
-| TASK-335 (Decide: epic 5 metrics - image score, threshold rule, final bar values and a specificity bar on cirrhosis or steatosis negatives, intervals over groups, checkpoint selection, per-sample record (DEC-139)) | Parked | a decision to unpark it; dependency TASK-333 is Parked; dependency TASK-334 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
-| TASK-336 (Decide: epic 5 training model choice - backbone and head, recipes to compare, start from an epic 1 or epic 3 checkpoint or from the pretrained backbone (DEC-139)) | Parked | a decision to unpark it; dependency TASK-333 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
-| TASK-337 (Decide: epic 5 optimisation - balancing, loss, optimiser, augmentation, precision, run length and machine (DEC-139)) | Parked | a decision to unpark it; dependency TASK-336 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+| TASK-332 (Epic status script: one generated task table per topic board label on pages with topic markers; other pages unchanged (DEC-140)) | Review | the user's review |
 
-*Table: the 7 board tasks labelled epic5, 7 open and 0 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 1 board tasks with the label epic5 and no topic label of a topic block on this page, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -104,8 +119,8 @@ State: open. To decide: balancing; loss and optimiser; augmentation and the brig
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-331 (Epic 5 hepatitis count on 261023: positives, negatives and left-out samples (the two labeling passes disagree) per datasource group, labeling project and policy, co-labels with other diffuse diseases; dataset record (DEC-139)) | dev02 | none found | - | - | - |
-| TASK-332 (Epic status script: one generated task table per topic board label on pages with topic markers; other pages unchanged (DEC-140)) | dev02 | none found | - | - | - |
+| TASK-331 (Epic 5 hepatitis count on 261023: positives, negatives and left-out samples (the two labeling passes disagree) per datasource group, labeling project and policy, co-labels with other diffuse diseases; dataset record (DEC-139)) | @data | claude/dev02/data-t331-hepatitis-counts | 2026-12-09 06:56 | yes | no next step in the last note; it begins: [dev02/data-t331-hepatitis-counts] Follow-up: polygon table read (added by the coordinator, DEC-167). Median hepatitis p... |
+| TASK-332 (Epic status script: one generated task table per topic board label on pages with topic markers; other pages unchanged (DEC-140)) | - | claude/dev02/coord-t332-topic-blocks | 2026-12-09 06:56 | yes | no next step in the last note; it begins: [dev02/coord-t332-topic-blocks] Done: topic blocks in scripts/epic_status.py, 3 new tests, workflow.md section. check.sh... |
 
 *Table: work in progress on epic 5, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
