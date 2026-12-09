@@ -54,7 +54,13 @@ Table: state of the seven epic 9 topics.
 State: decided. [DEC-171](../decisions/DEC-171-epic9-model-task-definition-disease-scope.md) (epic 9 task definition) is accepted (2026-12-04): one per-pixel softmax with the classes benign lesion, malignant lesion and abscess and allowed-class sets, a malignancy score pooled over the predicted lesion, and a second stage on lesion crops as the named fallback; the samples where the label layers disagree are not trained and not scored ([DEC-172](../decisions/DEC-172-epic9-no-labeler-questions-disagreements-unknown-research-answers.md), epic 9 no questions to the labeler, rule 2). Also: the malignancy score is tested on lesions only (normal images are not its negatives), abscess is its own class with no bar, the scored unit is the image, and no lesion type or BI-RADS output now. Stage 1 is the lesion outline and benign against malignant; lesion types (cyst, fibroadenoma, carcinoma types) and a BI-RADS category output are a later stage, opened after the BUS-CoT categories are counted (DEC-168 rule 9). Background: [clinical study](../literature/epic9-breast-ultrasound-clinical-study.md), section A (diseases and label sets).
 
 <!-- epic-status:topic-task:begin -->
-*Written by scripts/epic_status.py once [TASK-332](../../backlog/tasks/task-332%20-%20Epic-status-script-one-generated-task-table-per-topic-board-label-on-pages-with-topic-markers-other-pages-unchanged-DEC-140.md) (topic blocks) is done; until then see the Tasks block.*
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-404 (Decide: epic 9 model task definition and disease scope - outline and malignancy score in one model or two stages, abscess and normal as side classes, lesion types beyond benign and malignant (DEC-168)) | Review | the user's review |
+| TASK-430 (Epic 9 task kind: softmax over background, benign lesion, malignant lesion and abscess with allowed-class sets; a tumor outline with no source class leaves the class open; synthetic tests (DEC-171)) | Review | the user's review |
+| TASK-431 (Epic 9 count per datasource inside the public set BUS-CoT: usable images with mask and class after dropping the copies, lesion types against the 100-lesion gate (DEC-172 rule 4, DEC-171 rule 8)) | Review | the user's review |
+
+*Table: the 3 board tasks with labels epic9 and topic-task, 3 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-task:end -->
 
 ### Dataset preparation and splitting
@@ -62,65 +68,12 @@ State: decided. [DEC-171](../decisions/DEC-171-epic9-model-task-definition-disea
 State: decided 2026-12-04, [DEC-175](../decisions/DEC-175-epic9-dataset-preparation-splitting.md) (epic 9 dataset preparation and splitting, accepted) from [DIS-101](../discussions/DIS-101-epic9-dataset-preparation-splitting-benchmark-proposals.md) (epic 9 proposals: dataset preparation and splitting, benchmark). Decided: train on 261023, BUS-BRA, BUSI_WHU and the TFUSL and TUHD datasources inside BUS-CoT (2,397 and 677 usable images; the two small clinical datasources inside BUS-CoT give none); web and paper figures later as one paired run; near matches join a datasource group; leave one datasource group out with BUS-BRA as fold 1, at least 50 benign and 50 malignant images for a test split; validation on the whole of BUSI_WHU; one new sample table. Follow-on tasks: TASK-435 (sample table), [TASK-436](../../backlog/tasks/task-436%20-%20Epic-9-fold-maker-leave-one-datasource-group-out-validation-on-a-whole-named-datasource-group-duplicate-groups-kept-whole-a-minimum-per-class-for-a-test-split-synthetic-tests-DEC-175-rules-8-to-11-13.md) (fold maker), [TASK-437](../../backlog/tasks/task-437%20-%20Epic-9-segmentation-path-reads-public-images-and-masks-from-the-public-root-next-to-project-images-by-the-sample-tables-read-from-column-synthetic-tests-DEC-175-rule-14.md) (segmentation path reads public images and masks), [TASK-438](../../backlog/tasks/task-438%20-%20Epic-9-unpack-the-stage-1-members-of-the-public-set-BUS-CoT-in-the-common-box-public-folder-keeping-10-GB-free-update-its-public-set-record-DEC-175-rule-14.md) (unpack BUS-CoT), [TASK-439](../../backlog/tasks/task-439%20-%20Epic-9-reference-standard-of-UDIAT-and-of-the-TFUSL-and-TUHD-datasources-inside-BUS-CoT-from-their-papers-with-DOI-and-quoted-sentence-record-DIS-101-open-question-3-DEC-173-rule-4.md) (reference standards of UDIAT, TFUSL and TUHD), TASK-440 (fold 1 file). Proposal text kept below for reference. The fingerprint match is merged: two datasource groups of 261023 are exact copies of the public set BUSI (779 samples), one of the UDIAT datasource inside the public set BUS-CoT (159), one is near to the TUHD datasource inside BUS-CoT; BUS-BRA, BUSI_WHU and BrEaST match no sample. Proposed: BUS-BRA, BUSI_WHU and the clinical datasources inside BUS-CoT are admitted for training, the web and paper-figure datasources not in the first runs; leave one datasource group out with BUS-BRA as the first fold; validation on one whole datasource group (BUSI_WHU); one new sample table. Earlier notes: First the count record of 261023 (TASK-400), the inventory of the downloaded public breast sets (TASK-401) and the fingerprint match (TASK-402). Known so far: one breast group of 261023 is a copy of BUSI by a clear naming sign; BUSI as published has 19% copied images and no patient id; whether the BUS-BRA id is per patient is open (DIS-096, the epic 9 mission discussion, facts F2 and F3). Background: [public sets and benchmark study](../literature/epic9-breast-ultrasound-public-sets-benchmark-study.md), sections A and B.
 
 <!-- epic-status:topic-data:begin -->
-*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
-<!-- epic-status:topic-data:end -->
-
-### Metrics
-
-State: open. Proposal: AUC per held-out source with a 95% interval, and specificity at 0.95 sensitivity; the bar from reader numbers (15 readers reached an AUC of 0.83 alone on 900 lesions, Mango 2020, DOI 10.2214/ajr.19.21872), not from epic 3.
-
-<!-- epic-status:topic-metrics:begin -->
-*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
-<!-- epic-status:topic-metrics:end -->
-
-### Training model choice
-
-State: open. The open ultrasound models were all pre-trained on BUSI, most also on BUS-BRA or UDIAT, so none is a clean start (public sets and benchmark study, section D).
-
-<!-- epic-status:topic-model:begin -->
-*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
-<!-- epic-status:topic-model:end -->
-
-### Optimisation
-
-State: open. The four epic 3 runs missed their specificity bar where lesions lie in few datasource groups ([DIS-094](../discussions/DIS-094-epic3-runs-r1-r4-what-the-scores-show-and-how-to-improve.md), what the four epic 3 runs show); breast has 8 groups in 261023.
-
-<!-- epic-status:topic-optim:begin -->
-*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
-<!-- epic-status:topic-optim:end -->
-
-### Benchmark
-
-State: decided 2026-12-04, [DEC-176](../decisions/DEC-176-epic9-benchmark.md) (epic 9 benchmark, accepted) from [DIS-101](../discussions/DIS-101-epic9-dataset-preparation-splitting-benchmark-proposals.md) (epic 9 proposals: dataset preparation and splitting, benchmark). Decided, as proposed: BrEaST is the sealed external test set (the match clears it); stage 1 compares held-out results with published cross-set numbers and the human-reader line; an open-weight outline comparator and the report on the copies inside BUSI come after the first held-out result. Earlier notes: Three comparisons as an independent report (DEC-168 rule 10): published results under matching, duplicate-free splits; open-weight models on machine01; a reader line, the BI-RADS category of a set's own reader scored against the same biopsy results. No active public leaderboard was found; one 2026 benchmark reports a mean AUC of 0.801 inside a set against 0.719 across sets (DOI 10.3390/diagnostics16101537).
-
-<!-- epic-status:topic-bench:begin -->
-*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
-<!-- epic-status:topic-bench:end -->
-
-### Reference standard and reader ambiguity
-
-State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-reference-standard-reader-ambiguity.md) (epic 9 reference standard and reader ambiguity, accepted), from [DIS-099](../discussions/DIS-099-epic9-reference-standard-reader-ambiguity-proposals.md) (its proposals). Decided: the source class is the only reference of the malignancy score, and a BI-RADS category is a human reader's opinion, never a reference (rules 1 to 3); every result line carries a reference type tag (biopsy; biopsy or follow-up; pathology field of the public set; not stated) and the bar stays on every held-out datasource group (rules 4 and 5); the 28 skipped tasks are unknown as the disagreements, so 172 samples of 261023 are left out (rule 6); no BI-RADS target, no further candidate set and no "uncertain" output in stage 1, the reports read the score in three zones and cut results by the human reader's category (rules 7 to 9); one check line in every report scores the left-out samples that have a source class, outside the main score (rule 10). Follow-on data task, after the fingerprint match: TASK-432 (epic 9 outline agreement), the labeler's tumor outline against the masks of the public set BUSI on the copied images. Background: The source class and the labelers of 261023 disagree on 142 samples (Table 2 of DIS-096, the epic 9 mission discussion). Readers agree only moderately on the BI-RADS category (kappa 0.28 to 0.61 in four studies), and the split of category 4 into 4A to 4C is not reproducible ([clinical study](../literature/epic9-breast-ultrasound-clinical-study.md), section C). Decided by the user on 2026-12-03 ([DEC-172](../decisions/DEC-172-epic9-no-labeler-questions-disagreements-unknown-research-answers.md), epic 9 no questions to the labeler, rules 1 to 3): the labeler is not asked and the disagreeing samples are not read again; the 142 disagreements and the 2 samples with a tumor outline and "no breast disease" are unknown for both outputs (not trained, not scored, counted apart); the 28 skipped tasks stay with this topic. The breast labels come from one labeler whose main field is abdominal ultrasound, with long experience, so what "tumor" and "no breast disease" meant stays unknown, every outline result on 261023 states that limit, and reader repeatability cannot be measured on 261023. Found on 2026-12-03: a cyst label was not offered in the breast labeling project; the sample box is the whole image for every breast sample; 89 of the 134 samples that the source class calls benign or malignant and the labelers answered "no breast disease" lie in the datasource group that copies BUSI; the tables hold no labeler and no date.
-
-<!-- epic-status:topic-ambig:begin -->
-*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
-<!-- epic-status:topic-ambig:end -->
-
-## Tasks
-
-<!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-400 (Epic 9 breast count on 261023 index v2: tumor, abscess and no-disease per policy, datasource group and image size, the source class read from the path against the labelers' answers; dataset record (DEC-168)) | Review | the user's review |
 | TASK-401 (Epic 9 inventory of the downloaded public breast sets: images, patients, classes, BI-RADS, masks and reference standard from each set's own metadata files; BUS-BRA id per patient or per image; BUS-CoT categories after unpacking (DEC-168)) | Review | the user's review |
 | TASK-402 (Epic 9 fingerprint match: breast images of 261023 against the downloaded public breast sets and the public sets among themselves, exact and near; match table in derived/ for the epic 8 catalog; origin of each breast group as counts (DEC-168 rule 4)) | Review | the user's review |
-| TASK-403 (Decide: epic 9 questions for the labelers of the breast labeling project - what tumor covered, cysts, whether the source class was visible, the samples where source and labelers disagree (DEC-168)) | Review | the user's review |
-| TASK-404 (Decide: epic 9 model task definition and disease scope - outline and malignancy score in one model or two stages, abscess and normal as side classes, lesion types beyond benign and malignant (DEC-168)) | Review | the user's review |
 | TASK-405 (Decide: epic 9 dataset preparation and splitting - public sets admitted for training, the source class of 261023 as a table, joined sources, leave-one-source-out and patient grouping, duplicates, where the mixed pool is stored (DEC-168)) | Review | the user's review |
-| TASK-409 (Decide: epic 9 benchmark - the sealed external set and its download, published results under matching splits, open-weight models on machine01, the reader line from BI-RADS against biopsy, the BUSI leak report (DEC-168)) | Review | the user's review |
-| TASK-410 (Decide: epic 9 reference standard and reader ambiguity - what each label layer is worth, samples where source and labelers disagree, BI-RADS as an ordered side target, candidate sets, an uncertain band (DEC-168)) | Review | the user's review |
-| TASK-412 (Epic 9 human-reader line on BUS-BRA: the BI-RADS category of the set's own human reader against the biopsy result (AUC, sensitivity and specificity per category threshold, 95% intervals); dataset record (DEC-168 rule 10)) | Review | the user's review |
-| TASK-413 (Epic 9: download the public set BrEaST (breast lesions, The Cancer Imaging Archive) to the common box public folder as the sealed external test set, with its dataset record (DEC-168 rule 5, DEC-141, DEC-142)) | Review | the user's review |
-| TASK-430 (Epic 9 task kind: softmax over background, benign lesion, malignant lesion and abscess with allowed-class sets; a tumor outline with no source class leaves the class open; synthetic tests (DEC-171)) | Review | the user's review |
 | TASK-431 (Epic 9 count per datasource inside the public set BUS-CoT: usable images with mask and class after dropping the copies, lesion types against the 100-lesion gate (DEC-172 rule 4, DEC-171 rule 8)) | Review | the user's review |
 | TASK-436 (Epic 9 fold maker: leave one datasource group out, validation on a whole named datasource group, duplicate groups kept whole, a minimum per class for a test split; synthetic tests (DEC-175 rules 8 to 11, 13)) | Review | the user's review |
 | TASK-437 (Epic 9 segmentation path reads public images and masks from the public root next to project images, by the sample table's read-from column; synthetic tests (DEC-175 rule 14)) | Review | the user's review |
@@ -129,12 +82,82 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 | TASK-432 (Epic 9 outline agreement: the labeler's tumor outline of 261023 against the masks of the public set BUSI on the copied images, overlap per image by class and lesion size; dataset record (DEC-173 rule 1)) | To Do | dependency TASK-402 is Review |
 | TASK-435 (Epic 9 sample table: one row per breast sample of 261023 and per admitted public image, with datasource group, source class, reference type, label state, left-out reason, duplicate group and marks; dataset record (DEC-175 rule 12)) | To Do | claimed by dev02 (ID ledger) |
 | TASK-440 (Epic 9 fold 1 file: run the fold maker on the epic 9 sample table with BUS-BRA as the test split and BUSI_WHU as the validation split; counts per role, class and datasource group (DEC-175 rules 9, 10, 13)) | To Do | dependency TASK-435 is To Do; dependency TASK-436 is Review |
-| TASK-414 (Epic 9: add BrEaST (public breast set, sealed external test set) to the catalog's list of public sources, after TASK-392 (epic 4 hepatitis public sets)) | Triage | triage; no touches: line |
+
+*Table: the 12 board tasks with labels epic9 and topic-data, 12 open and 0 Done; written by scripts/epic_status.py, do not edit.*
+<!-- epic-status:topic-data:end -->
+
+### Metrics
+
+State: open. Proposal: AUC per held-out source with a 95% interval, and specificity at 0.95 sensitivity; the bar from reader numbers (15 readers reached an AUC of 0.83 alone on 900 lesions, Mango 2020, DOI 10.2214/ajr.19.21872), not from epic 3.
+
+<!-- epic-status:topic-metrics:begin -->
+| Task | Status | Waits for |
+| --- | --- | --- |
 | TASK-406 (Decide: epic 9 metrics - malignancy score and final bar, the high-sensitivity operating point, intervals over patients and sources, outline score, results per reference type (DEC-168)) | Parked | a decision to unpark it; dependency TASK-404 is Review; dependency TASK-405 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+
+*Table: the 1 board tasks with labels epic9 and topic-metrics, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
+<!-- epic-status:topic-metrics:end -->
+
+### Training model choice
+
+State: open. The open ultrasound models were all pre-trained on BUSI, most also on BUS-BRA or UDIAT, so none is a clean start (public sets and benchmark study, section D).
+
+<!-- epic-status:topic-model:begin -->
+| Task | Status | Waits for |
+| --- | --- | --- |
 | TASK-407 (Decide: epic 9 training model choice - backbone and decoder, a classification head on the lesion, start from the pretrained backbone or an ultrasound model that has seen the public sets (DEC-168)) | Parked | a decision to unpark it; dependency TASK-404 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+
+*Table: the 1 board tasks with labels epic9 and topic-model, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
+<!-- epic-status:topic-model:end -->
+
+### Optimisation
+
+State: open. The four epic 3 runs missed their specificity bar where lesions lie in few datasource groups ([DIS-094](../discussions/DIS-094-epic3-runs-r1-r4-what-the-scores-show-and-how-to-improve.md), what the four epic 3 runs show); breast has 8 groups in 261023.
+
+<!-- epic-status:topic-optim:begin -->
+| Task | Status | Waits for |
+| --- | --- | --- |
 | TASK-408 (Decide: epic 9 optimisation - balancing across sources of different size, loss weights of outline and malignancy, augmentation for small images, run length, machine, seeds, number of leave-one-source-out runs (DEC-168)) | Parked | a decision to unpark it; dependency TASK-407 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
 
-*Table: the 23 board tasks labelled epic9, 23 open and 0 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 1 board tasks with labels epic9 and topic-optim, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
+<!-- epic-status:topic-optim:end -->
+
+### Benchmark
+
+State: decided 2026-12-04, [DEC-176](../decisions/DEC-176-epic9-benchmark.md) (epic 9 benchmark, accepted) from [DIS-101](../discussions/DIS-101-epic9-dataset-preparation-splitting-benchmark-proposals.md) (epic 9 proposals: dataset preparation and splitting, benchmark). Decided, as proposed: BrEaST is the sealed external test set (the match clears it); stage 1 compares held-out results with published cross-set numbers and the human-reader line; an open-weight outline comparator and the report on the copies inside BUSI come after the first held-out result. Earlier notes: Three comparisons as an independent report (DEC-168 rule 10): published results under matching, duplicate-free splits; open-weight models on machine01; a reader line, the BI-RADS category of a set's own reader scored against the same biopsy results. No active public leaderboard was found; one 2026 benchmark reports a mean AUC of 0.801 inside a set against 0.719 across sets (DOI 10.3390/diagnostics16101537).
+
+<!-- epic-status:topic-bench:begin -->
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-409 (Decide: epic 9 benchmark - the sealed external set and its download, published results under matching splits, open-weight models on machine01, the reader line from BI-RADS against biopsy, the BUSI leak report (DEC-168)) | Review | the user's review |
+| TASK-412 (Epic 9 human-reader line on BUS-BRA: the BI-RADS category of the set's own human reader against the biopsy result (AUC, sensitivity and specificity per category threshold, 95% intervals); dataset record (DEC-168 rule 10)) | Review | the user's review |
+
+*Table: the 2 board tasks with labels epic9 and topic-bench, 2 open and 0 Done; written by scripts/epic_status.py, do not edit.*
+<!-- epic-status:topic-bench:end -->
+
+### Reference standard and reader ambiguity
+
+State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-reference-standard-reader-ambiguity.md) (epic 9 reference standard and reader ambiguity, accepted), from [DIS-099](../discussions/DIS-099-epic9-reference-standard-reader-ambiguity-proposals.md) (its proposals). Decided: the source class is the only reference of the malignancy score, and a BI-RADS category is a human reader's opinion, never a reference (rules 1 to 3); every result line carries a reference type tag (biopsy; biopsy or follow-up; pathology field of the public set; not stated) and the bar stays on every held-out datasource group (rules 4 and 5); the 28 skipped tasks are unknown as the disagreements, so 172 samples of 261023 are left out (rule 6); no BI-RADS target, no further candidate set and no "uncertain" output in stage 1, the reports read the score in three zones and cut results by the human reader's category (rules 7 to 9); one check line in every report scores the left-out samples that have a source class, outside the main score (rule 10). Follow-on data task, after the fingerprint match: TASK-432 (epic 9 outline agreement), the labeler's tumor outline against the masks of the public set BUSI on the copied images. Background: The source class and the labelers of 261023 disagree on 142 samples (Table 2 of DIS-096, the epic 9 mission discussion). Readers agree only moderately on the BI-RADS category (kappa 0.28 to 0.61 in four studies), and the split of category 4 into 4A to 4C is not reproducible ([clinical study](../literature/epic9-breast-ultrasound-clinical-study.md), section C). Decided by the user on 2026-12-03 ([DEC-172](../decisions/DEC-172-epic9-no-labeler-questions-disagreements-unknown-research-answers.md), epic 9 no questions to the labeler, rules 1 to 3): the labeler is not asked and the disagreeing samples are not read again; the 142 disagreements and the 2 samples with a tumor outline and "no breast disease" are unknown for both outputs (not trained, not scored, counted apart); the 28 skipped tasks stay with this topic. The breast labels come from one labeler whose main field is abdominal ultrasound, with long experience, so what "tumor" and "no breast disease" meant stays unknown, every outline result on 261023 states that limit, and reader repeatability cannot be measured on 261023. Found on 2026-12-03: a cyst label was not offered in the breast labeling project; the sample box is the whole image for every breast sample; 89 of the 134 samples that the source class calls benign or malignant and the labelers answered "no breast disease" lie in the datasource group that copies BUSI; the tables hold no labeler and no date.
+
+<!-- epic-status:topic-ambig:begin -->
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-403 (Decide: epic 9 questions for the labelers of the breast labeling project - what tumor covered, cysts, whether the source class was visible, the samples where source and labelers disagree (DEC-168)) | Review | the user's review |
+| TASK-410 (Decide: epic 9 reference standard and reader ambiguity - what each label layer is worth, samples where source and labelers disagree, BI-RADS as an ordered side target, candidate sets, an uncertain band (DEC-168)) | Review | the user's review |
+| TASK-432 (Epic 9 outline agreement: the labeler's tumor outline of 261023 against the masks of the public set BUSI on the copied images, overlap per image by class and lesion size; dataset record (DEC-173 rule 1)) | To Do | dependency TASK-402 is Review |
+
+*Table: the 3 board tasks with labels epic9 and topic-ambig, 3 open and 0 Done; written by scripts/epic_status.py, do not edit.*
+<!-- epic-status:topic-ambig:end -->
+
+## Tasks
+
+<!-- epic-status:tasks:begin -->
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-413 (Epic 9: download the public set BrEaST (breast lesions, The Cancer Imaging Archive) to the common box public folder as the sealed external test set, with its dataset record (DEC-168 rule 5, DEC-141, DEC-142)) | Review | the user's review |
+| TASK-414 (Epic 9: add BrEaST (public breast set, sealed external test set) to the catalog's list of public sources, after TASK-392 (epic 4 hepatitis public sets)) | Triage | triage; no touches: line |
+
+*Table: the 2 board tasks with the label epic9 and no topic label of a topic block on this page, 2 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
