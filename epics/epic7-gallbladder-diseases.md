@@ -146,7 +146,7 @@ No board task has the label epic7 and no topic label of a topic block on this pa
 | TASK-345 (Decide: epic 7 optimisation - balancing, loss, optimiser, augmentation, precision, run length, machine, seeds (DEC-144)) | - | none found | - | - | - |
 | TASK-346 (Decide: epic 7 benchmark - public sets and class mapping, other solutions on our test groups, report form (DEC-144)) | - | none found | - | - | - |
 | TASK-358 (Epic 7 benchmark candidates: open-weight models for gallbladder lesions that run on machine01, and published UIdataGB results (DEC-150)) | - | none found | - | - | - |
-| TASK-374 (Epic 7 first round on RunPod: spot-only, diffuse-only and joint, seed 0, strict_v1, one 48 GB card, each run approved by the user; EXP records and the joint model verdict (DEC-158)) | dev02 | claude/dev02/exp-t374-gb-first-round | 2026-12-09 12:30 | yes, not local | no next step in the last note; it begins: [dev02/exp-t374-gb-first-round] Step 1: done (commit 2b6522f). SAMPLE_FILE_SHA256 filled in the three epic 7 recipes wit... |
+| TASK-374 (Epic 7 first round on RunPod: spot-only, diffuse-only and joint, seed 0, strict_v1, one 48 GB card, each run approved by the user; EXP records and the joint model verdict (DEC-158)) | dev02 | claude/dev02/exp-t374-gb-first-round | 2026-12-09 12:36 | yes, not local | no next step in the last note; it begins: [dev02/exp-t374-gb-first-round] Step 1 (follow-up): done (commit e08e414), with the lead's go-ahead. Touches now name th... |
 
 *Table: work in progress on epic 7, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
