@@ -79,11 +79,11 @@ State: decided 2026-12-02 ([DIS-089](../discussions/DIS-089-epic7-metrics-epic3-
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-343 (Decide: epic 7 metrics - image score, final bar, intervals, no worse for the joint model, checkpoint selection (DEC-144)) | Review | the user's review |
-| TASK-369 (Epic 7 metrics report: image scores, bar verdicts, joint model no-worse verdict, tumor three ways, intervals over groups, from per-sample records; synthetic tests (DEC-155)) | Review | the user's review |
-| TASK-450 (Epic 7 checkpoint-selection scores: per-class validation AUC for the spot classes (spot score classes as a task parameter) and a top-50 cholecystitis AUC, for the spot-only, diffuse-only and joint task kinds; synthetic tests (DEC-155 rule 7, DEC-114)) | To Do | dependency TASK-369 is Review |
-| TASK-449 (Epic 7 evaluation writes the per-sample records (one integer matrix per sample, DEC-155 rule 8) of the three epic 7 tasks in each run) | Triage | triage; touches overlap In Progress TASK-392 |
+| TASK-449 (Epic 7 evaluation writes the per-sample records (one integer matrix per sample, DEC-155 rule 8) of the three epic 7 tasks in each run) | To Do | touches overlap In Progress TASK-392 |
+| TASK-450 (Epic 7 checkpoint-selection scores: per-class validation AUC for the spot classes (spot score classes as a task parameter) and a top-50 cholecystitis AUC, for the spot-only, diffuse-only and joint task kinds; synthetic tests (DEC-155 rule 7, DEC-114)) | To Do | nothing (ready) |
+| TASK-369 (Epic 7 metrics report: image scores, bar verdicts, joint model no-worse verdict, tumor three ways, intervals over groups, from per-sample records; synthetic tests (DEC-155)) | Done | - |
 
-*Table: the 4 board tasks with labels epic7 and topic-metrics, 4 open and 0 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 4 board tasks with labels epic7 and topic-metrics, 3 open and 1 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-metrics:end -->
 
 ### Training model choice
@@ -106,8 +106,8 @@ State: decided 2026-12-02 ([DIS-091](../discussions/DIS-091-epic7-optimisation-e
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-345 (Decide: epic 7 optimisation - balancing, loss, optimiser, augmentation, precision, run length, machine, seeds (DEC-144)) | Review | the user's review |
-| TASK-373 (Epic 7 recipes: spot-only, diffuse-only and joint configs on epic 3's model and recipe, sampler over the four classes, joint loss weights 1 and 1 (DEC-157, DEC-158)) | To Do | dependency TASK-369 is Review; dependency TASK-450 is To Do |
-| TASK-374 (Epic 7 first round on RunPod: spot-only, diffuse-only and joint, seed 0, strict_v1, one 48 GB card, each run approved by the user; EXP records and the joint model verdict (DEC-158)) | To Do | dependency TASK-373 is To Do; dependency TASK-367 is In Progress; dependency TASK-369 is Review; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
+| TASK-373 (Epic 7 recipes: spot-only, diffuse-only and joint configs on epic 3's model and recipe, sampler over the four classes, joint loss weights 1 and 1 (DEC-157, DEC-158)) | To Do | dependency TASK-450 is To Do |
+| TASK-374 (Epic 7 first round on RunPod: spot-only, diffuse-only and joint, seed 0, strict_v1, one 48 GB card, each run approved by the user; EXP records and the joint model verdict (DEC-158)) | To Do | dependency TASK-373 is To Do; dependency TASK-367 is In Progress; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 | TASK-377 (Epic 7 joint model training: two-layer loss (spot label-set loss on channels 0 to 3, cholecystitis BCE and soft Dice on channel 4, masked), its target form in build_loss, and its evaluation split into the two layers; synthetic tests (DEC-149, DEC-158)) | Done | - |
 
 *Table: the 4 board tasks with labels epic7 and topic-optim, 3 open and 1 Done; written by scripts/epic_status.py, do not edit.*
@@ -147,7 +147,6 @@ No board task has the label epic7 and no topic label of a topic block on this pa
 | TASK-345 (Decide: epic 7 optimisation - balancing, loss, optimiser, augmentation, precision, run length, machine, seeds (DEC-144)) | - | none found | - | - | - |
 | TASK-346 (Decide: epic 7 benchmark - public sets and class mapping, other solutions on our test groups, report form (DEC-144)) | - | none found | - | - | - |
 | TASK-358 (Epic 7 benchmark candidates: open-weight models for gallbladder lesions that run on machine01, and published UIdataGB results (DEC-150)) | - | none found | - | - | - |
-| TASK-369 (Epic 7 metrics report: image scores, bar verdicts, joint model no-worse verdict, tumor three ways, intervals over groups, from per-sample records; synthetic tests (DEC-155)) | @method | claude/dev02/method-t369-gb-report | 2026-12-09 11:21 | yes | no next step in the last note; it begins: [dev02/method-t369-gb-report] Terms review fixes: text only, in this task and TASK-449 (epic 7 evaluation writes the per... |
 
 *Table: work in progress on epic 7, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
