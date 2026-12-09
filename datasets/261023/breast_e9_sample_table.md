@@ -1,20 +1,30 @@
 # Epic 9 sample table v1 (261023_plain)
 
-[TASK-435](../../../backlog/tasks/) (epic 9 sample table), [DEC-175](../../decisions/DEC-175-epic9-dataset-preparation-splitting.md)
-(epic 9 dataset preparation and splitting; rule 12 asks for this one table), [DIS-101](../../discussions/DIS-101-epic9-dataset-preparation-splitting-benchmark-proposals.md)
-(its Table 1 names the datasource groups A to J). Exploratory. Aggregates only: no images, file names, paths,
+[TASK-435](../../../backlog/tasks/task-435%20-%20Epic-9-sample-table-one-row-per-breast-sample-of-261023-and-per-admitted-public-image-with-datasource-group-source-class-reference-type-label-state-left-out-reason-duplicate-group-and-marks-dataset-record-DEC-175-rule-12.md) (epic 9 sample table), [DEC-175](../../decisions/DEC-175-epic9-dataset-preparation-splitting.md)
+(epic 9 dataset preparation and splitting; rule 12 (the epic 9 sample table) asks for this one table: one row per breast sample and per admitted public image, never changed after writing), [DIS-101](../../discussions/DIS-101-epic9-dataset-preparation-splitting-benchmark-proposals.md)
+(epic 9 proposals; its Table 1 names the datasource groups A to J and ranks the 261023 datasources by size, rank 1 the largest). Exploratory. Aggregates only: no images, file names, paths,
 datasource ids or other identifiers; small counts are shown as they are ([DEC-177](../../decisions/DEC-177-small-counts-shown-as-they-are.md)).
 
 Built and written on 2026-12-09 in `261023_plain/derived/` (plain style, [DEC-018](../../decisions/DEC-018-plain-style-for-local-research.md),
 plain style for local research), as one `.pkl` and one `.xlsx`, by `sonoai.data.sample_table_e9` (branch
 `claude/dev02/data-t435-sample-table`, commit f096a69). Both files are new; no existing table changed ([DEC-053](../../decisions/DEC-053-table-naming-and-preservation.md)). Read (table list
-approved by the user): the project dataset's taskcrops table, sample-label index v2, the strict_v1 presence table on it,
+approved by the user): the project dataset's taskcrops table, sample-label index v2, the strict_v1 presence table on it (strict_v1: the presence policy of [DEC-060](../../decisions/DEC-060-first-presence-policies-of-261023.md), the first presence policies, which calls a label negative only when a closure answer closes it; [sample_label_presence](sample_label_presence.md)),
 the public breast image match table of [TASK-402](../../../backlog/tasks/task-402%20-%20Epic-9-fingerprint-match-breast-images-of-261023-against-the-downloaded-public-breast-sets-and-the-public-sets-among-themselves-exact-and-near-match-table-in-derived-for-the-epic-8-catalog-origin-of-each-breast-group-as-counts-DEC-168-rule-4.md), the metadata of BUS-BRA, BUSI_WHU, BUSI (Kaggle copy) and BUS-CoT, and the
 BUSI public audit list (Pawlowska et al., Mendeley Data, DOI 10.17632/k8t3gnx9h6.1, CC BY 4.0; sha256 checked against the pin in the module).
-No image was opened. The sealed external test set BrEaST is not in the table.
+No image was opened. BrEaST, the sealed external public test set of epic 9, is not in the table.
 
 Reporting checklists (CLAIM, STARD): not applicable; this is a table of labels and sources, no model is trained or evaluated.
 No confidence intervals: all numbers are complete counts of the table.
+
+## Terms
+
+- **Presence state**: positive, negative or unknown, per label (here breast tumor and breast abscess), as the presence policy gives it.
+- **Closed negative**: a negative given by a closure answer of the labelers (for example "no breast disease" closes tumor and abscess).
+- **Source class**: benign, malignant or normal as the datasource gives it (the whole word in a project sample's path, the set's own table for a public image), else none; epic 9 term, see the [glossary](../../../docs/glossary/epic9-breast-ultrasound-diagnosis.md). It is not a labeler's label.
+- **Label state**: the case of rule 3 (training target per label state) of [DEC-171](../../decisions/DEC-171-epic9-model-task-definition-disease-scope.md) (epic 9 task definition) that a row falls in: tumor with source class, tumor without source class, abscess, or no lesion.
+- **seg_breast_v1**: the epic 9 task kind of [TASK-430](../../../backlog/tasks/task-430%20-%20Epic-9-task-kind-softmax-over-background-benign-lesion-malignant-lesion-and-abscess-with-allowed-class-sets-a-tumor-outline-with-no-source-class-leaves-the-class-open-synthetic-tests-DEC-171.md) (breast lesion segmentation and diagnosis); it reads the two presence-state columns and the source class.
+- **Duplicate group**: rows with the same image content (BUSI audit list groups; equal pixel hash inside BUS-CoT); rule 6 of DEC-175 trains one image per group.
+- **Public sets and datasources**: BUS-BRA, BUSI_WHU and BUSI are public breast sets; BUS-CoT is a public set made of several datasources, of which TFUSL and TUHD are admitted; BrEaST is the sealed public test set.
 
 ## Result
 
@@ -25,10 +35,11 @@ Source class of all rows: benign 4,080, malignant 3,374, normal 133, none 1,531.
 **Abscess setting of public rows:** unknown. The public sets never offered abscess, so outside the lesion mask the allowed-class
 set keeps abscess (rule 3 of [DEC-066](../../decisions/DEC-066-epic1-model-task-label-set-softmax.md), the Epic 1 sample-label rules); the user decided this on 2026-12-09. The alternative (negative) would
 have set 6,160 public rows negative and changed nothing else.
+A matched public class of "other" (empty, follow-up or unknown) counts as a class mismatch with the source class of the project sample (1 row in this table).
 
-### Table 1. Rows per datasource group, source class and use
+### Table 1. Rows per datasource group, source class and use (n = 9,118 rows; 8,562 used, 556 left out)
 
-| Datasource group | Made of | Benign | Malignant | Normal | No class | Rows | Used |
+| Datasource group | Made of (project rank = the datasource rank of Table 1 of DIS-101) | Benign | Malignant | Normal | No class | Rows | Used |
 |---|---|---|---|---|---|---|---|
 | A | project rank 1 | 0 | 0 | 0 | 781 | 781 | 781 |
 | B | project (BUSI copies) | 437 | 209 | 133 | 0 | 779 | 583 |
@@ -43,9 +54,9 @@ have set 6,160 public rows negative and changed nothing else.
 
 Group F has 228 project rows and 886 TUHD rows; its 250 no class rows are 228 project rows and 22 TUHD rows. Used by class: benign 3,869, malignant 3,086, normal 98, none 1,509.
 
-### Table 2. Left out rows per first reason, and rows carrying the reason at all
+### Table 2. Left out rows per reason (n = 9,118 rows; 556 left out). "First": rows whose first reason in the order of the table is this one (the 556 add up here); "Any": rows that carry this reason, also when another reason comes first
 
-| Reason (first reason in the order of rule 5 of DEC-175 and rule 6 of [DEC-173](../../decisions/DEC-173-epic9-reference-standard-reader-ambiguity.md)) | First | Any |
+| Reason (order: the left-out pool of rule 6 of [DEC-173](../../decisions/DEC-173-epic9-reference-standard-reader-ambiguity.md), the labeler-answer rules; then rule 5 of DEC-175, what is left out and counted apart) | First | Any |
 |---|---|---|
 | skipped by a labeler | 28 | 28 |
 | answers contradict (outline with "no breast disease") | 2 | 2 |
@@ -63,7 +74,7 @@ Group F has 228 project rows and 886 TUHD rows; its 250 no class rows are 228 pr
 | image not decodable | 0 | 1 |
 | total | 556 | |
 
-### Table 3. Left out rows per datasource group and class (first reason)
+### Table 3. Left out rows (n = 556) per datasource group and source class, by first reason
 
 | Group, class | Left out | Reasons (count) |
 |---|---|---|
@@ -84,7 +95,7 @@ Group F has 228 project rows and 886 TUHD rows; its 250 no class rows are 228 pr
 
 Groups A, C, H and I have no left out row.
 
-### Table 4. Test split limit of rule 8 of DEC-175 (at least 50 benign and 50 malignant used images, one per duplicate group)
+### Table 4. Test split limit of rule 8 of DEC-175 (a datasource group is a test split only with at least 50 benign and 50 malignant images): used images only (n = 8,562), counted one per duplicate group
 
 | Group | Benign | Malignant | Passes |
 |---|---|---|---|
@@ -101,7 +112,7 @@ Groups A, C, H and I have no left out row.
 
 The table has 424 rows in duplicate groups (300 of them used; 152 groups in B, 25 in F, 13 in J); the first used copy of a group trains (rule 6 of DEC-175).
 
-### Table 5. Presence states the task kind seg_breast_v1 reads, rows used (all rows in brackets)
+### Table 5. Presence states (positive, negative or unknown per label) that seg_breast_v1 reads: rows used (n = 8,562), all rows (n = 9,118) in brackets; the abscess columns follow the setting "unknown" for public rows
 
 | Group | Tumor positive | Tumor negative | Tumor unknown | Abscess positive | Abscess negative | Abscess unknown |
 |---|---|---|---|---|---|---|
@@ -120,7 +131,7 @@ Abscess positives are the 140 of 261023 (C 108, D 5, E 1, F 14, G 12; all are us
 (A 12, B 223, D 20, E 12, F 10, G 6), all project rows; the 98 used normal images of group B are among them. Public rows add no
 positive and no closed negative.
 
-Label states of the used rows (rule 3 of [DEC-171](../../decisions/DEC-171-epic9-model-task-definition-disease-scope.md), the epic 9 task definition): tumor with source class 6,937 (B 485, D 230, E 233,
+Label states of the used rows (rule 3 of [DEC-171](../../decisions/DEC-171-epic9-model-task-definition-disease-scope.md), the training target per label state): tumor with source class 6,937 (B 485, D 230, E 233,
 F 649, G 141, H 1,875, I 927, J 2,397), tumor without source class 1,365 (A 769, C 392, F 204), abscess 140 (C 108, D 5, E 1, F 14, G 12),
 no lesion 120 (A 12, B 98, F 10); together the 8,562 used rows.
 
