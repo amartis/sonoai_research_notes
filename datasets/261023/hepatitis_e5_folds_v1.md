@@ -1,6 +1,6 @@
 # Epic 5 hepatitis fold sample file on 261023: five folds of whole datasource groups (TASK-445)
 
-[TASK-445](../../../backlog/tasks/) (epic 5 fold file on 261023), [DEC-183](../../decisions/DEC-183-epic5-dataset-preparation-five-folds-whole-datasource-groups.md)
+[TASK-445](../../../backlog/tasks) (epic 5 fold file on 261023), [DEC-183](../../decisions/DEC-183-epic5-dataset-preparation-five-folds-whole-datasource-groups.md)
 (epic 5 dataset preparation and split: five folds of whole datasource groups; its rule 11 freezes them in one sample file),
 [hepatitis_e5_counts.md](hepatitis_e5_counts.md) (epic 5 hepatitis count, TASK-331). Aggregates only: no images,
 file names, folder names, datasource group ids or other identifiers. Small counts are shown as they are
@@ -25,7 +25,7 @@ Search settings (read from the file's `attrs`): sample-label index v2, presence 
 at least 60 positives and 2,000 negatives per fold. The search assigns whole datasource groups to folds to equalise positives,
 then negatives ([DEC-183](../../decisions/DEC-183-epic5-dataset-preparation-five-folds-whole-datasource-groups.md) rule 5).
 The result: spread of positives 1 (70 to 71), spread of negatives 1,133. The same assignment as the dry run (`--report-only`) before the write.
-Tables read: the four on the task's list (via the command); one new file written, no existing table changed ([DEC-053](../../decisions/DEC-053-tables-versioned-never-overwritten.md), tables are not changed once written).
+Tables read: the four on the task's list (via the command); one new file written, no existing table changed ([DEC-053](../../decisions/DEC-053-table-naming-and-preservation.md), tables are not changed once written).
 
 ## Results
 
