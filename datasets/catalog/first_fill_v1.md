@@ -8,9 +8,9 @@ Three ingests, then `relate`, then `check` (`sonoai-catalog`, code of [TASK-375]
 
 1. `ingest-dataset` of dataset version 261023 (style plain): project zone.
 2. `ingest-roboflow` of the epic 2 index tables present on 2026-12-09 (index run [TASK-211](../../../backlog/tasks/task-211%20-%20Epic-2-first-index-run-discover-image-index-and-ultrasound-check-over-Universe-aggregate-report-with-the-histogram-of-the-ultrasound-sample-encounter-rate-for-the-user-DEC-081-outcome-D1.md) was still in progress, so the dedup keep list, the ultrasound check table and fingerprints did not exist yet): scraped zone, datasources only.
-3. `ingest-public` of the 21 sets of the public sources list (epic 4 public ultrasound sets and the epic 10 sealed test set): public zone. 3,194 mask files were skipped as labels; 96,701 image files were registered.
+3. `ingest-public` of the 21 sets of the public sources list (epic 4, the public ultrasound sets collected from other publishers, and epic 10, the sealed external test set that is never used for training): public zone. 3,194 mask files were skipped as labels; 96,701 image files were registered.
 
-`check` passed after every step (30 part files, 1,540,990 rows at the end). A rerun of the dataset, scraped and public ingests wrote no new rows (check 2 met).
+`check` passed after every step (30 part files, 1,540,990 rows at the end). A rerun of the dataset, scraped and public ingests wrote no new rows (acceptance check 2 of TASK-376: a rerun writes no new rows).
 
 ## Table 1. Rows per zone, kind and status (n = rows)
 
@@ -52,9 +52,9 @@ Table 2. Images in the memberships of two or more datasources (exact: same regis
 | public only | 5 |
 | all | 4,237 (4.3%) |
 
-Near matches (dHash distance of at most 4 bits, DEC-154 point 8 rule 2; scores: median 3, mean 2.5): 929,991 pairs over 54,704 images (55% of 99,160 images). By pair: own-own 831,517 (89%), public-public 80,439, pairs with one side in both own and public or across the two: 18,035. 238,304 pairs join two images that have no datasource in common.
+Near matches (dHash, a 64-bit difference hash of the image; distance of at most 4 bits, DEC-154 point 8 rule 2; scores: median 3, mean 2.5): 929,991 pairs over 54,704 images (55% of 99,160 images). By pair: own-own 831,517 (89%), public-public 80,439, pairs with one side in both own and public or across the two: 18,035. 238,304 pairs join two images that have no datasource in common.
 
-Concern (see Needs you): 929,991 near pairs among 54,704 images is far more than real duplicates would give (about 17 pairs per image). The dHash at 4 bits is probably too loose for many similar frames (sweeps from one study) and for flat images. The matches are asserted, not confirmed, and no review was done.
+Concern (see "Open question" at the end): 929,991 near pairs among 54,704 images is far more than real duplicates would give (about 17 pairs per image). The dHash at 4 bits is probably too loose for many similar frames (sweeps from one study) and for flat images. The matches are asserted, not confirmed, and no review was done.
 
 ## Relations asserted, by type (relation table, n = rows)
 
@@ -87,4 +87,8 @@ The filesystem holding the catalog had 2,097 MB free before the public ingest an
 
 ## Not done here
 
-No split or threshold was decided. The split unit for training (epic 1) is for the lead to choose from Table 3; this record gives counts only (DEC-159 point 5).
+No split or threshold was decided. Each training epic (epic 1 upper abdomen anatomy and the others) chooses its own split unit; this record gives counts only (DEC-159 point 5, a recommendation, not a rule).
+
+## Open question
+
+The near-match threshold of DEC-154 point 8 rule 2 (64-bit dHash within 4 bits) gives 929,991 pairs over 54,704 images and joins 34 of the 72 datasources of 261023 into one catalog-rule group. The lead takes it to the user; no threshold was changed here.
