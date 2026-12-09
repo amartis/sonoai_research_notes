@@ -106,11 +106,11 @@ State: decided 2026-12-02 ([DIS-091](../discussions/DIS-091-epic7-optimisation-e
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-345 (Decide: epic 7 optimisation - balancing, loss, optimiser, augmentation, precision, run length, machine, seeds (DEC-144)) | Review | the user's review |
-| TASK-373 (Epic 7 recipes: spot-only, diffuse-only and joint configs on epic 3's model and recipe, sampler over the four classes, joint loss weights 1 and 1 (DEC-157, DEC-158)) | Review | the user's review |
-| TASK-374 (Epic 7 first round on RunPod: spot-only, diffuse-only and joint, seed 0, strict_v1, one 48 GB card, each run approved by the user; EXP records and the joint model verdict (DEC-158)) | To Do | dependency TASK-373 is Review; dependency TASK-367 is In Progress; dependency TASK-449 is To Do; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
+| TASK-374 (Epic 7 first round on RunPod: spot-only, diffuse-only and joint, seed 0, strict_v1, one 48 GB card, each run approved by the user; EXP records and the joint model verdict (DEC-158)) | To Do | dependency TASK-367 is In Progress; dependency TASK-449 is To Do; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
+| TASK-373 (Epic 7 recipes: spot-only, diffuse-only and joint configs on epic 3's model and recipe, sampler over the four classes, joint loss weights 1 and 1 (DEC-157, DEC-158)) | Done | - |
 | TASK-377 (Epic 7 joint model training: two-layer loss (spot label-set loss on channels 0 to 3, cholecystitis BCE and soft Dice on channel 4, masked), its target form in build_loss, and its evaluation split into the two layers; synthetic tests (DEC-149, DEC-158)) | Done | - |
 
-*Table: the 4 board tasks with labels epic7 and topic-optim, 3 open and 1 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 4 board tasks with labels epic7 and topic-optim, 2 open and 2 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-optim:end -->
 
 ### Benchmark
@@ -147,7 +147,6 @@ No board task has the label epic7 and no topic label of a topic block on this pa
 | TASK-345 (Decide: epic 7 optimisation - balancing, loss, optimiser, augmentation, precision, run length, machine, seeds (DEC-144)) | - | none found | - | - | - |
 | TASK-346 (Decide: epic 7 benchmark - public sets and class mapping, other solutions on our test groups, report form (DEC-144)) | - | none found | - | - | - |
 | TASK-358 (Epic 7 benchmark candidates: open-weight models for gallbladder lesions that run on machine01, and published UIdataGB results (DEC-150)) | - | none found | - | - | - |
-| TASK-373 (Epic 7 recipes: spot-only, diffuse-only and joint configs on epic 3's model and recipe, sampler over the four classes, joint loss weights 1 and 1 (DEC-157, DEC-158)) | @method | claude/dev02/method-t373-gb-recipes-2 | 2026-12-09 11:53 | yes | lead review and merge. |
 
 *Table: work in progress on epic 7, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
