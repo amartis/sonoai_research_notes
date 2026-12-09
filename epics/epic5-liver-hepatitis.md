@@ -94,7 +94,7 @@ State: open. To decide: backbone and head; recipes to compare; start from an epi
 <!-- epic-status:topic-model:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-336 (Decide: epic 5 training model choice - backbone and head, recipes to compare, start from an epic 1 or epic 3 checkpoint or from the pretrained backbone (DEC-139)) | Parked | a decision to unpark it; dependency TASK-333 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-367; touches overlap In Progress TASK-376 |
+| TASK-336 (Decide: epic 5 training model choice - backbone and head, recipes to compare, start from an epic 1 or epic 3 checkpoint or from the pretrained backbone (DEC-139)) | Parked | a decision to unpark it; dependency TASK-333 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-367; touches overlap In Progress TASK-376; touches overlap In Progress TASK-432; touches overlap In Progress TASK-435 |
 
 *Table: the 1 board tasks with labels epic5 and topic-model, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-model:end -->
@@ -106,7 +106,7 @@ State: open. To decide: balancing; loss and optimiser; augmentation and the brig
 <!-- epic-status:topic-optim:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-337 (Decide: epic 5 optimisation - balancing, loss, optimiser, augmentation, precision, run length and machine (DEC-139)) | Parked | a decision to unpark it; dependency TASK-336 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-367; touches overlap In Progress TASK-376 |
+| TASK-337 (Decide: epic 5 optimisation - balancing, loss, optimiser, augmentation, precision, run length and machine (DEC-139)) | Parked | a decision to unpark it; dependency TASK-336 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-367; touches overlap In Progress TASK-376; touches overlap In Progress TASK-432; touches overlap In Progress TASK-435 |
 
 *Table: the 1 board tasks with labels epic5 and topic-optim, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-optim:end -->
@@ -133,7 +133,7 @@ State: open. To decide: balancing; loss and optimiser; augmentation and the brig
 | TASK-335 (Decide: epic 5 metrics - image score, threshold rule, final bar values and a specificity bar on cirrhosis or steatosis negatives, intervals over groups, checkpoint selection, per-sample record (DEC-139)) | - | none found | - | - | - |
 | TASK-444 (Epic 5 fold maker: five folds of whole datasource groups with the most equal positives and minimum counts per fold, five rotations, hepatitis candidate table; synthetic tests (DEC-183)) | @method | claude/dev02/method-t444-fold-maker | 2026-12-09 09:30 | yes, not local | no next step in the last note; it begins: [dev02/method-t444-fold-maker] Step 5 (review points of the coordinator): done. Range accepted as the 'most equal' measu... |
 | TASK-445 (Epic 5 fold file on 261023: five folds of whole datasource groups for hepatitis, sample file with its enc1 copy and dataset record with counts per fold (DEC-183)) | @data | claude/dev02/data-t445-fold-file | 2026-12-09 11:48 | yes, not local | no next step in the last note; it begins: [dev02/data-t445-fold-file] Steps 4 and 5: done. Fold file read back: 15532 samples, 351 positives, 15181 negatives, 55 ... |
-| TASK-451 (Epic 5 task seg_hepatitis_v1: softmax over background and hepatitis with allowed-class sets, two image scores (top 50 mean and mean of the top 5% of pixels) in the per-sample record; synthetic tests (DEC-182, DEC-184)) | dev02 | none found | - | - | - |
+| TASK-451 (Epic 5 task seg_hepatitis_v1: softmax over background and hepatitis with allowed-class sets, two image scores (top 50 mean and mean of the top 5% of pixels) in the per-sample record; synthetic tests (DEC-182, DEC-184)) | dev02 | claude/dev02/method-t451-seg-hepatitis | 2026-12-09 12:11 | yes, not local | no next step in the last note; it begins: [dev02/method-t451-seg-hepatitis] Step 3: done. scripts/check.sh passed in full mode on 1946c25 (3,266 tests passed, 3 s... |
 
 *Table: work in progress on epic 5, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
