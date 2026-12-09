@@ -63,10 +63,10 @@ State: decided 2026-12-02 ([DIS-087](../discussions/DIS-087-epic7-splitting-gall
 <!-- epic-status:topic-data:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-366 (Epic 7 split code: candidate table of the four gallbladder labels and a whole-group split search with minimum counts that keeps the most tumor in training; synthetic tests (DEC-153)) | In Progress | its work |
 | TASK-340 (Epic 7 gallbladder count on 261023: polyp, stone, tumor and cholecystitis positives and negatives per policy, datasource group and labeling project, overlaps of the four, negatives with the gallbladder visible; dataset record (DEC-144)) | Review | the user's review |
 | TASK-342 (Decide: epic 7 dataset preparation and splitting - policies, negatives, split by whole groups with enough tumor in test, input size (DEC-144)) | Review | the user's review |
-| TASK-367 (Epic 7 split on 261023: build the candidate table, run the searched whole-group split, freeze the sample file and its enc1 copy, dataset record per part and class (DEC-153)) | To Do | dependency TASK-366 is In Progress |
+| TASK-366 (Epic 7 split code: candidate table of the four gallbladder labels and a whole-group split search with minimum counts that keeps the most tumor in training; synthetic tests (DEC-153)) | Review | the user's review |
+| TASK-367 (Epic 7 split on 261023: build the candidate table, run the searched whole-group split, freeze the sample file and its enc1 copy, dataset record per part and class (DEC-153)) | To Do | dependency TASK-366 is Review |
 
 *Table: the 4 board tasks with labels epic7 and topic-data, 4 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-data:end -->
@@ -105,7 +105,7 @@ State: decided 2026-12-02 ([DIS-091](../discussions/DIS-091-epic7-optimisation-e
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-345 (Decide: epic 7 optimisation - balancing, loss, optimiser, augmentation, precision, run length, machine, seeds (DEC-144)) | Review | the user's review |
-| TASK-373 (Epic 7 recipes: spot-only, diffuse-only and joint configs on epic 3's model and recipe, sampler over the four classes, joint loss weights 1 and 1 (DEC-157, DEC-158)) | To Do | dependency TASK-366 is In Progress; dependency TASK-369 is In Progress; dependency TASK-450 is To Do |
+| TASK-373 (Epic 7 recipes: spot-only, diffuse-only and joint configs on epic 3's model and recipe, sampler over the four classes, joint loss weights 1 and 1 (DEC-157, DEC-158)) | To Do | dependency TASK-366 is Review; dependency TASK-369 is In Progress; dependency TASK-450 is To Do |
 | TASK-374 (Epic 7 first round on RunPod: spot-only, diffuse-only and joint, seed 0, strict_v1, one 48 GB card, each run approved by the user; EXP records and the joint model verdict (DEC-158)) | To Do | dependency TASK-373 is To Do; dependency TASK-367 is To Do; dependency TASK-369 is In Progress; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 | TASK-377 (Epic 7 joint model training: two-layer loss (spot label-set loss on channels 0 to 3, cholecystitis BCE and soft Dice on channel 4, masked), its target form in build_loss, and its evaluation split into the two layers; synthetic tests (DEC-149, DEC-158)) | Done | - |
 
@@ -137,8 +137,7 @@ No board task has the label epic7 and no topic label of a topic block on this pa
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-366 (Epic 7 split code: candidate table of the four gallbladder labels and a whole-group split search with minimum counts that keeps the most tumor in training; synthetic tests (DEC-153)) | dev02 | claude/dev02/method-t366-gb-split | 2026-12-09 11:02 | yes | scripts/check.sh on the final code, then Review. |
-| TASK-369 (Epic 7 metrics report: image scores, bar verdicts, joint model no-worse verdict, tumor three ways, intervals over groups, from per-sample records; synthetic tests (DEC-155)) | dev02 | claude/dev02/method-t369-gb-report | 2026-12-09 11:00 | yes, differs from local | no next step in the last note; it begins: [dev02/method-t369-gb-report] Step 4: done. tests/test_epic7_report.py, 27 tests on synthetic records: chole record by h... |
+| TASK-369 (Epic 7 metrics report: image scores, bar verdicts, joint model no-worse verdict, tumor three ways, intervals over groups, from per-sample records; synthetic tests (DEC-155)) | @method | claude/dev02/method-t369-gb-report | 2026-12-09 11:12 | yes | no next step in the last note; it begins: [dev02/method-t369-gb-report] Step 5: done. scripts/check.sh passed in full mode on 07d6d55 (3,162 passed, 3 skipped). N... |
 | TASK-340 (Epic 7 gallbladder count on 261023: polyp, stone, tumor and cholecystitis positives and negatives per policy, datasource group and labeling project, overlaps of the four, negatives with the gallbladder visible; dataset record (DEC-144)) | dev02 | claude/dev02/data-t340-gallbladder-counts | 2026-12-02 13:54 | yes, not local | no next step in the last note; it begins: [dev02/lead-epic7] The user, 2026-12-02: keep the code of Tables 7 and 8 (outline overlap, lesion size as a share of the... |
 | TASK-341 (Decide: epic 7 model task definition - spot layer form and the pixel two spot labels share, cholecystitis pixel target and image score, the joint model's two layers and loss weights, side classes, targets of positives without a polygon (DEC-144)) | - | none found | - | - | - |
 | TASK-342 (Decide: epic 7 dataset preparation and splitting - policies, negatives, split by whole groups with enough tumor in test, input size (DEC-144)) | - | none found | - | - | - |
@@ -147,6 +146,7 @@ No board task has the label epic7 and no topic label of a topic block on this pa
 | TASK-345 (Decide: epic 7 optimisation - balancing, loss, optimiser, augmentation, precision, run length, machine, seeds (DEC-144)) | - | none found | - | - | - |
 | TASK-346 (Decide: epic 7 benchmark - public sets and class mapping, other solutions on our test groups, report form (DEC-144)) | - | none found | - | - | - |
 | TASK-358 (Epic 7 benchmark candidates: open-weight models for gallbladder lesions that run on machine01, and published UIdataGB results (DEC-150)) | - | none found | - | - | - |
+| TASK-366 (Epic 7 split code: candidate table of the four gallbladder labels and a whole-group split search with minimum counts that keeps the most tumor in training; synthetic tests (DEC-153)) | @method | claude/dev02/method-t366-gb-split | 2026-12-09 11:12 | yes | no next step in the last note; it begins: [dev02/method-t366-gb-split] Review fixes (lead, 2026-12-09): reminders added to the plan, notes and final summary (DEC-... |
 
 *Table: work in progress on epic 7, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
