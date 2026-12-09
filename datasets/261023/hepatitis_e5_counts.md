@@ -34,8 +34,8 @@ tables. The only intervals are the Wilson intervals of the reading at the end (W
    positives come from the polygon pass alone; 3 have a choice only (no pixel target).
 4. **Co-labels**: none of the 351 is cirrhosis or precirrhosis positive; 20 (5.7%) are steatosis grade 1 to 3
    positive (Table 6).
-5. **Not counted**: the median polygon area as a share of the crop and of the liver polygon (see "Not
-   counted here").
+5. **Polygon size**: the median hepatitis polygon covers 18.3% of the crop (n = 348) and 102.4% of the liver polygon of the same
+   labeling task (n = 280; 68 positives have none): the hepatitis polygon is about as large as the liver outline (Table 9).
 
 ## Method
 
@@ -64,7 +64,7 @@ tables. The only intervals are the Wilson intervals of the reading at the end (W
 - **Test part of 15% by whole groups** (reading only, as the steatosis count, seed 0): universe = samples
   with a hepatitis state under the policy; 2,000 random orders of the groups; whole groups are added until
   the test part holds at least 15% of the universe (as [DEC-108](../../decisions/DEC-108-epic3-split-test-and-validation-by-whole-groups.md),
-  epic 3 split). It is a reading of how the groups spread the positives, not a split proposal.
+  epic 3 split). It is a reading of how the groups spread the positives, not a split proposal: a sizing by random draws of whole groups, not the split method (that is the topic of [TASK-334](../../../backlog/tasks/task-334%20-%20Decide-epic-5-dataset-preparation-and-splitting-label-policies-and-their-order-which-negatives-count-and-their-report-parts-input-size-and-resize-mode-split-by-whole-datasource-groups-with-its-limits-reuse-of-the-epic-3-test-groups-DEC-139.md), epic 5 dataset preparation and splitting).
 
 ## Results
 
@@ -231,13 +231,27 @@ numbers differ little between the policies.
 - **Mission rule** (DEC-139 consequence: "if the first count shows too few positives, the mission comes back
   to the user before any split is made"): the counts above are for the user; nothing is decided here.
 
+## Hepatitis polygon size
+
+| Measure (strict_v1 and loose_v1 positives with a polygon) | n | Median | 25th percentile | 75th percentile |
+|---|---|---|---|---|
+| Hepatitis polygon area, share of the crop | 348 | 18.3% | 12.8% | 26.6% |
+| Hepatitis polygon area, share of the liver polygon of the same labeling task | 280 | 102.4% | 101.4% | 103.5% |
+| Liver polygon area, share of the crop (same 280) | 280 | 18.4% | not computed | not computed |
+
+Table 9. Hepatitis polygon size. Read from the polygon table (`labels/polygons_df.pkl`, read only, in memory, added to the
+approved list on 2026-12-09). Polygon area by the shoelace formula in percent of the crop, summed over the hepatitis
+polygons of the one labeling task that gives the positive (every one of the 348 positives has exactly one such task and at least
+one hepatitis polygon; 370 hepatitis polygons in all). The 3 positives with a choice only have no polygon and are not in
+the 348. **68 of the 348 had no liver polygon in that labeling task** (liver polygons of other tasks of the sample were not
+used), so the liver share has n = 280. In 261 of the 280 the hepatitis polygon is larger than the liver polygon
+(share above 100%): the hepatitis polygon is in practice the liver outline, slightly larger. A pixel target for
+hepatitis is therefore nearly the whole liver, not a lesion. Polygons of one task were summed without removing
+overlap.
+
 ## Not counted here
 
-1. **Median hepatitis polygon area as a share of the crop and of the liver polygon**: the polygon
-   geometry is in a labels table (the polygon table of the dataset), not in the four approved tables
-   (`taskcrops_df` holds the crop box, not polygons). A question for the user: read the polygon table of
-   261023 (read only) for the 348 positives with a polygon and their liver polygons.
-2. The counts per labeling project hold for the positives only; per-project negatives were not asked.
+1. The counts per labeling project hold for the positives only; per-project negatives were not asked.
 
 ## Limitations
 
