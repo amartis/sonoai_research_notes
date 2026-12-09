@@ -50,7 +50,7 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 | TASK-170 (Losses refuse a task whose target form does not match: class-id losses refuse a label-set task, label-set losses refuse a class-id task (DEC-066 bitmasks read as class ids, or class ids as bitmasks)) | Review | the user's review |
 | TASK-197 (Epic 1 runs on RunPod: R1 to R6 at seed 0, then seeds 1 and 2 of the best recipe; shift test; EXP record with the DEC-076 verdict per recipe (DEC-080)) | Review | the user's review |
 | TASK-196 (RunPod for epic 1 (parent of TASK-196.01 and TASK-196.02; DEC-080 rule 5)) | To Do | dependency TASK-196.02 is To Do |
-| TASK-196.02 (RunPod for epic 1, later: TensorBoard SSH tunnel and 1-epoch timing runs of R1 and R4 (DEC-080 rule 5)) | To Do | touches overlap In Progress TASK-442 |
+| TASK-196.02 (RunPod for epic 1, later: TensorBoard SSH tunnel and 1-epoch timing runs of R1 and R4 (DEC-080 rule 5)) | To Do | nothing (ready) |
 | TASK-232 (Liver-negative audit of the TASK-197 runs R1 and R4: failure rate per datasource group and spleen state on val and test, and a training-dynamics count of train liver negatives fit late or never; aggregate dataset record (DIS-049)) | To Do | touches overlap In Progress TASK-032 |
 | TASK-233 (Blinded re-read of test liver negatives in Label Studio: 40 both-fail and 40 both-pass samples of R1 and R4, no model output; liver visible, spleen visible, kidney side; dataset record (DIS-049)) | To Do | touches overlap In Progress TASK-032 |
 | TASK-182 (Label-set evaluation reads each organ's presence state from the sample file instead of from the bitmask target (two edge cases differ), via a TaskSamples accessor (DEC-076)) | Triage | triage; touches overlap In Progress TASK-392 |
