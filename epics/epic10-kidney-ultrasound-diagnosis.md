@@ -154,7 +154,7 @@ State: open. `nephritis` has no written meaning, 319 of its crops are contested 
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-056 (Disease tasks for crops whose organ is not outlined (kidney disease projects)) | Triage | triage |
+| TASK-056 (Disease tasks for crops whose organ is not outlined (kidney disease projects)) | Triage | triage; touches overlap In Progress TASK-450 |
 
 *Table: the 1 board tasks with the label epic10 and no topic label of a topic block on this page, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
