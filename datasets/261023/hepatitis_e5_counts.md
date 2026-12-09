@@ -18,7 +18,7 @@ The counting code is a throw-away script outside the repo.
 
 Reporting checklists (CLAIM, STARD): not applicable. This is a count of labels: no model is trained or
 evaluated, no split is made, no threshold is set. No CIs on counts: every number is a count over the full
-tables. The only intervals are the Wilson intervals of the reading at the end (Wilson 1927,
+tables. The only intervals are the Wilson score confidence intervals of the reading at the end (Wilson 1927,
 [doi:10.1080/01621459.1927.10502953](https://doi.org/10.1080/01621459.1927.10502953); the DOI redirects to the publisher, whose page refused an automated request (HTTP 403), so the citation content is unverified here).
 
 ## Summary
@@ -220,12 +220,12 @@ numbers differ little between the policies.
   positives would need a rule on the groups; if the six groups with 20 or more positives were all in the
   test part, 123 positives would remain for training and validation.
 - **The DEC-139 rule 6 bar** (epic 5 mission, provisional bar; sensitivity at least 0.80, specificity at least 0.90). Specificity has
-  enough samples: about 2,600 negatives in a median test part, a 95% Wilson interval of about +-1.2 points
-  at 0.90. Sensitivity has few: at a median 58 positives an observed 0.80 has a 95% Wilson interval of
+  enough samples: about 2,600 negatives in a median test part, a 95% Wilson score confidence interval of about +-1.2 points
+  at 0.90. Sensitivity has few: at a median 58 positives an observed 0.80 has a 95% Wilson score confidence interval of
   0.68 to 0.88, so the lower end is below 0.80; the lower end reaches 0.80 only when the observed value is
   higher: 0.914 (53 of 58) gives 0.814 to 0.963, while 0.90 on 50 positives (45 of 50) just misses it
   (0.786 to 0.957; 46 of 50 = 0.92 gives 0.812 to 0.968). With 20 positives an observed 0.90 has 0.70 to 0.97, with 10
-  positives 0.60 to 0.98. A bar read as "the interval clears 0.80" looks reachable only with at least about 50
+  positives 0.60 to 0.98. A bar read as "the 95% confidence interval clears 0.80" looks reachable only with at least about 50
   test positives and an observed sensitivity of about 0.92 or more; a bar read on the point estimate is possible but weak. Whether the
   model can reach 0.80 / 0.90 cannot be read from counts: the labels have no clinical confirmation, the two
   passes have the lowest agreement of all labels (Cohen's kappa 0.055 on index v1 regions, DIS-077 Table 1, the epic 5 mission discussion),
