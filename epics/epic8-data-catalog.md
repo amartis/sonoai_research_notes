@@ -69,7 +69,7 @@ Table: decision points of epic 8.
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-376 (Epic 8 first fill of the data catalog on machine01: ingest dataset 261023, the epic 2 index and dedup tables and the epic 4 public sets, check, and a counts-only report including datasource groups by both rules (DEC-159)) | To Do | touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-331; touches overlap In Progress TASK-379 |
+| TASK-376 (Epic 8 first fill of the data catalog on machine01: ingest dataset 261023, the epic 2 index and dedup tables and the epic 4 public sets, check, and a counts-only report including datasource groups by both rules (DEC-159)) | To Do | touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-379 |
 | TASK-382 (Epic 8: feed the epic 6 public image match table into the data catalog as image match relations, and compare it with the catalog's own exact and near matches (DEC-161 rule 6, DEC-159)) | To Do | dependency TASK-380 is Review; dependency TASK-376 is To Do |
 | TASK-378 (Epic 8 catalog rules: tag-to-tag mapping with versions, privacy level per datasource with allowed, flagged and refused places, and the loosest zone per origin (DEC-156)) | Triage | triage; no touches: line |
 | TASK-370 (Epic 8 data catalog core: catalog spec YAML and doc, append-only part-file writer with spec and privacy-zone checks, current-state and history views, compact with lock, check and report commands; synthetic tests (DEC-156)) | Done | - |
