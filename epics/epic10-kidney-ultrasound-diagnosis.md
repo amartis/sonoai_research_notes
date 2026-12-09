@@ -64,7 +64,7 @@ State: open. Proposal: five finding scores, a derived "any finding" score and fi
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-417 (Epic 10 geometry of the kidney finding outlines against the kidney outlines: share inside, area ratio, stone size, nephritis against hydronephrosis; dataset record (DEC-170)) | Review | the user's review |
-| TASK-423 (Decide: epic 10 model task definition and disease scope - one score per finding, outlines for a tiny and a diffuse finding, the kidney outline, the area ratio, which types stage 2 adds (DEC-170)) | Parked | a decision to unpark it; dependency TASK-416 is Review; dependency TASK-417 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+| TASK-423 (Decide: epic 10 model task definition and disease scope - one score per finding, outlines for a tiny and a diffuse finding, the kidney outline, the area ratio, which types stage 2 adds (DEC-170)) | Parked | a decision to unpark it; dependency TASK-416 is Review; dependency TASK-417 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 
 *Table: the 2 board tasks with labels epic10 and topic-task, 2 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-task:end -->
@@ -80,8 +80,8 @@ State: open. First the count record of 261023, the inventory of the downloaded p
 | TASK-416 (Epic 10 kidney count on 261023 index v2: five findings and finding-free kidneys per policy and datasource group, pairs of findings, whole-group folds; dataset record (DEC-170)) | Review | the user's review |
 | TASK-418 (Epic 10 inventory of the downloaded public kidney stone set: images per class, image size, copies inside the set, what its own description states (DEC-170)) | Review | the user's review |
 | TASK-421 (Decide: epic 10 further public kidney sets for training - the Dhaka abdominal organ set (download) and Open Kidney (needs a registration in the user's name) (DEC-170 rule 4)) | Review | the user's review |
-| TASK-420 (Epic 10 fingerprint match: kidney images of 261023 against the public kidney sets and the public sets among themselves, exact and near; match table in derived/ (DEC-170 rule 5)) | To Do | dependency TASK-380 is Review; dependency TASK-418 is Review; touches overlap In Progress TASK-381 |
-| TASK-424 (Decide: epic 10 dataset preparation and splitting - public sets admitted for training, folds over whole datasource groups, the largest stone group, open and closed negatives, where a mixed pool is stored (DEC-170)) | Parked | a decision to unpark it; dependency TASK-416 is Review; dependency TASK-418 is Review; dependency TASK-420 is To Do; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+| TASK-420 (Epic 10 fingerprint match: kidney images of 261023 against the public kidney sets and the public sets among themselves, exact and near; match table in derived/ (DEC-170 rule 5)) | To Do | dependency TASK-380 is Review; dependency TASK-418 is Review |
+| TASK-424 (Decide: epic 10 dataset preparation and splitting - public sets admitted for training, folds over whole datasource groups, the largest stone group, open and closed negatives, where a mixed pool is stored (DEC-170)) | Parked | a decision to unpark it; dependency TASK-416 is Review; dependency TASK-418 is Review; dependency TASK-420 is To Do; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 | TASK-434 (Epic 10: download Open Kidney (kidney compartment outlines, Vancouver) after the user's registration, to the common box public folder under its strictest licence reading, with its dataset record (DEC-174)) | Parked | a decision to unpark it |
 
 *Table: the 7 board tasks with labels epic10 and topic-data, 7 open and 0 Done; written by scripts/epic_status.py, do not edit.*
@@ -94,7 +94,7 @@ State: open. Proposal: AUC per finding with a 95% interval, pooled over the fold
 <!-- epic-status:topic-metrics:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-425 (Decide: epic 10 metrics - score and final bar per finding, any finding with and without nephritis, intervals over datasource groups, outline score (DEC-170)) | Parked | a decision to unpark it; dependency TASK-423 is Parked; dependency TASK-424 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+| TASK-425 (Decide: epic 10 metrics - score and final bar per finding, any finding with and without nephritis, intervals over datasource groups, outline score (DEC-170)) | Parked | a decision to unpark it; dependency TASK-423 is Parked; dependency TASK-424 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 
 *Table: the 1 board tasks with labels epic10 and topic-metrics, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-metrics:end -->
@@ -106,7 +106,7 @@ State: open. Starting point: the model of epic 7 (DINOv3 ConvNeXt-B with a U-Net
 <!-- epic-status:topic-model:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-426 (Decide: epic 10 training model choice - backbone and decoder, one head per finding, the pretrained start (DEC-170)) | Parked | a decision to unpark it; dependency TASK-423 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+| TASK-426 (Decide: epic 10 training model choice - backbone and decoder, one head per finding, the pretrained start (DEC-170)) | Parked | a decision to unpark it; dependency TASK-423 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 
 *Table: the 1 board tasks with labels epic10 and topic-model, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-model:end -->
@@ -118,7 +118,7 @@ State: open. Findings differ 13-fold in count (stone 1,903 against carcinoma 144
 <!-- epic-status:topic-optim:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-427 (Decide: epic 10 optimisation - balancing across datasource groups and findings, loss weights, augmentation, folds and seeds, the machine (DEC-170)) | Parked | a decision to unpark it; dependency TASK-426 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+| TASK-427 (Decide: epic 10 optimisation - balancing across datasource groups and findings, loss weights, augmentation, folds and seeds, the machine (DEC-170)) | Parked | a decision to unpark it; dependency TASK-426 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 
 *Table: the 1 board tasks with labels epic10 and topic-optim, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-optim:end -->
@@ -130,7 +130,7 @@ State: open. No leaderboard with a kidney disease task was found. Proposed seale
 <!-- epic-status:topic-bench:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-428 (Decide: epic 10 benchmark - the sealed external test set, whether a part of it opens for new types, comparable published numbers, open-weight models, the human line (DEC-170)) | Parked | a decision to unpark it; dependency TASK-418 is Review; dependency TASK-420 is To Do; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+| TASK-428 (Decide: epic 10 benchmark - the sealed external test set, whether a part of it opens for new types, comparable published numbers, open-weight models, the human line (DEC-170)) | Parked | a decision to unpark it; dependency TASK-418 is Review; dependency TASK-420 is To Do; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 | TASK-419 (Epic 10: download the public set URI-CAD (kidney findings, Madrid) to the common box public folder as the sealed external test set, with its dataset record (DEC-170 rule 6)) | Done | - |
 
 *Table: the 2 board tasks with labels epic10 and topic-bench, 1 open and 1 Done; written by scripts/epic_status.py, do not edit.*
@@ -143,8 +143,8 @@ State: open. `nephritis` has no written meaning, 319 of its crops are contested 
 <!-- epic-status:topic-ambig:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-422 (Decide: epic 10 questions for the labelers of the five kidney finding projects - what nephritis meant, how hydronephrosis, stone, cyst and carcinoma were judged, what an absent answer means (DEC-170)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
-| TASK-429 (Decide: epic 10 reference standard and reader ambiguity - what nephritis is, the label layers, ordered severity, pairs B-mode cannot separate, contested crops (DEC-170)) | Parked | a decision to unpark it; dependency TASK-416 is Review; dependency TASK-417 is Review; dependency TASK-422 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+| TASK-422 (Decide: epic 10 questions for the labelers of the five kidney finding projects - what nephritis meant, how hydronephrosis, stone, cyst and carcinoma were judged, what an absent answer means (DEC-170)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
+| TASK-429 (Decide: epic 10 reference standard and reader ambiguity - what nephritis is, the label layers, ordered severity, pairs B-mode cannot separate, contested crops (DEC-170)) | Parked | a decision to unpark it; dependency TASK-416 is Review; dependency TASK-417 is Review; dependency TASK-422 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 
 *Table: the 2 board tasks with labels epic10 and topic-ambig, 2 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-ambig:end -->
