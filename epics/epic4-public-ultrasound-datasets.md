@@ -3,7 +3,7 @@
 | Header | |
 |---|---|
 | State | ongoing |
-| Last updated | 2026-12-09, consult session of [DIS-102](../discussions/DIS-102-epic4-storage-rule-and-epic2-boundary.md) (epic 4 storage rule and boundary with epic 2) |
+| Last updated | 2026-12-09, epic 4 session after epic 5's request for a public hepatitis test benchmark ([TASK-447](../../backlog/tasks/task-447%20-%20Epic-4-study-what-an-IEEE-DataPort-subscription-would-add-subscription-only-ultrasound-sets-their-labels-sizes-and-licences-and-the-liver-and-diagnosis-content-of-the-Union-Hospital-report-set-epic-5-hepatitis-test-request.md), [TASK-448](../../backlog/tasks/task-448%20-%20Epic-4-images-from-public-papers-tracking-task-for-using-figures-of-open-access-papers-as-a-source-of-public-ultrasound-images-first-use-epic-5-hepatitis-test-benchmark.md)) |
 | Mission DEC | [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) (mission of epic 4) |
 | Terms file | none yet |
 | Board label | `epic4` |
@@ -28,6 +28,7 @@ The storage rule is decided by [DEC-179](../decisions/DEC-179-epic4-public-ultra
 - **Serves [epic 1](epic1-upper-abdomen-anatomy.md)** (upper-abdomen anatomy segmentation): [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 1 says the downloaded datasets can support it.
 - **Serves [epic 3](epic3-spot-liver-diseases.md)** (spot liver diseases): the same point. [DEC-111](../decisions/DEC-111-epic3-more-data-261023-only.md) (epic 3 data: 261023 only) postpones public liver sets, possibly to epic 4; each would need its record under [DEC-063](../decisions/DEC-063-public-non-patient-datasets-root.md) (public non-patient datasets).
 - [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) also names later research focuses on anatomical and pathological diagnosis across organs. It gives them no epic number.
+- **Serves [epic 5](epic5-liver-hepatitis.md)** (liver hepatitis): no DEC names it. The user made the public hepatitis search an epic 4 task (TASK-392, 2026-12-03), and on 2026-12-09 took up epic 5's request for a public test benchmark of liver B-mode images with a hepatitis or no-hepatitis indication (about 250 to 300 positives and as many negatives) as epic 4's next priority.
 - No accepted decision states that this epic draws on another epic.
 - **Boundary with [epic 2](epic2-roboflow-universe-scraping.md)** (Roboflow Universe scraping), [DEC-180](../decisions/DEC-180-epic4-epic2-boundary-by-download-host.md): epic 2 owns what is downloaded from Roboflow Universe; epic 4 owns every other host. For a set on both, epic 4 downloads the original and the Roboflow copy is linked as a duplicate in the data catalog (epic 8).
 
@@ -64,7 +65,7 @@ Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasoun
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-392 (Epic 4: public hepatitis ultrasound dataset search and follow-up, with its journal: records of the nearest liver sets, Kaggle liver fibrosis severity upload, F0-F4 dedup, Chinese report set (DEC-142)) | In Progress | its work |
-| TASK-447 (Epic 4: study what an IEEE DataPort subscription would add - subscription-only ultrasound sets, their labels, sizes and licences, and the liver and diagnosis content of the Union Hospital report set (epic 5 hepatitis test request)) | To Do | claimed by dev01 (ID ledger) |
+| TASK-447 (Epic 4: study what an IEEE DataPort subscription would add - subscription-only ultrasound sets, their labels, sizes and licences, and the liver and diagnosis content of the Union Hospital report set (epic 5 hepatitis test request)) | To Do | nothing (ready) |
 | TASK-448 (Epic 4: images from public papers - tracking task for using figures of open-access papers as a source of public ultrasound images (first use: epic 5 hepatitis test benchmark)) | To Do | nothing (ready) |
 | TASK-448.01 (Epic 4: count liver ultrasound figures with a hepatitis or a normal-liver indication in open-access papers, from legend text only, with each article's licence (epic 5 hepatitis test request)) | To Do | nothing (ready) |
 | TASK-414 (Epic 9: add BrEaST (public breast set, sealed external test set) to the catalog's list of public sources, after TASK-392 (epic 4 hepatitis public sets)) | Triage | triage; no touches: line |
@@ -88,8 +89,7 @@ Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasoun
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-392 (Epic 4: public hepatitis ultrasound dataset search and follow-up, with its journal: records of the nearest liver sets, Kaggle liver fibrosis severity upload, F0-F4 dedup, Chinese report set (DEC-142)) | dev02 | claude/dev02/infra-t392-hepatitis-sets | 2026-12-03 16:54 | yes | step 10 (one file per distinct content of the F0-F4 copy), after the user's answer on how to do it (alone, or through the catalog fill of TASK-376, epic 8 first fill of the data catalog); the merge of |
-| TASK-447 (Epic 4: study what an IEEE DataPort subscription would add - subscription-only ultrasound sets, their labels, sizes and licences, and the liver and diagnosis content of the Union Hospital report set (epic 5 hepatitis test request)) | dev01 | none found | - | - | - |
+| TASK-392 (Epic 4: public hepatitis ultrasound dataset search and follow-up, with its journal: records of the nearest liver sets, Kaggle liver fibrosis severity upload, F0-F4 dedup, Chinese report set (DEC-142)) | dev02 | claude/dev02/infra-t392-hepatitis-sets | 2026-12-03 16:54 | yes, not local | step 10 (one file per distinct content of the F0-F4 copy), after the user's answer on how to do it (alone, or through the catalog fill of TASK-376, epic 8 first fill of the data catalog); the merge of |
 
 *Table: work in progress on epic 4, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
@@ -106,6 +106,14 @@ The order is from Table 3 of the [relay note of 2026-11-26](../journal/2026/2026
 3. After steps 1 and 2, a consult session that creates the board tasks: plan file, bucket stack, downloader stack, host tests, first download run.
 4. A lead session for those tasks.
 5. After them, or earlier if budget allows, research rounds 3 (preparation of stage 2) and 4 (census by disease and organ for the later focuses).
+
+## Images from public papers
+
+Figures in open-access papers are a possible source of public ultrasound images, asked for by the user on 2026-12-09. The first use is epic 5's hepatitis test benchmark: Europe PMC lists 556 open-access articles whose figure legends hold "hepatitis" and an ultrasound word (an upper bound, counted per article; [journal of TASK-392](../journal/2026/2026-12-02-hepatitis-ultrasound-public-search-claude.md), Table 2 row 6).
+
+- Tracking task: TASK-448 (images from public papers). It lists the points to decide before any figure is collected: the storage rule (figures are not a public ultrasound set under [DEC-179](../decisions/DEC-179-epic4-public-ultrasound-sets-storage-rule.md), the storage rule, which covers datasets from a download host), the licences allowed, how panels are cut and matched to legends with no agent opening an image, and how results on hand-picked figures are reported.
+- First subtask: [TASK-448.01](../../backlog/tasks/task-448.01%20-%20Epic-4-count-liver-ultrasound-figures-with-a-hepatitis-or-a-normal-liver-indication-in-open-access-papers-from-legend-text-only-with-each-articles-licence-epic-5-hepatitis-test-request.md) (count liver figures with a hepatitis or normal-liver indication, from legend text only, with each article's licence).
+- Related lead for the same request: TASK-447 (what an IEEE DataPort subscription would add, including the Union Hospital Wuhan report set).
 
 ## Open issues
 
