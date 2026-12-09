@@ -4,9 +4,11 @@
 (epic 6 steatosis grade count), [DEC-161](../../decisions/DEC-161-epic6-mission-hepatic-steatosis.md)
 (epic 6 mission, hepatic steatosis; its rule 7 asks for this count before the topic tasks),
 [DIS-093](../../discussions/DIS-093-epic6-hepatic-steatosis-mission-benchmark-grading-variability-topics.md)
-(epic 6 mission discussion, its Table 1 has the index v1 counts). Exploratory, **partial**: three parts
-of the task need a table that is not on its approved list (see "Not counted here"). Aggregates only; no
-images, file names, group ids or other identifiers; counts 1 to 4 are shown as "<5".
+(epic 6 mission discussion, its Table 1 has the index v1 counts). Exploratory, **complete** (the first
+run of 2026-12-02 left three parts open; they were counted on 2026-12-09, see "Added on 2026-12-09").
+Aggregates only; no images, file names, group ids or other identifiers. Counts 1 to 4 stay "<5" in the
+cells of the first run; new cells show them as they are ([DEC-177](../../decisions/DEC-177-small-counts-shown-as-they-are.md),
+small counts shown as they are).
 
 Computed on 2026-12-02 on `261023_plain` ([DEC-018](../../decisions/DEC-018-plain-style-for-local-research.md),
 plain style for local research), in memory, from the code repo's `master` at commit 84e633f. Read
@@ -67,12 +69,30 @@ Table 2. The same under loose_v1 (16,972 samples with a state for at least one g
 differ from strict_v1 by 0 to 5; loose_v1 adds the "open" negatives (a task shows the label as open and no
 task contradicts), 2,481 to 4,924 per grade.
 
-**Unknown.** The presence tables keep no unknown rows, so unknown pairs and their reasons (including
-`grade_ignored`) cannot be counted from them (see "Not counted here"). What can be said: among the
-samples that have a state for some grade label, the number with no row for a given grade is, under
-strict_v1, 2,574 / 1,080 / 2,587 / 3,367 for grades 0 / 1 / 2 / 3 (the sum of unknown of every reason on
-graded samples), and under loose_v1 228 / 257 / 152 / 106. Index v1 had 55 samples with `grade_ignored`
-per grade label (strict_v1 table of sample_label_presence); the v2 figure is not counted yet.
+**Unknown.** The presence tables keep no unknown rows; the unknown pairs are counted in Table 2a from index
+v2, with the registered policies run in memory (see "Added on 2026-12-09"). Among the samples that have a
+state for some grade label, the number with no row for a given grade is, under strict_v1, 2,574 / 1,080 /
+2,587 / 3,367 for grades 0 / 1 / 2 / 3, and under loose_v1 228 / 257 / 152 / 106.
+
+| Label | `grade_ignored` | `sample_quality_skip` | `conflict` | `conformance` | `no_closure` | `no_answer` | Unknown, all reasons | Policy |
+|---|---|---|---|---|---|---|---|---|
+| `hepatic_steatosis__0` | 56 | 2,516 | 169 | 1 | 4,008 | 5,910 | 12,660 | strict_v1 |
+| `hepatic_steatosis__1` | 56 | 2,516 | 247 | 5 | 2,481 | 5,861 | 11,166 | strict_v1 |
+| `hepatic_steatosis__2` | 56 | 2,516 | 92 | 1 | 4,097 | 5,911 | 12,673 | strict_v1 |
+| `hepatic_steatosis__3` | 56 | 2,516 | 41 | 0 | 4,924 | 5,916 | 13,453 | strict_v1 |
+| `hepatic_steatosis__0` | 56 | 2,516 | 169 | 0 | 0 | 5,910 | 8,651 | loose_v1 |
+| `hepatic_steatosis__1` | 56 | 2,516 | 247 | 0 | 0 | 5,861 | 8,680 | loose_v1 |
+| `hepatic_steatosis__2` | 56 | 2,516 | 92 | 0 | 0 | 5,911 | 8,575 | loose_v1 |
+| `hepatic_steatosis__3` | 56 | 2,516 | 41 | 0 | 0 | 5,916 | 8,529 | loose_v1 |
+
+Table 2a. Unknown pairs of each grade label by reason, on the 25,395 samples that have an index v2 row for
+a grade label (every such sample has a row for each of the four grades: kept rows plus unknown rows equal 25,395 for
+every label and policy; kept rows, the sums of positives, mismatches and negatives of Tables 1 and 2: strict_v1 12,735 / 14,229 /
+12,722 / 11,942, loose_v1 16,744 / 16,715 / 16,820 / 16,866 for grades 0 to 3). `grade_ignored` is apart: 56 samples, the same under both policies and for each grade, 30 of them with a gap of 2 or
+more between gradings and 26 with a grading task whose own grades disagree (two chosen grades, or a chosen grade that differs from
+the highest drawn one). The 56 compare with 55 in index v1. `sample_quality_skip` is 2,516 samples, set aside
+by a quality skip (DEC-102). Reason names are those of the policies (`no_closure`: a task shows the label as open, strict_v1
+only).
 
 ### Positives per datasource group (strict_v1)
 
@@ -104,21 +124,38 @@ sit almost entirely in the pair of projects 35 (choice pass) and 36 (polygon pas
 
 | Where the gradings are | Gap 0 | Gap 1 | Gap 2 or more | Samples graded more than once |
 |---|---|---|---|---|
-| Between two projects | 652 | 405 | not countable here | 1,057 |
-| Within one project (repeat labeling) | 23 | <5 | not countable here | 25 |
-| All | 675 | 407 | not countable here | 1,082 |
+| Between two projects | 652 | 405 | 31 | 1,057 (with a presence row) |
+| Within one project (repeat labeling) | 23 | <5 | 0 | 25 |
+| All | 675 | 407 | 31 | 1,082 (with a presence row) |
 
-Table 5. Samples graded more than once by gap (DEC-060 section 3), strict_v1. The projects of
+Table 5. Samples graded more than once by gap (DEC-060 section 3), strict_v1; the "Gap 2 or more" column was added on 2026-12-09
+(31 samples between projects, none within one project; Table 5a). The projects of
 the 1,082 samples: projects 35 and 36 on 963 samples, projects 7 and 14 on 94, project 7 twice on 24, project 36
 twice on 1. Under loose_v1: between 653 / 405, within 22 / <5. All of these samples lie in 8 datasource
 groups (gap 1: 6 groups). The gradings of a sample's tasks were taken from the basis of its rows; one
-sample shows one task only and is counted as within one project. Gap 2 or more is not in the table:
-by DEC-060 both gradings are ignored, so the sample has only unknown (reason `grade_ignored`) pairs, which a
-presence table leaves out.
+sample shows one task only and is counted as within one project. A sample with gap 2 or more has no presence row: by DEC-060 both gradings are
+ignored, so its four pairs are unknown (reason `grade_ignored`; one of the 31 has reason `sample_quality_skip` instead, which
+is checked first). Their number is therefore counted on index v2, not on the presence tables, and is the same under strict_v1
+and loose_v1.
 
 Gap 1 is 38% of the 1,082 samples (407), almost all between projects 35 and
 36. Of the 1,057 samples graded in two projects, 405 differ by one grade (38%); within one project 2 of 25
 differ.
+
+| Gap | Samples | Projects of the two gradings | Pairs (4 grades each) |
+|---|---|---|---|
+| 2 | 30 | projects 35 and 36, 2 grading tasks each | 120, reason `grade_ignored` |
+| 3 | 1 | projects 35 and 36, 2 grading tasks | 4, reason `sample_quality_skip` |
+| 2 or more, within one project | 0 | | |
+
+Table 5a. Samples with a grade gap of 2 or more (n = 31 of 25,395 samples with a grade row on index v2; same under
+strict_v1 and loose_v1). All lie between the choice pass (project 35) and the polygon pass (project 36); none comes from
+projects 7 or 14, and none from a repeat labeling in one project. Gap 2 or more is thus 31 against 1,082 samples with a gap of 0
+or 1 (2.8% of 1,113 samples graded more than once; 95% CI 2.0% to 3.9%, Wilson). The gap here is
+read from the grading tasks of each sample (all tasks with a grade, as DEC-060 section 3), not from the basis of the
+presence rows; with that reading the 1,082 samples of Table 5 split as 653 / 405 between projects and 22 / 2 within one project
+for gap 0 / 1 (Table 5 has 652 / 405 and 23 / <5: one sample is classed on the other side by the two readings, not traced; totals 675 and 407 agree). The
+existing cells of Table 5 are kept.
 
 ### Co-labels (positives of a grade, strict_v1)
 
@@ -140,11 +177,20 @@ no row).
 
 ### Hepatorenal contrast marked impossible
 
-Not counted: the answer `hepatorenal_contrast_impossible` is a tag with role `other` in
-`configs/data/choice_labels.yaml`, not a content label, so the presence tables have no row for it. The
-related content label `hepatorenal_contrast_possible` has 4,300 positives (strict_v1) and, under loose_v1,
-7,841 open negatives; its closed negatives are 0, so the presence tables cannot tell "impossible
-chosen" from "not asked". The count needs the flags table (see below).
+| Label | Positives | `positive_grade_mismatch` | Negatives (closed; loose_v1 all) | Samples with the tag chosen |
+|---|---|---|---|---|
+| `hepatic_steatosis__0` | 6,251 | 152 | 6,332 (10,340) | 0 |
+| `hepatic_steatosis__1` | 7,431 | 368 | 6,430 (8,911) | 0 |
+| `hepatic_steatosis__2` | 1,489 | 255 | 10,978 (15,075) | 0 |
+| `hepatic_steatosis__3` | 104 | 37 | 11,801 (16,725) | 0 |
+
+Table 6a. Samples whose labeling tasks chose the tag `hepatorenal_contrast_impossible` (a tag with role `other` in
+`configs/data/choice_labels.yaml`, so the presence tables have no row for it), per grade and state, strict_v1 (loose_v1
+gives 0 in every cell too). The tag is chosen in 4,429 of 5,913 labeling tasks, all in labeling project 9, which has no steatosis grade
+labeling and no crop row in `taskcrops_df`: these tasks belong to no sample. So 0 samples of the 15,309 (strict_v1) or
+16,972 (loose_v1) with a grade state carry the tag, in every grade. The related content label
+`hepatorenal_contrast_possible` (4,300 positives, strict_v1; 7,841 open negatives under loose_v1) is unaffected. Consequence for epic 6:
+no sample of the grade data is marked "contrast impossible", so this mark cannot select or remove any grade sample.
 
 ### Test part of 15% by whole groups
 
@@ -177,21 +223,23 @@ median 14, 5th percentile 0, 38% of draws below 10, 9.4% with none; grade 2: med
   grading level (the shift DIS-093 point B names) is tangled with grade in the training data.
 - **Gradings that differ**: 1,082 samples were graded twice, 38% of those between projects differ by
   one grade. They sit in 8 groups, so they cannot be spread over a group split: whichever side holds them
-  holds nearly all of them. Gap 2 or more (the counts the task also wants) is open.
+  holds nearly all of them. A further 31 samples differ by 2 or more grades (all between projects 35 and 36); DEC-060
+  ignores both gradings of these, so they are unknown for every grade and no positive or negative.
 - **Cirrhosis co-labels**: 20% of grade 3 positives are cirrhosis positive. A steatosis grade model
   trained on these images also sees cirrhosis; the cirrhosis label of epic 3 is a separate model.
 
-## Not counted here
+## Added on 2026-12-09
 
-These parts of TASK-379 need a table that is not on the approved list. Each is a question to the user
-(table, read only, why):
-
-1. **Unknown pairs by reason and gap 2 or more**: the sample-label index v2 file (`derived/`) holds the
-   unknown rows; the presence tables do not. Alternative: recompute the index in memory from the facts
-   table with the registered policies (the way index v2's own record did), which needs `labels/flags_df.pkl`
-   too.
-2. **Hepatorenal contrast impossible**: `labels/flags_df.pkl` (read), to count the samples whose tasks chose
-   the tag `hepatorenal_contrast_impossible`, per grade.
+The three parts left open on 2026-12-02 were counted on 2026-12-09, in memory, with the code of `master` at
+commit 3314fb1. Tables read (read only, under the standing ok of an assist session, DEC-167, for the task's list; no
+table written, no image opened): `derived/sample_label_index_v2_df.pkl` (unknown pairs by reason: the registered
+strict_v1 and loose_v1 policies were run in memory over its grade-label rows with
+`configs/data/fact_relations_261023_v2.yaml`, as the index v2 record did; gap 2 or more and its
+projects, from the grading tasks of each sample), and `labels/flags_df.pkl` with `images/taskcrops_df.pkl` (tasks that chose
+the tag `hepatorenal_contrast_impossible`, mapped to samples by `sonoai.data.label_facts.task_samples`). Check: the kept
+rows of this run equal Tables 1 and 2 (same positives, mismatches and negatives per grade), and the gap 0 and 1 totals
+equal Table 5 (675, 407). Added: Table 2a (unknown by reason), the "Gap 2 or more" column of Table 5 with Table 5a, and Table 6a
+(hepatorenal impossible). Every earlier number is kept.
 
 ## Limitations
 
