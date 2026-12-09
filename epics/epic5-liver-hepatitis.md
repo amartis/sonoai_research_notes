@@ -81,8 +81,8 @@ State: decided 2026-12-09 in [DEC-184](../decisions/DEC-184-epic5-metrics-two-im
 <!-- epic-status:topic-metrics:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-452 (Epic 5 report over fold rotations: threshold per fold rotation, pooled test results with a bootstrap over datasource groups, the bar and the cirrhosis bar, the liver-area check; synthetic tests (DEC-184)) | In Progress | its work |
 | TASK-335 (Decide: epic 5 metrics - image score, threshold rule, final bar values and a specificity bar on cirrhosis or steatosis negatives, intervals over groups, checkpoint selection, per-sample record (DEC-139)) | Review | the user's review |
+| TASK-452 (Epic 5 report over fold rotations: threshold per fold rotation, pooled test results with a bootstrap over datasource groups, the bar and the cirrhosis bar, the liver-area check; synthetic tests (DEC-184)) | To Do | dependency TASK-451 is Review |
 
 *Table: the 2 board tasks with labels epic5 and topic-metrics, 2 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-metrics:end -->
@@ -126,7 +126,6 @@ State: open. To decide: balancing; loss and optimiser; augmentation and the brig
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-452 (Epic 5 report over fold rotations: threshold per fold rotation, pooled test results with a bootstrap over datasource groups, the bar and the cirrhosis bar, the liver-area check; synthetic tests (DEC-184)) | dev02 | none found | - | - | - |
 | TASK-331 (Epic 5 hepatitis count on 261023: positives, negatives and left-out samples (the two labeling passes disagree) per datasource group, labeling project and policy, co-labels with other diffuse diseases; dataset record (DEC-139)) | @data | claude/dev02/data-t331-hepatitis-counts | 2026-12-09 06:59 | yes, not local | no next step in the last note; it begins: [dev02/data-t331-hepatitis-counts] Follow-up: polygon table read (added by the coordinator, DEC-167). Median hepatitis p... |
 | TASK-332 (Epic status script: one generated task table per topic board label on pages with topic markers; other pages unchanged (DEC-140)) | - | claude/dev02/coord-t332-topic-blocks | 2026-12-09 06:56 | yes, not local | no next step in the last note; it begins: [dev02/coord-t332-topic-blocks] Done: topic blocks in scripts/epic_status.py, 3 new tests, workflow.md section. check.sh... |
 | TASK-333 (Decide: epic 5 model task definition - target form (image-level head, pixel target read as an image score as in epic 3, or both), a side class beside hepatitis, targets of positives without a polygon (DEC-139)) | - | none found | - | - | - |
