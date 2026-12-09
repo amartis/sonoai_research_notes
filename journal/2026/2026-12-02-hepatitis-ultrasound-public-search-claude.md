@@ -25,8 +25,10 @@ them; none was reproduced. Project facts are aggregates from committed records, 
 This holds for Sections 1 to 7. Section 8 reports three later steps of the same day, done after
 the user approved them: there, one set was downloaded and files were counted on disk. Section 9
 (from 2026-12-03) reports further approved steps: files were counted on disk and in archive
-listings, and one more project table was read by script. In no step was an image opened or a
-report text read.
+listings, and one more project table was read by script. In no step was an image opened. No
+report text was read, with one exception that the user approved (Section 9, second entry of
+2026-12-03): a script counted, in the liver reports of one set, the reports that contain each of
+five words, and printed only the counts; no report text was shown, quoted or stored.
 
 Terms. **B-mode**: the ordinary grey-scale ultrasound image. **Hepatitis**: inflammation of the
 liver. **Fibrosis stage F0 to F4**: the amount of scar tissue as scored on a biopsy (METAVIR
@@ -79,6 +81,19 @@ paper. **Kappa**: agreement between two readings beyond chance (0 = chance, 1 = 
    intact: its liver part has 3,577 images of 1,784 report numbers; its reports were not read.
    The work is now a board task of epic 4, TASK-392 (public hepatitis ultrasound dataset search
    and follow-up), and this note is its journal.
+8. **Second journal entry of 2026-12-03 (Section 9).** The liver reports of the report set of
+   the PLA General Hospital do not name hepatitis: 0 of 1,394 reports contain the Chinese word
+   for it, 0 the words for cirrhosis and for fatty liver, 1 the word for diffuse and 2 the words
+   for a coarsened echo (counted by script, counts only, with the user's approval). The public
+   file holds the findings of each report and, most likely, not its diagnosis (inference from
+   these counts). So this set gives no hepatitis label either, and point 1 holds for it too. Its
+   liver part is unpacked: 3,577 images, of which 2,784 have a report.
+9. **Third journal entry of 2026-12-03 (Section 9).** A search of public pages for the source
+   of the new Kaggle set found the names of its 7 box classes and a probable hospital of origin
+   of its liver lesion part (a hospital in Bangkok; my inference, not confirmed), but no page of
+   the organiser and no source of its fibrosis part. The second report set of point 4 (Union
+   Hospital) is not an open image set: its page asks for a subscription and lists one small
+   document, no image archive.
 
 ## 1. Why no such set exists
 
@@ -104,7 +119,7 @@ says how far the label is from hepatitis. No row holds a hepatitis label.
 | 2 | "Liver Fibrosis Severity Prediction", Kaggle, two parts (label files; images named "Medical Image Prediction 1_1") [11] | Train: 1,438 images of 422 subjects; test: 334 images. Three views in train: intercostal 490, liver with right kidney 478, subcostal hepatic vein 470. Images: 4.6 GB of PNG | SWE stage (F0-1 1,212; F2 146; F3 17; F4 30; missing 33) and FibroScan stiffness (2.4 to 46.0 kPa) with its stage (F0 1,022; F1 191; F2 84; F3 54; F4 87), train part | Fibrosis by elastography; cause of disease unknown | Open; Apache 2.0 set by the uploader; no description, no paper, source unknown; the label part has 9 downloads | New: not in the census. B-mode is inferred from the view names |
 | 3 | Saudi NAFLD set [12] | 10,352 images of 384 patients | Fat grade and fibrosis stage from biopsy | Fatty liver patients; the paper diagnosed NASH from the biopsy score, but the atlas entry says raw scores are not released [7] (files not opened) | Signed agreement, non-commercial research only | Held back in [TASK-347](../../../backlog/tasks/task-347%20-%20Later-epic-4-downloads-public-ultrasound-sets-skipped-or-behind-an-agreement-in-TASK-338-and-TASK-339-DEC-142.md) (later epic 4 downloads: sets behind an agreement) |
 | 4 | BEHSOF | 1,669 images of 113 people (census) | Fatty liver with FibroScan-based fat and fibrosis grades, as a 2026 study used it (95 patients with 1,328 images and 18 patients with 185 images) [13] | Fatty liver patients | Open (third-party copy) | On disk ([record](../../../docs/datasets/public/behsof-kaggle.md)) |
-| 5 | Two sets of images with Chinese reports: (a) PLA General Hospital [14]; (b) Union Hospital, Wuhan [15] | (a) liver part: 1,395 patients in the paper, 1,394 records in the public archive, two images and one free-text finding each [7]. (b) 9,695 images in 4,109 examinations of thyroid, breast and liver; liver share not stated | Free-text findings written by the examining doctor | The same kind of label as epic 5's (a reader's words). Whether the liver reports name hepatitis or diffuse change was not checked: it needs the download | (a) Google Drive, no licence stated, usable under [DEC-143](../../decisions/DEC-143-public-sets-no-licence-usable.md) (public sets with no licence stated are usable). (b) IEEE DataPort, CC BY 4.0; download terms not checked | In the census (stage 1 notes; [round 6](2026-12-02-epic4-census-gap-search-round6-claude.md)); not downloaded |
+| 5 | Two sets of images with Chinese reports: (a) PLA General Hospital [14]; (b) Union Hospital, Wuhan [15] | (a) liver part: 1,395 patients in the paper, 1,394 records in the public archive, two images and one free-text finding each [7]. (b) 9,695 images in 4,109 examinations of thyroid, breast and liver; liver share not stated | Free-text findings written by the examining doctor | The same kind of label as epic 5's (a reader's words). Whether the liver reports name hepatitis or diffuse change was not checked: it needs the download. Checked on 2026-12-03 for (a): no liver report names hepatitis (Section 9, second entry of 2026-12-03). For (b): its page asks for a subscription and lists no image archive (Section 9, third entry of 2026-12-03) | (a) Google Drive, no licence stated, usable under [DEC-143](../../decisions/DEC-143-public-sets-no-licence-usable.md) (public sets with no licence stated are usable). (b) IEEE DataPort, CC BY 4.0; download terms not checked | In the census (stage 1 notes; [round 6](2026-12-02-epic4-census-gap-search-round6-claude.md)); not downloaded |
 | 6 | Figures of open-access papers | 556 open-access articles (710 with closed ones) have figure legends with "hepatitis" and an ultrasound word (Europe PMC; counted per article, the two words may sit in different legends). Open-i lists 1,175 ultrasound-type figures matching "hepatitis" | The legend text | Upper bounds; how many show a liver with hepatitis was not checked | Per article licence | Not collected; opening journal figures and saving them in the shared literature folder each need the user's approval per task |
 | 7 | OpenMultiModalLiverCirrhosisDataset, Zenodo [16] | 1,080 cases with MRI, CT and ultrasound volumes, F0 to F4 | None: "fully synthetic" by its author's own page | Not usable as real data | Open, CC BY 4.0 | New; listed so it is not mistaken for patient data |
 | 8 | Hospital cohorts of chronic hepatitis B (Table 1, reason 2) | Hundreds of patients each | Biopsy fibrosis stage; inflammation grade in [4] | The only data with an inflammation label | "On request" from the authors | Not asked |
@@ -174,7 +189,9 @@ Table 3. Sources searched on 2026-12-02 and what they returned. "Hits" counts re
    [DEC-142](../../decisions/DEC-142-epic4-disease-label-public-sets-common-box.md), the epic 4
    list of disease-label sets) and find its source.
 3. **Download row 5(a) of Table 2 and count the liver reports** that name hepatitis or a diffuse
-   change of the liver texture. The word list needs a reader of Chinese medical reports.
+   change of the liver texture. The word list needs a reader of Chinese medical reports. Done on
+   2026-12-03 with a starting list of five words; the result is negative (Section 9, second
+   entry of 2026-12-03).
 4. **Search Roboflow Universe through the epic 2 index**, after the user's ok for its tables, and
    add the word to the next discovery run if it was not a keyword.
 5. **Write to the authors of the hepatitis B cohorts** (row 8 of Table 2) only if an inflammation
@@ -182,27 +199,30 @@ Table 3. Sources searched on 2026-12-02 and what they returned. "Hits" counts re
 
 ## 7. Sources
 
-All read on 2026-12-02. A = abstract or record page read; F = full text searched by keyword.
+Each entry: its number within the group, then in bold the number cited in the text. Read on
+2026-12-02 unless an entry gives another date. A = abstract or record page read; F = full text
+searched by keyword.
 
-1. Children with acute viral hepatitis, ultrasound findings. *BMC Res Notes* 2021. [doi:10.1186/s13104-021-05510-1](https://doi.org/10.1186/s13104-021-05510-1). F.
-2. Ultrasound for compensated cirrhosis in chronic hepatitis C. *Medicine (Baltimore)* 2019. [doi:10.1097/MD.0000000000016270](https://doi.org/10.1097/MD.0000000000016270). F.
-3. Paired liver-spleen high-frequency ultrasound network, chronic hepatitis B. *J Gastroenterol* 2026. [doi:10.1007/s00535-025-02331-y](https://doi.org/10.1007/s00535-025-02331-y). A.
-4. Dual-task network for fibrosis and inflammation, chronic hepatitis B. *J Clin Transl Hepatol* 2022. [doi:10.14218/JCTH.2021.00447](https://doi.org/10.14218/JCTH.2021.00447). F (data statement: on request).
-5. Deep learning radiomics of elastography, international study. *Vis Comput Ind Biomed Art* 2025. [PMC12354435](https://pmc.ncbi.nlm.nih.gov/articles/PMC12354435/). F (data statement).
-6. Survey of public ultrasound datasets and models. *NPJ Digit Med* 2025. [doi:10.1038/s41746-025-02162-4](https://doi.org/10.1038/s41746-025-02162-4). F.
-7. Atlas of open medical ultrasound datasets, liver and gallbladder section and entries 0506, 0508, 1903. [github.com/eliasstenhede/open-medical-ultrasound-datasets](https://github.com/eliasstenhede/open-medical-ultrasound-datasets). F.
-8. UltraBench 2. [arXiv:2609.28610](https://arxiv.org/abs/2609.28610). F.
-9. Joo et al. Classification of liver fibrosis from heterogeneous ultrasound image. *IEEE Access* 2023;11:9920-9930. [doi:10.1109/ACCESS.2023.3240216](https://doi.org/10.1109/ACCESS.2023.3240216) (Crossref record). Kaggle copy: [vibhingupta028/liver-histopathology-fibrosis-ultrasound-images](https://www.kaggle.com/datasets/vibhingupta028/liver-histopathology-fibrosis-ultrasound-images), version of 2024-08-27. A.
-10. Automated classification of liver fibrosis stages using ultrasound imaging. *BMC Med Imaging* 2024. [doi:10.1186/s12880-024-01209-4](https://doi.org/10.1186/s12880-024-01209-4). F.
-11. Kaggle: [thapakornsae/liver-fibrosis-severity-prediction](https://www.kaggle.com/datasets/thapakornsae/liver-fibrosis-severity-prediction) (label files) and [thapakornsae/medical-image-prediction-1-1](https://www.kaggle.com/datasets/thapakornsae/medical-image-prediction-1-1) (images), both updated 2025-10-12. Record pages and the train label file.
-12. Saudi NAFLD ultrasound dataset. *Data Brief* 2025. [doi:10.1016/j.dib.2024.111266](https://doi.org/10.1016/j.dib.2024.111266); data [doi:10.17605/OSF.IO/C2YG8](https://doi.org/10.17605/OSF.IO/C2YG8). F.
-13. Deep learning for steatosis and fibrosis with a FibroScan-labelled ultrasound dataset. *Abdom Radiol* 2026. [doi:10.1007/s00261-025-05309-9](https://doi.org/10.1007/s00261-025-05309-9). A.
-14. Li et al. Ultrasound report generation with cross-modality feature alignment. *IEEE Trans Med Imaging*. [doi:10.1109/TMI.2024.3424978](https://doi.org/10.1109/TMI.2024.3424978); [arXiv:2406.00644](https://arxiv.org/abs/2406.00644); data link on [github.com/LijunRio/Ultrasound-Report-Generation](https://github.com/LijunRio/Ultrasound-Report-Generation). F (arXiv).
-15. Ultrasonic report data, IEEE DataPort, 2026. [doi:10.21227/g85n-vd10](https://doi.org/10.21227/g85n-vd10). A.
-16. OpenMultiModalLiverCirrhosisDataset. [doi:10.5281/zenodo.18950333](https://doi.org/10.5281/zenodo.18950333); author's page [github.com/drsanjayagal/OpenMultiModalLiverCirrhosisDataset](https://github.com/drsanjayagal/OpenMultiModalLiverCirrhosisDataset). A.
-17. LUS-7Seg. Mendeley Data, 2026. [doi:10.17632/cwc37g672d.1](https://doi.org/10.17632/cwc37g672d.1). A.
-18. Wu et al. Quantitative analysis of ultrasound images for computer-aided diagnosis. *J Med Imaging* 2016;3(1):014501. [doi:10.1117/1.JMI.3.1.014501](https://doi.org/10.1117/1.JMI.3.1.014501); data: Brown Digital Repository, [item bdr:841731](https://repository.library.brown.edu/studio/item/bdr:841731/). A.
-19. Code page of a participant of the i-squared hackathon. [github.com/Squidisverycool/ISquaredHackathonMedviz](https://github.com/Squidisverycool/ISquaredHackathonMedviz). F.
+1. **[1]** Children with acute viral hepatitis, ultrasound findings. *BMC Res Notes* 2021. [doi:10.1186/s13104-021-05510-1](https://doi.org/10.1186/s13104-021-05510-1). F.
+2. **[2]** Ultrasound for compensated cirrhosis in chronic hepatitis C. *Medicine (Baltimore)* 2019. [doi:10.1097/MD.0000000000016270](https://doi.org/10.1097/MD.0000000000016270). F.
+3. **[3]** Paired liver-spleen high-frequency ultrasound network, chronic hepatitis B. *J Gastroenterol* 2026. [doi:10.1007/s00535-025-02331-y](https://doi.org/10.1007/s00535-025-02331-y). A.
+4. **[4]** Dual-task network for fibrosis and inflammation, chronic hepatitis B. *J Clin Transl Hepatol* 2022. [doi:10.14218/JCTH.2021.00447](https://doi.org/10.14218/JCTH.2021.00447). F (data statement: on request).
+5. **[5]** Deep learning radiomics of elastography, international study. *Vis Comput Ind Biomed Art* 2025. [PMC12354435](https://pmc.ncbi.nlm.nih.gov/articles/PMC12354435/). F (data statement).
+6. **[6]** Survey of public ultrasound datasets and models. *NPJ Digit Med* 2025. [doi:10.1038/s41746-025-02162-4](https://doi.org/10.1038/s41746-025-02162-4). F.
+7. **[7]** Atlas of open medical ultrasound datasets, liver and gallbladder section and entries 0506, 0508, 1903. [github.com/eliasstenhede/open-medical-ultrasound-datasets](https://github.com/eliasstenhede/open-medical-ultrasound-datasets). F.
+8. **[8]** UltraBench 2. [arXiv:2609.28610](https://arxiv.org/abs/2609.28610). F.
+9. **[9]** Joo et al. Classification of liver fibrosis from heterogeneous ultrasound image. *IEEE Access* 2023;11:9920-9930. [doi:10.1109/ACCESS.2023.3240216](https://doi.org/10.1109/ACCESS.2023.3240216) (Crossref record). Kaggle copy: [vibhingupta028/liver-histopathology-fibrosis-ultrasound-images](https://www.kaggle.com/datasets/vibhingupta028/liver-histopathology-fibrosis-ultrasound-images), version of 2024-08-27. A.
+10. **[10]** Automated classification of liver fibrosis stages using ultrasound imaging. *BMC Med Imaging* 2024. [doi:10.1186/s12880-024-01209-4](https://doi.org/10.1186/s12880-024-01209-4). F.
+11. **[11]** Kaggle: [thapakornsae/liver-fibrosis-severity-prediction](https://www.kaggle.com/datasets/thapakornsae/liver-fibrosis-severity-prediction) (label files) and [thapakornsae/medical-image-prediction-1-1](https://www.kaggle.com/datasets/thapakornsae/medical-image-prediction-1-1) (images), both updated 2025-10-12. Record pages and the train label file.
+12. **[12]** Saudi NAFLD ultrasound dataset. *Data Brief* 2025. [doi:10.1016/j.dib.2024.111266](https://doi.org/10.1016/j.dib.2024.111266); data [doi:10.17605/OSF.IO/C2YG8](https://doi.org/10.17605/OSF.IO/C2YG8). F.
+13. **[13]** Deep learning for steatosis and fibrosis with a FibroScan-labelled ultrasound dataset. *Abdom Radiol* 2026. [doi:10.1007/s00261-025-05309-9](https://doi.org/10.1007/s00261-025-05309-9). A.
+14. **[14]** Li et al. Ultrasound report generation with cross-modality feature alignment. *IEEE Trans Med Imaging*. [doi:10.1109/TMI.2024.3424978](https://doi.org/10.1109/TMI.2024.3424978); [arXiv:2406.00644](https://arxiv.org/abs/2406.00644); data link on [github.com/LijunRio/Ultrasound-Report-Generation](https://github.com/LijunRio/Ultrasound-Report-Generation). F (arXiv).
+15. **[15]** Ultrasonic report data, IEEE DataPort, 2026. [doi:10.21227/g85n-vd10](https://doi.org/10.21227/g85n-vd10). A.
+16. **[16]** OpenMultiModalLiverCirrhosisDataset. [doi:10.5281/zenodo.18950333](https://doi.org/10.5281/zenodo.18950333); author's page [github.com/drsanjayagal/OpenMultiModalLiverCirrhosisDataset](https://github.com/drsanjayagal/OpenMultiModalLiverCirrhosisDataset). A.
+17. **[17]** LUS-7Seg. Mendeley Data, 2026. [doi:10.17632/cwc37g672d.1](https://doi.org/10.17632/cwc37g672d.1). A.
+18. **[18]** Wu et al. Quantitative analysis of ultrasound images for computer-aided diagnosis. *J Med Imaging* 2016;3(1):014501. [doi:10.1117/1.JMI.3.1.014501](https://doi.org/10.1117/1.JMI.3.1.014501); data: Brown Digital Repository, [item bdr:841731](https://repository.library.brown.edu/studio/item/bdr:841731/). A.
+19. **[19]** Code page of a participant of the i-squared hackathon. [github.com/Squidisverycool/ISquaredHackathonMedviz](https://github.com/Squidisverycool/ISquaredHackathonMedviz). F.
+20. **[20]** Chaiteerakij et al. Artificial intelligence for ultrasonographic detection and diagnosis of hepatocellular carcinoma and cholangiocarcinoma. *Sci Rep* 2024;14. [doi:10.1038/s41598-024-71657-z](https://doi.org/10.1038/s41598-024-71657-z). F (open-access text, read on 2026-12-03).
 
 ## 8. Follow-up on 2026-12-02, after the user's approvals
 
@@ -265,7 +285,7 @@ or from the table named; n is given with each count.
    iSquared Hackathon that the census lists as another Kaggle upload (Section 4, point 5); so
    both parts are probably data of that hackathon (my inference; organiser and hospital not
    found). Row 2 of Table 2 said "1,772 labelled images"; that count is confirmed. Unpacked on
-   2026-12-03 (Section 9, point 3).
+   2026-12-03 (Section 9, point 3). Source search of 2026-12-03: Section 9, third entry.
 4. **A RAR file can be unpacked on machine01.** The report set is one RAR file. 7-Zip 26.00 is
    installed on machine01 and lists RAR among its formats; an earlier task note said that no
    RAR tool exists. Not tried on a file. Tried on 2026-12-03: 7-Zip lists the archive but
@@ -379,6 +399,8 @@ their results. n is given with each count.
    the set's folder; its removal waits for the user's ok.
    **Not known:** whether the liver reports name hepatitis or a diffuse change. That needs the
    unpacked report file and the user's decision whether a script may count reports by word.
+   Both came later the same day: the count is in the second entry of 2026-12-03 below, and the
+   temporary file is deleted.
 5. **Records and board.** On master since 2026-12-03: the corrected
    [record of the F0 to F4 set](../../../docs/datasets/public/liver-fibrosis-f0-f4-kaggle.md),
    the [record of the new Kaggle set](../../../docs/datasets/public/kaggle-liver-fibrosis-severity.md)
@@ -396,4 +418,144 @@ their results. n is given with each count.
    the liver reports, after the user's answers), 12 (follow the candidates of the hepatitis
    queries through the ultrasound check of
    [TASK-211](../../../backlog/tasks/task-211%20-%20Epic-2-first-index-run-discover-image-index-and-ultrasound-check-over-Universe-aggregate-report-with-the-histogram-of-the-ultrasound-sample-encounter-rate-for-the-user-DEC-081-outcome-D1.md),
-   the first index run of epic 2).
+   the first index run of epic 2). Step 11 was done later the same day (second entry below).
+
+### 2026-12-03, second entry: plan step 11, the liver part of the report set
+
+The user answered "ok" to the three questions that followed the first entry: (1) unpack the liver
+part of the report set of the PLA General Hospital (Table 2 row 5a) and update its record; (2)
+let a script count the liver reports that contain a word of a list of five words, and print only
+the counts; (3) delete the temporary file of the download tool and remove the working copy of
+the merged records branch. Answer (2) is an exception, for this task, to point 5 (report text) of
+[DEC-142](../../decisions/DEC-142-epic4-disease-label-public-sets-common-box.md) (the epic 4 list
+of disease-label sets), which says that agents count report files but do not read, quote or
+summarise report text. No image was opened. No report text was shown, quoted or stored: the
+script printed counts, and the names and kinds of the five fields of a report entry.
+
+Table 6. Plan step 11 of TASK-392 (the board task of this work) on 2026-12-03, by part, with
+results. n is given with each count.
+
+| Part | What was done | Result | How checked |
+|---|---|---|---|
+| Unpack | The liver image folder and the liver report file were unpacked into a new folder beside the archive, with the system library libarchive | 3,578 files, 68,178,517 bytes: 3,577 images and one report file; 45.5 GiB stay free in the common box public folder | Size and CRC-32 of every file against the archive's own listing, while it was written and when read back from disk; first bytes of every image file |
+| Structure of the liver report file | Read by script: groups, fields and image references | 1,394 report entries in three groups; two image references each; 2,784 of the 3,577 liver images have a report, 793 have none | Counts by script; every image reference names a file of the image folder |
+| Word count | A script counted the entries whose findings text contains each of five words and one control word | Hepatitis 0, cirrhosis 0, fatty liver 0, diffuse 1, coarsened echo 2 (n = 1,394); the control word for liver is in all 1,394 | The control word; no entry holds white space that could split a word |
+| Clean-up | The 164-byte temporary file of the download tool was deleted; the working copy of the merged records branch was removed | The set's folder holds the archive and the unpacked folder | Folder listing |
+
+1. **The public liver reports do not name hepatitis.** Of the 1,394 report entries, 0 contain
+   肝炎 (hepatitis), 0 contain 肝硬化 (cirrhosis), 0 contain 脂肪肝 (fatty liver), 1 contains 弥漫
+   (diffuse) and 2 contain 回声增粗 (coarsened echo); 3 entries contain any of the five. The
+   control word 肝 (liver) is in all 1,394, and no entry holds white space, so the matching
+   works on this text. The three diagnosis words are absent from 1,394 reports of liver
+   examinations of a hospital, and the file has one text field per entry, the findings. So the
+   public file most likely holds what the doctor saw and not the diagnosis part of the report
+   (my inference from the counts and from the name the authors' code uses for the field; no
+   text was read). **Limits:** the five words are my own starting list, which no reader of
+   Chinese ultrasound reports has checked; they were counted in simplified writing only; words
+   that describe the liver texture in other terms (for example coarse, increased, fine or
+   uneven) were not counted, because a wider list needs the user's yes.
+2. **The report file explains the count difference of the first entry.** The file has three
+   groups, the authors' own split: 975 train, 140 validation and 279 test entries (n = 1,394).
+   That is the atlas's count [7] and one fewer than the paper's 1,395 liver patients [14]. An
+   entry has a report number (unique), the findings text (not empty in any entry), two image
+   references, a cluster label and the name of its group. Every reference names a file of the
+   image folder and carries the entry's own report number. 1,394 of the folder's 1,784 report
+   numbers have an entry; the other 390 report numbers (789 images) have no report in the
+   file. 4 entries name the same file twice (the 4 report numbers with one image), and 4 third
+   images of report numbers with an entry are not named. So 2,784 of the 3,577 liver images
+   have a report, and 793 have none. No report number is in two groups.
+3. **The cluster label is not a diagnosis.** It has 18 values with 19 to 356 entries each (the
+   largest four: 356, 149, 133, 132). By the authors' public code on their GitHub page [14],
+   read on 2026-12-03, it is most likely a cluster number of the report text made without
+   supervision (word counts of the segmented text, a projection to two dimensions, K-means;
+   the settings file gives 18 clusters for the liver), which the paper uses as guidance for its
+   report generator (my reading of the code; the paper's text on this step was not re-read).
+   What each cluster stands for is not known without the report text.
+4. **Unpacking and integrity.** A short script used libarchive, as the archive test of the
+   first entry did; no software was installed. It writes only into a new folder, writes
+   regular files only and refuses unsafe paths. All 3,578 files have the size and the CRC-32 of
+   the archive's listing, both while written and when read back; the folder holds no other
+   file. By their first bytes the 3,577 images are JPEG files. The breast and thyroid parts and
+   the small text file stay packed.
+5. **What this changes in Sections 2 and 6, and what is open.** Table 2 row 5(a): the question
+   in its "Relation" cell is answered for this set: no liver report names hepatitis, and 3 of
+   1,394 contain a word for a diffuse change from the list. Proposal 3 is done with the
+   starting list; its result is negative. Summary point 1 (no public ultrasound set with a
+   hepatitis label) now also holds for this set. The set stays usable as 2,784 liver images
+   with a findings text each, under the trust notes of its record. Open: whether a wider word
+   list is counted (the user's decision, better with a reader of Chinese ultrasound reports);
+   row 5(b) of Table 2 (the report set of the Union Hospital) is not downloaded; plan steps 9,
+   10 and 12 of TASK-392 (the board task of this work). Row 5(b) and step 9 were looked at
+   later the same day (third entry below).
+6. **Records and board.** The
+   [record of the report set](../../../docs/datasets/public/chinese-us-reports-li2024.md) is
+   updated on the task's branch `claude/dev02/infra-t392-hepatitis-sets` of the code repo
+   (pushed to the team's Gogs server; not merged into master on 2026-12-03, because the merge
+   waits for the user's go-ahead): location of the unpacked liver part, structure of the liver
+   report file, the word counts. The list of public sources of the data catalog (epic 8) names
+   the unpacked folder on that branch, so after the merge the next ingest of public sets will
+   register the 3,577 liver images. TASK-392 holds the step note of step 11 on the same branch.
+
+### 2026-12-03, third entry: plan step 9 (source of the new Kaggle set) and the second report set
+
+After the second entry, public pages were searched for the source of the new Kaggle set (Table 2
+row 2), and the page of the second report set (Table 2 row 5b) was read. Nothing was downloaded
+and no image was opened. Read: the Kaggle records and file lists of the uploader's other sets,
+the code page of one hackathon participant [19], the open-access text of one study [20], the
+page of the second report set [15], and the results of 5 web searches.
+
+Table 7. Results of the source search for the new Kaggle set and of the access check of the
+second report set, 2026-12-03. "What it rests on" says how sure each result is.
+
+| Question | Result | What it rests on |
+|---|---|---|
+| Names of the 7 box classes of the liver lesion part | FFC, FFS, HCC, cyst, hemangioma, dysplastic, CCA | The class list on the code page of one participant [19]. Which class number carries which name is not stated there; the list order is likely, not verified |
+| Origin of the liver lesion part | Probably the group of King Chulalongkorn Memorial Hospital, Bangkok [20] | My inference: its study names seven lesion types, of which five are in the participant's list and two are near; the uploader of the hackathon's detection data has a Kaggle display name in Thai script. No page of the organiser was found (3 web searches for the hackathon's name) |
+| Origin of the fibrosis part | Not found | 1 web search; none of the uploader's four Kaggle sets has a description |
+| Why 447 fibrosis images have no label row | Not explained | Their names have the same form as the others (24 hexadecimal characters) and carry no subject or group; none is a byte copy of a labelled image |
+| Second report set, Union Hospital (Table 2 row 5b) | Not an open image set | Its IEEE DataPort page [15], read without a login: "Subscription Required", and one listed file of 13.5 kB (a document) |
+
+1. **The 7 box classes have names, from a participant's page.** The page calls itself the
+   winning solution of the liver ultrasound detection challenge of the iSquared Hackathon and
+   lists the class labels FFC, FFS, HCC, cyst, hemangioma, dysplastic and CCA [19]. In my
+   reading these are: a focal fatty change, focal fatty sparing, hepatocellular carcinoma, cyst,
+   hemangioma, a dysplastic nodule and cholangiocarcinoma (the page does not spell them out). If
+   the class numbers 0 to 6 follow the order of that list, the 8,709 boxes of the set are 962,
+   1,806, 1,740, 1,358, 1,342, 626 and 875 in that order; this mapping is not verified.
+2. **The liver lesion part probably comes from a hospital in Bangkok.** A study of King
+   Chulalongkorn Memorial Hospital and Roi-et Hospital, Thailand, trained a detector for seven
+   types of focal liver lesions: hepatocellular carcinoma, cholangiocarcinoma, focal fatty
+   infiltration, focal fatty sparing, cyst, hemangioma and regenerative nodules, on 26,288
+   images of 5,444 patients, of which 9,397 images show a lesion and 16,891 show none [20]. The
+   Kaggle part has 14,448 images, 7,222 with boxes and 7,226 without (Section 8, point 3). The
+   study states approval by its review board with consent waived, data without patient details,
+   and data "available from the corresponding author on reasonable request" [20]. Nothing found
+   says that this data was released for a contest, or under which terms; so origin and consent
+   stay unconfirmed, and the low trust level of the set's record stands.
+3. **The uploader posted four sets on one day.** All four were last updated on 2025-10-12 and
+   have no description: the image set of Table 2 row 2 (4.3 GB), its label files, a smaller
+   image set (377 MB) and one set named as data for EEG classification. That fits a contest
+   with several tasks in October 2025. The smaller image set adds nothing: its 963 images all
+   have a file of the same name and size in the fibrosis part already on disk (616 with a train
+   row, 155 with a test row, 192 without a label row; from its Kaggle file list, not
+   downloaded).
+4. **The fibrosis part and its 447 images without a label row stay unexplained.** No study with
+   these labels and views was found. The image names are 24 hexadecimal characters for labelled
+   and unlabelled images alike (one unlabelled name is longer), and the subject numbers of the
+   train file are not part of the names. The unlabelled images are not byte copies of labelled
+   ones. They may be a part that the organiser held back (not known).
+5. **The second report set is closed for now.** Row 5(b) of Table 2 named a set of 9,695 images
+   in 4,109 examinations of the Union Hospital in Wuhan, with a CC BY 4.0 licence in its DOI
+   record [15]. Its page on IEEE DataPort, read on 2026-12-03 without a login, marks it as a
+   set that needs a subscription to IEEE DataPort, and lists a single file of 13.5 kB, a text
+   document. So
+   the images are not in the public record, or are behind the subscription; which of the two
+   cannot be seen without a login. Its description speaks of "finalized Chinese diagnostic
+   reports", so it may hold the diagnosis part that the first set lacks (not checked). The row
+   of this set in the epic 4 census (the dataset list of the stage 1 study) still calls it
+   open; that list is outside this task.
+6. **What stays open of step 9.** The check that the images are B-mode needs a person or the
+   ultrasound check of epic 2 (Roboflow Universe scraping), because no agent opens an image.
+   Asking the uploader, the hackathon's organiser or the study's authors about origin and
+   consent is the user's decision. The record of the set holds the results above on the task's
+   branch `claude/dev02/infra-t392-hepatitis-sets` (not merged into master on 2026-12-03).
