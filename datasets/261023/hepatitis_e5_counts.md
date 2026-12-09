@@ -19,23 +19,23 @@ The counting code is a throw-away script outside the repo.
 Reporting checklists (CLAIM, STARD): not applicable. This is a count of labels: no model is trained or
 evaluated, no split is made, no threshold is set. No CIs on counts: every number is a count over the full
 tables. The only intervals are the Wilson intervals of the reading at the end (Wilson 1927,
-[doi:10.1080/01621459.1927.10502953](https://doi.org/10.1080/01621459.1927.10502953)).
+[doi:10.1080/01621459.1927.10502953](https://doi.org/10.1080/01621459.1927.10502953); the DOI redirects to the publisher, whose page refused an automated request (HTTP 403), so the citation content is unverified here).
 
 ## Summary
 
 1. **Positives: 351 under strict_v1 and under loose_v1** (n = samples; index v1: 336, DIS-077 Table 1; +15,
    +4.5%). Negatives: 15,181 (strict_v1) and 16,919 (loose_v1: 15,181 closed + 1,738 open).
 2. **The samples left out by DEC-139 rule 4 are exactly the strict_v1 contested positives**: 441 samples
-   each, difference 0 in both directions (Table 2). Contested positives are 441 on index v1 as well. So
+   each, difference 0 in both directions (Table 3). Contested positives are 441 on index v1 as well. So
    rule 4 removes nothing more from strict_v1 or loose_v1 positives and negatives: the 351 and the negatives
    are already left after it, and none of the 351 is a left-out sample.
 3. **The 351 positives are thin in groups**: 24 datasource groups have a positive, 6 have at least 20, the
-   largest group holds 15.4%, and the 6 groups with at least 20 hold 65.0% (Table 4). 88.6% of the
-   positives come from the polygon pass alone; 3 have a choice only (no pixel target).
+   largest group holds 15.4%, and the 6 groups with at least 20 hold 65.0% (Table 5). 88.6% of the
+   positives come from the polygon pass alone (the polygon pass is the labeling step that gives a hepatitis polygon; the choice pass gives a per-image hepatitis choice); 3 have a choice only (no pixel target).
 4. **Co-labels**: none of the 351 is cirrhosis or precirrhosis positive; 20 (5.7%) are steatosis grade 1 to 3
-   positive (Table 6).
+   positive (Table 7).
 5. **Polygon size**: the median hepatitis polygon covers 18.3% of the crop (n = 348) and 102.4% of the liver polygon of the same
-   labeling task (n = 280; 68 positives have none): the hepatitis polygon is about as large as the liver outline (Table 9).
+   labeling task (n = 280; 68 positives have none): the hepatitis polygon is about as large as the liver outline (Table 10).
 
 ## Method
 
@@ -47,12 +47,13 @@ tables. The only intervals are the Wilson intervals of the reading at the end (W
   hepatitis row of every sample that offers it (25,395 samples, 59 groups); the result equals the stored
   presence tables on sample, state and reason (strict_v1 15,532 rows, loose_v1 17,270 rows; 0 differences).
   A "positive" is state `positive`, reason `given`; the posrich_v1 count in Table 1 is also run in memory.
-- **Passes** (DEC-139 rule 4): choice pass = labeling projects 35 and 49; polygon pass = projects 7, 14, 36
-  and 52. A pass **gives** hepatitis when one of its labeling tasks answers `given`; it is **present and
+- **Passes** (DEC-139 rule 4, samples whose two passes disagree are left out): the **choice pass** is the labeling
+  step that gives a per-image hepatitis choice (labeling projects 35 and 49); the **polygon pass** is the labeling step
+  that gives a hepatitis polygon (projects 7, 14, 36 and 52). A pass **gives** hepatitis when one of its labeling tasks answers `given`; it is **present and
   does not give** when one of its tasks answers `closed` or `open` (a task that answers `none`, for
   example a skip, is not counted as present). In the data the choice pass is project 35 only and the
   polygon pass is projects 7, 14 and 36.
-- **Left out by rule 4**: one pass gives and the other is present and does not (both directions). Polygons
+- **Left out by DEC-139 rule 4 (samples whose two passes disagree are left out)**: one pass gives and the other is present and does not (both directions). Polygons
   of other diffuse diseases are not read, as the rule says.
 - **Contested positives** (strict_v1): reason `conflict` on the hepatitis row (a task gives, another
   answers `closed` or `open`).
@@ -70,7 +71,7 @@ tables. The only intervals are the Wilson intervals of the reading at the end (W
 
 ### Positives, negatives and index v1
 
-| Count (samples) | strict_v1, index v2 | loose_v1, index v2 | Index v1 (DIS-077 Table 1) |
+| Count (samples) | strict_v1, index v2 | loose_v1, index v2 | Index v1 (DIS-077 Table 1, epic 5 mission discussion) |
 |---|---|---|---|
 | Hepatitis positive | 351 | 351 | 336 (strict_v1) |
 | Hepatitis negative | 15,181 | 16,919 (closed 15,181, open 1,738) | 13,883 (strict_v1) |
@@ -96,7 +97,7 @@ Positives are 351 under strict_v1 and loose_v1 alike: no conformance check fails
 | Both passes give (agree) | 37 | 10.5 |
 | With a polygon (a pixel target exists) | 348 | 99.1 |
 
-Table 2a. Hepatitis positives by the pass that gives them (n = 351). The strict_v1 and loose_v1 positives
+Table 2. Hepatitis positives by the pass that gives them (n = 351). The strict_v1 and loose_v1 positives
 are the same samples in count and in these splits. Before any policy, over all 25,395 samples that offer
 hepatitis, the choice pass gives on 376 samples, the polygon pass on 456 and both on 37 (choice only 339,
 polygon only 419); the differences to the 351 positives are the contested ones and quality-skipped samples.
@@ -109,26 +110,26 @@ polygon only 419); the differences to the 351 positives are the contested ones a
 | Polygon pass gives, choice pass present and does not | 108 | 0 | 108 |
 | **Total** | **441** | 3 | **441** |
 
-Table 2. Samples left out by rule 4, both directions, and the strict_v1 contested positives (n = samples).
+Table 3. Samples left out by DEC-139 rule 4 (samples whose choice pass and polygon pass disagree on hepatitis are left out), both directions, and the strict_v1 contested positives (n = samples).
 **They are the same 441 samples: in the set left out and not in the contested set, 0; in the contested set
 and not in the set left out, 0.** loose_v1 contested (441) and the posrich_v1 `given_contested` (441) are
-the same samples. 3 more samples meet rule 4 but carry a quality skip, so every policy already has them
-as unknown; counted with them rule 4 names 444. The contested pairs are one pair of projects: every
-choice-side give is project 35 and every polygon-side give is project 36; they lie in 4 datasource groups. The 336 and 108 compare with DIS-077 Table 1 (index v1, choice
+the same samples. 3 more samples meet DEC-139 rule 4 but carry a quality skip, so every policy already has them
+as unknown; counted with them the rule names 444. The contested pairs are one pair of projects: every
+choice-side give is project 35 and every polygon-side give is project 36; they lie in 4 datasource groups. The 333 and 108 compare with DIS-077 Table 1 (the epic 5 mission discussion; index v1, choice
 and polygon pass on the same regions: choice only 335, polygon only 108, both 37): the same order of size,
 different unit (regions against samples). Samples where both passes give: 37, all positives.
 
-### Positives and negatives after rule 4
+### Positives and negatives after DEC-139 rule 4
 
 | Count (samples) | strict_v1 | loose_v1 |
 |---|---|---|
 | Positives | 351 | 351 |
-| of them left out by rule 4 | 0 | 0 |
+| of them left out by DEC-139 rule 4 | 0 | 0 |
 | Negatives | 15,181 | 16,919 |
-| of them left out by rule 4 | 0 | 0 |
+| of them left out by DEC-139 rule 4 | 0 | 0 |
 | Positives and negatives left after the rule | 351 and 15,181 | 351 and 16,919 |
 
-Table 3. After rule 4. A left-out sample has a giving task and a task that closes or leaves open, so
+Table 4. After DEC-139 rule 4 (samples whose two passes disagree are left out). A left-out sample has a giving task and a task that closes or leaves open, so
 neither policy makes it a positive or a negative; the rule changes no count of Table 1.
 
 ### Datasource groups (per policy)
@@ -147,7 +148,7 @@ neither policy makes it a positive or a negative; the rule changes no count of T
 | Largest group's share of the negatives | 19.9% (of 15,181) | 18.1% (of 16,919) |
 | Groups with a choice-only / polygon-only / both-pass positive | 2 / 20 / 4 | 2 / 20 / 4 |
 
-Table 4. Hepatitis over datasource groups. The six largest groups hold 54, 47, 44, 34, 26 and 23 positives.
+Table 5. Hepatitis over datasource groups. The six largest groups hold 54, 47, 44, 34, 26 and 23 positives.
 Positives are in 24 of the 55 groups; 17 of them have at least 5.
 
 ### Positives per labeling project (a positive given in two projects counts in both)
@@ -159,9 +160,9 @@ Positives are in 24 of the 55 groups; 17 of them have at least 5.
 | 36 | polygon pass | 37 | 10.5 |
 | 7 | polygon pass | 31 | 8.8 |
 
-Table 5. Labeling projects behind the positives (strict_v1 and loose_v1 equal). Project pairs: 14 alone 280,
+Table 6. Labeling projects behind the positives (strict_v1 and loose_v1 equal). Project pairs: 14 alone 280,
 7 alone 31, 35 and 36 together 37, 35 alone 3. Project 14 gives 79.8% of the positives; projects 35 and 36, the
-pair that DEC-139 compares, share 37. A group split is also close to a project split (see the reading).
+pair that DEC-139 (epic 5 mission) compares, share 37. A group split is also close to a project split (see the reading).
 
 ### Co-labels of the positives
 
@@ -176,13 +177,13 @@ pair that DEC-139 compares, share 37. A group split is also close to a project s
 | Any steatosis grade 1 to 3 positive | 20 | 20 |
 | Any co-label row missing (all six absent) | 6 | 0 |
 
-Table 6. Other diffuse labels on the 351 positives, each label in the presence table of the same policy
+Table 7. Other diffuse labels on the 351 positives, each label in the presence table of the same policy
 ("positive" includes `positive_grade_mismatch`; none occurs on a hepatitis positive). 5.7% of the
 positives (20 of 351) also have a steatosis grade 1 to 3 positive (17 grade 1, 3 grade 2); none is
 cirrhosis positive. Precirrhosis was labelled
 on few samples: 314 positives have no row.
 
-### Negatives in the four parts of DEC-103 rule 2
+### Negatives in the four parts of DEC-103 rule 2 (epic 3 negatives)
 
 | Part (samples) | strict_v1 negatives (n = 15,181) | Share, % | loose_v1 negatives (n = 16,919) | Share, % |
 |---|---|---|---|---|
@@ -191,7 +192,7 @@ on few samples: 314 positives have no row.
 | None | 4,605 | 30.3 | 4,605 | 27.2 |
 | Not known | 451 | 3.0 | 2,119 | 12.5 |
 
-Table 7. Hepatitis negatives in the four parts of the negatives (other labels read at strict_v1; for
+Table 8. Hepatitis negatives in the four parts of DEC-103 rule 2 (epic 3 negatives: cirrhosis, other diffuse disease, none, not known; other labels read at strict_v1; for
 loose_v1 the 1,738 open negatives mostly fall in "not known": 1,668 more than strict_v1). 66.7%
 of strict_v1 negatives (10,125 of 15,181) have another diffuse disease (cirrhosis, steatosis grade 1 to 3
 or precirrhosis); a hepatitis score must therefore separate hepatitis from steatosis and cirrhosis
@@ -210,7 +211,7 @@ livers, not only from healthy livers.
 | Draws with no test positive, % | 5.0 | 5.0 |
 | Positives left for training and validation at the median draw | 293 | 294 |
 
-Table 8. Positives in a random test part by whole datasource groups (n = 351 positives in 24 groups). The
+Table 9. Positives in a random test part of 15% by whole datasource groups, as in DEC-108 (epic 3 split) but as a sizing, not its method (n = 351 positives in 24 groups; the DEC-139 rule 6 bar is sensitivity at least 0.80, specificity at least 0.90). The
 numbers differ little between the policies.
 
 - **Positives and groups for a 15% test part.** A random test part by whole groups holds a median of 58
@@ -218,17 +219,18 @@ numbers differ little between the policies.
   because 24 groups hold the positives and 6 of them hold 65%. A test part with at least a stated number of
   positives would need a rule on the groups; if the six groups with 20 or more positives were all in the
   test part, 123 positives would remain for training and validation.
-- **The DEC-139 rule 6 bar** (sensitivity at least 0.80, specificity at least 0.90). Specificity has
+- **The DEC-139 rule 6 bar** (epic 5 mission, provisional bar; sensitivity at least 0.80, specificity at least 0.90). Specificity has
   enough samples: about 2,600 negatives in a median test part, a 95% Wilson interval of about +-1.2 points
   at 0.90. Sensitivity has few: at a median 58 positives an observed 0.80 has a 95% Wilson interval of
   0.68 to 0.88, so the lower end is below 0.80; the lower end reaches 0.80 only when the observed value is
-  about 0.90 with 50 positives (0.79 to 0.96). With 20 positives an observed 0.90 has 0.70 to 0.97, with 10
+  higher: 0.914 (53 of 58) gives 0.814 to 0.963, while 0.90 on 50 positives (45 of 50) just misses it
+  (0.786 to 0.957; 46 of 50 = 0.92 gives 0.812 to 0.968). With 20 positives an observed 0.90 has 0.70 to 0.97, with 10
   positives 0.60 to 0.98. A bar read as "the interval clears 0.80" looks reachable only with at least about 50
-  test positives and a result near 0.90; a bar read on the point estimate is possible but weak. Whether the
+  test positives and an observed sensitivity of about 0.92 or more; a bar read on the point estimate is possible but weak. Whether the
   model can reach 0.80 / 0.90 cannot be read from counts: the labels have no clinical confirmation, the two
-  passes have the lowest agreement of all labels (Cohen's kappa 0.055 on index v1 regions, DIS-077 Table 1),
+  passes have the lowest agreement of all labels (Cohen's kappa 0.055 on index v1 regions, DIS-077 Table 1, the epic 5 mission discussion),
   and 441 samples are left out by the disagreement, so the target is a reader's judgement on a small, group-concentrated set.
-- **Mission rule** (DEC-139 consequence: "if the first count shows too few positives, the mission comes back
+- **Mission rule** (a consequence in DEC-139, the epic 5 mission: "if the first count shows too few positives, the mission comes back
   to the user before any split is made"): the counts above are for the user; nothing is decided here.
 
 ## Hepatitis polygon size
@@ -239,7 +241,7 @@ numbers differ little between the policies.
 | Hepatitis polygon area, share of the liver polygon of the same labeling task | 280 | 102.4% | 101.4% | 103.5% |
 | Liver polygon area, share of the crop (same 280) | 280 | 18.4% | not computed | not computed |
 
-Table 9. Hepatitis polygon size. Read from the polygon table (`labels/polygons_df.pkl`, read only, in memory, added to the
+Table 10. Hepatitis polygon size. Read from the polygon table (`labels/polygons_df.pkl`, read only, in memory, added to the
 approved list on 2026-12-09). Polygon area by the shoelace formula in percent of the crop, summed over the hepatitis
 polygons of the one labeling task that gives the positive (every one of the 348 positives has exactly one such task and at least
 one hepatitis polygon; 370 hepatitis polygons in all). The 3 positives with a choice only have no polygon and are not in
@@ -255,9 +257,9 @@ overlap.
 
 ## Limitations
 
-- Passes are taken from the labeling project, as DEC-139 names them; "present" needs a closed or open
+- Passes are taken from the labeling project, as DEC-139 (epic 5 mission) names them; "present" needs a closed or open
   answer, so a task that is visited and skipped does not count as disagreeing. A looser reading of "present"
   could add samples; not counted.
 - The test-part reading is random orders of groups with a 15% sample threshold on the samples that have a
-  state, not the epic 3 procedure of DEC-108 in full.
+  state, not the epic 3 split procedure of DEC-108 in full.
 - Samples are not patients: several samples can come from one patient; patients are not identified in the data.
