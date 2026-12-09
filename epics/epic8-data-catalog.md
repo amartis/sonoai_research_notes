@@ -87,7 +87,7 @@ Table: decision points of epic 8.
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-454 (Epic 8: datasource groups join near-matched datasources only above an overlap bar (DEC-185)) | dev01 | none found | - | - | - |
+| TASK-454 (Epic 8: datasource groups join near-matched datasources only above an overlap bar (DEC-185)) | dev01 | claude/dev01/method-t454-groups-bar | 2026-12-09 13:32 | yes, differs from local | no next step in the last note; it begins: [dev01/method-t454-groups-bar] Started in worktree ../ml_research-wt/method-t454-groups-bar, branch claude/dev01/method-... |
 | TASK-376 (Epic 8 first fill of the data catalog on machine01: ingest dataset 261023, the epic 2 index and dedup tables and the epic 4 public sets, check, and a counts-only report including datasource groups by both rules (DEC-159)) | @data | claude/dev01/data-t376-catalog-fill | 2026-12-09 13:02 | yes, not local | no next step in the last note; it begins: [dev01/data-t376-catalog-fill] Correction: the log is in logs/dev01/catalog-first-fill.md (the earlier note names logs/d... |
 
 *Table: work in progress on epic 8, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
