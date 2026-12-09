@@ -79,7 +79,7 @@ State: decided 2026-12-04, [DEC-175](../decisions/DEC-175-epic9-dataset-preparat
 | TASK-437 (Epic 9 segmentation path reads public images and masks from the public root next to project images, by the sample table's read-from column; synthetic tests (DEC-175 rule 14)) | Review | the user's review |
 | TASK-438 (Epic 9: unpack the stage 1 members of the public set BUS-CoT in the common box public folder, keeping 10 GB free; update its public set record (DEC-175 rule 14)) | Review | the user's review |
 | TASK-439 (Epic 9: reference standard of UDIAT and of the TFUSL and TUHD datasources inside BUS-CoT, from their papers, with DOI and quoted sentence; record (DIS-101 open question 3, DEC-173 rule 4)) | Review | the user's review |
-| TASK-432 (Epic 9 outline agreement: the labeler's tumor outline of 261023 against the masks of the public set BUSI on the copied images, overlap per image by class and lesion size; dataset record (DEC-173 rule 1)) | To Do | dependency TASK-402 is Review; touches overlap In Progress TASK-381 |
+| TASK-432 (Epic 9 outline agreement: the labeler's tumor outline of 261023 against the masks of the public set BUSI on the copied images, overlap per image by class and lesion size; dataset record (DEC-173 rule 1)) | To Do | dependency TASK-402 is Review |
 | TASK-435 (Epic 9 sample table: one row per breast sample of 261023 and per admitted public image, with datasource group, source class, reference type, label state, left-out reason, duplicate group and marks; dataset record (DEC-175 rule 12)) | To Do | claimed by dev02 (ID ledger) |
 | TASK-440 (Epic 9 fold 1 file: run the fold maker on the epic 9 sample table with BUS-BRA as the test split and BUSI_WHU as the validation split; counts per role, class and datasource group (DEC-175 rules 9, 10, 13)) | To Do | dependency TASK-435 is To Do; dependency TASK-436 is Review |
 
@@ -144,7 +144,7 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 | --- | --- | --- |
 | TASK-403 (Decide: epic 9 questions for the labelers of the breast labeling project - what tumor covered, cysts, whether the source class was visible, the samples where source and labelers disagree (DEC-168)) | Review | the user's review |
 | TASK-410 (Decide: epic 9 reference standard and reader ambiguity - what each label layer is worth, samples where source and labelers disagree, BI-RADS as an ordered side target, candidate sets, an uncertain band (DEC-168)) | Review | the user's review |
-| TASK-432 (Epic 9 outline agreement: the labeler's tumor outline of 261023 against the masks of the public set BUSI on the copied images, overlap per image by class and lesion size; dataset record (DEC-173 rule 1)) | To Do | dependency TASK-402 is Review; touches overlap In Progress TASK-381 |
+| TASK-432 (Epic 9 outline agreement: the labeler's tumor outline of 261023 against the masks of the public set BUSI on the copied images, overlap per image by class and lesion size; dataset record (DEC-173 rule 1)) | To Do | dependency TASK-402 is Review |
 
 *Table: the 3 board tasks with labels epic9 and topic-ambig, 3 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-ambig:end -->
