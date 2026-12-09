@@ -13,7 +13,7 @@ Computed on 2026-12-09 on `261023_plain` ([DEC-018](../../decisions/DEC-018-plai
 plain style for local research), in memory, from the code repo's `master` at commit 4555984. Read (list
 approved with the task, [DEC-052](../../decisions/DEC-052-privacy-covers-images-tables-readable-after-asking.md),
 tables readable after asking): `images/taskcrops_df.pkl`, `derived/sample_label_index_v2_df.pkl` and the
-strict_v1 and loose_v1 presence tables on index v2 (`derived/`). No table was written; no temporary file.
+strict_v1 and loose_v1 presence tables on index v2 (`derived/`), and later `labels/polygons_df.pkl` (hepatitis and liver polygons of the positives; added 2026-12-09). No table was written; no temporary file.
 The counting code is a throw-away script outside the repo.
 
 Reporting checklists (CLAIM, STARD): not applicable. This is a count of labels: no model is trained or
