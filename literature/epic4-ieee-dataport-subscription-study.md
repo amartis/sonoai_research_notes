@@ -1,4 +1,4 @@
-# What an IEEE DataPort subscription would add for epic 4 and epic 5 (TASK-447)
+# What an IEEE DataPort subscription would add for epic 4 and epic 5 ([TASK-447](../../backlog/tasks/task-447%20-%20Epic-4-study-what-an-IEEE-DataPort-subscription-would-add-subscription-only-ultrasound-sets-their-labels-sizes-and-licences-and-the-liver-and-diagnosis-content-of-the-Union-Hospital-report-set-epic-5-hepatitis-test-request.md))
 
 - Date: 2026-12-09. Written by Claude (Sonnet 5.5, agent infra-t447-ieee-dataport) for TASK-447 (epic 4
   study of an IEEE DataPort subscription). Epic 4 is the public ultrasound datasets epic
@@ -185,7 +185,7 @@ labels that are not already open elsewhere. Counts are the page's or abstract's;
 4. **My recommendation:** do not pay for hepatitis positives alone. Pay only if the user also wants the
    thyroid, breast and ovary report data or labels, and then plan one month: copy the files through the S3 keys
    in the first days, and treat the content as private until the storage rule is clear (below).
-5. **Open policy question for the user:** the rule for public ultrasound sets (DEC-179, storage of openly
+5. **Open policy question for the user:** the rule for public ultrasound sets ([DEC-179](../decisions/DEC-179-epic4-public-ultrasound-sets-storage-rule.md), storage of openly
    published sets) speaks of openly published data; a CC BY set behind a subscription with patient reports may
    need its own decision before it goes into the common box or S3.
 
