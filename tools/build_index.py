@@ -18,7 +18,7 @@ link; TASK IDs point at the Backlog.md task file in `../backlog/`. Front
 matter, fenced code, code spans, existing links, URLs, HTML comments and the
 note's own ID are left alone, so a second run changes nothing. The pages in `epics/` are
 handled the same way (they have no front matter and no own ID); the generated blocks between
-the `<!-- epic-status:<block>:begin -->` and `:end -->` marker lines, written by
+the `<!-- epic-status:<block>:begin -->` and `:end -->` marker lines (block `tasks`, `active` or `topic-<slug>`), written by
 scripts/epic_status.py, are left unchanged.
 
 The backlog CLI moves task files later (to `completed/` or `archive/tasks/`). A link
@@ -53,7 +53,7 @@ LINK_FIELDS = ("from", "outcomes", "related", "superseded_by")
 ID_RE = re.compile(r"^(DIS|DEC|EXP)-\d{3}$")
 MENTION_RE = re.compile(r"(?<![\w-])((?:DIS|DEC|EXP)-\d{3}|TASK-\d{3}(?:\.\d+)?)(?![\w-])")
 GENERATED_RE = re.compile(  # generated block of an epic status page (scripts/epic_status.py), left alone
-    r"^[ \t]*<!-- epic-status:(\w+):begin -->[ \t]*$.*?^[ \t]*<!-- epic-status:\1:end -->[ \t]*$", re.M | re.S
+    r"^[ \t]*<!-- epic-status:([\w-]+):begin -->[ \t]*$.*?^[ \t]*<!-- epic-status:\1:end -->[ \t]*$", re.M | re.S
 )
 FENCE_RE = re.compile(r"^[ \t]*(`{3,}|~{3,})", re.M)  # any indent, so fences in list items count
 NOT_BLANK = r"(?:[^\n]|\n(?![ \t]*\n))"  # any character; a newline only if no blank line follows
