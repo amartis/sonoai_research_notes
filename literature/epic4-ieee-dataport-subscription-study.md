@@ -130,7 +130,7 @@ and its DataCite record, read 2026-12-09.
 | Question | Answer | Status |
 |---|---|---|
 | Access | "Subscription Required"; login by SAML; page says it is for subscribers including IEEE Society members | V |
-| What the subscription unlocks, file list | Not shown without login. Only one file is listed: a Word document of 13.5 kB. Sizes of the data files are not shown, so the data volume is unknown | V |
+| What the subscription unlocks, file list | The file list is shown on the page without login, and it holds one file only: "Dataset.docx", 13.5 kB. The user saw the same list on 2026-12-09. No image file is listed, and 9,695 images cannot fit in 13.5 kB. So the subscription unlocks that document only; the images are either not on IEEE DataPort or reached through a link or a request route named inside the document (which of these is unknown until the document is read) | V (list), U (what the document says) |
 | Content (abstract) | Retrospective routine-care ultrasound examinations at Union Hospital, Tongji Medical College, Huazhong University of Science and Technology, 2025 to 2026; thyroid, mammary and liver; 4,109 examination-level image-report pairs; 2 to 5 images per exam; 9,695 images (mean 2.36 per exam); one finalized Chinese report per exam | V |
 | Liver share | Not stated anywhere. If the three organs were equal, about 1,370 liver exams (my arithmetic, a pure assumption) | U |
 | Are diagnoses stated | The abstract says "finalized diagnostic reports", so each exam has a report; no label file, no diagnosis classes, no mention of hepatitis, fatty liver or cirrhosis. Whether a report names hepatitis can only be seen by reading report text after payment | U |
