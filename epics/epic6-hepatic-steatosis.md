@@ -2,8 +2,8 @@
 
 | Header | |
 |---|---|
-| State | active; mission accepted; first count, public match and first Byra plot on the board |
-| Last updated | 2026-12-02, consult session on the epic 6 mission, DEC-161 accepted the same day ([DIS-093](../discussions/DIS-093-epic6-hepatic-steatosis-mission-benchmark-grading-variability-topics.md)) |
+| State | active; mission accepted; first count, public match and first Byra plot done (in Review); grading variability proposed (DEC-181, epic 6 grading variability, not accepted), three questions with the user |
+| Last updated | 2026-12-09, assist session on grading variability (DIS-103, the epic 6 grading variability discussion; DEC-181 proposed); before that 2026-12-02, consult session on the epic 6 mission, DEC-161 accepted the same day ([DIS-093](../discussions/DIS-093-epic6-hepatic-steatosis-mission-benchmark-grading-variability-topics.md)) |
 | Mission DEC | [DEC-161](../decisions/DEC-161-epic6-mission-hepatic-steatosis.md) (mission of epic 6), accepted 2026-12-02 |
 | Terms file | `docs/glossary/epic6-hepatic-steatosis.md` (none yet) |
 | Board label | `epic6`; topic labels `topic-task`, `topic-data`, `topic-metrics`, `topic-model`, `topic-optim` ([DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md), page sections per topic), `topic-bench` (benchmark, as in epic 7) and the new `topic-gradevar` (grading variability, [DEC-161](../decisions/DEC-161-epic6-mission-hepatic-steatosis.md) rule 7) |
@@ -36,7 +36,7 @@ Seven topics ([DEC-161](../decisions/DEC-161-epic6-mission-hepatic-steatosis.md)
 | Training model choice | open | decision task [TASK-386](../../backlog/tasks/task-386%20-%20Decide-epic-6-training-model-choice-backbone-and-head-start-from-an-epic-3-checkpoint-or-from-the-pretrained-backbone-DEC-161.md) |
 | Optimisation | open | decision task [TASK-387](../../backlog/tasks/task-387%20-%20Decide-epic-6-optimisation-balancing-of-rare-grades-loss-augmentation-without-grade-changing-brightness-precision-run-length-machine-seeds-DEC-161.md) |
 | Benchmark (point A) | open; the user's first interest; first Byra plot ([TASK-381](../../backlog/tasks/task-381%20-%20Epic-6-first-Byra-plot-fat-value-per-patient-against-the-class-0-1-and-what-the-class-and-the-fat-value-mean-from-the-Byra-paper-DEC-161.md)) to do | decision task [TASK-388](../../backlog/tasks/task-388%20-%20Decide-epic-6-benchmark-Byra-and-BEHSOF-report-form-per-patient-score-cut-off-mapping-to-Byra-classes-the-Kaggle-upload-report-other-solutions-DEC-161.md) |
-| Grading variability (point B) | open; the user discusses it in a later session | decision task [TASK-389](../../backlog/tasks/task-389%20-%20Decide-epic-6-grading-variability-its-name-how-to-measure-it-within-and-between-labeling-projects-agreement-with-Byra-the-training-style-for-gradings-that-differ-DEC-161.md) |
+| Grading variability (point B) | open; proposal [DEC-181](../decisions/DEC-181-epic6-grading-variability-level-shift-reference-grading.md) (epic 6 grading variability, proposed 2026-12-09) waits for the user's three answers; facts in [DIS-103](../discussions/DIS-103-epic6-grading-variability-level-shift.md) (epic 6 grading variability discussion) | decision task [TASK-389](../../backlog/tasks/task-389%20-%20Decide-epic-6-grading-variability-its-name-how-to-measure-it-within-and-between-labeling-projects-agreement-with-Byra-the-training-style-for-gradings-that-differ-DEC-161.md) |
 
 Table: state of the seven epic 6 topics.
 
@@ -135,7 +135,7 @@ Table: the four fatty liver sets of [DEC-141](../decisions/DEC-141-epic4-fatty-l
 
 ### Grading variability
 
-State: open (point B); the user discusses it in a later session. Steatosis grades are a reader's judgement, so two gradings of one sample can differ, more between labeling projects. Inside one task gradings agree (99.3%); between two projects 57.9% of regions get the same grade and 96.9% are within one grade, and one project grades higher ([labeling_qa_measures](../datasets/261023/labeling_qa_measures.md) Table 7). To decide: its name (proposed "grading variability"); how to measure it within and between projects; whether 261023 grades line up with Byra's biopsy classes; the training style (soft labels from several gradings, a per-project shift, an ordinal loss, binary cut-offs only, or leaving out samples with a grade gap). Reference: [DEC-060](../decisions/DEC-060-first-presence-policies-of-261023.md) section 3 (grade gap). Records: none yet.
+State: open (point B); discussed on 2026-12-09 in [DIS-103](../discussions/DIS-103-epic6-grading-variability-level-shift.md) (epic 6 grading variability discussion), proposal [DEC-181](../decisions/DEC-181-epic6-grading-variability-level-shift-reference-grading.md) (not accepted). Measured there: the polygon pass (project 36) calls "grade 2 or more" on 33.2% and the choice pass (project 35) on 10.8% of the same 995 samples; projects 7 and 14, which give the training labels, share no sample once the copies of public sets are out. Proposed: results per cut-off and per labeling project, no remapping of grades, the four datasource groups of the two passes as a reader variability test, a bridge set of about 600 images graded by one reader. Steatosis grades are a reader's judgement, so two gradings of one sample can differ, more between labeling projects. Inside one task gradings agree (99.3%); between two projects 57.9% of regions get the same grade and 96.9% are within one grade, and one project grades higher ([labeling_qa_measures](../datasets/261023/labeling_qa_measures.md) Table 7). To decide: its name (proposed "grading variability"); how to measure it within and between projects; whether 261023 grades line up with Byra's biopsy classes; the training style (soft labels from several gradings, a per-project shift, an ordinal loss, binary cut-offs only, or leaving out samples with a grade gap). Reference: [DEC-060](../decisions/DEC-060-first-presence-policies-of-261023.md) section 3 (grade gap). Records: none yet.
 
 <!-- epic-status:topic-gradevar:begin -->
 | Task | Status | Waits for |
@@ -158,7 +158,8 @@ No board task has the label epic6 and no topic label of a topic block on this pa
 | --- | --- | --- | --- | --- | --- |
 | TASK-379 (Epic 6 steatosis grade count on 261023 index v2: grades 0 to 3 per policy, datasource group and labeling project, grade gaps between gradings, co-labels with other diffuse diseases; dataset record (DEC-161)) | @data | claude/dev02/data-t379-steatosis-counts | 2026-12-09 07:22 | yes, not local | no next step in the last note; it begins: [dev02/data-t379-steatosis-counts] Docs review fixes done (notes b61d16c, wording only, no number changed). DEC-177 (sma... |
 | TASK-380 (Epic 6 fingerprint match of the four epic 4 fatty liver public sets to the 261023 images and datasources: np_md5_c3 exact and dHash near, match table in derived/ for the epic 8 catalog, counts record (DEC-161 rule 6)) | @data | claude/dev02/data-t380-public-match | 2026-12-04 02:55 | yes, not local | no next step in the last note; it begins: [dev02/data-t380-public-match] Step 1: done. Project fingerprint table written (29,468 files, 0 unreadable, 660 s). Step... |
-| TASK-381 (Epic 6 first Byra plot: fat value per patient against the class 0/1, and what the class and the fat value mean, from the Byra paper (DEC-161)) | @data | claude/dev02/data-t381-byra-plot | 2026-12-09 07:24 | yes, not local | no next step in the last note; it begins: [dev02/data-t381-byra-plot] Step 2: done. Review fixes 1-8 committed (02e6cc8) and pushed; scripts/check.sh passed. Next... |
+| TASK-381 (Epic 6 first Byra plot: fat value per patient against the class 0/1, and what the class and the fat value mean, from the Byra paper (DEC-161)) | @data | claude/dev02/data-t381-byra-plot | 2026-12-09 07:24 | yes | no next step in the last note; it begins: [dev02/data-t381-byra-plot] Step 2: done. Review fixes 1-8 committed (02e6cc8) and pushed; scripts/check.sh passed. Next... |
+| TASK-381 (Epic 6 first Byra plot: fat value per patient against the class 0/1, and what the class and the fat value mean, from the Byra paper (DEC-161)) | @data | claude/dev02/infra-t381-board-repair | 2026-12-09 07:26 | no | no next step in the last note; it begins: [dev02/data-t381-byra-plot] Step 2: done. Review fixes 1-8 committed (02e6cc8) and pushed; scripts/check.sh passed. Next... |
 
 *Table: work in progress on epic 6, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
@@ -166,13 +167,14 @@ No board task has the label epic6 and no topic label of a topic block on this pa
 ## Next
 
 1. Agent work, To Do now, after the user's ok on their table lists: TASK-379 (first steatosis grade count), TASK-380 (fingerprint match of the four public sets, writes two new tables in `derived/`), TASK-381 (first Byra plot).
-2. Consult sessions on the topics once their inputs are in: benchmark first (the user's interest), then model task definition and dataset preparation; grading variability in its own session with the user.
+2. Consult sessions on the topics once their inputs are in: grading variability first (DEC-181, epic 6 grading variability, proposed 2026-12-09, waits for the user's three answers), because the model task, the split and the metrics depend on it; then benchmark (the user's interest), model task definition and dataset preparation.
 3. TASK-382 (epic 8 catalog feed of the match table) after [TASK-375](../../backlog/tasks/task-375%20-%20Epic-8-catalog-ingest-commands-ingest-dataset-ingest-roboflow-adapter-ingest-public-with-a-public-sources-list-ingest-sample-file-relate-and-review-repeatable-writes-synthetic-tests-DEC-159.md) and [TASK-376](../../backlog/tasks/task-376%20-%20Epic-8-first-fill-of-the-data-catalog-on-machine01-ingest-dataset-261023-the-epic-2-index-and-dedup-tables-and-the-epic-4-public-sets-check-and-a-counts-only-report-including-datasource-groups-by-both-rules-DEC-159.md) (catalog ingest commands and first fill).
 
 ## Open issues
 
 - The user's request for plots was cut off; the first plot is the default (TASK-381), and a second "correlation" the user named is not known.
-- The meaning of Byra's class 0 and 1 and the unit of its fat value are not checked; TASK-381 reads the paper.
+- Byra's class 1 is fatty liver, above 5% of hepatocytes with fat on biopsy (abstract and full text of the Byra paper, DOI 10.1007/s11548-018-1843-2); in the file class 1 starts at a fat value of 5, a small mismatch with "above 5%"; the field names of the file are not documented ([Byra record](../../docs/datasets/public/byra-fatty-liver.md), TASK-381, the first Byra plot).
+- All 550 Byra images and 1,580 of 1,669 BEHSOF images are exact copies of 261023 images (TASK-380, the epic 6 public match): 2,014 graded samples leave training and validation, 2,013 of them graded by project 7.
 - Grade 3 has 99 strict_v1 positives (index v1): a per-grade result on grade 3 may not be possible.
 - The Bangladesh set's classes do not fit steatosis grades ([its record](../../docs/datasets/public/nafld-severity-bangladesh.md)).
 
