@@ -66,15 +66,15 @@ Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasoun
 | TASK-338 (Download the four epic 4 fatty liver public ultrasound sets to the common box public folder, with one record each (DEC-141)) | Review | the user's review |
 | TASK-339 (Download the epic 4 disease-label public ultrasound sets to the common box public folder, with one record each (DEC-142)) | Review | the user's review |
 | TASK-413 (Epic 9: download the public set BrEaST (breast lesions, The Cancer Imaging Archive) to the common box public folder as the sealed external test set, with its dataset record (DEC-168 rule 5, DEC-141, DEC-142)) | Review | the user's review |
-| TASK-419 (Epic 10: download the public set URI-CAD (kidney findings, Madrid) to the common box public folder as the sealed external test set, with its dataset record (DEC-170 rule 6)) | Review | the user's review |
 | TASK-421 (Decide: epic 10 further public kidney sets for training - the Dhaka abdominal organ set (download) and Open Kidney (needs a registration in the user's name) (DEC-170 rule 4)) | Review | the user's review |
 | TASK-433 (Epic 10: download the Dhaka abdominal organ set to the common box public folder and count its kidney images from its own label files, with its dataset record (DEC-174)) | To Do | nothing (ready) |
 | TASK-414 (Epic 9: add BrEaST (public breast set, sealed external test set) to the catalog's list of public sources, after TASK-392 (epic 4 hepatitis public sets)) | Triage | triage; no touches: line |
 | TASK-347 (Later epic 4 downloads: public ultrasound sets skipped or behind an agreement in TASK-338 and TASK-339 (DEC-142)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-392 |
 | TASK-434 (Epic 10: download Open Kidney (kidney compartment outlines, Vancouver) after the user's registration, to the common box public folder under its strictest licence reading, with its dataset record (DEC-174)) | Parked | a decision to unpark it |
 | TASK-307 (Epic status page for epic 4 (public ultrasound datasets) from DEC-117 and the epic 4 records; links from the epic 1 and epic 3 pages (DEC-123)) | Done | - |
+| TASK-419 (Epic 10: download the public set URI-CAD (kidney findings, Madrid) to the common box public folder as the sealed external test set, with its dataset record (DEC-170 rule 6)) | Done | - |
 
-*Table: the 11 board tasks labelled epic4, 10 open and 1 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 11 board tasks labelled epic4, 9 open and 2 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -86,7 +86,6 @@ Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasoun
 | TASK-338 (Download the four epic 4 fatty liver public ultrasound sets to the common box public folder, with one record each (DEC-141)) | @infra | claude/dev02/infra-t338-fatty-liver-download | 2026-12-01 12:19 | yes, not local | no next step in the last note; it begins: [dev02/lead] check.sh: all passed (fast mode) on 2d17928 after pytest-xdist 3.8.0 was installed in the default venv (use... |
 | TASK-339 (Download the epic 4 disease-label public ultrasound sets to the common box public folder, with one record each (DEC-142)) | @infra | claude/dev02/infra-t339-disease-sets-download | 2026-12-01 13:41 | yes, not local | no next step in the last note; it begins: [dev02/infra-t339-disease-sets-download] Review fixes done: leftover aria2 temp files removed in aul_liver_masses; AUL m... |
 | TASK-413 (Epic 9: download the public set BrEaST (breast lesions, The Cancer Imaging Archive) to the common box public folder as the sealed external test set, with its dataset record (DEC-168 rule 5, DEC-141, DEC-142)) | @infra | claude/dev02/infra-t413-breast-download | 2026-12-04 01:57 | yes, not local | no next step in the last note; it begins: [dev02/infra-t413-breast-download] Step 3: done. Correction to Step 2: free space is 46 GB of 176 GB on the common box v... |
-| TASK-419 (Epic 10: download the public set URI-CAD (kidney findings, Madrid) to the common box public folder as the sealed external test set, with its dataset record (DEC-170 rule 6)) | @infra | claude/dev02/infra-t419-uricad-download | 2026-12-09 06:33 | yes | no next step in the last note; it begins: [dev02/infra-t419-uricad-download] 2026-12-09: Step 2 done. The user copied the 3 files to the common box public folder;... |
 | TASK-421 (Decide: epic 10 further public kidney sets for training - the Dhaka abdominal organ set (download) and Open Kidney (needs a registration in the user's name) (DEC-170 rule 4)) | - | none found | - | - | - |
 
 *Table: work in progress on epic 4, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
