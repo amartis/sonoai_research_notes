@@ -65,7 +65,7 @@ Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasoun
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-392 (Epic 4: public hepatitis ultrasound dataset search and follow-up, with its journal: records of the nearest liver sets, Kaggle liver fibrosis severity upload, F0-F4 dedup, Chinese report set (DEC-142)) | In Progress | its work |
-| TASK-447 (Epic 4: study what an IEEE DataPort subscription would add - subscription-only ultrasound sets, their labels, sizes and licences, and the liver and diagnosis content of the Union Hospital report set (epic 5 hepatitis test request)) | Review | the user's review |
+| TASK-447 (Epic 4: study what an IEEE DataPort subscription would add - subscription-only ultrasound sets, their labels, sizes and licences, and the liver and diagnosis content of the Union Hospital report set (epic 5 hepatitis test request)) | To Do | claimed by dev01 (ID ledger) |
 | TASK-448 (Epic 4: images from public papers - tracking task for using figures of open-access papers as a source of public ultrasound images (first use: epic 5 hepatitis test benchmark)) | To Do | nothing (ready) |
 | TASK-448.01 (Epic 4: count liver ultrasound figures with a hepatitis or a normal-liver indication in open-access papers, from legend text only, with each article's licence (epic 5 hepatitis test request)) | To Do | nothing (ready) |
 | TASK-414 (Epic 9: add BrEaST (public breast set, sealed external test set) to the catalog's list of public sources, after TASK-392 (epic 4 hepatitis public sets)) | Triage | triage; no touches: line |
@@ -89,8 +89,8 @@ Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasoun
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-392 (Epic 4: public hepatitis ultrasound dataset search and follow-up, with its journal: records of the nearest liver sets, Kaggle liver fibrosis severity upload, F0-F4 dedup, Chinese report set (DEC-142)) | dev02 | claude/dev02/infra-t392-hepatitis-sets | 2026-12-03 16:54 | yes, not local | step 10 (one file per distinct content of the F0-F4 copy), after the user's answer on how to do it (alone, or through the catalog fill of TASK-376, epic 8 first fill of the data catalog); the merge of |
-| TASK-447 (Epic 4: study what an IEEE DataPort subscription would add - subscription-only ultrasound sets, their labels, sizes and licences, and the liver and diagnosis content of the Union Hospital report set (epic 5 hepatitis test request)) | dev01 | claude/dev01/infra-t447-ieee-dataport | 2026-12-09 10:40 | yes | no next step in the last note; it begins: [dev01/infra-t447-ieee-dataport] Review fixes: done. 4 findings fixed in the note (research_notes commit 467053a): censu... |
+| TASK-392 (Epic 4: public hepatitis ultrasound dataset search and follow-up, with its journal: records of the nearest liver sets, Kaggle liver fibrosis severity upload, F0-F4 dedup, Chinese report set (DEC-142)) | dev02 | claude/dev02/infra-t392-hepatitis-sets | 2026-12-03 16:54 | yes | step 10 (one file per distinct content of the F0-F4 copy), after the user's answer on how to do it (alone, or through the catalog fill of TASK-376, epic 8 first fill of the data catalog); the merge of |
+| TASK-447 (Epic 4: study what an IEEE DataPort subscription would add - subscription-only ultrasound sets, their labels, sizes and licences, and the liver and diagnosis content of the Union Hospital report set (epic 5 hepatitis test request)) | dev01 | none found | - | - | - |
 
 *Table: work in progress on epic 4, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
