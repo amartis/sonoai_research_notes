@@ -78,12 +78,13 @@ State: decided 2026-12-04, [DEC-175](../decisions/DEC-175-epic9-dataset-preparat
 | TASK-437 (Epic 9 segmentation path reads public images and masks from the public root next to project images, by the sample table's read-from column; synthetic tests (DEC-175 rule 14)) | Review | the user's review |
 | TASK-438 (Epic 9: unpack the stage 1 members of the public set BUS-CoT in the common box public folder, keeping 10 GB free; update its public set record (DEC-175 rule 14)) | Review | the user's review |
 | TASK-439 (Epic 9: reference standard of UDIAT and of the TFUSL and TUHD datasources inside BUS-CoT, from their papers, with DOI and quoted sentence; record (DIS-101 open question 3, DEC-173 rule 4)) | Review | the user's review |
+| TASK-456 (Epic 9 training sample file: fold table command and the join of sample table and fold table for the segmentation reader (found in TASK-440)) | Triage | triage; no touches: line |
 | TASK-402 (Epic 9 fingerprint match: breast images of 261023 against the downloaded public breast sets and the public sets among themselves, exact and near; match table in derived/ for the epic 8 catalog; origin of each breast group as counts (DEC-168 rule 4)) | Done | - |
 | TASK-435 (Epic 9 sample table: one row per breast sample of 261023 and per admitted public image, with datasource group, source class, reference type, label state, left-out reason, duplicate group and marks; dataset record (DEC-175 rule 12)) | Done | - |
 | TASK-436 (Epic 9 fold maker: leave one datasource group out, validation on a whole named datasource group, duplicate groups kept whole, a minimum per class for a test split; synthetic tests (DEC-175 rules 8 to 11, 13)) | Done | - |
 | TASK-440 (Epic 9 fold 1 file: run the fold maker on the epic 9 sample table with BUS-BRA as the test split and BUSI_WHU as the validation split; counts per role, class and datasource group (DEC-175 rules 9, 10, 13)) | Done | - |
 
-*Table: the 12 board tasks with labels epic9 and topic-data, 8 open and 4 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 13 board tasks with labels epic9 and topic-data, 9 open and 4 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-data:end -->
 
 ### Metrics
