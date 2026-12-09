@@ -91,7 +91,7 @@ every label and policy; kept rows, the sums of positives, mismatches and negativ
 12,722 / 11,942, loose_v1 16,744 / 16,715 / 16,820 / 16,866 for grades 0 to 3). `grade_ignored` is apart: 56 samples, the same under both policies and for each grade, 30 of them with a gap of 2 or
 more between gradings and 26 with a grading task whose own grades disagree (two chosen grades, or a chosen grade that differs from
 the highest drawn one). The 56 compare with 55 in index v1. `sample_quality_skip` is 2,516 samples, set aside
-by a quality skip (DEC-102). Reason names are those of the policies (`no_closure`: a task shows the label as open, strict_v1
+by a quality skip ([DEC-102](../../decisions/DEC-102-quality-skips-other-organ-projects-index-v2.md)). Reason names are those of the policies (`no_closure`: a task shows the label as open, strict_v1
 only).
 
 ### Positives per datasource group (strict_v1)
@@ -231,7 +231,7 @@ median 14, 5th percentile 0, 38% of draws below 10, 9.4% with none; grade 2: med
 ## Added on 2026-12-09
 
 The three parts left open on 2026-12-02 were counted on 2026-12-09, in memory, with the code of `master` at
-commit 3314fb1. Tables read (read only, under the standing ok of an assist session, DEC-167, for the task's list; no
+commit 3314fb1. Tables read (read only, under the standing ok of an assist session, [DEC-167](../../decisions/DEC-167-assist-session-type-research-assistant.md), for the task's list; no
 table written, no image opened): `derived/sample_label_index_v2_df.pkl` (unknown pairs by reason: the registered
 strict_v1 and loose_v1 policies were run in memory over its grade-label rows with
 `configs/data/fact_relations_261023_v2.yaml`, as the index v2 record did; gap 2 or more and its
