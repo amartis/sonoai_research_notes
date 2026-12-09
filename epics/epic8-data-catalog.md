@@ -69,8 +69,8 @@ Table: decision points of epic 8.
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-376 (Epic 8 first fill of the data catalog on machine01: ingest dataset 261023, the epic 2 index and dedup tables and the epic 4 public sets, check, and a counts-only report including datasource groups by both rules (DEC-159)) | To Do | touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-445 |
-| TASK-382 (Epic 8: feed the epic 6 public image match table into the data catalog as image match relations, and compare it with the catalog's own exact and near matches (DEC-161 rule 6, DEC-159)) | To Do | dependency TASK-380 is Review; dependency TASK-376 is To Do |
+| TASK-376 (Epic 8 first fill of the data catalog on machine01: ingest dataset 261023, the epic 2 index and dedup tables and the epic 4 public sets, check, and a counts-only report including datasource groups by both rules (DEC-159)) | In Progress | its work |
+| TASK-382 (Epic 8: feed the epic 6 public image match table into the data catalog as image match relations, and compare it with the catalog's own exact and near matches (DEC-161 rule 6, DEC-159)) | To Do | dependency TASK-380 is Review; dependency TASK-376 is In Progress |
 | TASK-378 (Epic 8 catalog rules: tag-to-tag mapping with versions, privacy level per datasource with allowed, flagged and refused places, and the loosest zone per origin (DEC-156)) | Triage | triage; no touches: line |
 | TASK-370 (Epic 8 data catalog core: catalog spec YAML and doc, append-only part-file writer with spec and privacy-zone checks, current-state and history views, compact with lock, check and report commands; synthetic tests (DEC-156)) | Done | - |
 | TASK-371 (Epic 8 data catalog relation views: exact and near image matches, datasource containment with Wilson interval, overlap and datasource groups; synthetic tests (DEC-154 point 8)) | Done | - |
@@ -83,7 +83,11 @@ Table: decision points of epic 8.
 ## Active work
 
 <!-- epic-status:active:begin -->
-No task of epic 8 is In Progress, in Review or claimed.
+| Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
+| --- | --- | --- | --- | --- | --- |
+| TASK-376 (Epic 8 first fill of the data catalog on machine01: ingest dataset 261023, the epic 2 index and dedup tables and the epic 4 public sets, check, and a counts-only report including datasource groups by both rules (DEC-159)) | dev01 | claude/dev01/data-t376-catalog-fill | 2026-12-09 10:41 | no | no board note yet |
+
+*Table: work in progress on epic 8, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
 
 ## Next
