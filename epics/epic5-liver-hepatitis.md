@@ -42,7 +42,7 @@ State: open. To decide: target form (an image-level head, a pixel target read as
 <!-- epic-status:topic-task:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-333 (Decide: epic 5 model task definition - target form (image-level head, pixel target read as an image score as in epic 3, or both), a side class beside hepatitis, targets of positives without a polygon (DEC-139)) | Parked | a decision to unpark it; dependency TASK-331 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+| TASK-333 (Decide: epic 5 model task definition - target form (image-level head, pixel target read as an image score as in epic 3, or both), a side class beside hepatitis, targets of positives without a polygon (DEC-139)) | Parked | a decision to unpark it; dependency TASK-331 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 
 *Table: the 1 board tasks with labels epic5 and topic-task, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-task:end -->
@@ -63,7 +63,7 @@ Table: what the records say about the hepatitis label before the epic 5 count; s
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-331 (Epic 5 hepatitis count on 261023: positives, negatives and left-out samples (the two labeling passes disagree) per datasource group, labeling project and policy, co-labels with other diffuse diseases; dataset record (DEC-139)) | Review | the user's review |
-| TASK-334 (Decide: epic 5 dataset preparation and splitting - label policies and their order, which negatives count and their report parts, input size and resize mode, split by whole datasource groups with its limits, reuse of the epic 3 test groups (DEC-139)) | Parked | a decision to unpark it; dependency TASK-331 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+| TASK-334 (Decide: epic 5 dataset preparation and splitting - label policies and their order, which negatives count and their report parts, input size and resize mode, split by whole datasource groups with its limits, reuse of the epic 3 test groups (DEC-139)) | Parked | a decision to unpark it; dependency TASK-331 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 
 *Table: the 2 board tasks with labels epic5 and topic-data, 2 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-data:end -->
@@ -75,7 +75,7 @@ State: open. To decide: image score; threshold rule; final bar values, and wheth
 <!-- epic-status:topic-metrics:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-335 (Decide: epic 5 metrics - image score, threshold rule, final bar values and a specificity bar on cirrhosis or steatosis negatives, intervals over groups, checkpoint selection, per-sample record (DEC-139)) | Parked | a decision to unpark it; dependency TASK-333 is Parked; dependency TASK-334 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+| TASK-335 (Decide: epic 5 metrics - image score, threshold rule, final bar values and a specificity bar on cirrhosis or steatosis negatives, intervals over groups, checkpoint selection, per-sample record (DEC-139)) | Parked | a decision to unpark it; dependency TASK-333 is Parked; dependency TASK-334 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 
 *Table: the 1 board tasks with labels epic5 and topic-metrics, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-metrics:end -->
@@ -87,7 +87,7 @@ State: open. To decide: backbone and head; recipes to compare; start from an epi
 <!-- epic-status:topic-model:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-336 (Decide: epic 5 training model choice - backbone and head, recipes to compare, start from an epic 1 or epic 3 checkpoint or from the pretrained backbone (DEC-139)) | Parked | a decision to unpark it; dependency TASK-333 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+| TASK-336 (Decide: epic 5 training model choice - backbone and head, recipes to compare, start from an epic 1 or epic 3 checkpoint or from the pretrained backbone (DEC-139)) | Parked | a decision to unpark it; dependency TASK-333 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 
 *Table: the 1 board tasks with labels epic5 and topic-model, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-model:end -->
@@ -99,7 +99,7 @@ State: open. To decide: balancing; loss and optimiser; augmentation and the brig
 <!-- epic-status:topic-optim:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-337 (Decide: epic 5 optimisation - balancing, loss, optimiser, augmentation, precision, run length and machine (DEC-139)) | Parked | a decision to unpark it; dependency TASK-336 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+| TASK-337 (Decide: epic 5 optimisation - balancing, loss, optimiser, augmentation, precision, run length and machine (DEC-139)) | Parked | a decision to unpark it; dependency TASK-336 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 
 *Table: the 1 board tasks with labels epic5 and topic-optim, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-optim:end -->
