@@ -45,7 +45,11 @@ Table: state of the seven epic 6 topics.
 State: open. To decide: ordered grade score, four-class softmax or binary heads at "any steatosis" (grade 1 or more) and "moderate or severe" (grade 2 or more); image-level head or a pixel target read as an image score; side classes (cirrhosis, hepatitis, the steatosis signs). References: [DEC-066](../decisions/DEC-066-epic1-model-task-label-set-softmax.md) (epic 1 task), [DEC-110](../decisions/DEC-110-epic3-task-form-allowed-class-sets-stone-takes-the-overlap.md) (epic 3 task form). Records: none yet.
 
 <!-- epic-status:topic-task:begin -->
-*Written by scripts/epic_status.py once [TASK-332](../../backlog/tasks/task-332%20-%20Epic-status-script-one-generated-task-table-per-topic-board-label-on-pages-with-topic-markers-other-pages-unchanged-DEC-140.md) (topic blocks) is done; until then see the Tasks block.*
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-383 (Decide: epic 6 model task definition - ordered grade score, four-class softmax or binary heads at grade 1 and grade 2, image-level head or pixel target read as an image score, side classes (DEC-161)) | Parked | a decision to unpark it; dependency TASK-379 is In Progress; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+
+*Table: the 1 board tasks with labels epic6 and topic-task, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-task:end -->
 
 ### Dataset preparation and splitting
@@ -62,7 +66,12 @@ State: open; the first count comes first. To decide: label policy and grade rule
 Table: what the records say about the steatosis grades of 261023 before the epic 6 count; sources in [DIS-093](../discussions/DIS-093-epic6-hepatic-steatosis-mission-benchmark-grading-variability-topics.md) Table 1.
 
 <!-- epic-status:topic-data:begin -->
-*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-379 (Epic 6 steatosis grade count on 261023 index v2: grades 0 to 3 per policy, datasource group and labeling project, grade gaps between gradings, co-labels with other diffuse diseases; dataset record (DEC-161)) | In Progress | its work |
+| TASK-384 (Decide: epic 6 dataset preparation and splitting - label policy and grade rules, grade 0 as negative, split by whole datasource groups with grade 2 and 3 in test, public matches kept out, input size and intensity normalisation (DEC-161)) | Parked | a decision to unpark it; dependency TASK-379 is In Progress; dependency TASK-380 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+
+*Table: the 2 board tasks with labels epic6 and topic-data, 2 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-data:end -->
 
 ### Metrics
@@ -70,7 +79,11 @@ Table: what the records say about the steatosis grades of 261023 before the epic
 State: open. To decide: score and bar per cut-off; grade agreement (quadratic weighted kappa), model against readers next to reader against reader; checkpoint selection; confusion matrices by grade; intervals over datasource groups. References: [DEC-076](../decisions/DEC-076-epic1-metrics-label-set-score-selection-ci-and-pass-rule.md) (epic 1 metrics), [DEC-112](../decisions/DEC-112-epic3-metrics-image-score-stone-scoring-cirrhosis-bar.md) (epic 3 metrics), [DEC-114](../decisions/DEC-114-checkpoint-selection-in-two-groups-assessors-and-drawers.md) (checkpoint selection), [DEC-126](../decisions/DEC-126-confusion-matrix-layout-rows-ground-truth-plots-transposed.md) (confusion matrices). Records: none yet.
 
 <!-- epic-status:topic-metrics:begin -->
-*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-385 (Decide: epic 6 metrics - score and bar per cut-off, grade agreement (weighted kappa) model against readers, checkpoint selection, intervals over groups (DEC-161)) | Parked | a decision to unpark it; dependency TASK-383 is Parked; dependency TASK-384 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+
+*Table: the 1 board tasks with labels epic6 and topic-metrics, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-metrics:end -->
 
 ### Training model choice
@@ -78,7 +91,11 @@ State: open. To decide: score and bar per cut-off; grade agreement (quadratic we
 State: open. To decide: backbone and head; start from an epic 3 checkpoint or from the pretrained backbone. References: [DEC-077](../decisions/DEC-077-epic1-model-choice-six-recipes.md) (epic 1 six recipes), [DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md) (epic 3 model and optimisation), [DEC-157](../decisions/DEC-157-epic7-model-dinov3-convnext-b-unet-decoder-pretrained-start.md) (epic 7 model). Records: none yet.
 
 <!-- epic-status:topic-model:begin -->
-*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-386 (Decide: epic 6 training model choice - backbone and head, start from an epic 3 checkpoint or from the pretrained backbone (DEC-161)) | Parked | a decision to unpark it; dependency TASK-383 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+
+*Table: the 1 board tasks with labels epic6 and topic-model, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-model:end -->
 
 ### Optimisation
@@ -86,7 +103,11 @@ State: open. To decide: backbone and head; start from an epic 3 checkpoint or fr
 State: open. To decide: balancing of rare grades; loss (ordinal or class); augmentation without brightness changes that alter the grade; precision, run length, machine, seeds. References: [DEC-080](../decisions/DEC-080-epic1-optimisation-strategy.md) (epic 1 optimisation), [DEC-079](../decisions/DEC-079-epic1-brightness-robustness-augmentation-percentile-norm-shift-test.md) (epic 1 brightness), [DEC-115](../decisions/DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md) (epic 3 model and optimisation). Records: none yet.
 
 <!-- epic-status:topic-optim:begin -->
-*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-387 (Decide: epic 6 optimisation - balancing of rare grades, loss, augmentation without grade-changing brightness, precision, run length, machine, seeds (DEC-161)) | Parked | a decision to unpark it; dependency TASK-386 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+
+*Table: the 1 board tasks with labels epic6 and topic-optim, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-optim:end -->
 
 ### Benchmark
@@ -103,7 +124,13 @@ State: open (point A, the user's first interest). Performance and generalisation
 Table: the four fatty liver sets of [DEC-141](../decisions/DEC-141-epic4-fatty-liver-public-sets-common-box.md) (epic 4) and the role [DEC-161](../decisions/DEC-161-epic6-mission-hepatic-steatosis.md) rule 5 gives each. All four are matched to 261023 by TASK-380 (epic 6 public match).
 
 <!-- epic-status:topic-bench:begin -->
-*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-380 (Epic 6 fingerprint match of the four epic 4 fatty liver public sets to the 261023 images and datasources: np_md5_c3 exact and dHash near, match table in derived/ for the epic 8 catalog, counts record (DEC-161 rule 6)) | Review | the user's review |
+| TASK-381 (Epic 6 first Byra plot: fat value per patient against the class 0/1, and what the class and the fat value mean, from the Byra paper (DEC-161)) | To Do | nothing (ready) |
+| TASK-388 (Decide: epic 6 benchmark - Byra and BEHSOF report form, per-patient score, cut-off mapping to Byra classes, the Kaggle upload report, other solutions (DEC-161)) | Parked | a decision to unpark it; dependency TASK-380 is Review; dependency TASK-381 is To Do; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+
+*Table: the 3 board tasks with labels epic6 and topic-bench, 3 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-bench:end -->
 
 ### Grading variability
@@ -111,26 +138,17 @@ Table: the four fatty liver sets of [DEC-141](../decisions/DEC-141-epic4-fatty-l
 State: open (point B); the user discusses it in a later session. Steatosis grades are a reader's judgement, so two gradings of one sample can differ, more between labeling projects. Inside one task gradings agree (99.3%); between two projects 57.9% of regions get the same grade and 96.9% are within one grade, and one project grades higher ([labeling_qa_measures](../datasets/261023/labeling_qa_measures.md) Table 7). To decide: its name (proposed "grading variability"); how to measure it within and between projects; whether 261023 grades line up with Byra's biopsy classes; the training style (soft labels from several gradings, a per-project shift, an ordinal loss, binary cut-offs only, or leaving out samples with a grade gap). Reference: [DEC-060](../decisions/DEC-060-first-presence-policies-of-261023.md) section 3 (grade gap). Records: none yet.
 
 <!-- epic-status:topic-gradevar:begin -->
-*Written by scripts/epic_status.py once TASK-332 (topic blocks) is done; until then see the Tasks block.*
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-389 (Decide: epic 6 grading variability - its name, how to measure it within and between labeling projects, agreement with Byra, the training style for gradings that differ (DEC-161)) | Parked | a decision to unpark it; dependency TASK-379 is In Progress; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+
+*Table: the 1 board tasks with labels epic6 and topic-gradevar, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-gradevar:end -->
 
 ## Tasks
 
 <!-- epic-status:tasks:begin -->
-| Task | Status | Waits for |
-| --- | --- | --- |
-| TASK-379 (Epic 6 steatosis grade count on 261023 index v2: grades 0 to 3 per policy, datasource group and labeling project, grade gaps between gradings, co-labels with other diffuse diseases; dataset record (DEC-161)) | In Progress | its work |
-| TASK-380 (Epic 6 fingerprint match of the four epic 4 fatty liver public sets to the 261023 images and datasources: np_md5_c3 exact and dHash near, match table in derived/ for the epic 8 catalog, counts record (DEC-161 rule 6)) | Review | the user's review |
-| TASK-381 (Epic 6 first Byra plot: fat value per patient against the class 0/1, and what the class and the fat value mean, from the Byra paper (DEC-161)) | To Do | nothing (ready) |
-| TASK-383 (Decide: epic 6 model task definition - ordered grade score, four-class softmax or binary heads at grade 1 and grade 2, image-level head or pixel target read as an image score, side classes (DEC-161)) | Parked | a decision to unpark it; dependency TASK-379 is In Progress; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
-| TASK-384 (Decide: epic 6 dataset preparation and splitting - label policy and grade rules, grade 0 as negative, split by whole datasource groups with grade 2 and 3 in test, public matches kept out, input size and intensity normalisation (DEC-161)) | Parked | a decision to unpark it; dependency TASK-379 is In Progress; dependency TASK-380 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
-| TASK-385 (Decide: epic 6 metrics - score and bar per cut-off, grade agreement (weighted kappa) model against readers, checkpoint selection, intervals over groups (DEC-161)) | Parked | a decision to unpark it; dependency TASK-383 is Parked; dependency TASK-384 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
-| TASK-386 (Decide: epic 6 training model choice - backbone and head, start from an epic 3 checkpoint or from the pretrained backbone (DEC-161)) | Parked | a decision to unpark it; dependency TASK-383 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
-| TASK-387 (Decide: epic 6 optimisation - balancing of rare grades, loss, augmentation without grade-changing brightness, precision, run length, machine, seeds (DEC-161)) | Parked | a decision to unpark it; dependency TASK-386 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
-| TASK-388 (Decide: epic 6 benchmark - Byra and BEHSOF report form, per-patient score, cut-off mapping to Byra classes, the Kaggle upload report, other solutions (DEC-161)) | Parked | a decision to unpark it; dependency TASK-380 is Review; dependency TASK-381 is To Do; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
-| TASK-389 (Decide: epic 6 grading variability - its name, how to measure it within and between labeling projects, agreement with Byra, the training style for gradings that differ (DEC-161)) | Parked | a decision to unpark it; dependency TASK-379 is In Progress; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
-
-*Table: the 10 board tasks labelled epic6, 10 open and 0 Done; written by scripts/epic_status.py, do not edit.*
+No board task has the label epic6 and no topic label of a topic block on this page.
 <!-- epic-status:tasks:end -->
 
 ## Active work
