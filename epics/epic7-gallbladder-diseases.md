@@ -65,10 +65,11 @@ State: decided 2026-12-02 ([DIS-087](../discussions/DIS-087-epic7-splitting-gall
 | --- | --- | --- |
 | TASK-340 (Epic 7 gallbladder count on 261023: polyp, stone, tumor and cholecystitis positives and negatives per policy, datasource group and labeling project, overlaps of the four, negatives with the gallbladder visible; dataset record (DEC-144)) | Review | the user's review |
 | TASK-342 (Decide: epic 7 dataset preparation and splitting - policies, negatives, split by whole groups with enough tumor in test, input size (DEC-144)) | Review | the user's review |
+| TASK-453 (Decide: epic 7 test estimate beyond one datasource group for tumor and stone - a second split version with at least 2 test groups per spot class, or grouped cross-validation as epic 5 (DEC-153)) | Triage | triage; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 | TASK-366 (Epic 7 split code: candidate table of the four gallbladder labels and a whole-group split search with minimum counts that keeps the most tumor in training; synthetic tests (DEC-153)) | Done | - |
 | TASK-367 (Epic 7 split on 261023: build the candidate table, run the searched whole-group split, freeze the sample file and its enc1 copy, dataset record per part and class (DEC-153)) | Done | - |
 
-*Table: the 4 board tasks with labels epic7 and topic-data, 2 open and 2 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 5 board tasks with labels epic7 and topic-data, 3 open and 2 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-data:end -->
 
 ### Metrics
