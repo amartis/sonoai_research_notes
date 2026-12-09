@@ -88,8 +88,8 @@ State: open. To decide: balancing; loss and optimiser; augmentation and the brig
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-331 (Epic 5 hepatitis count on 261023: positives, negatives and left-out samples (the two labeling passes disagree) per datasource group, labeling project and policy, co-labels with other diffuse diseases; dataset record (DEC-139)) | To Do | claimed by dev02 (ID ledger) |
-| TASK-332 (Epic status script: one generated task table per topic board label on pages with topic markers; other pages unchanged (DEC-140)) | To Do | claimed by dev02 (ID ledger) |
+| TASK-331 (Epic 5 hepatitis count on 261023: positives, negatives and left-out samples (the two labeling passes disagree) per datasource group, labeling project and policy, co-labels with other diffuse diseases; dataset record (DEC-139)) | To Do | nothing (ready) |
+| TASK-332 (Epic status script: one generated task table per topic board label on pages with topic markers; other pages unchanged (DEC-140)) | To Do | nothing (ready) |
 | TASK-333 (Decide: epic 5 model task definition - target form (image-level head, pixel target read as an image score as in epic 3, or both), a side class beside hepatitis, targets of positives without a polygon (DEC-139)) | Parked | a decision to unpark it; dependency TASK-331 is To Do; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
 | TASK-334 (Decide: epic 5 dataset preparation and splitting - label policies and their order, which negatives count and their report parts, input size and resize mode, split by whole datasource groups with its limits, reuse of the epic 3 test groups (DEC-139)) | Parked | a decision to unpark it; dependency TASK-331 is To Do; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
 | TASK-335 (Decide: epic 5 metrics - image score, threshold rule, final bar values and a specificity bar on cirrhosis or steatosis negatives, intervals over groups, checkpoint selection, per-sample record (DEC-139)) | Parked | a decision to unpark it; dependency TASK-333 is Parked; dependency TASK-334 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
@@ -102,12 +102,7 @@ State: open. To decide: balancing; loss and optimiser; augmentation and the brig
 ## Active work
 
 <!-- epic-status:active:begin -->
-| Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
-| --- | --- | --- | --- | --- | --- |
-| TASK-331 (Epic 5 hepatitis count on 261023: positives, negatives and left-out samples (the two labeling passes disagree) per datasource group, labeling project and policy, co-labels with other diffuse diseases; dataset record (DEC-139)) | dev02 | none found | - | - | - |
-| TASK-332 (Epic status script: one generated task table per topic board label on pages with topic markers; other pages unchanged (DEC-140)) | dev02 | none found | - | - | - |
-
-*Table: work in progress on epic 5, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
+No task of epic 5 is In Progress, in Review or claimed.
 <!-- epic-status:active:end -->
 
 ## Next
