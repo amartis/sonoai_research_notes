@@ -4,7 +4,7 @@ Version 2 of the first fill record, as a new file (version 1: [first_fill_v1.md]
 
 ## Rule used
 
-Two datasources are in one datasource group when they share one exact image (same registration hash), or have a leak-flagged relation other than a near match (`revision_of`, `compiled_from`, `same_as`: one link joins), or are linked only by near matches (dHash, 64-bit difference hash, within 4 bits) and the lower end of the Wilson 95% interval of k / n is at least 0.05 (spec bar). k: images of the smaller datasource (by image count) with an exact or near match in the other; n: its image count. Code: `RelationViews.groups` and `near_group_links` ([TASK-454](../../../backlog/tasks/task-454%20-%20Epic-8-datasource-groups-join-near-matched-datasources-only-above-an-overlap-bar-DEC-185.md)).
+Two datasources are in one datasource group when they share one exact image (same registration hash), or have a leak-flagged relation other than a near match (`revision_of`, `compiled_from`, `same_as`: one link joins), or are linked only by near matches (dHash, 64-bit difference hash, within 4 bits) and the lower end of the Wilson 95% interval of k / n is at least 0.05 (the datasource group overlap bar, the spec value; "bar" below means it). k: images of the smaller datasource (by image count) with an exact or near match in the other; n: its image count. Code: `RelationViews.groups` and `near_group_links` ([TASK-454](../../../backlog/tasks/task-454%20-%20Epic-8-datasource-groups-join-near-matched-datasources-only-above-an-overlap-bar-DEC-185.md), epic 8: groups join near-matched datasources only above an overlap bar).
 
 ## Table 1. Datasource groups, version 2 next to version 1
 
@@ -44,4 +44,4 @@ The old rule joined 34 of the 72 datasources of 261023 into one group. Under the
 
 ## Not done here
 
-No split or threshold was decided or changed (the bar 0.05 is the spec's, set by DEC-185). The near matches themselves (929,991 pairs, version 1 open question) were not re-examined.
+No split or threshold was decided or changed (the bar 0.05 is the spec's, set by DEC-185). The near matches themselves (929,991 pairs, the open question of version 1: whether that many near matches at 4 bits mean real duplicates) were not re-examined.
