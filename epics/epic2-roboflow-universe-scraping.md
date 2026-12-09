@@ -3,7 +3,7 @@
 | Header | |
 |---|---|
 | State | ongoing |
-| Last updated | 2026-12-02, consult session on epic 2 ([DIS-080](../discussions/DIS-080-epic2-qwen-check-on-gpu-box.md): Qwen check on the GPU box) |
+| Last updated | 2026-12-09, consult session of [DIS-102](../discussions/DIS-102-epic4-storage-rule-and-epic2-boundary.md) (epic 4 storage rule and boundary with epic 2) |
 | Mission DEC | [DEC-081](../decisions/DEC-081-epic2-mission-roboflow-universe-ultrasound-scraper.md) (mission of epic 2) |
 | Terms file | [epic2-roboflow-universe-scraping.md](../../docs/glossary/epic2-roboflow-universe-scraping.md) |
 | Board label | `epic2` |
@@ -24,7 +24,7 @@ Table: the outcomes of [DEC-081](../decisions/DEC-081-epic2-mission-roboflow-uni
 
 ## Serves and uses
 
-No record states that this epic serves or draws on another epic. Its boundary with epic 4 is under Open issues.
+No record states that this epic serves or draws on another epic. **Boundary with [epic 4](epic4-public-ultrasound-datasets.md)** (public ultrasound datasets), [DEC-180](../decisions/DEC-180-epic4-epic2-boundary-by-download-host.md): epic 2 owns what is downloaded from Roboflow Universe, under DEC-082 (scraped Universe data stored plain in named places); epic 4 owns every other host. For a set on both, epic 4 downloads the original; the Roboflow copy stays an epic 2 datasource, linked as a duplicate in the data catalog (epic 8).
 
 ## Points
 
@@ -118,7 +118,6 @@ Table: points of epic 2.
 - [DIS-041](../discussions/DIS-041-epic2-roboflow-universe-scraping.md) (epic 2 discussion) is still open.
 - Terms Q6 (missing licence) and Q7 (non-commercial use) are not answered: DEC-133 (licences) stores and flags instead, until a datasource is brought into a project dataset.
 - Whether the model API provider can fetch Roboflow image URLs is checked only if a run uses the OpenRouter backend (DEC-132); the GPU-box backend always sends bytes (DEC-145).
-- The boundary with epic 4 (public ultrasound datasets) is not decided: [DEC-117](../decisions/DEC-117-epic4-mission-public-ultrasound-datasets.md) point 4 (open points of the epic 4 mission) says its study left Roboflow-hosted datasets to epic 2.
 - Whether epic 2's datasources will serve epic 1 or epic 3 is not stated by any record.
 
 ## Scope map
