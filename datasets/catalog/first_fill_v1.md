@@ -1,13 +1,13 @@
 # Data catalog, first fill (v1)
 
-First fill of the data catalog (epic 8, DEC-147 outcome D3) on machine01 on 2026-12-09, board task TASK-376 (first fill of the data catalog). Protocol: [DEC-159](../../decisions/DEC-159-epic8-catalog-protocol.md) (epic 8 catalog protocol); matching rules: [DEC-154](../../decisions/DEC-154-epic8-data-model.md) point 8. Counts only: no table rows, file names or identifiers. All numbers are counts of catalog rows or images, so there is no sampling and no confidence interval; n is given in each row.
+First fill of the data catalog (epic 8, [DEC-147](../../decisions/DEC-147-epic8-mission-data-catalog.md) outcome D3) on machine01 on 2026-12-09, board task [TASK-376](../../../backlog/tasks/task-376%20-%20Epic-8-first-fill-of-the-data-catalog-on-machine01-ingest-dataset-261023-the-epic-2-index-and-dedup-tables-and-the-epic-4-public-sets-check-and-a-counts-only-report-including-datasource-groups-by-both-rules-DEC-159.md) (first fill of the data catalog). Protocol: [DEC-159](../../decisions/DEC-159-epic8-catalog-protocol.md) (epic 8 catalog protocol); matching rules: [DEC-154](../../decisions/DEC-154-epic8-data-model.md) point 8. Counts only: no table rows, file names or identifiers. All numbers are counts of catalog rows or images, so there is no sampling and no confidence interval; n is given in each row.
 
 ## What was ingested
 
-Three ingests, then `relate`, then `check` (`sonoai-catalog`, code of TASK-375, epic 8 ingest commands):
+Three ingests, then `relate`, then `check` (`sonoai-catalog`, code of [TASK-375](../../../backlog/tasks/task-375%20-%20Epic-8-catalog-ingest-commands-ingest-dataset-ingest-roboflow-adapter-ingest-public-with-a-public-sources-list-ingest-sample-file-relate-and-review-repeatable-writes-synthetic-tests-DEC-159.md), epic 8 ingest commands):
 
 1. `ingest-dataset` of dataset version 261023 (style plain): project zone.
-2. `ingest-roboflow` of the epic 2 index tables present on 2026-12-09 (index run TASK-211 was still in progress, so the dedup keep list, the ultrasound check table and fingerprints did not exist yet): scraped zone, datasources only.
+2. `ingest-roboflow` of the epic 2 index tables present on 2026-12-09 (index run [TASK-211](../../../backlog/tasks/task-211%20-%20Epic-2-first-index-run-discover-image-index-and-ultrasound-check-over-Universe-aggregate-report-with-the-histogram-of-the-ultrasound-sample-encounter-rate-for-the-user-DEC-081-outcome-D1.md) was still in progress, so the dedup keep list, the ultrasound check table and fingerprints did not exist yet): scraped zone, datasources only.
 3. `ingest-public` of the 21 sets of the public sources list (epic 4 public ultrasound sets and the epic 10 sealed test set): public zone. 3,194 mask files were skipped as labels; 96,701 image files were registered.
 
 `check` passed after every step (30 part files, 1,540,990 rows at the end). A rerun of the dataset, scraped and public ingests wrote no new rows (check 2 met).
@@ -70,7 +70,7 @@ Concern (see Needs you): 929,991 near pairs among 54,704 images is far more than
 
 Group counts and sizes by the number of datasources per group, built over the 261023 datasources and their image memberships only.
 
-Table 3. Groups by the exact-hash rule (DEC-044 rule 2, one shared exact image joins two datasources) and by the catalog rule (DEC-154 point 8 rule 4: exact shared image, or a leak-flagged relation, near matches included).
+Table 3. Groups by the exact-hash rule ([DEC-044](../../decisions/DEC-044-cirrhosis-sample-set-quality-filter-and-split.md) rule 2, one shared exact image joins two datasources) and by the catalog rule (DEC-154 point 8 rule 4: exact shared image, or a leak-flagged relation, near matches included).
 
 | Rule | Groups | Size distribution (datasources per group: groups) | Largest |
 |---|---|---|---|
