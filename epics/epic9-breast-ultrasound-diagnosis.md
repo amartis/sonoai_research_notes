@@ -70,7 +70,6 @@ State: decided 2026-12-04, [DEC-175](../decisions/DEC-175-epic9-dataset-preparat
 <!-- epic-status:topic-data:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-440 (Epic 9 fold 1 file: run the fold maker on the epic 9 sample table with BUS-BRA as the test split and BUSI_WHU as the validation split; counts per role, class and datasource group (DEC-175 rules 9, 10, 13)) | In Progress | its work |
 | TASK-400 (Epic 9 breast count on 261023 index v2: tumor, abscess and no-disease per policy, datasource group and image size, the source class read from the path against the labelers' answers; dataset record (DEC-168)) | Review | the user's review |
 | TASK-401 (Epic 9 inventory of the downloaded public breast sets: images, patients, classes, BI-RADS, masks and reference standard from each set's own metadata files; BUS-BRA id per patient or per image; BUS-CoT categories after unpacking (DEC-168)) | Review | the user's review |
 | TASK-405 (Decide: epic 9 dataset preparation and splitting - public sets admitted for training, the source class of 261023 as a table, joined sources, leave-one-source-out and patient grouping, duplicates, where the mixed pool is stored (DEC-168)) | Review | the user's review |
@@ -79,6 +78,7 @@ State: decided 2026-12-04, [DEC-175](../decisions/DEC-175-epic9-dataset-preparat
 | TASK-437 (Epic 9 segmentation path reads public images and masks from the public root next to project images, by the sample table's read-from column; synthetic tests (DEC-175 rule 14)) | Review | the user's review |
 | TASK-438 (Epic 9: unpack the stage 1 members of the public set BUS-CoT in the common box public folder, keeping 10 GB free; update its public set record (DEC-175 rule 14)) | Review | the user's review |
 | TASK-439 (Epic 9: reference standard of UDIAT and of the TFUSL and TUHD datasources inside BUS-CoT, from their papers, with DOI and quoted sentence; record (DIS-101 open question 3, DEC-173 rule 4)) | Review | the user's review |
+| TASK-440 (Epic 9 fold 1 file: run the fold maker on the epic 9 sample table with BUS-BRA as the test split and BUSI_WHU as the validation split; counts per role, class and datasource group (DEC-175 rules 9, 10, 13)) | Review | the user's review |
 | TASK-402 (Epic 9 fingerprint match: breast images of 261023 against the downloaded public breast sets and the public sets among themselves, exact and near; match table in derived/ for the epic 8 catalog; origin of each breast group as counts (DEC-168 rule 4)) | Done | - |
 | TASK-435 (Epic 9 sample table: one row per breast sample of 261023 and per admitted public image, with datasource group, source class, reference type, label state, left-out reason, duplicate group and marks; dataset record (DEC-175 rule 12)) | Done | - |
 | TASK-436 (Epic 9 fold maker: leave one datasource group out, validation on a whole named datasource group, duplicate groups kept whole, a minimum per class for a test split; synthetic tests (DEC-175 rules 8 to 11, 13)) | Done | - |
@@ -93,7 +93,7 @@ State: open. Proposal: AUC per held-out source with a 95% interval, and specific
 <!-- epic-status:topic-metrics:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-406 (Decide: epic 9 metrics - malignancy score and final bar, the high-sensitivity operating point, intervals over patients and sources, outline score, results per reference type (DEC-168)) | Parked | a decision to unpark it; dependency TASK-404 is Review; dependency TASK-405 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-374; touches overlap In Progress TASK-440 |
+| TASK-406 (Decide: epic 9 metrics - malignancy score and final bar, the high-sensitivity operating point, intervals over patients and sources, outline score, results per reference type (DEC-168)) | Parked | a decision to unpark it; dependency TASK-404 is Review; dependency TASK-405 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-374 |
 
 *Table: the 1 board tasks with labels epic9 and topic-metrics, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-metrics:end -->
@@ -105,7 +105,7 @@ State: open. The open ultrasound models were all pre-trained on BUSI, most also 
 <!-- epic-status:topic-model:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-407 (Decide: epic 9 training model choice - backbone and decoder, a classification head on the lesion, start from the pretrained backbone or an ultrasound model that has seen the public sets (DEC-168)) | Parked | a decision to unpark it; dependency TASK-404 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-374; touches overlap In Progress TASK-440 |
+| TASK-407 (Decide: epic 9 training model choice - backbone and decoder, a classification head on the lesion, start from the pretrained backbone or an ultrasound model that has seen the public sets (DEC-168)) | Parked | a decision to unpark it; dependency TASK-404 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-374 |
 
 *Table: the 1 board tasks with labels epic9 and topic-model, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-model:end -->
@@ -117,7 +117,7 @@ State: open. The four epic 3 runs missed their specificity bar where lesions lie
 <!-- epic-status:topic-optim:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-408 (Decide: epic 9 optimisation - balancing across sources of different size, loss weights of outline and malignancy, augmentation for small images, run length, machine, seeds, number of leave-one-source-out runs (DEC-168)) | Parked | a decision to unpark it; dependency TASK-407 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-374; touches overlap In Progress TASK-440 |
+| TASK-408 (Decide: epic 9 optimisation - balancing across sources of different size, loss weights of outline and malignancy, augmentation for small images, run length, machine, seeds, number of leave-one-source-out runs (DEC-168)) | Parked | a decision to unpark it; dependency TASK-407 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-374 |
 
 *Table: the 1 board tasks with labels epic9 and topic-optim, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-optim:end -->
@@ -165,7 +165,6 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-440 (Epic 9 fold 1 file: run the fold maker on the epic 9 sample table with BUS-BRA as the test split and BUSI_WHU as the validation split; counts per role, class and datasource group (DEC-175 rules 9, 10, 13)) | dev01 | claude/dev01/data-t440-fold-file | 2026-12-09 13:33 | no | no next step in the last note; it begins: [dev01/assist-exec-e9] 2026-12-09: the user said ok to this task's table list: read the epic 9 sample table v1, write th... |
 | TASK-400 (Epic 9 breast count on 261023 index v2: tumor, abscess and no-disease per policy, datasource group and image size, the source class read from the path against the labelers' answers; dataset record (DEC-168)) | @data | claude/dev02/data-t400-breast-counts | 2026-12-04 01:54 | yes, not local | no next step in the last note; it begins: [dev02/data-t400-breast-counts] Review fixes done: record (no file names, DIS-096 and DEC-168 reminders, table 3 caption... |
 | TASK-401 (Epic 9 inventory of the downloaded public breast sets: images, patients, classes, BI-RADS, masks and reference standard from each set's own metadata files; BUS-BRA id per patient or per image; BUS-CoT categories after unpacking (DEC-168)) | @data | claude/dev02/data-t401-breast-inventory | 2026-12-04 01:53 | yes, not local | no next step in the last note; it begins: [dev02/data-t401-breast-inventory] Step 4: done. scripts/check.sh passed on commit 876ca75. Next step: review. |
 | TASK-403 (Decide: epic 9 questions for the labelers of the breast labeling project - what tumor covered, cysts, whether the source class was visible, the samples where source and labelers disagree (DEC-168)) | - | none found | - | - | - |
@@ -180,6 +179,7 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 | TASK-437 (Epic 9 segmentation path reads public images and masks from the public root next to project images, by the sample table's read-from column; synthetic tests (DEC-175 rule 14)) | - | claude/dev02/method-t437-public-masks | 2026-12-04 09:07 | yes, not local | no next step in the last note; it begins: [dev02/method-t437-public-masks] Step 4: done. Committed and pushed; scripts/check.sh full mode passed (3,096 passed, 3 ... |
 | TASK-438 (Epic 9: unpack the stage 1 members of the public set BUS-CoT in the common box public folder, keeping 10 GB free; update its public set record (DEC-175 rule 14)) | @infra | claude/dev02/infra-t438-buscot-unpack | 2026-12-04 09:05 | yes, not local | no next step in the last note; it begins: [dev02/infra-t438-buscot-unpack] Whole archive unpacked (space allowed): 47,273 files, 7.17 GB; count and sizes equal th... |
 | TASK-439 (Epic 9: reference standard of UDIAT and of the TFUSL and TUHD datasources inside BUS-CoT, from their papers, with DOI and quoted sentence; record (DIS-101 open question 3, DEC-173 rule 4)) | @data | claude/dev02/data-t439-reference-standards | 2026-12-04 09:10 | yes, not local | no next step in the last note; it begins: [dev02/data-t439-reference-standards] Step 1: done. Record research_notes/datasets/public/breast_e9_reference_standards.... |
+| TASK-440 (Epic 9 fold 1 file: run the fold maker on the epic 9 sample table with BUS-BRA as the test split and BUSI_WHU as the validation split; counts per role, class and datasource group (DEC-175 rules 9, 10, 13)) | @data | claude/dev01/data-t440-fold-file | 2026-12-09 13:38 | yes | no next step in the last note; it begins: [dev01/data-t440-fold-file] Step 1-3: done. Fold 1 table written once (9,118 rows): train 5,599, validation 927 (BUSI_WH... |
 
 *Table: work in progress on epic 9, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
