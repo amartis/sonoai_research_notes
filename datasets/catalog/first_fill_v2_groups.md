@@ -1,10 +1,10 @@
 # Data catalog, first fill (v2): datasource groups under the overlap bar
 
-Version 2 of the first fill record, as a new file (version 1: [first_fill_v1.md](first_fill_v1.md), the counts of the first fill of the data catalog on 2026-12-09, board task TASK-376). Board task: TASK-455 (epic 8, first fill record version 2). Rule: [DEC-185](../../decisions/DEC-185-epic8-near-matches-join-groups-above-5-percent-overlap.md) (epic 8: near matches join datasource groups only above a 5 percent overlap), which changes rule 4 of DEC-154 point 8 (matching rules). Counts only: no table rows, file names, datasource keys or identifiers. All numbers are counts of datasources or datasource pairs, so there is no sampling and no confidence interval; n is given in each row. The catalog was only read (no relate, compact or ingest); it is the state of 2026-12-09 and the near matches are the ones written by version 1's relate step.
+Version 2 of the first fill record, as a new file (version 1: [first_fill_v1.md](first_fill_v1.md), the counts of the first fill of the data catalog on 2026-12-09, board task [TASK-376](../../../backlog/tasks/task-376%20-%20Epic-8-first-fill-of-the-data-catalog-on-machine01-ingest-dataset-261023-the-epic-2-index-and-dedup-tables-and-the-epic-4-public-sets-check-and-a-counts-only-report-including-datasource-groups-by-both-rules-DEC-159.md)). Board task: [TASK-455](../../../backlog/tasks/task-455%20-%20Epic-8-first-fill-record-version-2-datasource-groups-under-the-DEC-185-overlap-bar-counts-only.md) (epic 8, first fill record version 2). Rule: [DEC-185](../../decisions/DEC-185-epic8-near-matches-join-groups-above-5-percent-overlap.md) (epic 8: near matches join datasource groups only above a 5 percent overlap), which changes rule 4 of [DEC-154](../../decisions/DEC-154-epic8-data-model.md) point 8 (matching rules). Counts only: no table rows, file names, datasource keys or identifiers. All numbers are counts of datasources or datasource pairs, so there is no sampling and no confidence interval; n is given in each row. The catalog was only read (no relate, compact or ingest); it is the state of 2026-12-09 and the near matches are the ones written by version 1's relate step.
 
 ## Rule used
 
-Two datasources are in one datasource group when they share one exact image (same registration hash), or have a leak-flagged relation other than a near match (`revision_of`, `compiled_from`, `same_as`: one link joins), or are linked only by near matches (dHash, 64-bit difference hash, within 4 bits) and the lower end of the Wilson 95% interval of k / n is at least 0.05 (spec bar). k: images of the smaller datasource (by image count) with an exact or near match in the other; n: its image count. Code: `RelationViews.groups` and `near_group_links` (TASK-454).
+Two datasources are in one datasource group when they share one exact image (same registration hash), or have a leak-flagged relation other than a near match (`revision_of`, `compiled_from`, `same_as`: one link joins), or are linked only by near matches (dHash, 64-bit difference hash, within 4 bits) and the lower end of the Wilson 95% interval of k / n is at least 0.05 (spec bar). k: images of the smaller datasource (by image count) with an exact or near match in the other; n: its image count. Code: `RelationViews.groups` and `near_group_links` ([TASK-454](../../../backlog/tasks/task-454%20-%20Epic-8-datasource-groups-join-near-matched-datasources-only-above-an-overlap-bar-DEC-185.md)).
 
 ## Table 1. Datasource groups, version 2 next to version 1
 
@@ -12,7 +12,7 @@ n = datasources (72 for 261023; 401 over all three zones: project 72, scraped 30
 
 | Scope | Rule | Groups | Size distribution (datasources per group: groups) | Largest |
 |---|---|---|---|---|
-| 261023 | exact hash (v1, DEC-044 rule 2) | 70 | 1: 69; 3: 1 | 3 |
+| 261023 | exact hash (v1, [DEC-044](../../decisions/DEC-044-cirrhosis-sample-set-quality-filter-and-split.md) rule 2) | 70 | 1: 69; 3: 1 | 3 |
 | 261023 | old single-link rule (v1) | 33 | 1: 27; 2: 4; 3: 1; 34: 1 | 34 |
 | 261023 | DEC-185, bar 0.05 (v2) | 51 | 1: 43; 2: 5; 4: 1; 7: 1; 8: 1 | 8 |
 | all zones | exact hash (v1) | 388 | not recomputed | 9 |
