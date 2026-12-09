@@ -19,7 +19,7 @@ list stays in the session scratch area. Classification is by word rules; it was 
 2. The only correct figure came from the caption query (Q1), not from the random sample. The random sample of 150
    of the 1,837 title/abstract articles not read (Q4) gave 0 correct figures (1 flagged, a plot, false). Scaled to
    the 1,837, the estimate is 0 and the exact (Garwood) Poisson 95% upper bound is 3.69 x 1,837 / 150 = 45 figures,
-   one per article assumed. This excludes the Q1 figure. Even 45 is far below 250. Exploratory.
+   counting at most one qualifying figure per article. This excludes the Q1 figure. Even 45 is far below 250. Exploratory.
 3. Negatives are scarce too: 4 clear normal-liver B-mode figures by script, about 10 by a hand-corrected estimate.
 4. Main biases: legend words miss figures whose hepatitis is named only in the case text; authors choose typical
    cases; most hepatitis ultrasound figures are elastography or study plots, not B-mode images.
@@ -147,8 +147,8 @@ normal-liver rates below come from reading all 16 flagged and all 18 unflagged c
 - Hand-corrected counts: hepatitis liver B-mode figure 1 (1 article, CC BY); normal-liver B-mode figures about 10
   (4 strict, 4 mixed, 2 missed), in 423 articles. "About 10" is a hand-corrected estimate, not a script count. The
   image kind of the 4 mixed figures was judged from legend words only (B-mode or "ultrasonography", an ultrasonic
-  image; two are weak: the liver is called normal beside a gallbladder or ascites finding), and the 2 missed ones
-  are not B-mode only by words in one case (elastography). Read legends, not images.
+  image; two are weak: the liver is called normal beside a gallbladder or ascites finding), and one of the 2
+  missed figures is elastography by its legend words. Read legends, not images.
 
 Limits: legend-only, so a hepatitis diagnosis stated in the case text is not seen; the one hepatitis figure shows
 original and AI post-processed images of the same examination, so it is a figure of an image-enhancement paper.
