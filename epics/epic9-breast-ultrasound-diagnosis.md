@@ -78,12 +78,12 @@ State: decided 2026-12-04, [DEC-175](../decisions/DEC-175-epic9-dataset-preparat
 | TASK-437 (Epic 9 segmentation path reads public images and masks from the public root next to project images, by the sample table's read-from column; synthetic tests (DEC-175 rule 14)) | Review | the user's review |
 | TASK-438 (Epic 9: unpack the stage 1 members of the public set BUS-CoT in the common box public folder, keeping 10 GB free; update its public set record (DEC-175 rule 14)) | Review | the user's review |
 | TASK-439 (Epic 9: reference standard of UDIAT and of the TFUSL and TUHD datasources inside BUS-CoT, from their papers, with DOI and quoted sentence; record (DIS-101 open question 3, DEC-173 rule 4)) | Review | the user's review |
-| TASK-440 (Epic 9 fold 1 file: run the fold maker on the epic 9 sample table with BUS-BRA as the test split and BUSI_WHU as the validation split; counts per role, class and datasource group (DEC-175 rules 9, 10, 13)) | Review | the user's review |
 | TASK-402 (Epic 9 fingerprint match: breast images of 261023 against the downloaded public breast sets and the public sets among themselves, exact and near; match table in derived/ for the epic 8 catalog; origin of each breast group as counts (DEC-168 rule 4)) | Done | - |
 | TASK-435 (Epic 9 sample table: one row per breast sample of 261023 and per admitted public image, with datasource group, source class, reference type, label state, left-out reason, duplicate group and marks; dataset record (DEC-175 rule 12)) | Done | - |
 | TASK-436 (Epic 9 fold maker: leave one datasource group out, validation on a whole named datasource group, duplicate groups kept whole, a minimum per class for a test split; synthetic tests (DEC-175 rules 8 to 11, 13)) | Done | - |
+| TASK-440 (Epic 9 fold 1 file: run the fold maker on the epic 9 sample table with BUS-BRA as the test split and BUSI_WHU as the validation split; counts per role, class and datasource group (DEC-175 rules 9, 10, 13)) | Done | - |
 
-*Table: the 12 board tasks with labels epic9 and topic-data, 9 open and 3 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 12 board tasks with labels epic9 and topic-data, 8 open and 4 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-data:end -->
 
 ### Metrics
@@ -179,7 +179,6 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 | TASK-437 (Epic 9 segmentation path reads public images and masks from the public root next to project images, by the sample table's read-from column; synthetic tests (DEC-175 rule 14)) | - | claude/dev02/method-t437-public-masks | 2026-12-04 09:07 | yes, not local | no next step in the last note; it begins: [dev02/method-t437-public-masks] Step 4: done. Committed and pushed; scripts/check.sh full mode passed (3,096 passed, 3 ... |
 | TASK-438 (Epic 9: unpack the stage 1 members of the public set BUS-CoT in the common box public folder, keeping 10 GB free; update its public set record (DEC-175 rule 14)) | @infra | claude/dev02/infra-t438-buscot-unpack | 2026-12-04 09:05 | yes, not local | no next step in the last note; it begins: [dev02/infra-t438-buscot-unpack] Whole archive unpacked (space allowed): 47,273 files, 7.17 GB; count and sizes equal th... |
 | TASK-439 (Epic 9: reference standard of UDIAT and of the TFUSL and TUHD datasources inside BUS-CoT, from their papers, with DOI and quoted sentence; record (DIS-101 open question 3, DEC-173 rule 4)) | @data | claude/dev02/data-t439-reference-standards | 2026-12-04 09:10 | yes, not local | no next step in the last note; it begins: [dev02/data-t439-reference-standards] Step 1: done. Record research_notes/datasets/public/breast_e9_reference_standards.... |
-| TASK-440 (Epic 9 fold 1 file: run the fold maker on the epic 9 sample table with BUS-BRA as the test split and BUSI_WHU as the validation split; counts per role, class and datasource group (DEC-175 rules 9, 10, 13)) | @data | claude/dev01/data-t440-fold-file | 2026-12-09 13:38 | yes | no next step in the last note; it begins: [dev01/data-t440-fold-file] Step 1-3: done. Fold 1 table written once (9,118 rows): train 5,599, validation 927 (BUSI_WH... |
 
 *Table: work in progress on epic 9, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
