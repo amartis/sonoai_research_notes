@@ -61,6 +61,12 @@ Table: state of the seven epic 10 topics.
 State: open. Proposal: five finding scores, a derived "any finding" score and finding outlines; types added in stages (DEC-170 rules 2 and 10). Open: how a tiny finding (stone, 0.4% of the crop) and a diffuse one (`nephritis`, 9.5%) are outlined and scored; whether the area ratio orders hydronephrosis by severity. Background: [clinical study](../literature/epic10-kidney-ultrasound-clinical-study.md); product ranking in the [public sets, benchmark and products study](../literature/epic10-kidney-ultrasound-public-sets-benchmark-products-study.md).
 
 <!-- epic-status:topic-task:begin -->
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-417 (Epic 10 geometry of the kidney finding outlines against the kidney outlines: share inside, area ratio, stone size, nephritis against hydronephrosis; dataset record (DEC-170)) | Review | the user's review |
+| TASK-423 (Decide: epic 10 model task definition and disease scope - one score per finding, outlines for a tiny and a diffuse finding, the kidney outline, the area ratio, which types stage 2 adds (DEC-170)) | Parked | a decision to unpark it; dependency TASK-416 is Review; dependency TASK-417 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+
+*Table: the 2 board tasks with labels epic10 and topic-task, 2 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-task:end -->
 
 ### Dataset preparation and splitting
@@ -68,6 +74,17 @@ State: open. Proposal: five finding scores, a derived "any finding" score and fi
 State: open. First the count record of 261023, the inventory of the downloaded public kidney stone set, and (after the user's ok) the fingerprint match. Known so far: the largest three datasource groups hold 66% of the finding crops and one holds half of the stone crops; the anatomy split of epic 1 has only 13 to 82 finding crops per finding in its test split; 261023 has no patient key (DIS-097, the epic 10 mission discussion, facts F1 and F2).
 
 <!-- epic-status:topic-data:begin -->
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-416 (Epic 10 kidney count on 261023 index v2: five findings and finding-free kidneys per policy and datasource group, pairs of findings, whole-group folds; dataset record (DEC-170)) | Review | the user's review |
+| TASK-418 (Epic 10 inventory of the downloaded public kidney stone set: images per class, image size, copies inside the set, what its own description states (DEC-170)) | Review | the user's review |
+| TASK-421 (Decide: epic 10 further public kidney sets for training - the Dhaka abdominal organ set (download) and Open Kidney (needs a registration in the user's name) (DEC-170 rule 4)) | Review | the user's review |
+| TASK-420 (Epic 10 fingerprint match: kidney images of 261023 against the public kidney sets and the public sets among themselves, exact and near; match table in derived/ (DEC-170 rule 5)) | To Do | dependency TASK-380 is Review; dependency TASK-418 is Review |
+| TASK-433 (Epic 10: download the Dhaka abdominal organ set to the common box public folder and count its kidney images from its own label files, with its dataset record (DEC-174)) | To Do | nothing (ready) |
+| TASK-424 (Decide: epic 10 dataset preparation and splitting - public sets admitted for training, folds over whole datasource groups, the largest stone group, open and closed negatives, where a mixed pool is stored (DEC-170)) | Parked | a decision to unpark it; dependency TASK-416 is Review; dependency TASK-418 is Review; dependency TASK-420 is To Do; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+| TASK-434 (Epic 10: download Open Kidney (kidney compartment outlines, Vancouver) after the user's registration, to the common box public folder under its strictest licence reading, with its dataset record (DEC-174)) | Parked | a decision to unpark it |
+
+*Table: the 7 board tasks with labels epic10 and topic-data, 7 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-data:end -->
 
 ### Metrics
@@ -75,6 +92,11 @@ State: open. First the count record of 261023, the inventory of the downloaded p
 State: open. Proposal: AUC per finding with a 95% interval, pooled over the folds and per datasource group; a bar for hydronephrosis, stone and "any finding" only. Open: "any finding" with and without crops whose only finding is `nephritis`.
 
 <!-- epic-status:topic-metrics:begin -->
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-425 (Decide: epic 10 metrics - score and final bar per finding, any finding with and without nephritis, intervals over datasource groups, outline score (DEC-170)) | Parked | a decision to unpark it; dependency TASK-423 is Parked; dependency TASK-424 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+
+*Table: the 1 board tasks with labels epic10 and topic-metrics, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-metrics:end -->
 
 ### Training model choice
@@ -82,6 +104,11 @@ State: open. Proposal: AUC per finding with a 95% interval, pooled over the fold
 State: open. Starting point: the model of epic 7 (DINOv3 ConvNeXt-B with a U-Net-style decoder) with one image-level head per finding. Three open-weight ultrasound models have seen Open Kidney (public sets, benchmark and products study, section on open-weight models).
 
 <!-- epic-status:topic-model:begin -->
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-426 (Decide: epic 10 training model choice - backbone and decoder, one head per finding, the pretrained start (DEC-170)) | Parked | a decision to unpark it; dependency TASK-423 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+
+*Table: the 1 board tasks with labels epic10 and topic-model, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-model:end -->
 
 ### Optimisation
@@ -89,6 +116,11 @@ State: open. Starting point: the model of epic 7 (DINOv3 ConvNeXt-B with a U-Net
 State: open. Findings differ 13-fold in count (stone 1,903 against carcinoma 144 crops) and datasource groups differ widely in size; the four epic 3 runs missed their specificity bar where lesions lie in few datasource groups ([DIS-094](../discussions/DIS-094-epic3-runs-r1-r4-what-the-scores-show-and-how-to-improve.md), what the four epic 3 runs show).
 
 <!-- epic-status:topic-optim:begin -->
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-427 (Decide: epic 10 optimisation - balancing across datasource groups and findings, loss weights, augmentation, folds and seeds, the machine (DEC-170)) | Parked | a decision to unpark it; dependency TASK-426 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+
+*Table: the 1 board tasks with labels epic10 and topic-optim, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-optim:end -->
 
 ### Benchmark
@@ -96,6 +128,12 @@ State: open. Findings differ 13-fold in count (stone 1,903 against carcinoma 144
 State: open. No leaderboard with a kidney disease task was found. Proposed sealed external test set: URI-CAD (1,985 images, findings read by two nephrologists, CC BY-NC 4.0, about 2.4 GB), not downloaded. Its paper reports an AUC of 0.874 for healthy against pathological inside the set. It holds too few stones for a bar by its own paper, so its findings are counted and mapped first. No public kidney set ships the finding labels of several human readers, so the first human line is the labelers' agreement over all crops of 261023 that two labeling tasks answered for the same finding; a blinded second read of a sample is the stronger line (DEC-170 rules 6 and 11).
 
 <!-- epic-status:topic-bench:begin -->
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-428 (Decide: epic 10 benchmark - the sealed external test set, whether a part of it opens for new types, comparable published numbers, open-weight models, the human line (DEC-170)) | Parked | a decision to unpark it; dependency TASK-418 is Review; dependency TASK-420 is To Do; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+| TASK-419 (Epic 10: download the public set URI-CAD (kidney findings, Madrid) to the common box public folder as the sealed external test set, with its dataset record (DEC-170 rule 6)) | Done | - |
+
+*Table: the 2 board tasks with labels epic10 and topic-bench, 1 open and 1 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-bench:end -->
 
 ### Reference standard and reader ambiguity
@@ -103,6 +141,12 @@ State: open. No leaderboard with a kidney disease task was found. Proposed seale
 State: open. `nephritis` has no written meaning, 319 of its crops are contested and it sits on 58% of the hydronephrosis crops. Published readers agree only weakly on the hydronephrosis grade (kappa 0.34 between seven readers, DOI 10.1097/ju.0000000000000026), and ultrasound finds about 70% of the stones that CT finds (DOI 10.1111/acem.13388). First step: the questions for the labelers.
 
 <!-- epic-status:topic-ambig:begin -->
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-422 (Decide: epic 10 questions for the labelers of the five kidney finding projects - what nephritis meant, how hydronephrosis, stone, cyst and carcinoma were judged, what an absent answer means (DEC-170)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+| TASK-429 (Decide: epic 10 reference standard and reader ambiguity - what nephritis is, the label layers, ordered severity, pairs B-mode cannot separate, contested crops (DEC-170)) | Parked | a decision to unpark it; dependency TASK-416 is Review; dependency TASK-417 is Review; dependency TASK-422 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
+
+*Table: the 2 board tasks with labels epic10 and topic-ambig, 2 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-ambig:end -->
 
 ## Tasks
@@ -110,25 +154,9 @@ State: open. `nephritis` has no written meaning, 319 of its crops are contested 
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-416 (Epic 10 kidney count on 261023 index v2: five findings and finding-free kidneys per policy and datasource group, pairs of findings, whole-group folds; dataset record (DEC-170)) | Review | the user's review |
-| TASK-417 (Epic 10 geometry of the kidney finding outlines against the kidney outlines: share inside, area ratio, stone size, nephritis against hydronephrosis; dataset record (DEC-170)) | Review | the user's review |
-| TASK-418 (Epic 10 inventory of the downloaded public kidney stone set: images per class, image size, copies inside the set, what its own description states (DEC-170)) | Review | the user's review |
-| TASK-421 (Decide: epic 10 further public kidney sets for training - the Dhaka abdominal organ set (download) and Open Kidney (needs a registration in the user's name) (DEC-170 rule 4)) | Review | the user's review |
-| TASK-420 (Epic 10 fingerprint match: kidney images of 261023 against the public kidney sets and the public sets among themselves, exact and near; match table in derived/ (DEC-170 rule 5)) | To Do | dependency TASK-380 is Review; dependency TASK-418 is Review |
-| TASK-433 (Epic 10: download the Dhaka abdominal organ set to the common box public folder and count its kidney images from its own label files, with its dataset record (DEC-174)) | To Do | nothing (ready) |
 | TASK-056 (Disease tasks for crops whose organ is not outlined (kidney disease projects)) | Triage | triage |
-| TASK-422 (Decide: epic 10 questions for the labelers of the five kidney finding projects - what nephritis meant, how hydronephrosis, stone, cyst and carcinoma were judged, what an absent answer means (DEC-170)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
-| TASK-423 (Decide: epic 10 model task definition and disease scope - one score per finding, outlines for a tiny and a diffuse finding, the kidney outline, the area ratio, which types stage 2 adds (DEC-170)) | Parked | a decision to unpark it; dependency TASK-416 is Review; dependency TASK-417 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
-| TASK-424 (Decide: epic 10 dataset preparation and splitting - public sets admitted for training, folds over whole datasource groups, the largest stone group, open and closed negatives, where a mixed pool is stored (DEC-170)) | Parked | a decision to unpark it; dependency TASK-416 is Review; dependency TASK-418 is Review; dependency TASK-420 is To Do; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
-| TASK-425 (Decide: epic 10 metrics - score and final bar per finding, any finding with and without nephritis, intervals over datasource groups, outline score (DEC-170)) | Parked | a decision to unpark it; dependency TASK-423 is Parked; dependency TASK-424 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
-| TASK-426 (Decide: epic 10 training model choice - backbone and decoder, one head per finding, the pretrained start (DEC-170)) | Parked | a decision to unpark it; dependency TASK-423 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
-| TASK-427 (Decide: epic 10 optimisation - balancing across datasource groups and findings, loss weights, augmentation, folds and seeds, the machine (DEC-170)) | Parked | a decision to unpark it; dependency TASK-426 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
-| TASK-428 (Decide: epic 10 benchmark - the sealed external test set, whether a part of it opens for new types, comparable published numbers, open-weight models, the human line (DEC-170)) | Parked | a decision to unpark it; dependency TASK-418 is Review; dependency TASK-420 is To Do; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
-| TASK-429 (Decide: epic 10 reference standard and reader ambiguity - what nephritis is, the label layers, ordered severity, pairs B-mode cannot separate, contested crops (DEC-170)) | Parked | a decision to unpark it; dependency TASK-416 is Review; dependency TASK-417 is Review; dependency TASK-422 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-331; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-379 |
-| TASK-434 (Epic 10: download Open Kidney (kidney compartment outlines, Vancouver) after the user's registration, to the common box public folder under its strictest licence reading, with its dataset record (DEC-174)) | Parked | a decision to unpark it |
-| TASK-419 (Epic 10: download the public set URI-CAD (kidney findings, Madrid) to the common box public folder as the sealed external test set, with its dataset record (DEC-170 rule 6)) | Done | - |
 
-*Table: the 17 board tasks labelled epic10, 16 open and 1 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 1 board tasks with the label epic10 and no topic label of a topic block on this page, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
