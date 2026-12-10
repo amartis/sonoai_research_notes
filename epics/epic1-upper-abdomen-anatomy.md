@@ -53,11 +53,18 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 | TASK-196.02 (RunPod for epic 1, later: TensorBoard SSH tunnel and 1-epoch timing runs of R1 and R4 (DEC-080 rule 5)) | To Do | nothing (ready) |
 | TASK-232 (Liver-negative audit of the TASK-197 runs R1 and R4: failure rate per datasource group and spleen state on val and test, and a training-dynamics count of train liver negatives fit late or never; aggregate dataset record (DIS-049)) | To Do | touches overlap In Progress TASK-032 |
 | TASK-233 (Blinded re-read of test liver negatives in Label Studio: 40 both-fail and 40 both-pass samples of R1 and R4, no model output; liver visible, spleen visible, kidney side; dataset record (DIS-049)) | To Do | touches overlap In Progress TASK-032 |
+| TASK-457 (Epic 1 run loading in the package: load a run folder's recipe and selected checkpoint from src/sonoai/evaluation, built without the pretrained-weight download (DEC-190)) | To Do | nothing (ready) |
+| TASK-458 (Epic 1 public test reader and scoring entry point: public outline sets and public organ-class sets through the training input pipeline, Dice with a boundary metric, organ detection and long-axis agreement; synthetic tests (DEC-190)) | To Do | dependency TASK-457 is To Do |
+| TASK-459 (Epic 1 value table from the EXP-005 per-sample records: organ detection sensitivity and specificity per organ, R4 against R1 with paired intervals, results without the near-linked test groups, beside the reference lines (DEC-190)) | To Do | nothing (ready) |
+| TASK-460 (Epic 1 human reference lines for organ outlines: the labeler's repeat Dice as a kept record, and the labeler's liver outlines against the public outlines of AUL on the shared images (DEC-190)) | To Do | nothing (ready) |
+| TASK-462 (Epic 1 scores on the sealed public test sets: exact image match first, then R4, R1, R5 and R6 scored once through the public test entry point; experiment record (DEC-190)) | To Do | dependency TASK-458 is To Do; dependency TASK-461 is Parked; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 | TASK-182 (Label-set evaluation reads each organ's presence state from the sample file instead of from the bitmask target (two edge cases differ), via a TaskSamples accessor (DEC-076)) | Triage | triage; touches overlap In Progress TASK-392 |
 | TASK-265 (Epic 1 candidate builder reads the presence table by policy only: pass the config's index tag to presence_name (DEC-101)) | Triage | triage |
 | TASK-186 (DINOv3 ConvNeXt-B weights on the GPU box: download timm/convnext_base.dinov3_lvd1689m on machine01 with aria2c, copy to the box's Hugging Face cache, check offline loading there with the transunet weights (DEC-077)) | Parked | a decision to unpark it |
 | TASK-198 (Decide: an overfit check per epic 1 recipe before its full run (DEC-080 rule 6)) | Parked | a decision to unpark it; label needs-decision |
 | TASK-199 (Decide: sigmoid comparison run of the best epic 1 recipe, one sigmoid per organ with unknown outputs masked (DEC-066 rule 7, DEC-080 rule 6)) | Parked | a decision to unpark it; dependency TASK-197 is Review; label needs-decision |
+| TASK-461 (Decide: epic 1 value case (DEC-190) - accept or change it, who must be convinced, and which public sets are sealed test sets for epic 1 (URI-CAD or Open Kidney for the kidney outline; organ-class sets for organ detection)) | Parked | a decision to unpark it; label needs-decision |
+| TASK-463 (Decide: epic 1 value case, the studies that need people or GPU time - a planned second read with accept-or-edit verdicts and time, open-weight models on our test split, the UltraBench 2 fine-tuning protocol without AUL (DEC-190 rule 6)) | Parked | a decision to unpark it; dependency TASK-459 is To Do; label needs-decision |
 | TASK-071 (TrainRecipe.loss_args: recipe field for the loss weights, recorded in recipe.json (DEC-080 rule 2, DEC-006)) | Done | - |
 | TASK-157 (Label-set losses for the anatomy task: per-pixel allowed-class bitmask target builder, marginalized cross-entropy, marginalized Dice and leaf-Dice, synthetic tests (DEC-066)) | Done | - |
 | TASK-158 (us_mild_v2: same steps as us_mild_v1, but outside the original crop box the image is 0 and the target is the task's background (class id 0, or label set {background} = 1), so label-set targets never get the empty set) | Done | - |
@@ -82,7 +89,7 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 | TASK-195 (Epic 1 recipes R1 to R6 for seg_anatomy_v2 and their RunPod plans: models of DEC-077, optimisation of DEC-080, us_bright_v1 with percentile_v1, leaf_dice_ce 0.5/0.5, batch 32, 30 epochs, fp32; load test without training (DEC-080, DEC-077)) | Done | - |
 | TASK-196.01 (RunPod for epic 1, R1 essentials: run.sh for plans and the user runbook (DEC-080 rule 5)) | Done | - |
 
-*Table: the 34 board tasks labelled epic1, 11 open and 23 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 41 board tasks labelled epic1, 18 open and 23 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
