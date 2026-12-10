@@ -96,6 +96,10 @@ Limits: the repeat outlines were not planned as a study; who drew each one is no
 all repeat pairs are training or val images, not test images; the gallbladder has one repeat pair
 only, so it has no human agreement level yet.
 
+![Figure 5](anatomy_e1_value_report_figures/fig5_labeler_quality.svg)
+
+*Figure 5. Agreement between two human outlines of the same image: our labeling team's repeat outlines per organ, and our labeler against AUL's annotators by image class (mean outline Dice with 95% confidence intervals; n = image pairs as in Table 2). Source: human lines record.*
+
 ## 3. Outline quality on unseen datasource groups
 
 | Organ | Mean Dice (95% confidence interval) | n | Share with Dice 0.80 or more | Human agreement level (Table 2) |
@@ -122,6 +126,14 @@ that gave no image to training). Source: value table record, EXP-009 (test split
   are above 0.80 with the whole 95% confidence interval. Without the 3 look-alike groups the
   gallbladder interval reaches down to 0.791. That product was tested on other images, so this is
   context, not a head-to-head result.
+
+![Figure 1](anatomy_e1_value_report_figures/fig1_model_vs_labeler_dice.svg)
+
+*Figure 1. Model R4 against our labelers' outlines on the test split, beside our labeling team's repeat outlines (mean Dice with 95% confidence intervals; n in the row labels). The repeat outlines are on other images than the test split. Sources: value table record, human lines record.*
+
+![Figure 2](anatomy_e1_value_report_figures/fig2_dice_distribution.svg)
+
+*Figure 2. Distribution of the Dice of single test images per organ for model R4, with the share at Dice 0.80 or more (95% confidence interval from a bootstrap over datasource groups). Source: per-image results of EXP-009 (test split results record).*
 
 ## 4. Against an outside human: the AUL liver images
 
@@ -153,6 +165,10 @@ narrow. Source: AUL three-way record.*
   (epic 1 public hold-out, proposed) trains the model again without any AUL image and then scores
   all 726 images once, against a level fixed in advance.
 
+![Figure 4](anatomy_e1_value_report_figures/fig4_liver_on_aul_images.svg)
+
+*Figure 4. Liver Dice between three outlines of the same AUL images: model R4, our labeler and AUL's annotators (mean with 95% confidence intervals from a bootstrap over images; val split n = 101, left out of the sample file n = 61). The val split was used to choose the model version and shares a datasource with 567 training images: not a test result. Source: AUL three-way record.*
+
 ## 5. Finding organs, and measuring the kidney
 
 | Measure | Liver | Kidney | Gallbladder | Stomach |
@@ -177,6 +193,14 @@ longest axis of the outline; 14.3% is the acceptance band of a cleared kidney me
   differences) are -21.8% to +16.1%, wider than plus or minus 14.3%. The settings differ (our
   reference is one labeler's outline on any kidney image; theirs was the mean of three sonographers
   on kidney exams), so the supported statement is "not shown yet".
+
+![Figure 3](anatomy_e1_value_report_figures/fig3_organ_found_when_present.svg)
+
+*Figure 3. Share of test images with the organ present on which model R4 draws at least 1 pixel of it (95% confidence intervals; n as in Table 5). Source: EXP-009 (test split results record).*
+
+![Figure 7](anatomy_e1_value_report_figures/fig7_kidney_length_difference.svg)
+
+*Figure 7. Difference between model R4's kidney length and our labelers', in percent of the labelers' length, on 1,053 test images; the shaded band is plus or minus 14.3%. Source: per-image results of EXP-009 (test split results record).*
 
 ## 6. Where the model draws more than the labeler
 
@@ -217,6 +241,10 @@ record).*
 The gain is largest for the gallbladder, the smallest organ. "R4 finds organs better than R1" is
 not shown: those differences include zero for liver and kidney.
 
+![Figure 6](anatomy_e1_value_report_figures/fig6_r4_minus_r1.svg)
+
+*Figure 6. Model R4 minus the baseline R1 on the same test images: Dice, boundary agreement within 2 pixels and share of lengths within 14.3%, per organ, with 95% confidence intervals. Source: EXP-009 (test split results record).*
+
 ## 8. Weak points and limits
 
 | Weak point | Number | What it means for use |
@@ -233,6 +261,10 @@ not shown: those differences include zero for liver and kidney.
 *Table 7. Weak points of model R4, with their numbers. Test split unless stated; the breast and
 thyroid images are from dataset 261023 (6 breast datasources, 1 thyroid datasource). Sources:
 value table record, false positive record, EXP-009 (test split results record).*
+
+![Figure 8](anatomy_e1_value_report_figures/fig8_false_positives.svg)
+
+*Figure 8. Share of images on which model R4 draws an organ that the labels call absent (test split, top) and on breast and thyroid images (middle, bottom), at three minimum-area rules, with 95% confidence intervals; lower is better. No breast or thyroid image was in training. Source: false positive record.*
 
 ## 9. Size and speed
 
