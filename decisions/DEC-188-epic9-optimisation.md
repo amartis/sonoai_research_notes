@@ -1,7 +1,7 @@
 ---
 id: DEC-188
 title: Epic 9 optimisation - epic 3's recipe with sampling over benign, malignant and abscess and a shorter freeze, no balancing across datasource groups at first, five rounds of RunPod runs (13 runs) from one fold 1 run to the sealed test, gates fixed before round 1
-status: proposed
+status: accepted
 area: [training]
 created: 2026-12-09
 from: [DIS-107]
@@ -10,10 +10,10 @@ superseded_by:
 ---
 # DEC-188: Epic 9 optimisation
 
-**Status: proposed.** Drafted by a research assistant session (`/assist`, theory mode) on 2026-12-09
+**Status: accepted** by the user on 2026-12-10 (research assistant session). Drafted by a research assistant session (`/assist`, theory mode) on 2026-12-09
 for
 [TASK-408](../../backlog/tasks/task-408%20-%20Decide-epic-9-optimisation-balancing-across-sources-of-different-size-loss-weights-of-outline-and-malignancy-augmentation-for-small-images-run-length-machine-seeds-number-of-leave-one-source-out-runs-DEC-168.md)
-(decide: epic 9 optimisation). It is accepted only when the user says so.
+(decide: epic 9 optimisation).
 
 ## Context
 
@@ -23,8 +23,8 @@ splitting) left the number of folds and seeds to this topic. Facts K3, K11 and K
 metrics, model, optimisation): fold 1 has 5,599 training images, about half of an epic 3 run; the
 epic 3 recipe exists as code; in epic 3 (spot liver diseases) the validation Dice peaked at epochs 6
 to 13 and one run of 11,329 samples took about 98 minutes and 1.80 USD on one RunPod L40S card. The
-metrics are those of [DEC-186](DEC-186-epic9-metrics.md) (epic 9 metrics, proposed) and the model
-that of [DEC-187](DEC-187-epic9-training-model-choice.md) (epic 9 training model choice, proposed).
+metrics are those of [DEC-186](DEC-186-epic9-metrics.md) (epic 9 metrics) and the model
+that of [DEC-187](DEC-187-epic9-training-model-choice.md) (epic 9 training model choice).
 
 ## Decision
 
@@ -79,8 +79,14 @@ that of [DEC-187](DEC-187-epic9-training-model-choice.md) (epic 9 training model
      new training run; it does not hold the final round back;
    - the outline reaches its level and the score verdict is "met": the recipe is frozen and the
      final round runs.
-9. **Evaluation during a run:** every epoch on the validation split; the checkpoint by rule 13 of
-   DEC-186 (epic 9 metrics).
+9. **Evaluation during a run:** every epoch on the validation split and on the test split of the fold
+   (the test split added at the user's request on 2026-12-10, as in epics 1 and 3); the train split,
+   unaugmented, every 5 epochs. The checkpoint is chosen by rule 13 of DEC-186 (epic 9 metrics), on
+   the validation split only. No test value of any epoch chooses a checkpoint, a threshold, the
+   recipe or the number of epochs, and the best test epoch is not reported as the result. The
+   report names the per-epoch scorings of the test split as one line of its list of test looks
+   (rule 14 of DEC-186). The sealed set BrEaST is not part of this: it is scored once (rule 15 of
+   DEC-186).
 
 ## Consequences
 
