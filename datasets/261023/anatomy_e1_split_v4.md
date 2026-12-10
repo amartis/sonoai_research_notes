@@ -6,7 +6,7 @@
 
 ## What v4 is
 
-Sample file v4 is sample file v3 with the split of the AUL datasource group's samples set to `test`. The leak check found no sample to drop, so v4 has the same 20,011 rows as v3, in the same order, with the same 14 columns and column types. It is a new file; v3 stays unchanged ([DEC-053 (tables are not changed once written)](../../decisions/DEC-053-table-naming-and-preservation.md)). It is **not** a new draw of the split method ([DEC-071 (parameterised split method)](../../decisions/DEC-071-epic1-splitting-parameterised-split-method.md)): no split spec or search was run. Two parts of the test split are reported apart ([DEC-193](../../decisions/DEC-193-epic1-public-hold-out-aul-group-to-test-sample-file-v4-retrain.md) rule 2): "test, 11 groups" (the v3 test split, unchanged, so it stays comparable with [EXP-005 (six epic 1 recipes at seed 0)](../../experiments/EXP-005-epic1-six-recipes-seed0.md)) and "test, AUL hold-out" (the moved group). No number pools the two.
+Sample file v4 is sample file v3 with the split of the AUL datasource group's samples set to `test`. The leak check found no sample to drop, so v4 has the same 20,011 rows as v3, in the same order, with the same 14 columns and column types. It is a new file; v3 stays unchanged ([DEC-053 (tables are not changed once written)](../../decisions/DEC-053-table-naming-and-preservation.md)). It is **not** a new draw of the split method ([DEC-071 (parameterised split method)](../../decisions/DEC-071-epic1-splitting-parameterised-split-method.md)): no split spec or search was run. Two test parts (proposed term T481-1: a named part of the test split, here "test, 11 groups" and "test, AUL hold-out") are reported apart ([DEC-193](../../decisions/DEC-193-epic1-public-hold-out-aul-group-to-test-sample-file-v4-retrain.md) rule 2): "test, 11 groups" (the v3 test split, unchanged, so it stays comparable with [EXP-005 (six epic 1 recipes at seed 0)](../../experiments/EXP-005-epic1-six-recipes-seed0.md)) and "test, AUL hold-out" (the moved group). No number pools the two test parts.
 
 ## How it was made
 
@@ -14,7 +14,7 @@ Notebook `notebooks/data/e1-sample-file-v4.ipynb` (committed without outputs; sw
 
 1. **Input check.** The sha256 of v3 equals the one pinned in the epic 1 recipe (`configs/train/recipes/seg_anatomy_v2/261120_epic1.py`).
 2. **The AUL group by code.** Catalog membership of the AUL datasource gives 735 pixel hashes; they match 5,241 crops of `taskcrops_df`, all in one datasource; 668 samples of v3 contain one of them, and all 668 are in one datasource group, which holds no other sample.
-3. **Leak check** (Table 2). Samples of other groups with the pixel hash of an AUL-group image, on `np_md5_c3` and on `np_md5_c3_current` (the key that joins datasources into groups), counted per split; near-duplicate links from the catalog relation `near_duplicate_of` (dHash Hamming distance at most 4) between an AUL image and an image of a sample of another group.
+3. **Leak check** (Table 2). Samples of other groups with the pixel hash of an AUL-group image, on `np_md5_c3` and on `np_md5_c3_current` (the key that joins datasources into groups), counted per split; near image matches (proposed term T371-1: two distinct images whose dHash, a 64-bit perceptual hash, differs by at most 4 bits) from the catalog relation `near_duplicate_of` (dHash Hamming distance at most 4) between an AUL image and an image of a sample of another group.
 4. **v4.** The 668 samples set to `test`; no row dropped; every other value kept.
 
 ## Results
@@ -27,15 +27,16 @@ Table 1. The AUL datasource group in sample file v3 and v4, by split. n = 668 sa
 | val | 101 | 0 |
 | test | 0 | 668 |
 
-Table 2. Leak check of the AUL group. Exact copies are samples of other datasource groups; near links are catalog links at Hamming distance at most 4 from AUL images to samples of other groups.
+Table 2. Leak check of the AUL group, by what is counted. Exact copies are samples of other datasource groups; near image matches are catalog relations at Hamming distance at most 4 from an AUL image to an image of a sample of another group. A near image match is counted once per AUL image and split of the linked sample, so the split columns can add to more than the total.
 
-| Item | Train | Val | Test | Total |
+| What is counted | Train | Val | Test | Total |
 |---|---|---|---|---|
 | Samples of other groups that are exact copies of an AUL-group image (n = 19,343 samples of other groups) | 0 | 0 | 0 | 0 |
-| Crops of other datasources with an AUL pixel hash (of 5,241 crops with an AUL hash) | | | | 0 |
-| AUL images with a near link to a sample of the split (n = 735 AUL images; 61 have a near link to a sample of another group) | 12 | 3 | 52 | 61; 13 with a link to train or val |
+| Crops of other datasources with an AUL pixel hash (n = 5,241 crops with an AUL hash) | n/a | n/a | n/a | 0 |
+| AUL images of the group's samples with a near image match to a sample of the split (n = 668 images) | 10 | 3 | 47 | 55 images, 97 matches; 11 images with a match to train or val |
+| All 735 AUL images with a near image match to a sample of the split (n = 735 images, 67 of them in no sample) | 12 | 3 | 52 | 61 images, 110 matches; 13 images with a match to train or val |
 
-The exact-copy count is 0, so 0 samples are dropped (limit set by the task: 20). The 61 AUL images have 110 links to samples of other groups. Near links change no split ([DEC-193](../../decisions/DEC-193-epic1-public-hold-out-aul-group-to-test-sample-file-v4-retrain.md) rule 4): the result is given with them; the 13 AUL images with a link to train or val stay in the hold-out. Difference from DIS-111 (F4: 55 images with near links, 11 to train or val): this notebook finds 61 and 13. The rows of Table 2 count an AUL image once per split it links to, so the split columns add to more than 61 (12 + 3 + 52 = 67, because some images link to more than one split). The reason for the difference from DIS-111 is not known: the earlier count may have used another link table or sample key (not checked). Near links are unspecific on liver images ([public_match_e6.md](public_match_e6.md), epic 6 public image match).
+The exact-copy count is 0, so 0 samples are dropped (limit set by the task: 20). Near image matches change no split ([DEC-193 (epic 1 public hold-out)](../../decisions/DEC-193-epic1-public-hold-out-aul-group-to-test-sample-file-v4-retrain.md) rule 4): the result is given with them, and the images with a match to train or val stay in the hold-out. The count that matters for the hold-out is the one for the 668 AUL images of the group's samples: 55 images, 11 with a match to a train or val sample (10 train, 3 val; 47 with a match to test). It equals F4 (the near-match fact of [DIS-111 (epic 1 public hold-out discussion)](../../discussions/DIS-111-epic1-public-hold-out-retrain-with-aul-group-as-test.md): 55 images, 11 to train or val). The count for all 735 AUL images is higher (61 and 13) because 67 AUL images are in no sample of the sample file. Near image matches are unspecific on liver images ([public_match_e6.md](public_match_e6.md), epic 6 public image match).
 
 Table 3. Samples per split in v3 and v4, and the test share. n = 20,011 samples.
 
@@ -45,7 +46,7 @@ Table 3. Samples per split in v3 and v4, and the test share. n = 20,011 samples.
 | val | 3,007 | 2,906 | 14.5 |
 | test, 11 groups | 2,168 | 2,168 | 10.8 |
 | test, AUL hold-out | 0 | 668 | 3.3 |
-| test, both parts | 2,168 | 2,836 | 14.2 |
+| test, both test parts | 2,168 | 2,836 | 14.2 |
 
 The test share of 14.2% is above the 13% limit of DEC-075 (epic 1 split values); the departure is accepted in rule 3 of DEC-193 for v4 only.
 
@@ -60,7 +61,7 @@ Table 4. Positive / negative samples per organ and split, v3 and v4. n = 20,011 
 
 The AUL group adds no negative sample to test and takes none from train or val. The AUL hold-out has no negative for any organ, so a score on it for specificity or for false positives is not possible; only the positive samples are scored.
 
-Table 5. Minimum counts of DEC-075 in the v4 val split (at least 200 positives and 300 negatives per organ). Changed nothing; reported only.
+Table 5. Minimum counts of DEC-075 (epic 1 split values) in the v4 val split (at least 200 positives and 300 negatives per organ). Changed nothing; reported only.
 
 | Organ | Positives in val | Negatives in val | Met |
 |---|---|---|---|
@@ -73,7 +74,7 @@ Table 5. Minimum counts of DEC-075 in the v4 val split (at least 200 positives a
 
 - Every row outside the AUL group is identical to v3 (n = 19,343 of 20,011 rows, all 14 columns, `pandas.testing.assert_frame_equal` with exact comparison); the 668 AUL rows differ from v3 in `split` only.
 - Columns, column order, column types, the index type (a plain range) and the pickle protocol (5) equal those of v3. The bytes of v3 do not come back identical from a read and write with the same call (equal strings are shared objects in the original; same content), so the schema is proved by code on the table, not by bytes.
-- The "test, 11 groups" part equals the v3 test split, row for row.
+- The "test, 11 groups" test part equals the v3 test split, row for row.
 - The attributes stored in the file (`attrs`) differ from v3: v3 holds the split spec and its search statistics, which do not describe v4; v4 holds the dataset name, the name and sha256 of v3, the rule, and the counts moved (668) and dropped (0).
 - The notebook with `WRITE` off recomputes v4 and asserts that the file equals it (table, attributes and bytes); run twice after the write, passed.
 
@@ -90,13 +91,13 @@ Table 5. Minimum counts of DEC-075 in the v4 val split (at least 200 positives a
 
 ## Departures from earlier decisions
 
-The test share of 14.2% is above the 13% limit of DEC-075, and v4 is not a draw of the DEC-071 split method; both are accepted in rule 3 of DEC-193 for v4 only. The AUL group is one datasource group, so the datasource-group rule of DEC-044 (rule 2) is kept.
+The test share of 14.2% is above the 13% limit of DEC-075 (epic 1 split values), and v4 is not a draw of the split method of DEC-071 (epic 1 splitting: a parameterised split method); both are accepted in rule 3 of DEC-193 (epic 1 public hold-out) for v4 only. The AUL group is one datasource group, so the datasource-group rule of DEC-044 (cirrhosis sample set: quality filter and split, rule 2) is kept.
 
 ## Limits and not checked
 
 - Samples of one datasource group are not independent; this record gives counts, no confidence intervals.
-- The near-link count differs from DIS-111 (see above); not resolved.
-- Whether an enc1 copy of v4 is needed for the GPU box or RunPod: not made; the training task decides ([DEC-193](../../decisions/DEC-193-epic1-public-hold-out-aul-group-to-test-sample-file-v4-retrain.md) rule 5). The recipe files still point to v3; they were not edited.
+- The near image match counts rest on the catalog relations `near_duplicate_of` as recorded; near image matches are unspecific on liver images, so they are a count, not a finding of shared patients.
+- Whether an enc1 copy of v4 is needed for the GPU box or RunPod: not made; the training task decides ([DEC-193 (epic 1 public hold-out)](../../decisions/DEC-193-epic1-public-hold-out-aul-group-to-test-sample-file-v4-retrain.md) rule 5, retraining). The recipe files still point to v3; they were not edited.
 - Reporting checklists (CLAIM, STARD): not applicable (no model).
 
 ## Next step
