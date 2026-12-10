@@ -62,6 +62,7 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 | TASK-232 (Liver-negative audit of the TASK-197 runs R1 and R4: failure rate per datasource group and spleen state on val and test, and a training-dynamics count of train liver negatives fit late or never; aggregate dataset record (DIS-049)) | To Do | touches overlap In Progress TASK-032 |
 | TASK-233 (Blinded re-read of test liver negatives in Label Studio: 40 both-fail and 40 both-pass samples of R1 and R4, no model output; liver visible, spleen visible, kidney side; dataset record (DIS-049)) | To Do | touches overlap In Progress TASK-032 |
 | TASK-462 (Epic 1 scores on the sealed public test sets: exact image match first, then R4, R1, R5 and R6 scored once through the public test entry point; experiment record (DEC-190)) | To Do | dependency TASK-461 is Parked; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
+| TASK-482 (Epic 1 public hold-out: recipe file for R4 and R1 on sample file v4 and their RunPod plan files (DEC-193)) | To Do | dependency TASK-481 is In Progress |
 | TASK-182 (Label-set evaluation reads each organ's presence state from the sample file instead of from the bitmask target (two edge cases differ), via a TaskSamples accessor (DEC-076)) | Triage | triage; touches overlap In Progress TASK-392; touches overlap In Progress TASK-475; touches overlap In Progress TASK-476 |
 | TASK-265 (Epic 1 candidate builder reads the presence table by policy only: pass the config's index tag to presence_name (DEC-101)) | Triage | triage |
 | TASK-467 (Epic 1 kidney outlines with one polygon inside another: hole, inner region or duplicate, and what the training target does with them) | Triage | triage |
@@ -105,7 +106,7 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 | TASK-472 (Epic 1 value report: notebook that draws the report's charts from aggregate numbers and per-sample records, saved as vector files beside the report) | Done | - |
 | TASK-473 (Epic 1 value report: gallery notebook for the user that shows example images with the outlines of the model, our labeler and AUL's annotators, chosen by a fixed rule) | Done | - |
 
-*Table: the 51 board tasks labelled epic1, 17 open and 34 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 52 board tasks labelled epic1, 18 open and 34 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -113,8 +114,8 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-479 (Blinded read of liver-absent test samples: record the reader handle in the answers table, and add the labeler handle lbld02 to the team page) | dev02 | none found | - | - | - |
-| TASK-481 (Epic 1 sample file v4: the AUL datasource group moved to the test split, with the leak check and the val minimum counts (DEC-193)) | dev02 | none found | - | - | - |
+| TASK-479 (Blinded read of liver-absent test samples: record the reader handle in the answers table, and add the labeler handle lbld02 to the team page) | dev02 | claude/dev02/data-t479-reader-handle | 2026-12-10 09:02 | no | no board note yet |
+| TASK-481 (Epic 1 sample file v4: the AUL datasource group moved to the test split, with the leak check and the val minimum counts (DEC-193)) | dev02 | claude/dev02/data-t481-sample-file-v4 | 2026-12-10 09:02 | no | no board note yet |
 | TASK-170 (Losses refuse a task whose target form does not match: class-id losses refuse a label-set task, label-set losses refuse a class-id task (DEC-066 bitmasks read as class ids, or class ids as bitmasks)) | @method | none found | - | - | - |
 | TASK-197 (Epic 1 runs on RunPod: R1 to R6 at seed 0, then seeds 1 and 2 of the best recipe; shift test; EXP record with the DEC-076 verdict per recipe (DEC-080)) | @exp | claude/exp-t197-epic1-runs | 2026-11-23 14:09 | no | no board note yet |
 
