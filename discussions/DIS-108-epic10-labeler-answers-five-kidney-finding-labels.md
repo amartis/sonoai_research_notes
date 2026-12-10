@@ -3,7 +3,7 @@ id: DIS-108
 title: Epic 10 - a labeler's answers on the five kidney finding labels, what the label tables say about them, and what follows for the reference standard topic
 status: open
 created: 2026-12-09
-outcomes: [DEC-192]
+outcomes: [DEC-192, DEC-195, DEC-196]
 related: [DIS-097, DEC-170, DEC-172, DIS-105]
 ---
 # DIS-108: Epic 10 - a labeler's answers on the five kidney finding labels
@@ -140,6 +140,54 @@ on most of those crops; the user's reading, "too poor for a diagnosis, good enou
 (rule 3 of [DEC-192](../decisions/DEC-192-epic10-absent-and-contested-answers-relabeling-list.md), absent
 and contested answers and the relabeling list, accepted on 2026-12-10).
 
+## Check of rule 3 of DEC-192: what the skipped crops hold (2026-12-10)
+
+Rule 3 of DEC-192 (absent and contested answers and the relabeling list) leaves a kidney crop out
+whole when the task of any kidney finding was skipped. The user asked for a check before changing it.
+One analysis agent read the tables on 2026-12-10 (presence policy `strict_v1`, sample-label index v2;
+the counts of DEC-192 reproduce: 806 skipped crops in 814 pairs, 53 of 354 cyst positives on them).
+
+| Finding | Task skipped (pairs) | Positive | Closed negative | Unknown |
+|---|---|---|---|---|
+| stone | 1 | 15 | 790 | 1 |
+| `nephritis` | 798 | 6 | 2 | 798 |
+| hydronephrosis | 10 | 2 | 793 | 11 |
+| cyst | 1 | 53 | 751 | 2 |
+| carcinoma | 4 | 0 | 802 | 4 |
+
+Table 5. The state of each kidney finding on the 806 crops with a skipped kidney finding task
+(`strict_v1`). Two crops have two skipped findings.
+
+| | Cyst positives left out by rule 3 | Cyst positives that stay |
+|---|---|---|
+| Crops | 53 | 299 |
+| Datasource groups | 5 | 22 |
+| Largest datasource group's share | 0.87 | 0.45 |
+| Cyst outlines per crop, median | 1 | 1 |
+| Cyst area ratio, median (quartile 1 to 3) | 0.158 (0.114 to 0.181) | 0.124 (0.096 to 0.148) |
+| Stone, hydronephrosis or carcinoma positive on the same crop | 1 (2%) | 179 (60%) |
+
+Table 6. The cyst positives on skipped crops against those that stay after rules 2 to 4 of DEC-192
+(2 further cyst positives are contested or blank). The area ratio is the area of the cyst outlines
+over the area of the kidney outlines on the same crop. Mann-Whitney U test for the area ratio:
+p = 0.00015, not adjusted for the datasource group, so it may be an effect of the one large group.
+
+- On all 53 left-out cyst crops the skipped task is the `nephritis` task (on 2 also the
+  hydronephrosis task), and every one has a kidney outline.
+- Datasource groups with at least 10 and at least 25 cyst positives: 5 and 4 over all 354, 4 and 2
+  without the left-out crops.
+- Among kidney crops with a `nephritis` answer or skip, the task was skipped on 53 of 354 cyst
+  positives (15.0%) and on 743 of 10,522 crops with a closed cyst negative (7.1%). Pooled odds ratio
+  2.32; Mantel-Haenszel odds ratio over 24 datasource groups 13.2 (95% confidence interval 6.6 to
+  26.2, Robins-Breslow-Greenland variance). Inside a datasource group a skip goes with a cyst; the
+  skips also sit in groups where cysts are rare, which is why the pooled ratio is smaller.
+- The 15 stone positives on skipped crops lie in 7 datasource groups and follow no single group.
+
+Reading: the guess "kidneys with many or large cysts" is not supported (one outline per crop in both
+sets). What the rule removes is mostly crops of one datasource group on which a cyst is the only
+finding among stone, hydronephrosis, carcinoma and cyst: 52 of the 172 such crops (30%). The
+proposal that follows is [DEC-196](../decisions/DEC-196-epic10-skipped-finding-task-leaves-out-that-finding-only.md) (a skipped task leaves out that finding only; accepted by the user on 2026-12-10).
+
 ## Reading (the analyst's, nothing decided)
 
 1. **`nephritis` is an appearance, not a disease.** The labeler marked a kidney whose parenchyma
@@ -235,8 +283,15 @@ These go to TASK-429 (the decision task of that topic); the user decides there.
 Open. The answers to all nine questions are recorded (8 and 9 on 2026-12-10, carried to DEC-192, absent
 and contested answers and the relabeling list, accepted); the tables answer part of 8 and 9 (an absent answer is a clicked value in the own
 projects; 310 of the 319 contested `nephritis` pairs are an outline against a tag not ticked).
-Proposals A to F wait for the user in the session of TASK-429 (reference standard and reader
-ambiguity topic of epic 10).
+Proposals C (closed negatives only) and D (contested crops) are settled by DEC-192, which widens C to
+all five findings and turns D into "left out whole". Proposals A, B, E and F wait for the user in the
+session of TASK-429 (reference standard and reader ambiguity topic of epic 10). On 2026-12-10 the user
+confirmed that questions 8 and 9 are answered; TASK-422 (questions for the labelers) is in Review.
+Proposals A, B and E are written as [DEC-195](../decisions/DEC-195-epic10-reported-meaning-of-kidney-labels-use-of-nephritis.md) (reported meaning of the five labels and the use of
+`nephritis`; accepted by the user on 2026-12-10). Glossary: the epic 10 terms "diffuse parenchymal
+change" and "renal mass" (rows T429-1 and T429-2 of the glossary proposals) are filed with the meanings
+of Table 1 of DEC-195. Proposal F stays with the benchmark
+topic ([TASK-428](../../backlog/tasks/task-428%20-%20Decide-epic-10-benchmark-the-sealed-external-test-set-whether-a-part-of-it-opens-for-new-types-comparable-published-numbers-open-weight-models-the-human-line-DEC-170.md), decide epic 10 benchmark).
 
 ## Open questions
 

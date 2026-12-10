@@ -5,7 +5,7 @@ status: accepted
 area: [datasets, data-security]
 created: 2026-12-04
 from: [DIS-100]
-related: [DEC-170, DEC-141, DEC-142, DEC-143]
+related: [DEC-170, DEC-141, DEC-142, DEC-143, DEC-194]
 superseded_by:
 ---
 # DEC-174: Epic 10 downloads the Dhaka abdominal organ set and uses Open Kidney after a registration, under its strictest licence reading
@@ -18,6 +18,9 @@ downloaded. [DEC-142](DEC-142-epic4-disease-label-public-sets-common-box.md) (ep
 public sets) left out sets that need a registration. The user decided on 2026-12-04
 ([DIS-100](../discussions/DIS-100-epic10-further-public-kidney-sets-dhaka-open-kidney.md), the
 discussion of the two sets).
+
+**Changed on 2026-12-10:** the last sentence of point 5 (the use of Open Kidney) is replaced by
+[DEC-194](DEC-194-epic10-open-kidney-sealed-test-set-not-training.md) (Open Kidney is a sealed kidney outline test set, not training data; accepted).
 
 ## Decision
 

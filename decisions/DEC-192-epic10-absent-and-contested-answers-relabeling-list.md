@@ -5,7 +5,7 @@ status: accepted
 area: [labeling, datasets, training]
 created: 2026-12-10
 from: [DIS-108]
-related: [DEC-053, DEC-060, DEC-170, DEC-172]
+related: [DEC-053, DEC-060, DEC-170, DEC-172, DEC-196]
 superseded_by:
 ---
 # DEC-192: Epic 10 - absent and contested answers, and the relabeling list
@@ -18,6 +18,9 @@ label them too. The rules below are the session's wording of that; lines marked 
 beyond what was said. The answers are in
 [DIS-108](../discussions/DIS-108-epic10-labeler-answers-five-kidney-finding-labels.md) (a labeler's
 answers on the kidney finding labels), section "Answers to questions 8 and 9".
+
+**Changed on 2026-12-10:** rule 3 is replaced by [DEC-196](DEC-196-epic10-skipped-finding-task-leaves-out-that-finding-only.md) (a skipped kidney finding task leaves out
+that finding only, not the whole crop; accepted). The other rules and the relabeling list hold.
 
 ## Context
 
