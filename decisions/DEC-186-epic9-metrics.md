@@ -1,7 +1,7 @@
 ---
 id: DEC-186
 title: Epic 9 metrics - malignancy score pooled over the predicted lesion, final bar AUC at least 0.85 with a three-way verdict per test, claim 1 judged on the two biopsy-referenced tests, a separate operating-point condition at the 0.95 sensitivity threshold, intervals over patients, outline level mean Dice 0.75
-status: proposed
+status: accepted
 area: [training, datasets]
 created: 2026-12-09
 from: [DIS-107]
@@ -10,13 +10,13 @@ superseded_by:
 ---
 # DEC-186: Epic 9 metrics
 
-**Status: proposed.** Drafted by a research assistant session (`/assist`, theory mode) on 2026-12-09
+**Status: accepted** by the user on 2026-12-10 (research assistant session). Drafted by a research assistant session (`/assist`, theory mode) on 2026-12-09
 for
 [TASK-406](../../backlog/tasks/task-406%20-%20Decide-epic-9-metrics-malignancy-score-and-final-bar-the-high-sensitivity-operating-point-intervals-over-patients-and-sources-outline-score-results-per-reference-type-DEC-168.md)
 (decide: epic 9 metrics), and changed on the same day after an independent second opinion (section
 "Second opinion" of DIS-107, named below). Rule 16 (finding the lesion), its three consequences
 and the overview tables A and B at the top of the decision were added on 2026-12-10 at the user's
-request. It is accepted only when the user says so.
+request, before the user accepted the record.
 
 ## Context
 
@@ -270,5 +270,10 @@ at every epoch's evaluation; the records only say that the evaluation runs every
   for breast images; the 0.1 is this session's judgement, with no published level behind it. There
   is no minimum size of a predicted region, so a region of a few pixels counts as a false alarm. A
   false alarm on a lesion image can be a real lesion that has no reference outline.
+- An open detail, told to the user on 2026-12-10 and not decided: rule 2 of DEC-171 (epic 9 task
+  definition) makes the lesion outline every pixel whose most probable class is not background,
+  abscess included, while rules 1 and 10 here take benign lesion and malignant lesion only. The
+  Dice of rule 10 is read the second way. It changes no result on today's test splits, which hold
+  no abscess sample.
 - New code for rule 16: the lesion-present score per image; the connected regions of the lesion
   outline and their matching with the reference outlines; the curve and the table of the report.
