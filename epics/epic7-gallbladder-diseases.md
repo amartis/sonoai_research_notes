@@ -79,7 +79,7 @@ State: decided 2026-12-02 ([DIS-089](../discussions/DIS-089-epic7-metrics-epic3-
 <!-- epic-status:topic-metrics:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-449 (Epic 7 evaluation writes the per-sample records (one integer matrix per sample, DEC-155 rule 8) of the three epic 7 tasks in each run) | To Do | touches overlap In Progress TASK-392 |
+| TASK-449 (Epic 7 evaluation writes the per-sample records (one integer matrix per sample, DEC-155 rule 8) of the three epic 7 tasks in each run) | To Do | touches overlap In Progress TASK-392; touches overlap In Progress TASK-397 |
 | TASK-343 (Decide: epic 7 metrics - image score, final bar, intervals, no worse for the joint model, checkpoint selection (DEC-144)) | Done | - |
 | TASK-369 (Epic 7 metrics report: image scores, bar verdicts, joint model no-worse verdict, tumor three ways, intervals over groups, from per-sample records; synthetic tests (DEC-155)) | Done | - |
 | TASK-450 (Epic 7 checkpoint-selection scores: per-class validation AUC for the spot classes (spot score classes as a task parameter) and a top-50 cholecystitis AUC, for the spot-only, diffuse-only and joint task kinds; synthetic tests (DEC-155 rule 7, DEC-114)) | Done | - |
