@@ -64,7 +64,7 @@ State: decided 2026-12-02 ([DIS-087](../discussions/DIS-087-epic7-splitting-gall
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-453 (Decide: epic 7 test estimate beyond one datasource group for tumor and stone - a second split version with at least 2 test groups per spot class, or grouped cross-validation as epic 5 (DEC-153)) | Triage | triage; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
-| TASK-466 (Epic 7 second round: three runs with parts 2 and 3 held out, scores pooled over three parts of whole datasource groups (DEC-191)) | Parked | a decision to unpark it; dependency TASK-374 is In Progress; label needs-decision; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-374 |
+| TASK-466 (Epic 7 second round: three runs with parts 2 and 3 held out, scores pooled over three parts of whole datasource groups (DEC-191)) | Parked | a decision to unpark it; dependency TASK-374 is In Progress; label needs-decision; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-374; touches overlap In Progress TASK-483 |
 | TASK-340 (Epic 7 gallbladder count on 261023: polyp, stone, tumor and cholecystitis positives and negatives per policy, datasource group and labeling project, overlaps of the four, negatives with the gallbladder visible; dataset record (DEC-144)) | Done | - |
 | TASK-342 (Decide: epic 7 dataset preparation and splitting - policies, negatives, split by whole groups with enough tumor in test, input size (DEC-144)) | Done | - |
 | TASK-366 (Epic 7 split code: candidate table of the four gallbladder labels and a whole-group split search with minimum counts that keeps the most tumor in training; synthetic tests (DEC-153)) | Done | - |
@@ -80,7 +80,7 @@ State: decided 2026-12-02 ([DIS-089](../discussions/DIS-089-epic7-metrics-epic3-
 <!-- epic-status:topic-metrics:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-449 (Epic 7 evaluation writes the per-sample records (one integer matrix per sample, DEC-155 rule 8) of the three epic 7 tasks in each run) | To Do | touches overlap In Progress TASK-392 |
+| TASK-449 (Epic 7 evaluation writes the per-sample records (one integer matrix per sample, DEC-155 rule 8) of the three epic 7 tasks in each run) | To Do | touches overlap In Progress TASK-392; touches overlap In Progress TASK-475; touches overlap In Progress TASK-476 |
 | TASK-343 (Decide: epic 7 metrics - image score, final bar, intervals, no worse for the joint model, checkpoint selection (DEC-144)) | Done | - |
 | TASK-369 (Epic 7 metrics report: image scores, bar verdicts, joint model no-worse verdict, tumor three ways, intervals over groups, from per-sample records; synthetic tests (DEC-155)) | Done | - |
 | TASK-450 (Epic 7 checkpoint-selection scores: per-class validation AUC for the spot classes (spot score classes as a task parameter) and a top-50 cholecystitis AUC, for the spot-only, diffuse-only and joint task kinds; synthetic tests (DEC-155 rule 7, DEC-114)) | Done | - |
@@ -122,7 +122,7 @@ State: decided 2026-12-02 ([DIS-085](../discussions/DIS-085-epic7-benchmark-inde
 <!-- epic-status:topic-bench:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-359 (Epic 7 UIdataGB independent test: each epic 7 model on all images unmapped, then folder against predicted class table and score spread per folder (DEC-150)) | To Do | touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-374 |
+| TASK-359 (Epic 7 UIdataGB independent test: each epic 7 model on all images unmapped, then folder against predicted class table and score spread per folder (DEC-150)) | To Do | touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-374; touches overlap In Progress TASK-483 |
 | TASK-346 (Decide: epic 7 benchmark - public sets and class mapping, other solutions on our test groups, report form (DEC-144)) | Done | - |
 | TASK-358 (Epic 7 benchmark candidates: open-weight models for gallbladder lesions that run on machine01, and published UIdataGB results (DEC-150)) | Done | - |
 
