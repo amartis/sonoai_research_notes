@@ -175,7 +175,7 @@ oval one 84% benign; human readers agree best on orientation and shape (section 
 public images and masks, the fold maker, the sample table builder. Missing: the pooled malignancy
 score, an epic 9 report (the epic 3 and epic 7 reports demand their own classes; their bootstrap
 resamples datasource groups, not patients), a recipe and a run plan for `seg_breast_v1`, the fold
-tables of folds 2 to 7, and the training sample file ([TASK-456](../../backlog/tasks/task-456%20-%20Epic-9-training-sample-file-fold-table-command-and-the-join-of-sample-table-and-fold-table-for-the-segmentation-reader-found-in-TASK-440.md), epic 9 training sample file, in
+tables of folds 2 to 7, and the training sample file ([TASK-456](../../backlog/tasks/task-456%20-%20Epic-9-training-sample-file-of-fold-1-join-of-the-sample-table-and-the-fold-table-for-the-segmentation-reader-with-its-encrypted-copy-found-in-TASK-440.md), epic 9 training sample file, in
 Triage).
 
 **K15. The reference tag of groups F and J is weak.** The
