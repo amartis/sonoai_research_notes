@@ -52,12 +52,14 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-468 (Epic 1 false positive rate that does not rest on not-drawn labels: how the organ-absent labels arose, the model on off-target images, and area floors) | In Progress | its work |
-| TASK-469 (Epic 1 blinded read of liver-absent test samples in a notebook for the user: 50 where the model drew a liver and 50 where it did not, no model output shown; corrected false positive rate) | In Progress | its work |
-| TASK-470 (Epic 1 AUL images of the val split, liver: the model against our labeler and against AUL's annotators, beside our labeler against AUL's annotators) | In Progress | its work |
+| TASK-472 (Epic 1 value report: notebook that draws the report's charts from aggregate numbers and per-sample records, saved as vector files beside the report) | In Progress | its work |
+| TASK-473 (Epic 1 value report: gallery notebook for the user that shows example images with the outlines of the model, our labeler and AUL's annotators, chosen by a fixed rule) | In Progress | its work |
 | TASK-170 (Losses refuse a task whose target form does not match: class-id losses refuse a label-set task, label-set losses refuse a class-id task (DEC-066 bitmasks read as class ids, or class ids as bitmasks)) | Review | the user's review |
 | TASK-197 (Epic 1 runs on RunPod: R1 to R6 at seed 0, then seeds 1 and 2 of the best recipe; shift test; EXP record with the DEC-076 verdict per recipe (DEC-080)) | Review | the user's review |
 | TASK-464 (Epic 1 model runtime and size on synthetic input: parameter count, weight size, time per image on CPU and GPU at the recipe's input size, and an export check, for the partner claims of DEC-190) | Review | the user's review |
 | TASK-465 (Epic 1 test split through the public test entry point: kidney and liver long-axis limits of agreement in percent, a boundary metric per organ, and organ detection false positive and false negative rates against levels set in advance (DEC-190)) | Review | the user's review |
+| TASK-469 (Epic 1 blinded read of liver-absent test samples in a notebook for the user: 50 where the model drew a liver and 50 where it did not, no model output shown; corrected false positive rate) | Review | the user's review |
+| TASK-470 (Epic 1 AUL images of the val split, liver: the model against our labeler and against AUL's annotators, beside our labeler against AUL's annotators) | Review | the user's review |
 | TASK-196 (RunPod for epic 1 (parent of TASK-196.01 and TASK-196.02; DEC-080 rule 5)) | To Do | dependency TASK-196.02 is To Do |
 | TASK-196.02 (RunPod for epic 1, later: TensorBoard SSH tunnel and 1-epoch timing runs of R1 and R4 (DEC-080 rule 5)) | To Do | nothing (ready) |
 | TASK-232 (Liver-negative audit of the TASK-197 runs R1 and R4: failure rate per datasource group and spleen state on val and test, and a training-dynamics count of train liver negatives fit late or never; aggregate dataset record (DIS-049)) | To Do | touches overlap In Progress TASK-032 |
@@ -99,7 +101,7 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 | TASK-459 (Epic 1 value table from the EXP-005 per-sample records: organ detection sensitivity and specificity per organ, R4 against R1 with paired intervals, results without the near-linked test groups, beside the reference lines (DEC-190)) | Done | - |
 | TASK-460 (Epic 1 human reference lines for organ outlines: the labeler's repeat Dice as a kept record, and the labeler's liver outlines against the public outlines of AUL on the shared images (DEC-190)) | Done | - |
 
-*Table: the 47 board tasks labelled epic1, 20 open and 27 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 49 board tasks labelled epic1, 22 open and 27 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -107,13 +109,15 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-468 (Epic 1 false positive rate that does not rest on not-drawn labels: how the organ-absent labels arose, the model on off-target images, and area floors) | dev02 | claude/dev02/data-t468-false-positive-rate | 2026-12-10 07:21 | yes, not local | no board note yet |
-| TASK-469 (Epic 1 blinded read of liver-absent test samples in a notebook for the user: 50 where the model drew a liver and 50 where it did not, no model output shown; corrected false positive rate) | dev02 | claude/dev02/data-t469-blinded-read | 2026-12-10 07:33 | yes, not local | no next step in the last note; it begins: [dev02/data-t469-blinded-read] Step 4: done. Added to section 5: false positive rate among reader-confirmed samples with... |
-| TASK-470 (Epic 1 AUL images of the val split, liver: the model against our labeler and against AUL's annotators, beside our labeler against AUL's annotators) | dev02 | claude/dev02/data-t470-aul-val-three-way | 2026-12-10 07:23 | yes, not local | no board note yet |
+| TASK-468 (Epic 1 false positive rate that does not rest on not-drawn labels: how the organ-absent labels arose, the model on off-target images, and area floors) | dev02 | claude/dev02/data-t468-false-positive-rate | 2026-12-10 07:52 | yes, not local | no next step in the last note; it begins: [dev02/data-t468-false-positive-rate] Step 3: done. Record research_notes/datasets/261023/anatomy_e1_false_positive_rate... |
+| TASK-472 (Epic 1 value report: notebook that draws the report's charts from aggregate numbers and per-sample records, saved as vector files beside the report) | dev02 | none found | - | - | - |
+| TASK-473 (Epic 1 value report: gallery notebook for the user that shows example images with the outlines of the model, our labeler and AUL's annotators, chosen by a fixed rule) | dev02 | none found | - | - | - |
 | TASK-170 (Losses refuse a task whose target form does not match: class-id losses refuse a label-set task, label-set losses refuse a class-id task (DEC-066 bitmasks read as class ids, or class ids as bitmasks)) | @method | none found | - | - | - |
 | TASK-197 (Epic 1 runs on RunPod: R1 to R6 at seed 0, then seeds 1 and 2 of the best recipe; shift test; EXP record with the DEC-076 verdict per recipe (DEC-080)) | @exp | none found | - | - | - |
 | TASK-464 (Epic 1 model runtime and size on synthetic input: parameter count, weight size, time per image on CPU and GPU at the recipe's input size, and an export check, for the partner claims of DEC-190) | @method | claude/dev02/method-t464-runtime-size | 2026-12-10 06:16 | yes, not local | no next step in the last note; it begins: [dev02/method-t464-runtime-size] Review fixes: table caption and spelled-out headers here and in the final summary (this... |
 | TASK-465 (Epic 1 test split through the public test entry point: kidney and liver long-axis limits of agreement in percent, a boundary metric per organ, and organ detection false positive and false negative rates against levels set in advance (DEC-190)) | @exp | claude/dev02/exp-t465-test-split | 2026-12-10 07:17 | yes, not local | no next step in the last note; it begins: [dev02/data-t465-levels-notebook] Review fixes in EXP-009 (text only, no number, level or fixed choice changed): source ... |
+| TASK-469 (Epic 1 blinded read of liver-absent test samples in a notebook for the user: 50 where the model drew a liver and 50 where it did not, no model output shown; corrected false positive rate) | @data | claude/dev02/data-t469-blinded-read | 2026-12-10 07:47 | yes, not local | no next step in the last note; it begins: [dev02/data-t469-blinded-read] Review fixes 1 to 9 done: simulate-without-dry-run guard (assert and raise), neutral clos... |
+| TASK-470 (Epic 1 AUL images of the val split, liver: the model against our labeler and against AUL's annotators, beside our labeler against AUL's annotators) | @data | claude/dev02/data-t470-aul-val-three-way | 2026-12-10 07:52 | yes, not local | no next step in the last note; it begins: [dev02/data-t470-aul-val-three-way] Review fixes: done. Record captions, terms, shares per class, reason the 67 AUL imag... |
 
 *Table: work in progress on epic 1, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
