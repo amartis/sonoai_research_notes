@@ -135,9 +135,10 @@ list of skipped crops for the next relabeling session. What the model is compare
 the message.
 
 Limits: the answers on cases 1 and 2 rest on three example crops per finding out of thousands, and
-on the labeler's own account of the labeling. The answer on case 6 does not fit the `nephritis` counts
-(open point of [DEC-192](../decisions/DEC-192-epic10-absent-and-contested-answers-relabeling-list.md),
-absent and contested answers and the relabeling list, proposed).
+on the labeler's own account of the labeling. The answer on case 6 does not fit the kidney outlines drawn
+on most of those crops; the user's reading, "too poor for a diagnosis, good enough for an outline", does
+(rule 3 of [DEC-192](../decisions/DEC-192-epic10-absent-and-contested-answers-relabeling-list.md), absent
+and contested answers and the relabeling list, accepted on 2026-12-10).
 
 ## Reading (the analyst's, nothing decided)
 
@@ -232,7 +233,7 @@ These go to TASK-429 (the decision task of that topic); the user decides there.
 ## Conclusion
 
 Open. The answers to all nine questions are recorded (8 and 9 on 2026-12-10, carried to DEC-192, absent
-and contested answers and the relabeling list, proposed); the tables answer part of 8 and 9 (an absent answer is a clicked value in the own
+and contested answers and the relabeling list, accepted); the tables answer part of 8 and 9 (an absent answer is a clicked value in the own
 projects; 310 of the 319 contested `nephritis` pairs are an outline against a tag not ticked).
 Proposals A to F wait for the user in the session of TASK-429 (reference standard and reader
 ambiguity topic of epic 10).
