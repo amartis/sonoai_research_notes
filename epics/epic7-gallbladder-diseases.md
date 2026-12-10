@@ -80,7 +80,7 @@ State: decided 2026-12-02 ([DIS-089](../discussions/DIS-089-epic7-metrics-epic3-
 <!-- epic-status:topic-metrics:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-449 (Epic 7 evaluation writes the per-sample records (one integer matrix per sample, DEC-155 rule 8) of the three epic 7 tasks in each run) | To Do | touches overlap In Progress TASK-359; touches overlap In Progress TASK-392; touches overlap In Progress TASK-475 |
+| TASK-449 (Epic 7 evaluation writes the per-sample records (one integer matrix per sample, DEC-155 rule 8) of the three epic 7 tasks in each run) | To Do | touches overlap In Progress TASK-359; touches overlap In Progress TASK-392 |
 | TASK-486 (Epic 7 spot loss and score where polyp and tumor are unknown: the spot-only model predicts tumor over large areas there; decide the training and scoring rule, and check whether epic 3 has the same (EXP-006)) | Triage | triage; label needs-decision; no touches: line |
 | TASK-343 (Decide: epic 7 metrics - image score, final bar, intervals, no worse for the joint model, checkpoint selection (DEC-144)) | Done | - |
 | TASK-369 (Epic 7 metrics report: image scores, bar verdicts, joint model no-worse verdict, tumor three ways, intervals over groups, from per-sample records; synthetic tests (DEC-155)) | Done | - |
@@ -141,7 +141,7 @@ No board task has the label epic7 and no topic label of a topic block on this pa
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-359 (Epic 7 UIdataGB independent test: each epic 7 model on all images unmapped, then folder against predicted class table and score spread per folder (DEC-150)) | dev02 | none found | - | - | - |
+| TASK-359 (Epic 7 UIdataGB independent test: each epic 7 model on all images unmapped, then folder against predicted class table and score spread per folder (DEC-150)) | dev02 | claude/dev02/exp-t359-chole-bench | 2026-12-10 11:46 | no | no board note yet |
 | TASK-374 (Epic 7 first round on RunPod: spot-only, diffuse-only and joint, seed 0, strict_v1, one 48 GB card, each run approved by the user; EXP records and the joint model verdict (DEC-158)) | @exp | claude/dev02/exp-t374-gb-first-round | 2026-12-10 10:04 | yes, differs from local | no next step in the last note; it begins: [dev02/exp-t374-records] Step 7: done. gogs/master merged without conflict; scripts/check.sh all passed (3425 passed, 3 ... |
 | TASK-340 (Epic 7 gallbladder count on 261023: polyp, stone, tumor and cholecystitis positives and negatives per policy, datasource group and labeling project, overlaps of the four, negatives with the gallbladder visible; dataset record (DEC-144)) | dev02 | claude/dev02/data-t340-gallbladder-counts | 2026-12-02 13:54 | yes, not local | no next step in the last note; it begins: [dev02/lead-epic7] The user, 2026-12-02: keep the code of Tables 7 and 8 (outline overlap, lesion size as a share of the... |
 
