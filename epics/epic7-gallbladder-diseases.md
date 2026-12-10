@@ -133,7 +133,11 @@ State: decided 2026-12-02 ([DIS-085](../discussions/DIS-085-epic7-benchmark-inde
 ## Tasks
 
 <!-- epic-status:tasks:begin -->
-No board task has the label epic7 and no topic label of a topic block on this page.
+| Task | Status | Waits for |
+| --- | --- | --- |
+| TASK-492 (load_run fails on the epic 7 runs: recipe_from_dict does not rebuild Data.sampler (TypeError), so a finished run cannot be reloaded for scoring) | Triage | triage; no touches: line |
+
+*Table: the 1 board tasks with the label epic7 and no topic label of a topic block on this page, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
