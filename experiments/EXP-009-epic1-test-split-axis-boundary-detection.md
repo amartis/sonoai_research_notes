@@ -107,7 +107,7 @@ Computed on 2026-12-10, after the commit of the plan and levels above (research_
 
 **Summary.**
 
-1. **Reproduction check (point 9 of Fixed analysis choices): R4 passes, R1 fails by 0.0005 on the stomach.** R4's mean Dice per organ equals EXP-005 at 3 decimals for all four organs, with the same n and interval bounds. R1's stomach Dice is 0.604 here against 0.605 in EXP-005 (0.60446 against at least 0.6045); its interval bounds (0.460 to 0.728) are equal. Under the rule fixed in advance, **the R1 columns and the paired difference R4 minus R1 are left out of this record**; they are computed and wait for a decision (Open questions). Every number below is R4.
+1. **Reproduction check (point 9 of Fixed analysis choices): R4 passes, R1 fails by 0.0005 on the stomach.** R4's mean Dice per organ equals EXP-005 at 3 decimals for all four organs, with the same n and interval bounds. R1's stomach Dice is 0.604 here against 0.605 in EXP-005 (0.60446 against at least 0.6045); its interval bounds (0.460 to 0.728) are equal. Under the rule fixed in advance R1 would be left out; **the lead decided on 2026-12-10 to report R1 and R4 minus R1 with this deviation stated** (Deviation, below Table 4). Tables 5 to 8, 10 and 11 are R4; R1 is in Tables 13 and 14, R4 minus R1 in Table 9.
 2. **Kidney length: the 95% limits of agreement are not within plus or minus 14.3%.** The longest axis of R4's kidney outline differs from the labeler's by a mean of -2.9% (-4.6 to -1.4) with 95% limits of agreement -21.8% (-26.8 to -18.4) to +16.1% (+14.3 to +20.0), n = 1,053 samples in 9 datasource groups. The level of K253595 (the 510(k) summary of an automatic kidney length measurement) is not met; liver and gallbladder do not meet it either.
 3. **Most single lengths are close.** 0.893 (0.841 to 0.925) of kidney samples and 0.898 (0.835 to 0.951) of liver samples lie within plus or minus 14.3%; the median absolute difference is 4.6% (3.5 to 6.6) for the kidney and 3.3% (2.3 to 5.2) for the liver. The limits are set by a tail of about one sample in ten, mostly shorter predicted outlines.
 4. **Organ detection.** The false negative rate is under the 15% level for kidney, liver and gallbladder with the whole interval under it (1-pixel rule). The false positive rate is under 5% only for the kidney, by point value (0.049; the interval reaches 0.391); liver 0.416 and gallbladder 0.059 are not under 5%. At the 502-pixel rule (1% of the crop) the gallbladder false positive rate falls to 0.006 (0.000 to 0.010), but its false negative rate rises to 0.160 (0.033 to 0.260), above 15%.
@@ -129,6 +129,8 @@ Table 4. Reproduction check (point 9 of Fixed analysis choices): mean Dice per o
 | R1 | Stomach | 0.605 | 0.604 (0.460 to 0.728) | 367 | **no** (difference 0.0005) |
 
 Why R1 moved: per sample and organ, the count row of the CPU run differs from the count row stored by the GPU evaluation of EXP-005 in 1,241 liver, 598 kidney, 420 stomach and 127 gallbladder rows of R1 (median 1 predicted pixel, at most 47 pixels) and in 326, 138, 91 and 32 rows of R4 (median 1 pixel, at most 5 pixels), out of 2,168 samples. This fits floating-point differences between CPU and GPU at pixels where two classes score almost the same (an interpretation, not checked further). Detection counts of R4 agree too: the 1-pixel false positive rates and the 502-pixel false negative rates below equal Tables 2 and 5 of the value table record at 3 decimals (values and bounds).
+
+**Deviation from point 9 of Fixed analysis choices (reproduction check).** The rule fixed before the run reads, word for word: "If any organ differs, **no other number of this record is used**: the record reports the mismatch and the task returns to the lead. The same check is made for R1 (EXP-005: liver 0.891, kidney 0.879, stomach 0.605, gallbladder 0.734); if only R1 fails, the R1 columns and the paired difference are left out and R4 stands." R1 fails it: its stomach Dice is 0.604 here against 0.605 in EXP-005 (six recipes at seed 0), a difference of 0.0005 (0.60446 against a stored value that rounds to 0.605). The cause found is CPU against GPU arithmetic: the per-sample count rows differ by a median of 1 predicted pixel (paragraph above). The task's own acceptance criterion for the reproduction is 0.001 (criterion 2 of TASK-465), which the difference is within; the stomach is outside every statement of this record. The lead decided on 2026-12-10 to report R1 and the paired difference R4 minus R1 with this deviation stated. Every R1 number and every R4 minus R1 difference below is reported under this deviation. The paired stomach Dice difference is +0.014 here against +0.013 from the stored EXP-005 records (value table record, Table 4), from the same cause.
 
 ### Number beside level
 
@@ -234,7 +236,56 @@ The near-linked groups hold no organ-absent sample, so the false positive counts
 
 ### R4 minus R1
 
-Table 9. Not reported: R1 failed the reproduction check fixed in advance (Table 4), so the paired difference is left out (point 9 of Fixed analysis choices). The paired Dice, sensitivity and specificity differences from the stored EXP-005 records stay in Table 4 of the value table record.
+Reported under the deviation from point 9 of Fixed analysis choices (below Table 4: R1's stomach Dice differs from EXP-005 by 0.0005).
+
+Table 9. R4 minus R1 on the same test samples, paired cluster bootstrap (the same drawn datasource groups for both recipes; 2,000 replicates, seed 0): difference (95% confidence interval). A positive difference in Dice, surface Dice, sensitivity, specificity and share within plus or minus 14.3% favours R4. "Mean long-axis difference" is the difference of the signed mean relative differences in percentage points (closer to 0 is not shown by its sign). The share row was computed with throw-away code using the same bootstrap; the other rows are `paired.json` and its recomputation. n as in Tables 5 and 13.
+
+| Block | Measure | Kidney | Liver | Gallbladder | Stomach (outside every statement) |
+|---|---|---|---|---|---|
+| All 11 groups | Dice | +0.031 (+0.018 to +0.044) | +0.016 (+0.009 to +0.022) | +0.104 (+0.045 to +0.133) | +0.014 (-0.051 to +0.058) |
+| | Surface Dice, 1 px | +0.081 (+0.063 to +0.086) | +0.060 (+0.049 to +0.069) | +0.148 (+0.070 to +0.184) | +0.025 (+0.000 to +0.056) |
+| | Surface Dice, 2 px | +0.102 (+0.084 to +0.109) | +0.069 (+0.057 to +0.079) | +0.181 (+0.088 to +0.227) | +0.036 (-0.005 to +0.076) |
+| | Surface Dice, 3 px | +0.099 (+0.082 to +0.116) | +0.065 (+0.055 to +0.076) | +0.183 (+0.096 to +0.223) | +0.033 (-0.023 to +0.071) |
+| | Surface Dice, 5 px | +0.070 (+0.043 to +0.096) | +0.043 (+0.029 to +0.050) | +0.138 (+0.087 to +0.166) | +0.021 (-0.048 to +0.068) |
+| | Share of lengths within plus or minus 14.3% | +0.061 (+0.034 to +0.092) | +0.059 (+0.040 to +0.093) | +0.154 (+0.126 to +0.234) | +0.082 (-0.031 to +0.268) |
+| | Mean long-axis difference, percentage points | +0.5 (-0.7 to +4.0) | +2.8 (+1.7 to +4.8) | +0.2 (-2.7 to +2.5) | -2.0 (-4.7 to +0.5) |
+| | Sensitivity, 1 pixel | +0.001 (-0.005 to +0.008) | -0.001 (-0.004 to +0.002) | +0.041 (+0.000 to +0.058) | -0.041 (-0.133 to +0.007) |
+| | Specificity, 1 pixel | +0.052 (-0.071 to +0.132) | +0.057 (-0.038 to +0.138) | -0.009 (-0.018 to +0.012) | +0.057 (+0.026 to +0.115) |
+| | Sensitivity, 502 pixels | +0.008 (-0.004 to +0.029) | +0.000 (-0.004 to +0.002) | +0.078 (+0.019 to +0.111) | +0.022 (-0.036 to +0.077) |
+| | Specificity, 502 pixels | +0.015 (-0.073 to +0.026) | -0.018 (-0.101 to +0.154) | -0.002 (-0.006 to +0.007) | +0.019 (+0.003 to +0.046) |
+| Without the 3 near-linked groups | Dice | +0.034 (+0.024 to +0.056) | +0.020 (+0.014 to +0.029) | +0.133 (+0.097 to +0.190) | +0.060 (+0.000 to +0.061), rough |
+| | Surface Dice, 2 px | +0.106 (+0.101 to +0.113) | +0.075 (+0.066 to +0.091) | +0.222 (+0.150 to +0.284) | +0.049 (+0.000 to +0.052), rough |
+| | Share of lengths within plus or minus 14.3% | +0.070 (+0.054 to +0.127) | +0.056 (+0.039 to +0.114) | +0.144 (+0.085 to +0.361) | -0.025 (-0.073 to +0.357), rough |
+| | Sensitivity, 1 pixel | +0.001 (-0.007 to +0.010) | +0.001 (+0.000 to +0.005) | +0.053 (+0.000 to +0.062) | -0.013 (-0.091 to +0.000), rough |
+| | Specificity, 1 pixel | +0.052 (-0.064 to +0.123) | +0.057 (-0.038 to +0.132) | -0.009 (-0.018 to +0.011) | +0.057 (+0.027 to +0.112) |
+
+The Dice, sensitivity and specificity differences at the 1-pixel rule equal Table 4 of the value table record at 3 decimals, except the stomach Dice (+0.014 here, +0.013 there; Deviation).
+
+### Recipe R1 (TransUNet), reported under the deviation
+
+Table 13. R1 numbers beside the reference levels (Table 3), same form and verdict rule as Table 6: value (95% confidence interval), n, verdict. Reported under the deviation from point 9 of Fixed analysis choices (below Table 4).
+
+| Block | Measure | Reference level (source) | Kidney | Liver | Gallbladder | Stomach (outside every statement) |
+|---|---|---|---|---|---|---|
+| All 11 groups | Longest axis, 95% limits of agreement | Within plus or minus 14.3% (K253595) | -29.1% (-36.8 to -25.9) to +22.3% (+18.3 to +24.1), n = 1,052; not met | -27.0% (-34.1 to -21.0) to +17.8% (+13.7 to +23.4), n = 1,614; not met | -48.7% (-55.5 to -35.4) to +34.2% (+29.7 to +44.6), n = 252; not met | -69.9% to +47.7%, n = 340; not met |
+| | False positive rate | Under 0.05 (K232787) | 0.100 (0.044 to 0.444), n = 718; not met | 0.473 (0.427 to 0.694), n = 543; not met | 0.050 (0.029 to 0.071), n = 1,495 (75 of 1,495 = 0.0502); not met | 0.343 (0.143 to 0.547); not met |
+| | False negative rate | Under 0.15 (K232787) | 0.010 (0.002 to 0.040), n = 1,063; met, interval wholly met | 0.002 (0.000 to 0.006), n = 1,617; met, interval wholly met | 0.060 (0.000 to 0.095), n = 268; met, interval wholly met | 0.074 (0.029 to 0.172); met by point value only |
+| | Dice | At least 0.80 (K253366) | 0.879 (0.839 to 0.896); met, interval wholly met | 0.891 (0.861 to 0.914); met, interval wholly met | 0.734 (0.675 to 0.835); not met | 0.604 (0.460 to 0.728); not met |
+| Without the 3 near-linked groups | Longest axis, 95% limits of agreement | Within plus or minus 14.3% | -29.7% (-40.4 to -26.9) to +22.6% (+18.1 to +24.4), n = 942; not met | -26.3% (-35.1 to -20.1) to +19.2% (+15.0 to +27.0), n = 1,122; not met | -53.8% (-74.5 to -42.3) to +32.3% (+27.7 to +60.3), n = 158; not met | -76.9% to +33.3%, rough; not met |
+| | False positive rate | Under 0.05 | 0.100 (0.042 to 0.439); not met | 0.473 (0.427 to 0.678); not met | 0.050 (0.031 to 0.070); not met | 0.343 (0.148 to 0.546); not met |
+| | False negative rate | Under 0.15 | 0.006 (0.000 to 0.037), n = 948; met, interval wholly met | 0.001 (0.000 to 0.005), n = 1,123; met, interval wholly met | 0.071 (0.000 to 0.125), n = 170; met, interval wholly met | 0.072 (0.039 to 1.000), rough; met by point value only |
+| | Dice | At least 0.80 | 0.882 (0.839 to 0.898); met, interval wholly met | 0.888 (0.850 to 0.907); met, interval wholly met | 0.698 (0.623 to 0.776); not met | 0.547 (0.000 to 0.588), rough; not met |
+| All 11 groups, 502-pixel rule | False positive rate | Under 0.05 | 0.042 (0.000 to 0.226); met by point value only | 0.278 (0.242 to 0.614); not met | 0.004 (0.000 to 0.011); met, interval wholly met | 0.151 (0.034 to 0.284); not met |
+| | False negative rate | Under 0.15 | 0.020 (0.008 to 0.062); met, interval wholly met | 0.004 (0.000 to 0.012); met, interval wholly met | 0.239 (0.056 to 0.357); not met | 0.240 (0.058 to 0.503); not met |
+
+Table 14. R1 long-axis agreement in crop pixels (n scored, n left out for no prediction, mean in percent), share of lengths within plus or minus 14.3% and within plus or minus 10%, median absolute difference, and normalised surface Dice at 1, 2, 3 and 5 input-grid pixels; all 11 groups; value (95% confidence interval) where an interval is given. Without the near-linked groups: in the analysis outputs, not repeated here (the paired rows of Table 9 cover them).
+
+| Organ | n scored / left out | Mean, % | Within plus or minus 14.3% | Within plus or minus 10% | Median absolute difference, % | Surface Dice 1 / 2 / 3 / 5 px |
+|---|---|---|---|---|---|---|
+| Kidney | 1,052 / 11 | -3.4 (-7.2 to -2.0) | 0.832 (0.780 to 0.875) | 0.728 (0.648 to 0.791) | 5.5 (4.3 to 7.3) | 0.333 (0.298 to 0.367) / 0.507 (0.458 to 0.549) / 0.649 (0.588 to 0.696) / 0.805 (0.752 to 0.847) |
+| Liver | 1,614 / 3 | -4.6 (-6.8 to -1.8) | 0.840 (0.766 to 0.885) | 0.729 (0.628 to 0.796) | 4.9 (3.7 to 6.9) | 0.332 (0.316 to 0.350) / 0.500 (0.480 to 0.526) / 0.633 (0.611 to 0.662) / 0.784 (0.765 to 0.814) |
+| Gallbladder | 252 / 16 | -7.3 (-10.9 to -0.3) | 0.579 (0.533 to 0.636) | 0.468 (0.421 to 0.508) | 11.3 (9.7 to 13.2) | 0.268 (0.251 to 0.277) / 0.424 (0.397 to 0.433) / 0.571 (0.538 to 0.580) / 0.751 (0.714 to 0.767) |
+| Stomach | 340 / 27 | -11.1 (-21.6 to +4.0) | 0.379 (0.302 to 0.465) | 0.300 (0.239 to 0.364) | 19.3 (15.6 to 24.0) | 0.187 (0.145 to 0.218) / 0.295 (0.237 to 0.345) / 0.405 (0.329 to 0.484) / 0.565 (0.461 to 0.665) |
 
 ## Analysis
 
@@ -257,7 +308,7 @@ Table 9. Not reported: R1 failed the reproduction check fixed in advance (Table 
 
 ## Limitations
 
-- **R1 is not reported**: it failed the reproduction check by 0.0005 on the stomach Dice, so the planned comparison R4 minus R1 is missing (Open questions).
+- **R1 is reported under a deviation**: it failed the reproduction check fixed in advance by 0.0005 on the stomach Dice (CPU against GPU arithmetic); the lead decided to report it with the deviation stated (below Table 4). R1 is one baseline, selected at its last epoch (possibly undertrained, EXP-005 Table 1).
 - **One labeler per image** as the reference, no second reader on these images; the reference levels come from 2 or 3 expert readers.
 - **Datasource groups of unknown origin** (11 test groups; no device, institution or country in the tables; fact F4 of DIS-109, the test split); 9 groups hold kidney samples, 7 hold kidney-absent samples, so the kidney false positive interval is set by one or two groups.
 - **Near-duplicate links** in 3 groups (results also given without them).
@@ -268,11 +319,11 @@ Table 9. Not reported: R1 failed the reproduction check fixed in advance (Table 
 
 ## Conclusion and next steps
 
-R4's kidney, liver and gallbladder outlines on 11 unseen datasource groups meet the Dice level of 0.80 and the false negative level of 15% with the whole 95% confidence interval. They do not meet the length agreement level of plus or minus 14.3% of K253595: the kidney's 95% limits of agreement are -21.8% to +16.1%, although 0.893 of kidney lengths lie within that band. The false positive level of 5% is met only by the kidney, by point value, with an interval up to 0.391; the liver (0.416) is far from it.
+R4's kidney, liver and gallbladder outlines on 11 unseen datasource groups meet the Dice level of 0.80 and the false negative level of 15% with the whole 95% confidence interval. They do not meet the length agreement level of plus or minus 14.3% of K253595: the kidney's 95% limits of agreement are -21.8% to +16.1%, although 0.893 of kidney lengths lie within that band. The false positive level of 5% is met only by the kidney, by point value, with an interval up to 0.391; the liver (0.416) is far from it. R4 beats R1 on the same images in Dice, surface Dice and the share of lengths within plus or minus 14.3% for kidney, liver and gallbladder (every 95% confidence interval above 0; Table 9; R1 reported under a deviation from the fixed reproduction rule); R1 meets fewer levels (its gallbladder Dice 0.734 is below 0.80).
 
 Next steps (none started here):
 
-1. **Decision on R1** (Open questions): accept the 0.0005 reproduction difference as a recorded deviation and add the R1 columns and R4 minus R1, or leave R1 out.
+1. **R1 decided**: reported under a recorded deviation (the lead, 2026-12-10; below Table 4).
 2. A length claim needs a reference made for length: the planned second read of stage C of DEC-190 (three readers) with a measured kidney length on long-axis views, or at least a repeat outline of the kidney by the labeler on test images, to give the human limits of agreement beside ours.
 3. A detection rule (pixel count) chosen on the val split, then applied once to test, if a single operating point for both rate levels is wanted.
 4. The liver false positives stay with the liver-negative audit and re-read of [DIS-049](../discussions/DIS-049-epic1-low-test-w2-liver-label-check.md) (low test W2 liver).
@@ -291,12 +342,13 @@ Table 12. Statements a buyer or partner could read, each with its number, n, 95%
 | B1 | NOT supported: "kidney length agrees with the reader within plus or minus 14.3% (95% limits of agreement)", the form of K253595. | Limits of agreement -21.8% (-26.8 to -18.4) to +16.1% (+14.3 to +20.0), n = 1,053; without the near-linked groups -21.1% to +15.0% | The source used the mean of 3 sonographers and measured lengths on kidney exams; we use one labeler's outline on any kidney frame. The miss comes from a tail of 0.107 of samples, mostly shorter predicted outlines |
 | B2 | NOT supported: the same claim for the liver or the gallbladder. | Liver -20.8% to +17.2%, n = 1,613; gallbladder -39.5% to +25.3%, n = 263 | The level was set for the kidney only; gallbladder outlines are predicted shorter (0.217 below -14.3%) |
 | B3 | NOT supported: "false positive rate under 5%" for any organ as a firm claim. | Kidney 0.049 (0.000 to 0.391), n = 718: under 5% by point value only; gallbladder 0.059 (0.029 to 0.074); liver 0.416 (0.323 to 0.565) | Kidney-absent samples sit in 7 groups. Gallbladder at the 1%-of-crop rule: 0.006 (0.000 to 0.010), but then its false negative rate is 0.160. Liver: value table statement B1 and the DIS-049 audit |
-| B4 | NOT supported: any comparison of R4 with R1 (TransUNet) from this record. | Not reported: R1 failed the reproduction check by 0.0005 on the stomach Dice | The comparison from the stored EXP-005 records (value table record, statement A6) still stands |
+| A6 | On the same images, the R4 model's kidney, liver and gallbladder outlines follow the labeler's boundary more closely than the TransUNet baseline (R1) and more of their lengths fall within plus or minus 14.3%. | R4 minus R1, surface Dice at 2 px: kidney +0.102 (+0.084 to +0.109), liver +0.069 (+0.057 to +0.079), gallbladder +0.181 (+0.088 to +0.227); share within plus or minus 14.3%: +0.061 (+0.034 to +0.092), +0.059 (+0.040 to +0.093), +0.154 (+0.126 to +0.234); n as in Table 9 | One baseline only, not "better than the alternatives"; one run per recipe (seed 0); R1 selected at its last epoch, possibly undertrained; R1 reported under a deviation from the fixed reproduction rule (stomach Dice differs from EXP-005 by 0.0005) |
+| B4 | NOT supported: "R4 detects organs better than R1" or "R4 has a smaller mean length bias than R1". | Specificity differences at 1 pixel: kidney +0.052 (-0.071 to +0.132), liver +0.057 (-0.038 to +0.138), gallbladder -0.009 (-0.018 to +0.012); sensitivity differences contain 0 for kidney and liver; mean long-axis difference: kidney +0.5 (-0.7 to +4.0) percentage points | Detection differences mostly contain 0 (value table record, Table 4, the same); the gallbladder sensitivity difference reaches 0.000 at the 1-pixel rule. No statement on the stomach |
 | B5 | NOT supported: any statement on the stomach. | Limits of agreement -63.9% to +37.8%, n = 325; false positive rate 0.286; false negative rate 0.114 | Outside every statement (point 7 of Fixed analysis choices); value table statement B3 |
 
 ## Open questions
 
-1. **R1 and the paired difference.** Question: add R1 and R4 minus R1 to this record although R1's stomach Dice reproduces EXP-005 to 0.0005 and not to 3 decimals, as the rule fixed in advance required? Recommendation: yes, as a recorded deviation from point 9 of Fixed analysis choices. Why: the difference is below the 0.001 of the task's acceptance criterion; it comes from CPU against GPU arithmetic (median 1 pixel per row); the stomach is outside every statement. Best alternative: keep R1 out, which is what the rule says, if the strictness of the fixed rules matters more than the baseline. Cost to reverse: low (the R1 tables are computed; adding or removing them changes only this record).
+1. **R1 and the paired difference (decided).** The lead decided on 2026-12-10 to report R1 with the deviation stated (below Table 4). The question was: add R1 and R4 minus R1 to this record although R1's stomach Dice reproduces EXP-005 to 0.0005 and not to 3 decimals, as the rule fixed in advance required? Recommendation: yes, as a recorded deviation from point 9 of Fixed analysis choices. Why: the difference is below the 0.001 of the task's acceptance criterion; it comes from CPU against GPU arithmetic (median 1 pixel per row); the stomach is outside every statement. Best alternative: keep R1 out, which is what the rule says, if the strictness of the fixed rules matters more than the baseline. Cost to reverse: low (the R1 tables are computed; adding or removing them changes only this record).
 2. The levels of K253595 and K232787 were read only on a mirror; re-read at the FDA before any outside use (open point of the value table record).
 
 ## Reporting checklist
@@ -307,7 +359,7 @@ CLAIM 2024; STARD 2015 for the detection rates.
 - [x] Split by datasource; no overlap between splits; test split untouched until the final evaluation (checkpoints selected on val in EXP-005)
 - [x] Reference standard: one labeler's outline per image and the sample file's presence states; no second reader (Limitations)
 - [x] Model and training: as in EXP-005 (Table 2)
-- [x] Metrics with 95% confidence interval (cluster bootstrap over datasource groups) next to the reference levels; the baseline R1 is left out (Table 4)
+- [x] Metrics with 95% confidence interval (cluster bootstrap over datasource groups) next to the reference levels; R4 minus R1 paired (Table 9), R1 under a recorded deviation (below Table 4)
 - [x] Operating point: organ predicted at 1 pixel and at 502 pixels, both fixed before scoring; nothing chosen on test
 - [x] Subgroups (datasource group): Table 11, and every result without the 3 near-linked groups
 - [x] Limitations, and whether the result is exploratory or confirmatory (exploratory; levels set in advance)
