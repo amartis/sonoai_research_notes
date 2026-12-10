@@ -56,9 +56,6 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 | TASK-483 (Epic 1 public hold-out: experiment record EXP-010 with the levels set before the run, the encrypted copy of sample file v4, and the R4 and R1 runs on RunPod (DEC-193)) | In Progress | its work |
 | TASK-170 (Losses refuse a task whose target form does not match: class-id losses refuse a label-set task, label-set losses refuse a class-id task (DEC-066 bitmasks read as class ids, or class ids as bitmasks)) | Review | the user's review |
 | TASK-197 (Epic 1 runs on RunPod: R1 to R6 at seed 0, then seeds 1 and 2 of the best recipe; shift test; EXP record with the DEC-076 verdict per recipe (DEC-080)) | Review | the user's review |
-| TASK-479 (Blinded read of liver-absent test samples: record the reader handle in the answers table, and add the labeler handle lbld02 to the team page) | Review | the user's review |
-| TASK-481 (Epic 1 sample file v4: the AUL datasource group moved to the test split, with the leak check and the val minimum counts (DEC-193)) | Review | the user's review |
-| TASK-482 (Epic 1 public hold-out: recipe file for R4 and R1 on sample file v4 and their RunPod plan files (DEC-193)) | Review | the user's review |
 | TASK-196 (RunPod for epic 1 (parent of TASK-196.01 and TASK-196.02; DEC-080 rule 5)) | To Do | dependency TASK-196.02 is To Do |
 | TASK-196.02 (RunPod for epic 1, later: TensorBoard SSH tunnel and 1-epoch timing runs of R1 and R4 (DEC-080 rule 5)) | To Do | nothing (ready) |
 | TASK-232 (Liver-negative audit of the TASK-197 runs R1 and R4: failure rate per datasource group and spleen state on val and test, and a training-dynamics count of train liver negatives fit late or never; aggregate dataset record (DIS-049)) | To Do | touches overlap In Progress TASK-032 |
@@ -107,8 +104,11 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 | TASK-470 (Epic 1 AUL images of the val split, liver: the model against our labeler and against AUL's annotators, beside our labeler against AUL's annotators) | Done | - |
 | TASK-472 (Epic 1 value report: notebook that draws the report's charts from aggregate numbers and per-sample records, saved as vector files beside the report) | Done | - |
 | TASK-473 (Epic 1 value report: gallery notebook for the user that shows example images with the outlines of the model, our labeler and AUL's annotators, chosen by a fixed rule) | Done | - |
+| TASK-479 (Blinded read of liver-absent test samples: record the reader handle in the answers table, and add the labeler handle lbld02 to the team page) | Done | - |
+| TASK-481 (Epic 1 sample file v4: the AUL datasource group moved to the test split, with the leak check and the val minimum counts (DEC-193)) | Done | - |
+| TASK-482 (Epic 1 public hold-out: recipe file for R4 and R1 on sample file v4 and their RunPod plan files (DEC-193)) | Done | - |
 
-*Table: the 54 board tasks labelled epic1, 20 open and 34 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 54 board tasks labelled epic1, 17 open and 37 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -119,9 +119,6 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 | TASK-483 (Epic 1 public hold-out: experiment record EXP-010 with the levels set before the run, the encrypted copy of sample file v4, and the R4 and R1 runs on RunPod (DEC-193)) | dev02 | claude/dev02/exp-t483-hold-out-runs | 2026-12-10 09:38 | yes | no next step in the last note; it begins: [dev02/exp-t483-hold-out-runs] Step 1 (review fixes): EXP-010 wording only, no level, analysis or number changed; resear... |
 | TASK-170 (Losses refuse a task whose target form does not match: class-id losses refuse a label-set task, label-set losses refuse a class-id task (DEC-066 bitmasks read as class ids, or class ids as bitmasks)) | @method | none found | - | - | - |
 | TASK-197 (Epic 1 runs on RunPod: R1 to R6 at seed 0, then seeds 1 and 2 of the best recipe; shift test; EXP record with the DEC-076 verdict per recipe (DEC-080)) | @exp | claude/exp-t197-epic1-runs | 2026-11-23 14:09 | no | no board note yet |
-| TASK-479 (Blinded read of liver-absent test samples: record the reader handle in the answers table, and add the labeler handle lbld02 to the team page) | @data | claude/dev02/data-t479-reader-handle | 2026-12-10 09:12 | yes, not local | no next step in the last note; it begins: [dev02/data-t479-reader-handle] Steps 1-2 done: READER parameter (E1_BR_READER, default lbld02) in switches cell, reader... |
-| TASK-481 (Epic 1 sample file v4: the AUL datasource group moved to the test split, with the leak check and the val minimum counts (DEC-193)) | @data | claude/dev02/data-t481-sample-file-v4 | 2026-12-10 09:19 | yes, not local | no next step in the last note; it begins: [dev02/data-t481-sample-file-v4] Correction of Steps 1 and 3 (old notes stay): the near image match count (proposed term... |
-| TASK-482 (Epic 1 public hold-out: recipe file for R4 and R1 on sample file v4 and their RunPod plan files (DEC-193)) | @method | claude/dev02/method-t482-v4-recipes | 2026-12-10 09:22 | yes, not local | no next step in the last note; it begins: [dev02/method-t482-v4-recipes] Step 1: done. Recipe file 261210_epic1_v4 (R1, R4) loads 261120_epic1.py with sonoai.trai... |
 
 *Table: work in progress on epic 1, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
