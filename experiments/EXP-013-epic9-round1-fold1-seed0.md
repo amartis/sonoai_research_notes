@@ -82,7 +82,7 @@ Rule 7 of DEC-188 (order) lets round 2 start only after the validation result of
 ### Reported held-out numbers (BUS-BRA, chosen checkpoint; one seed, no verdict)
 
 1. **Malignancy score:** AUC with its 95% confidence interval; the paired difference to the human reader's AUC on the same images.
-2. **Operating point:** sensitivity and specificity at the threshold of 0.95 validation sensitivity, and at the one of 93.2%; marked "fitted on test, for diagnosis only", the specificity at a test sensitivity of 0.95 (rule 5 of DEC-186, the operating point). The three score zones (rule 7 of DEC-186).
+2. **Operating point:** sensitivity and specificity at the threshold of 0.95 validation sensitivity, and at the one of 93.2%; marked "fitted on test, for diagnosis only", the specificity at a test sensitivity of 0.95 (rule 5 of DEC-186, the operating point). The 93.2% is the human reader's published sensitivity on BUS-BRA: it only sets this operating point and chooses no recipe value. The specificity difference to the reader's 77.6% is a paired bootstrap over cases. The three score zones (rule 7 of DEC-186).
 3. **Outline:** Dice per image for benign and for malignant: mean, median, share below 0.5 (rule 10 of DEC-186, the outline score).
 4. **Finding the lesion** (rule 16 of DEC-186): the share of lesion images called abnormal, for all and per source class; the same with a reference lesion also found; the share of reference lesions found, false alarms per image, mean Dice of images with a found lesion. No specificity: BUS-BRA has no normal image.
 5. **Reported apart** (rule 12 of DEC-186), where BUS-BRA gives what the line needs: images marked "no lesion predicted" and the two AUC variants for them, the share of images with any predicted abscess pixel, the AUC of the lesion's share alone and its rank correlation with the score, the cuts by the human reader's category.
@@ -93,7 +93,7 @@ Rule 7 of DEC-188 (order) lets round 2 start only after the validation result of
 
 ### Lines they stand next to
 
-Table 3. Reference lines, copied from the records named; none was made on the same task by the same method as ours except the human reader's (same images).
+Table 3. Reference lines, copied from the records named; none was made on the same task by the same method as ours. The human reader's line is on the same images, with a different input (one reading per case, from more than one image, as an ordinal category).
 
 | Line | Value | Source |
 |---|---|---|
