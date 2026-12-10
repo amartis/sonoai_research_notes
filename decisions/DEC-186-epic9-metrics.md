@@ -208,7 +208,10 @@ at every epoch's evaluation; the records only say that the evaluation runs every
       marked "fitted on test, for diagnosis only" as in rule 5.
     - **Detection per lesion.** A predicted region is a connected region of the lesion outline (the
       pixels whose most probable class is not background, rule 2 of DEC-171, the epic 9 task
-      definition). A reference lesion is one reference outline. It is found when a predicted region
+      definition). A reference lesion is one connected area of the reference outline, so reference
+      outlines that touch or overlap count as one lesion (clarified by the user on 2026-12-10; the
+      text said "one reference outline", and the training target cannot tell touching outlines
+      apart). It is found when a predicted region
       overlaps it with an intersection over union of at least 0.1. A false alarm is a predicted
       region that finds no reference lesion. Reported per test split, on the images that have a
       reference outline: the lesion detection rate (the share of reference lesions found), the mean
