@@ -60,6 +60,8 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 | TASK-459 (Epic 1 value table from the EXP-005 per-sample records: organ detection sensitivity and specificity per organ, R4 against R1 with paired intervals, results without the near-linked test groups, beside the reference lines (DEC-190)) | To Do | nothing (ready) |
 | TASK-460 (Epic 1 human reference lines for organ outlines: the labeler's repeat Dice as a kept record, and the labeler's liver outlines against the public outlines of AUL on the shared images (DEC-190)) | To Do | nothing (ready) |
 | TASK-462 (Epic 1 scores on the sealed public test sets: exact image match first, then R4, R1, R5 and R6 scored once through the public test entry point; experiment record (DEC-190)) | To Do | dependency TASK-458 is To Do; dependency TASK-461 is Parked; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
+| TASK-464 (Epic 1 model runtime and size on synthetic input: parameter count, weight size, time per image on CPU and GPU at the recipe's input size, and an export check, for the partner claims of DEC-190) | To Do | nothing (ready) |
+| TASK-465 (Epic 1 test split through the public test entry point: kidney and liver long-axis limits of agreement in percent, a boundary metric per organ, and organ detection false positive and false negative rates against levels set in advance (DEC-190)) | To Do | dependency TASK-458 is To Do; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 | TASK-182 (Label-set evaluation reads each organ's presence state from the sample file instead of from the bitmask target (two edge cases differ), via a TaskSamples accessor (DEC-076)) | Triage | triage; touches overlap In Progress TASK-392 |
 | TASK-265 (Epic 1 candidate builder reads the presence table by policy only: pass the config's index tag to presence_name (DEC-101)) | Triage | triage |
 | TASK-186 (DINOv3 ConvNeXt-B weights on the GPU box: download timm/convnext_base.dinov3_lvd1689m on machine01 with aria2c, copy to the box's Hugging Face cache, check offline loading there with the transunet weights (DEC-077)) | Parked | a decision to unpark it |
@@ -91,7 +93,7 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 | TASK-195 (Epic 1 recipes R1 to R6 for seg_anatomy_v2 and their RunPod plans: models of DEC-077, optimisation of DEC-080, us_bright_v1 with percentile_v1, leaf_dice_ce 0.5/0.5, batch 32, 30 epochs, fp32; load test without training (DEC-080, DEC-077)) | Done | - |
 | TASK-196.01 (RunPod for epic 1, R1 essentials: run.sh for plans and the user runbook (DEC-080 rule 5)) | Done | - |
 
-*Table: the 41 board tasks labelled epic1, 18 open and 23 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 43 board tasks labelled epic1, 20 open and 23 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
