@@ -14,7 +14,9 @@ superseded_by:
 for
 [TASK-406](../../backlog/tasks/task-406%20-%20Decide-epic-9-metrics-malignancy-score-and-final-bar-the-high-sensitivity-operating-point-intervals-over-patients-and-sources-outline-score-results-per-reference-type-DEC-168.md)
 (decide: epic 9 metrics), and changed on the same day after an independent second opinion (section
-"Second opinion" of DIS-107, named below). It is accepted only when the user says so.
+"Second opinion" of DIS-107, named below). Rule 16 (finding the lesion), its three consequences
+and the overview tables A and B at the top of the decision were added on 2026-12-10 at the user's
+request. It is accepted only when the user says so.
 
 ## Context
 
@@ -35,6 +37,37 @@ Datasource group letters are those of Table 1 of DIS-107: H is the public set BU
 set BUSI_WHU, J and F hold datasources of the public set BUS-CoT, S is the sealed public set BrEaST.
 
 ## Decision
+
+**Overview of the measures** (added 2026-12-10 at the user's request; a reading aid that sets no
+rule, the rules below decide). The measures are ordered on three axes the user named: the question
+(benign or malignant; normal or abnormal), the level (outline alignment per sample; score per
+sample, with no regard to the outline; the trade-off of sensitivity and specificity of the model)
+and the moment (tracked while training: every epoch on the validation split, rule 9 of
+[DEC-188](DEC-188-epic9-optimisation.md), epic 9 optimisation; computed after training: on the test
+splits, with thresholds fitted on the validation split).
+
+| Level | Tracked while training (per validation image) | Computed after training (test splits) |
+|---|---|---|
+| Outline alignment per sample | shared with Table B: the model draws one lesion outline, with no class | Dice per image, reported per source class benign and malignant (rule 10) |
+| Score per sample | the malignancy score (rule 1) | the malignancy score (rule 1) |
+| Trade-off of sensitivity and specificity | the validation AUC, which chooses the checkpoint together with the validation mean Dice (rule 13) | the AUC with its 95% confidence interval and the verdict against the bar of 0.85 (rules 2 to 4); sensitivity and specificity at the threshold of 0.95 validation sensitivity (rules 5 and 6); the three score zones (rule 7) |
+
+Table A. The measures of the question "benign or malignant", by level and moment. Lesion images
+only: normal images are no negatives of the malignancy score (rule 4 of
+[DEC-171](DEC-171-epic9-model-task-definition-disease-scope.md), epic 9 task definition).
+
+| Level | Tracked while training (per validation image) | Computed after training (test splits) |
+|---|---|---|
+| Outline alignment per sample | Dice per image of the predicted lesion, benign and malignant pixels taken together, against the reference outline (rule 10) | Dice per image, with the outline level of a mean of at least 0.75 (rules 10 and 11); the reference lesions found and the false alarms per image (rule 16) |
+| Score per sample | the lesion-present score (rule 16); the share of the image in the predicted lesion (rule 1) | the same two scores |
+| Trade-off of sensitivity and specificity | not possible: the validation split has no normal images | the detection rate per image, on every test split (rule 16); the sensitivity and specificity curve of the lesion-present score, its AUC and the specificity at sensitivities of 0.90, 0.95 and 0.98, on a test split with at least 50 normal images (rule 16; one today); the AUC of the share of the image in the predicted lesion (rule 12) |
+
+Table B. The measures of the question "normal or abnormal", by level and moment. The empty cell
+(no trade-off while training) and the one test split with normal images are the first consequence
+of rule 16 below, with the user's answer of 2026-12-10. Assumption: the values per image are kept
+at every epoch's evaluation; the records only say that the evaluation runs every epoch.
+
+**Rules**
 
 1. **The malignancy score of an image.** The predicted lesion is the set of pixels whose most
    probable class is benign lesion or malignant lesion. The score is the sum of the malignant
@@ -146,6 +179,43 @@ set BUSI_WHU, J and F hold datasources of the public set BUS-CoT, S is the seale
     recipe trained on every used datasource group except the validation group BUSI_WHU, seeds 0, 1
     and 2, with the thresholds of rules 5 and 7 fitted on BUSI_WHU. The report says that H is
     scored by models that did not train on H, and S by models that did.
+16. **Finding the lesion** (added 2026-12-10 at the user's request). The use in view is screening:
+    the model calls an image abnormal and the patient goes to a professional, so a lesion image
+    that is not called abnormal is the costly error. Every line of this rule is reported with no
+    bar, is part of no claim, and chooses no checkpoint and no recipe.
+    - **The lesion-present score of an image.** It is output (c) of rule 2 of
+      [DEC-171](DEC-171-epic9-model-task-definition-disease-scope.md) (epic 9 task definition),
+      which left its formula open; the session with the user called it the peak lesion score. The
+      score is the mean of the 50 highest values of 1 minus the background probability over the
+      pixels of the image. This is the image-level class score of rule 1 of
+      [DEC-112](DEC-112-epic3-metrics-image-score-stone-scoring-cirrhosis-bar.md) (epic 3 metrics),
+      taken for "any class but background". It does not grow with the size of the lesion. The
+      share of the image in the predicted lesion (rule 12) stays as it is. The score is stored per
+      image next to the values of rule 1.
+    - **Detection per image.** An image is called abnormal when its lesion-present score is at or
+      above the detection threshold: the highest threshold at which the sensitivity on the
+      validation split is at least 0.95. Fitting it needs lesion images only. A lesion image is an
+      image with a source class benign or malignant. Reported on every test split, at this
+      threshold: the detection rate per image (the share of lesion images called abnormal), for all
+      lesion images and per source class; and the same rate with one more condition, that a
+      reference lesion of the image is found (detection per lesion, below), on the lesion images
+      that have a reference outline.
+    - **The sensitivity and specificity curve.** On a test split with at least 50 normal images
+      (the condition of the lesion-against-normal line of rule 12), with the lesion images as
+      positives and the normal images as negatives: the curve of the lesion-present score (the
+      receiver operating characteristic curve), its AUC, the specificity at the detection
+      threshold, and a table of the specificity at test sensitivities of 0.90, 0.95 and 0.98,
+      marked "fitted on test, for diagnosis only" as in rule 5.
+    - **Detection per lesion.** A predicted region is a connected region of the lesion outline (the
+      pixels whose most probable class is not background, rule 2 of DEC-171, the epic 9 task
+      definition). A reference lesion is one reference outline. It is found when a predicted region
+      overlaps it with an intersection over union of at least 0.1. A false alarm is a predicted
+      region that finds no reference lesion. Reported per test split, on the images that have a
+      reference outline: the lesion detection rate (the share of reference lesions found), the mean
+      number of false alarms per image, and the mean Dice (rule 10) of the images with a found
+      lesion. Reported on the normal images of a test split: the mean number of false alarms per
+      image and the share of images with none.
+    - The 95% confidence intervals follow rule 9.
 
 ## Consequences
 
@@ -178,3 +248,27 @@ set BUSI_WHU, J and F hold datasources of the public set BUS-CoT, S is the seale
 - The case mix of the reported groups differs: the datasource inside J is a teaching library, and
   the cyst share is known only where a public set gives lesion types. The lines of rule 12 show the
   effect; they do not remove it.
+- **Where the specificity of rule 16 (finding the lesion) can be measured.** Normal images are in
+  datasource group B only (the copy of the public set BUSI): 133 rows, 98 used (Table 1 of the
+  [sample table record](../datasets/261023/breast_e9_sample_table.md)), 70 with one image per
+  duplicate group (Table 3 of the [fold record](../datasets/261023/breast_e9_folds.md), for the
+  training role of fold 1; Assumption: the same 70 when group B is the test split). The validation
+  group BUSI_WHU has none, and the 4 of BrEaST are left out (rule 9 of DEC-172, the epic 9 research
+  answers). So the curve, its AUC and every specificity of rule 16 exist for one fold only, the one
+  that holds out group B, and no threshold can be fitted or checked for specificity on validation.
+  With 70 normal images the 95% confidence interval of a specificity of 0.80 is about plus or minus
+  0.09 (normal approximation, per image, this session's estimate). Every other test split gives the
+  detection rates and the false alarms on lesion images only. The user's answer of
+  2026-12-10: first look for normal images in public sets, for a test split and for the validation
+  split
+  ([TASK-474](../../backlog/tasks/task-474%20-%20Epic-9-find-normal-breast-ultrasound-images-in-public-sets-for-the-normal-against-abnormal-test-and-validation-counts-per-public-set-if-too-few-propose-a-new-split-DEC-186-rule-16.md),
+  find normal images in public sets, in Triage); if they do not solve it, the split is made again.
+  A new split departs from rule 10 of DEC-175 (epic 9 dataset preparation and splitting: the
+  validation split is one whole datasource group, BUSI_WHU) and needs its own DEC. It moves the 70
+  normal images of the project between roles and adds none.
+- The numbers of rule 16: the 50 is taken from rule 1 of DEC-112 (epic 3 metrics) and is not chosen
+  for breast images; the 0.1 is this session's judgement, with no published level behind it. There
+  is no minimum size of a predicted region, so a region of a few pixels counts as a false alarm. A
+  false alarm on a lesion image can be a real lesion that has no reference outline.
+- New code for rule 16: the lesion-present score per image; the connected regions of the lesion
+  outline and their matching with the reference outlines; the curve and the table of the report.
