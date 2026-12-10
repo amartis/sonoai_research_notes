@@ -1384,12 +1384,12 @@ L 423.109229 472.738088
    </g>
   </g>
   <g id="text_73">
-   <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'" transform="translate(4.536 9.882516)">How often the model draws an organ that is not in the image: on organ-</text>
-   <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'" transform="translate(4.536 20.594656)">absent test images, and on breast and thyroid images</text>
+   <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'" transform="translate(4.536 9.882516)">How often model R4 draws an organ that is not in the image (lower is</text>
+   <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'" transform="translate(4.536 20.594656)">better): on organ-absent test images, and on breast and thyroid images</text>
   </g>
   <g id="text_74">
    <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(4.536 519.24335)">Bars: share of images where the organ counts as drawn under each rule; whiskers: 95% confidence interval. Model</text>
-   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(4.536 527.081819)">R4. Lower is better.</text>
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(4.536 527.081819)">R4 (the project's primary model). Lower is better.</text>
   </g>
  </g>
  <defs>
