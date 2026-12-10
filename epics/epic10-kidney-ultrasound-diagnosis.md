@@ -77,6 +77,7 @@ State: open. First the count record of 261023, the inventory of the downloaded p
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-420 (Epic 10 fingerprint match: kidney images of 261023 against the public kidney sets and the public sets among themselves, exact and near; match table in derived/ (DEC-170 rule 5)) | To Do | nothing (ready) |
+| TASK-485 (Epic 10 kidney count after DEC-192 and DEC-196: findings, closed negatives and crops with an unknown finding per datasource group, findings alone, whole-group folds again; dataset record) | To Do | nothing (ready) |
 | TASK-424 (Decide: epic 10 dataset preparation and splitting - public sets admitted for training, folds over whole datasource groups, the largest stone group, open and closed negatives, where a mixed pool is stored (DEC-170)) | Parked | a decision to unpark it; dependency TASK-420 is To Do; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-374; touches overlap In Progress TASK-483 |
 | TASK-416 (Epic 10 kidney count on 261023 index v2: five findings and finding-free kidneys per policy and datasource group, pairs of findings, whole-group folds; dataset record (DEC-170)) | Done | - |
 | TASK-418 (Epic 10 inventory of the downloaded public kidney stone set: images per class, image size, copies inside the set, what its own description states (DEC-170)) | Done | - |
@@ -84,7 +85,7 @@ State: open. First the count record of 261023, the inventory of the downloaded p
 | TASK-433 (Epic 10: download the Dhaka abdominal organ set to the common box public folder and count its kidney images from its own label files, with its dataset record (DEC-174)) | Done | - |
 | TASK-434 (Epic 10: download Open Kidney (kidney compartment outlines, Vancouver) after the user's registration, to the common box public folder under its strictest licence reading, with its dataset record (DEC-174)) | Done | - |
 
-*Table: the 7 board tasks with labels epic10 and topic-data, 2 open and 5 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 8 board tasks with labels epic10 and topic-data, 3 open and 5 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-data:end -->
 
 ### Metrics
