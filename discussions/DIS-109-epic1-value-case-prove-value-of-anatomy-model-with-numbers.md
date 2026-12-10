@@ -218,6 +218,28 @@ The liver false positive rate (41.6% of liver-absent test samples) is far from t
 state (under 5%). It decides whether an "organ recognition" claim can be made at all, so the
 liver-negative audit and re-read ([DIS-049](DIS-049-epic1-low-test-w2-liver-label-check.md), low test W2 liver) come before any such claim.
 
+**F17. Organ detection and paired differences from the existing records (2026-12-10).** Computed
+from the per-sample records of EXP-005 with throw-away code, after reproducing its test W1 and W2 to
+three decimals; 95% confidence intervals by cluster bootstrap over the 11 test datasource groups.
+
+| Organ | Sensitivity, R4 (n organ present) | False positive rate, R4 (n organ absent) | Share of outlines with Dice at least 0.80 | R4 minus R1, Dice (paired) |
+|---|---|---|---|---|
+| Liver | 0.998 (0.991 to 1.000), 1,617 | 0.416 (0.323 to 0.565), 543 | 0.929 | +0.016 (+0.009 to +0.022) |
+| Kidney | 0.991 (0.959 to 0.998), 1,063 | 0.049 (0.000 to 0.391), 718 | 0.946 | +0.031 (+0.018 to +0.044) |
+| Gallbladder | 0.981 (0.953 to 1.000), 268 | 0.059 (0.029 to 0.074), 1,495 | 0.825 | +0.104 (+0.045 to +0.133) |
+| Stomach | 0.886 (0.671 to 0.977), 367 | 0.286 (0.079 to 0.514), 1,512 | 0.379 | +0.013 (-0.051 to +0.058) |
+
+*Table 3. Organ detection on the test split for R4 (sensitivity: organ present and at least one
+pixel predicted; false positive rate: organ known absent and at least one pixel predicted), the
+share of organ-present samples with Dice at least 0.80, and the paired Dice difference between R4
+and R1 (TransUNet). With 11 clusters the intervals are rough.*
+
+Of the 543 liver-absent test samples, 542 are kidney views (kidney present). The predicted liver
+area is under 1% of the crop in 70.3% of them and under 5% in 86.6%. On the val split, which shares
+datasource groups with train, the liver false positive rate of R4 is 0.071 (630 samples). Without
+the three near-linked test groups the table changes by at most 0.006 for liver, kidney and
+gallbladder. The kept version of this analysis is the value table task of DEC-190.
+
 ## Open questions
 
 1. Answered on 2026-12-10: buyers and partners (see the addendum).
