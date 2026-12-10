@@ -118,7 +118,7 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 | --- | --- | --- | --- | --- | --- |
 | TASK-483 (Epic 1 public hold-out: experiment record EXP-010 with the levels set before the run, the encrypted copy of sample file v4, and the R4 and R1 runs on RunPod (DEC-193)) | dev02 | claude/dev02/exp-t483-hold-out-runs | 2026-12-10 09:38 | yes, not local | no next step in the last note; it begins: [dev02/exp-t483-hold-out-runs] Step 1 (review fixes): EXP-010 wording only, no level, analysis or number changed; resear... |
 | TASK-170 (Losses refuse a task whose target form does not match: class-id losses refuse a label-set task, label-set losses refuse a class-id task (DEC-066 bitmasks read as class ids, or class ids as bitmasks)) | @method | none found | - | - | - |
-| TASK-197 (Epic 1 runs on RunPod: R1 to R6 at seed 0, then seeds 1 and 2 of the best recipe; shift test; EXP record with the DEC-076 verdict per recipe (DEC-080)) | @exp | none found | - | - | - |
+| TASK-197 (Epic 1 runs on RunPod: R1 to R6 at seed 0, then seeds 1 and 2 of the best recipe; shift test; EXP record with the DEC-076 verdict per recipe (DEC-080)) | @exp | claude/exp-t197-epic1-runs | 2026-11-23 14:09 | no | no board note yet |
 
 *Table: work in progress on epic 1, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->

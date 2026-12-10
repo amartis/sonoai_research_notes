@@ -2,8 +2,8 @@
 
 | Header | |
 |---|---|
-| State | active; all six topics decided; code, split and first round of runs next |
-| Last updated | 2026-12-02, lead session: all six topics decided |
+| State | active; first round of three runs done (validation only so far); the test estimate and the spot loss wait for the user |
+| Last updated | 2026-12-10, assist session: first round of runs |
 | Mission DEC | [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md) (mission of epic 7), accepted 2026-12-01 |
 | Terms file | `docs/glossary/epic7-gallbladder-diseases.md` (no terms yet) |
 | Board label | `epic7`; topic labels `topic-task`, `topic-data`, `topic-metrics`, `topic-model`, `topic-optim` ([DEC-140](../decisions/DEC-140-epic-status-page-sections-per-topic.md), page sections per topic) and the new `topic-bench` (benchmark, [DEC-144](../decisions/DEC-144-epic7-mission-gallbladder-diseases.md) rule 7) |
@@ -146,9 +146,9 @@ State: decided 2026-12-02 ([DIS-085](../discussions/DIS-085-epic7-benchmark-inde
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-359 (Epic 7 UIdataGB independent test: each epic 7 model on all images unmapped, then folder against predicted class table and score spread per folder (DEC-150)) | dev02 | claude/dev02/exp-t359-chole-bench | 2026-12-10 12:53 | yes, not local | eval_gb_public.py report <folder> --threshold <validation threshold, all digits>, then EXP-011. |
+| TASK-359 (Epic 7 UIdataGB independent test: each epic 7 model on all images unmapped, then folder against predicted class table and score spread per folder (DEC-150)) | dev02 | claude/dev02/exp-t359-chole-bench | 2026-12-10 12:53 | yes | eval_gb_public.py report <folder> --threshold <validation threshold, all digits>, then EXP-011. |
 | TASK-493 (Epic 7 spot-only model: the stone probability is capped at the softmax of the head bias (0.27 at epoch 8, 0.35 at epoch 13): the last ReLU of the decoder gives all zeros there; find the cause and check the epic 3 runs) | dev02 | none found | - | - | - |
-| TASK-374 (Epic 7 first round on RunPod: spot-only, diffuse-only and joint, seed 0, strict_v1, one 48 GB card, each run approved by the user; EXP records and the joint model verdict (DEC-158)) | @exp | claude/dev02/exp-t374-gb-first-round | 2026-12-10 10:01 | yes, not local | no next step in the last note; it begins: [dev02/exp-t374-records] Step 7: done. gogs/master merged without conflict; scripts/check.sh all passed (3425 passed, 3 ... |
+| TASK-374 (Epic 7 first round on RunPod: spot-only, diffuse-only and joint, seed 0, strict_v1, one 48 GB card, each run approved by the user; EXP records and the joint model verdict (DEC-158)) | @exp | claude/dev02/exp-t374-gb-first-round | 2026-12-10 10:04 | yes, differs from local | no next step in the last note; it begins: [dev02/exp-t374-records] Step 7: done. gogs/master merged without conflict; scripts/check.sh all passed (3425 passed, 3 ... |
 | TASK-340 (Epic 7 gallbladder count on 261023: polyp, stone, tumor and cholecystitis positives and negatives per policy, datasource group and labeling project, overlaps of the four, negatives with the gallbladder visible; dataset record (DEC-144)) | dev02 | claude/dev02/data-t340-gallbladder-counts | 2026-12-02 13:54 | yes, not local | no next step in the last note; it begins: [dev02/lead-epic7] The user, 2026-12-02: keep the code of Tables 7 and 8 (outline overlap, lesion size as a share of the... |
 
 *Table: work in progress on epic 7, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
@@ -156,12 +156,13 @@ State: decided 2026-12-02 ([DIS-085](../discussions/DIS-085-epic7-benchmark-inde
 
 ## Next
 
-1. Agent work, To Do now: TASK-357 (task code), TASK-366 (split code), TASK-358 (benchmark candidates).
-2. Then TASK-367 (split run; its table list waits for the user's ok), TASK-369 (metrics report), TASK-373 (recipes).
-3. Then TASK-374 (first round on RunPod, each run approved by the user), and TASK-359 (UIdataGB test) once models exist.
+1. The user accepts or rejects [DEC-191](../decisions/DEC-191-epic7-test-estimate-pooled-over-three-parts.md) (epic 7 test estimate pooled over three parts, proposed). Until then nobody reads a test result of TASK-374 (epic 7 first round).
+2. The user decides [TASK-486](../../backlog/tasks/task-486%20-%20Epic-7-spot-loss-and-score-where-polyp-and-tumor-are-unknown-the-spot-only-model-predicts-tumor-over-large-areas-there-decide-the-training-and-scoring-rule-and-check-whether-epic-3-has-the-same-EXP-006.md) (spot loss and score where polyp and tumor are unknown), best before more runs are paid for.
+3. Then [TASK-466](../../backlog/tasks/task-466%20-%20Epic-7-second-round-three-runs-with-parts-2-and-3-held-out-scores-pooled-over-three-parts-of-whole-datasource-groups-DEC-191.md) (epic 7 second round, only if DEC-191 is accepted) and TASK-359 (UIdataGB test).
 
 ## Open issues
 
+- First round, validation, one seed: the joint model is not kept, worse than the single models on at least 5 of 9 criteria ([EXP-008](../experiments/EXP-008-epic7-joint-seed0-verdict.md), joint model and verdict). The spot-only model predicts tumor over large areas on samples with unknown polyp and tumor states ([EXP-006](../experiments/EXP-006-epic7-spot-only-seed0.md), spot-only model; TASK-486).
 - `gallbladder_tumor` is the weakest class: 133 strict_v1 positives on index v2, 87% from one labeling project, 59% in one datasource group; a random 15% test part by whole groups holds a median of 11 ([gallbladder_e7_counts](../datasets/261023/gallbladder_e7_counts.md)). 50 of its positives are also outlined as polyp.
 - Polyp per-image choices are confirmed by a polyp polygon in only 65.4% of regions (95% interval 51.8 to 76.8), against 87.4% for cholecystitis and 94.1% for stone ([choice_polygon_check](../datasets/261023/choice_polygon_check.md)).
 - Cholecystitis negatives sit in few datasource groups: a random test part can hold almost none ([gallbladder_e7_counts](../datasets/261023/gallbladder_e7_counts.md) Table 6).

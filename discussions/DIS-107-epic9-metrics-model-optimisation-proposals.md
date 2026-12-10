@@ -1,7 +1,7 @@
 ---
 id: DIS-107
 title: Epic 9 proposals - metrics (malignancy score formula, final bar, operating point, intervals, outline level), training model choice (epic 3 model, aspect kept, pretrained start) and optimisation (epic 3 recipe, rounds of leave-one-datasource-group-out runs, cost)
-status: open
+status: concluded
 created: 2026-12-09
 outcomes: [DEC-186, DEC-187, DEC-188]
 related: [DIS-096, DIS-098, DIS-099, DIS-101, DIS-094, DEC-168, DEC-171, DEC-172, DEC-173, DEC-175, DEC-176, DEC-112, DEC-114, DEC-115, DEC-109, DEC-134, DEC-157, DEC-158, DEC-184, DEC-063, DEC-179]
@@ -175,7 +175,7 @@ oval one 84% benign; human readers agree best on orientation and shape (section 
 public images and masks, the fold maker, the sample table builder. Missing: the pooled malignancy
 score, an epic 9 report (the epic 3 and epic 7 reports demand their own classes; their bootstrap
 resamples datasource groups, not patients), a recipe and a run plan for `seg_breast_v1`, the fold
-tables of folds 2 to 7, and the training sample file ([TASK-456](../../backlog/tasks/task-456%20-%20Epic-9-training-sample-file-fold-table-command-and-the-join-of-sample-table-and-fold-table-for-the-segmentation-reader-found-in-TASK-440.md), epic 9 training sample file, in
+tables of folds 2 to 7, and the training sample file ([TASK-456](../../backlog/tasks/task-456%20-%20Epic-9-training-sample-file-of-fold-1-join-of-the-sample-table-and-the-fold-table-for-the-segmentation-reader-with-its-encrypted-copy-found-in-TASK-440.md), epic 9 training sample file, in
 Triage).
 
 **K15. The reference tag of groups F and J is weak.** The
@@ -308,7 +308,7 @@ model), and a second group left out as an extra held-out group (group G).
 
 ## Conclusion
 
-Open: the three proposals wait for the user. What follows on acceptance: the pooled score and an
+The user accepted the three proposals on 2026-12-10 as DEC-186 (epic 9 metrics), DEC-187 (epic 9 training model choice) and DEC-188 (epic 9 optimisation). What follows: the pooled score and an
 epic 9 report (method), a recipe and run plans for `seg_breast_v1` (method), two additions to the
 fold maker (method), the round 1 run (exp), and TASK-456 (epic 9 training sample file), whose fold
 1 part depends on none of the three decisions and can start as soon as its table list is approved.

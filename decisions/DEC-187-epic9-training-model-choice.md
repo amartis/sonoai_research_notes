@@ -1,7 +1,7 @@
 ---
 id: DEC-187
 title: Epic 9 training model choice - epic 3's DINOv3 ConvNeXt-B with the U-Net-style decoder from the pretrained backbone, input 512 by 512 with the aspect ratio kept, no ultrasound-pretrained start and no checkpoint of another epic in stage 1
-status: proposed
+status: accepted
 area: [training]
 created: 2026-12-09
 from: [DIS-107]
@@ -10,10 +10,10 @@ superseded_by:
 ---
 # DEC-187: Epic 9 training model choice
 
-**Status: proposed.** Drafted by a research assistant session (`/assist`, theory mode) on 2026-12-09
+**Status: accepted** by the user on 2026-12-10 (research assistant session). Drafted by a research assistant session (`/assist`, theory mode) on 2026-12-09
 for
 [TASK-407](../../backlog/tasks/task-407%20-%20Decide-epic-9-training-model-choice-backbone-and-decoder-a-classification-head-on-the-lesion-start-from-the-pretrained-backbone-or-an-ultrasound-model-that-has-seen-the-public-sets-DEC-168.md)
-(decide: epic 9 model). It is accepted only when the user says so.
+(decide: epic 9 model).
 
 ## Context
 
