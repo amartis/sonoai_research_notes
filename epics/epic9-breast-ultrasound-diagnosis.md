@@ -71,7 +71,6 @@ State: decided 2026-12-04, [DEC-175](../decisions/DEC-175-epic9-dataset-preparat
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-405 (Decide: epic 9 dataset preparation and splitting - public sets admitted for training, the source class of 261023 as a table, joined sources, leave-one-source-out and patient grouping, duplicates, where the mixed pool is stored (DEC-168)) | Review | the user's review |
-| TASK-456 (Epic 9 training sample file of fold 1: join of the sample table and the fold table for the segmentation reader, with its encrypted copy (found in TASK-440)) | Review | the user's review |
 | TASK-487 (Epic 9: download the public set BUS-UCLM (breast ultrasound with normal images) to the common box public folder, with its dataset record (DEC-186 rule 16)) | To Do | nothing (ready) |
 | TASK-489 (Epic 9 fold table command for all folds: rebuild fold 1, write folds 2 to 7 and the final fold, refuse a scored-apart pair whose test group no fold tests (found in TASK-440, split from TASK-456)) | Triage | triage; no touches: line |
 | TASK-400 (Epic 9 breast count on 261023 index v2: tumor, abscess and no-disease per policy, datasource group and image size, the source class read from the path against the labelers' answers; dataset record (DEC-168)) | Done | - |
@@ -85,9 +84,10 @@ State: decided 2026-12-04, [DEC-175](../decisions/DEC-175-epic9-dataset-preparat
 | TASK-438 (Epic 9: unpack the stage 1 members of the public set BUS-CoT in the common box public folder, keeping 10 GB free; update its public set record (DEC-175 rule 14)) | Done | - |
 | TASK-439 (Epic 9: reference standard of UDIAT and of the TFUSL and TUHD datasources inside BUS-CoT, from their papers, with DOI and quoted sentence; record (DIS-101 open question 3, DEC-173 rule 4)) | Done | - |
 | TASK-440 (Epic 9 fold 1 file: run the fold maker on the epic 9 sample table with BUS-BRA as the test split and BUSI_WHU as the validation split; counts per role, class and datasource group (DEC-175 rules 9, 10, 13)) | Done | - |
+| TASK-456 (Epic 9 training sample file of fold 1: join of the sample table and the fold table for the segmentation reader, with its encrypted copy (found in TASK-440)) | Done | - |
 | TASK-474 (Epic 9: find normal breast ultrasound images in public sets for the normal-against-abnormal test and validation, counts per public set; if too few, propose a new split (DEC-186 rule 16)) | Done | - |
 
-*Table: the 16 board tasks with labels epic9 and topic-data, 4 open and 12 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 16 board tasks with labels epic9 and topic-data, 3 open and 13 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-data:end -->
 
 ### Metrics
@@ -186,7 +186,6 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 | TASK-408 (Decide: epic 9 optimisation - balancing across sources of different size, loss weights of outline and malignancy, augmentation for small images, run length, machine, seeds, number of leave-one-source-out runs (DEC-168)) | - | none found | - | - | - |
 | TASK-409 (Decide: epic 9 benchmark - the sealed external set and its download, published results under matching splits, open-weight models on machine01, the reader line from BI-RADS against biopsy, the BUSI leak report (DEC-168)) | - | none found | - | - | - |
 | TASK-410 (Decide: epic 9 reference standard and reader ambiguity - what each label layer is worth, samples where source and labelers disagree, BI-RADS as an ordered side target, candidate sets, an uncertain band (DEC-168)) | - | none found | - | - | - |
-| TASK-456 (Epic 9 training sample file of fold 1: join of the sample table and the fold table for the segmentation reader, with its encrypted copy (found in TASK-440)) | @data | claude/dev02/data-t456-sample-file | 2026-12-10 13:11 | yes, differs from local | no next step in the last note; it begins: [dev02/assist-epic9] 2026-12-10: plain file written with the user's ok (8,401 rows, SHA-256 in the record breast_e9_samp... |
 
 *Table: work in progress on epic 9, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
