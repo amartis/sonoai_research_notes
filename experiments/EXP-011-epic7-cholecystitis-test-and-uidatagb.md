@@ -64,12 +64,12 @@ Table 3. Diffuse-only model per datasource group at the same threshold (positive
 
 | Split | Group | Positives / negatives | AUC inside the group | Sensitivity | Specificity |
 |---|---|---|---|---|---|
-| Validation | A | 111 / 26 | 0.765 | not recorded | 0.19 |
-| Validation | B | 36 / 58 | 0.844 | not recorded | 0.91 |
-| Validation | C | 20 / 27 | 0.839 | not recorded | 0.74 |
+| Validation | A | 111 / 26 | 0.765 | 0.91 | 0.19 |
+| Validation | B | 36 / 58 | 0.844 | 0.47 | 0.91 |
+| Validation | C | 20 / 27 | 0.839 | 0.75 | 0.74 |
 | Test | J | 57 / 129 | 0.639 | 0.91 | 0.30 |
-| Test | K | 15 / 2 | not recorded | not recorded | not recorded |
-| Test | L | 7 / 1 | not recorded | not recorded | not recorded |
+| Test | K | 15 / 2 | 1.000 | 1.00 | 1.00 |
+| Test | L | 7 / 1 | 1.000 | 0.71 | 1.00 |
 
 The fourth test group has no known state. J holds 57 of the 79 test positives and 129 of the 132 test negatives, so the test specificity measures one datasource group. Only 3 of the 4 test groups are scored.
 
