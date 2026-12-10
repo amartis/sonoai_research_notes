@@ -186,7 +186,7 @@ p = 0.00015, not adjusted for the datasource group, so it may be an effect of th
 Reading: the guess "kidneys with many or large cysts" is not supported (one outline per crop in both
 sets). What the rule removes is mostly crops of one datasource group on which a cyst is the only
 finding among stone, hydronephrosis, carcinoma and cyst: 52 of the 172 such crops (30%). The
-proposal that follows is [DEC-196](../decisions/DEC-196-epic10-skipped-finding-task-leaves-out-that-finding-only.md) (a skipped task leaves out that finding only; proposed).
+proposal that follows is [DEC-196](../decisions/DEC-196-epic10-skipped-finding-task-leaves-out-that-finding-only.md) (a skipped task leaves out that finding only; accepted by the user on 2026-12-10).
 
 ## Reading (the analyst's, nothing decided)
 

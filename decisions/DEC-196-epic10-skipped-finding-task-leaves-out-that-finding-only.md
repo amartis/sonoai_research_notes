@@ -1,7 +1,7 @@
 ---
 id: DEC-196
 title: Epic 10 - a skipped kidney finding task leaves out that finding only, not the whole crop; rule 3 of DEC-192 changes
-status: proposed
+status: accepted
 area: [labeling, datasets, training]
 created: 2026-12-10
 from: [DIS-108]
@@ -10,7 +10,7 @@ superseded_by:
 ---
 # DEC-196: Epic 10 - a skipped kidney finding task leaves out that finding only
 
-**Status: proposed.** It would change rule 3 of
+**Status: accepted** by the user on 2026-12-10 ("ok", as written). It changes rule 3 of
 [DEC-192](DEC-192-epic10-absent-and-contested-answers-relabeling-list.md) (epic 10, kidney disease
 ultrasound diagnosis: absent and contested answers and the relabeling list; accepted 2026-12-10). On
 2026-12-10 the user accepted the session's recommendation to check the label tables before changing
@@ -18,7 +18,7 @@ that rule: keep it if the cyst-positive crops it leaves out look like those that
 over the datasource groups, change it if not. The check is in
 [DIS-108](../discussions/DIS-108-epic10-labeler-answers-five-kidney-finding-labels.md) (a labeler's
 answers on the five kidney finding labels), section "Check of rule 3 of DEC-192". They are not
-spread out, so the change is put to the user.
+spread out, so the change was put to the user, who accepted it.
 
 ## Context
 
@@ -49,7 +49,7 @@ The guess that the left-out crops are kidneys with many or large cysts is not su
 have a median of one cyst outline per crop, and the cyst area ratio is only a little higher (median
 0.158 against 0.124), which may be an effect of the one datasource group.
 
-## Decision (proposed)
+## Decision
 
 1. **A skipped task makes that finding unknown on that crop, and nothing more.** The crop stays in
    epic 10 for every finding with an outline or a clicked answer. This replaces rule 3 of DEC-192
