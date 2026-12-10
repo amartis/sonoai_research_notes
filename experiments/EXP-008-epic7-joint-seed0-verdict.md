@@ -54,7 +54,8 @@ counted 0.6, polyp and stone 0.2 each.
 
 ## Results
 
-**Verdict: the joint model is not kept.** It misses 5 of the 9 criteria of DEC-155 rule 6 (Table 1).
+**Verdict: the joint model is not kept.** It misses at least 5 of the 9 criteria of DEC-155 rule 6 (the
+joint model's margins; Table 1).
 
 Table 1. Joint model verdict on validation (2,249 samples, 14 datasource groups; one seed). AUC from each model's
 assessor checkpoint (spot-only epoch 13, diffuse-only 13, joint 16), Dice from its drawer checkpoint (spot-only 8,
@@ -76,7 +77,7 @@ Limitations).
 
 The "any spot class" AUC counts as negative only the 304 samples negative for all three classes. With the negatives of
 DEC-155 rule 3 (negative for every *known* spot label; 2,121 samples) the spot-only model has AUC 0.267 (EXP-006
-Table 2) and the joint model's value is not known, because it wrote no per-sample records. **Read that way the any
+Table 2, any spot class by negatives) and the joint model's value is not known, because it wrote no per-sample records. **Read that way the any
 spot criterion is undecided**; the verdict is the same either way.
 
 Table 2. Validation and train per epoch, joint model (validation / train; train was scored at epochs 5, 10, 15 and 20
@@ -116,14 +117,14 @@ uses the test split. The test part of the DEC-155 report (epic 7 metrics) is add
   0.704 and 0.680 (polyp, stone, tumor) against 0.779, 0.866 and 0.820 for the spot-only model. The joint model
   may be undertrained on the spot classes at 20 epochs; not tested.
 - **The cholecystitis layer peaks early.** Its AUC is highest at epoch 9 (0.882, above the diffuse-only model's
-  0.878) and is 0.848 at the chosen epoch 16, while the spot classes still improve: one epoch does not suit both
-  layers.
+  0.878) and is 0.848 at the chosen epoch 16, while the spot classes still improve: one epoch may not suit both
+  layers (exploratory; one seed).
 - **The cholecystitis outline is as good as the single model's** (0.778 against 0.791).
 - No loss value is missing or infinite, and there is no lasting spike.
 
 ## Limitations
 
-- **No per-sample records** (the user's decision of 2026-12-09: [TASK-449](../../backlog/tasks/task-449%20-%20Epic-7-evaluation-writes-the-per-sample-records-one-integer-matrix-per-sample-DEC-155-rule-8-of-the-three-epic-7-tasks-in-each-run.md), epic 7 per-sample records, not used). So
+- **No per-sample records** (the user's decision of 2026-12-09 to run without them: [TASK-449](../../backlog/tasks/task-449%20-%20Epic-7-evaluation-writes-the-per-sample-records-one-integer-matrix-per-sample-DEC-155-rule-8-of-the-three-epic-7-tasks-in-each-run.md), epic 7 per-sample records, not used). So
   there are no 95% confidence intervals, thresholds, sensitivity, specificity or values per datasource group for the
   joint model, and no interval for any difference in Table 1. Scoring the kept checkpoints again would give them.
 - One seed per model: the difference between two seeds of one model is not known, and may be as large as the margins.
@@ -135,7 +136,7 @@ uses the test split. The test part of the DEC-155 report (epic 7 metrics) is add
 
 ## Conclusion and next steps
 
-By DEC-155 rule 6 the joint model is not kept: on validation it is worse than the single models on polyp, stone and
+By DEC-155 rule 6 (the joint model's margins) the joint model is not kept: on validation it is worse than the single models on polyp, stone and
 tumor AUC, cholecystitis AUC and stone Dice. The spot-only and diffuse-only models go on. Open: DEC-191
 (proposed; then the test part of the three records), and whether a later round still trains a joint model, which
 is the user's choice.
