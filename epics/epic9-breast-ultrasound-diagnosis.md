@@ -99,12 +99,12 @@ State: decided on 2026-12-10: the user accepted [DEC-186](../decisions/DEC-186-e
 | --- | --- | --- |
 | TASK-478 (Epic 9 report, part 1: AUC verdict per test split and for claim 1, the operating point, the three score zones, the outline score and level, 95% confidence intervals over patients; synthetic tests (DEC-186 rules 2 to 7, 9 to 11)) | In Progress | its work |
 | TASK-406 (Decide: epic 9 metrics - malignancy score and final bar, the high-sensitivity operating point, intervals over patients and sources, outline score, results per reference type (DEC-168)) | Review | the user's review |
-| TASK-477 (Epic 9 checkpoint selection: among the epochs within 0.02 of the best validation mean Dice, the one with the highest validation AUC; synthetic tests (DEC-186 rule 13)) | Review | the user's review |
 | TASK-480 (Epic 9 report, part 2: the lines reported apart and finding the lesion - detection per image and per lesion, the sensitivity and specificity curve against normal images; synthetic tests (DEC-186 rules 12, 16)) | To Do | dependency TASK-478 is In Progress; touches overlap In Progress TASK-478 |
 | TASK-475 (Epic 9 per-image scores for seg_breast_v1: malignancy score, lesion-present score, Dice and detection per lesion in a per-image record, validation AUC and mean Dice per epoch; synthetic tests (DEC-186 rules 1, 10, 16)) | Done | - |
 | TASK-476 (Epic 9 fold maker: a fold with no test group for the final models, and a datasource group left out of training and scored in one fold; synthetic tests (DEC-186 rules 8, 15)) | Done | - |
+| TASK-477 (Epic 9 checkpoint selection: among the epochs within 0.02 of the best validation mean Dice, the one with the highest validation AUC; synthetic tests (DEC-186 rule 13)) | Done | - |
 
-*Table: the 6 board tasks with labels epic9 and topic-metrics, 4 open and 2 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 6 board tasks with labels epic9 and topic-metrics, 3 open and 3 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-metrics:end -->
 
 ### Training model choice
@@ -127,7 +127,7 @@ State: proposal written on 2026-12-09, waits for the user: [DEC-188](../decision
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-490 (Epic 9: public images and masks on the RunPod pod - list with SHA-256, copy from machine01, check on the pod, SONOAI_PUBLIC_DATA_ROOT in run.sh, runbook section (DEC-188 consequences)) | In Progress | its work |
-| TASK-488 (Epic 9 recipe and RunPod plans for round 1: fold 1, seed 0, DINOv3 ConvNeXt-B with U-Net decoder, fit-scale 512, sampling over benign, malignant and abscess (DEC-187, DEC-188)) | Triage | triage; dependency TASK-477 is Review; dependency TASK-456 is In Progress |
+| TASK-488 (Epic 9 recipe and RunPod plans for round 1: fold 1, seed 0, DINOv3 ConvNeXt-B with U-Net decoder, fit-scale 512, sampling over benign, malignant and abscess (DEC-187, DEC-188)) | Triage | triage; dependency TASK-456 is In Progress |
 | TASK-491 (Epic 9 round 1: experiment record before the run, then one RunPod run of fold 1 at seed 0, results fetched and recorded (DEC-188 rule 6)) | Triage | triage; dependency TASK-456 is In Progress; dependency TASK-478 is In Progress; dependency TASK-488 is Triage; dependency TASK-490 is In Progress; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-359; touches overlap In Progress TASK-362; touches overlap In Progress TASK-483 |
 | TASK-408 (Decide: epic 9 optimisation - balancing across sources of different size, loss weights of outline and malignancy, augmentation for small images, run length, machine, seeds, number of leave-one-source-out runs (DEC-168)) | Parked | a decision to unpark it; dependency TASK-407 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-359; touches overlap In Progress TASK-362; touches overlap In Progress TASK-456; touches overlap In Progress TASK-483 |
 
@@ -186,7 +186,6 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 | TASK-406 (Decide: epic 9 metrics - malignancy score and final bar, the high-sensitivity operating point, intervals over patients and sources, outline score, results per reference type (DEC-168)) | - | none found | - | - | - |
 | TASK-409 (Decide: epic 9 benchmark - the sealed external set and its download, published results under matching splits, open-weight models on machine01, the reader line from BI-RADS against biopsy, the BUSI leak report (DEC-168)) | - | none found | - | - | - |
 | TASK-410 (Decide: epic 9 reference standard and reader ambiguity - what each label layer is worth, samples where source and labelers disagree, BI-RADS as an ordered side target, candidate sets, an uncertain band (DEC-168)) | - | none found | - | - | - |
-| TASK-477 (Epic 9 checkpoint selection: among the epochs within 0.02 of the best validation mean Dice, the one with the highest validation AUC; synthetic tests (DEC-186 rule 13)) | dev02 | claude/dev02/method-t477-selection | 2026-12-10 12:19 | yes | no next step in the last note; it begins: [dev02/method-t477-selection] Step 3: done. scripts/check.sh passed in full mode (3477 passed, 3 skipped). Next step: re... |
 
 *Table: work in progress on epic 9, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
