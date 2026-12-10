@@ -70,7 +70,6 @@ Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasoun
 | TASK-448 (Epic 4: images from public papers - tracking task for using figures of open-access papers as a source of public ultrasound images (first use: epic 5 hepatitis test benchmark)) | To Do | nothing (ready) |
 | TASK-414 (Epic 9: add BrEaST (public breast set, sealed external test set) to the catalog's list of public sources, after TASK-392 (epic 4 hepatitis public sets)) | Triage | triage; no touches: line |
 | TASK-347 (Later epic 4 downloads: public ultrasound sets skipped or behind an agreement in TASK-338 and TASK-339 (DEC-142)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-392 |
-| TASK-434 (Epic 10: download Open Kidney (kidney compartment outlines, Vancouver) after the user's registration, to the common box public folder under its strictest licence reading, with its dataset record (DEC-174)) | Parked | a decision to unpark it |
 | TASK-307 (Epic status page for epic 4 (public ultrasound datasets) from DEC-117 and the epic 4 records; links from the epic 1 and epic 3 pages (DEC-123)) | Done | - |
 | TASK-338 (Download the four epic 4 fatty liver public ultrasound sets to the common box public folder, with one record each (DEC-141)) | Done | - |
 | TASK-339 (Download the epic 4 disease-label public ultrasound sets to the common box public folder, with one record each (DEC-142)) | Done | - |
@@ -78,10 +77,11 @@ Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasoun
 | TASK-419 (Epic 10: download the public set URI-CAD (kidney findings, Madrid) to the common box public folder as the sealed external test set, with its dataset record (DEC-170 rule 6)) | Done | - |
 | TASK-421 (Decide: epic 10 further public kidney sets for training - the Dhaka abdominal organ set (download) and Open Kidney (needs a registration in the user's name) (DEC-170 rule 4)) | Done | - |
 | TASK-433 (Epic 10: download the Dhaka abdominal organ set to the common box public folder and count its kidney images from its own label files, with its dataset record (DEC-174)) | Done | - |
+| TASK-434 (Epic 10: download Open Kidney (kidney compartment outlines, Vancouver) after the user's registration, to the common box public folder under its strictest licence reading, with its dataset record (DEC-174)) | Done | - |
 | TASK-441 (Private S3 bucket for public ultrasound sets by CloudFormation: Block Public Access, server-side encryption, TLS only, versioning and Object Lock governance 365 days, deletes denied, access for claude-agent only (DEC-179)) | Done | - |
 | TASK-442 (Rule and guard texts for DEC-179: public ultrasound sets stored plain in the common box, the public-set bucket and the EC2 download instance (CLAUDE.md plain-data rule, command-policy D1, services.md)) | Done | - |
 
-*Table: the 16 board tasks labelled epic4, 7 open and 9 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 16 board tasks labelled epic4, 6 open and 10 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
