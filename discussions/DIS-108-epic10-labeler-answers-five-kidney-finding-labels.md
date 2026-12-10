@@ -3,7 +3,7 @@ id: DIS-108
 title: Epic 10 - a labeler's answers on the five kidney finding labels, what the label tables say about them, and what follows for the reference standard topic
 status: open
 created: 2026-12-09
-outcomes: []
+outcomes: [DEC-192]
 related: [DIS-097, DEC-170, DEC-172, DIS-105]
 ---
 # DIS-108: Epic 10 - a labeler's answers on the five kidney finding labels
@@ -33,8 +33,8 @@ the decision task of that topic). Nothing is decided here.
 | 5. Stone: what was required (a bright focus with a shadow)? Bright foci with no shadow outlined? One outline per stone? | Bright foci with no shadow were outlined, because a small stone may have no shadow; one outline per stone was the aim, and stones close together may have been outlined together |
 | 6. Cyst: were cysts next to the renal pelvis, cysts with solid parts and polycystic kidneys labeled as cyst? | Next to the renal pelvis: no such case found. Cysts with solid parts: marked `renal_carcinoma`, "which should carry the meaning of renal tumor". Polycystic kidneys: cysts scattered and close together were labeled together, separated cysts one by one |
 | 7. Carcinoma: diagnosis known from pathology or judged from the image? Where did benign solid masses (angiomyolipoma) go? | Judged from the image; angiomyolipoma was also labeled `renal_carcinoma` |
-| 8. The absent answers: given after looking for that finding, or by default? | No answer |
-| 9. Contested crops (two labeling tasks of one crop disagree; 319 for `nephritis`): which answer should count? | No answer |
+| 8. The absent answers: given after looking for that finding, or by default? | No answer on 2026-12-09; answered on 2026-12-10, see below |
+| 9. Contested crops (two labeling tasks of one crop disagree; 319 for `nephritis`): which answer should count? | No answer on 2026-12-09; answered on 2026-12-10, see below |
 
 Table 1. The nine questions of TASK-422 (questions for the labelers) and the answers of one labeler,
 shortened; the user passed them on in the assist session of 2026-12-09. Whether the labeler can give
@@ -108,6 +108,36 @@ own project). On the about 780 crops that both projects answered, the multi-find
 gives `nephritis` on about 417 (310 contested and about 107 where both give it; my arithmetic from
 Tables 2 and 10 of the kidney count record), so the choice check project ticked `nephritis` on about
 a quarter of the crops where the other project outlined it.
+
+## Answers to questions 8 and 9 (2026-12-10)
+
+The user brought the labeler lbld01's answers on 2026-12-10, after a notebook had shown up to three
+example crops per case for stone and `nephritis`. The cases and their names are the notebook's.
+
+| Case | Answer of the labeler lbld01 (shortened) |
+|---|---|
+| Question 8, case 1: "absent" clicked for the finding | Nothing found on the examples; "It was not habitual 'no'" |
+| Question 8, case 2: "no disease" clicked for the kidney | Nothing found; a real closed answer |
+| Question 8, case 3: "checked" clicked, finding not marked | Take the crops where the tick-list task and the outlining task agree; ignore those where they do not |
+| Question 8, case 4: left blank, another finding marked | Skip; 4 crops |
+| Question 8, case 5: left blank, no finding marked | Skip; 78 crops and no outline; may be relabeled later |
+| Question 8, case 6: skipped | Not kidney images; skip in training |
+| Question 9, case 1: given against a clicked "absent" | Confusing as a diagnosis; skip |
+| Question 9, case 2: given against a blank, other finding marked | Skip: `nephritis` 35 crops; stone 13 crops ("stones are right, but usually accompanied with other disease") |
+| Question 9, case 3: given against a blank, nothing marked | Skip: `nephritis` 275 crops (diagnostic confusion); stone 40 crops |
+
+Table 4. The labeler's answers to questions 8 (absent answers) and 9 (contested crops) of TASK-422
+(questions for the labelers). The crop counts are those the labeler read in the notebook; for
+question 8 the finding they belong to was not said.
+
+The user added a suggestion: label the skipped crops with the trained model and compare, and keep the
+list of skipped crops for the next relabeling session. What the model is compared with was cut off in
+the message.
+
+Limits: the answers on cases 1 and 2 rest on three example crops per finding out of thousands, and
+on the labeler's own account of the labeling. The answer on case 6 does not fit the `nephritis` counts
+(open point of [DEC-192](../decisions/DEC-192-epic10-absent-and-contested-answers-relabeling-list.md),
+absent and contested answers and the relabeling list, proposed).
 
 ## Reading (the analyst's, nothing decided)
 
@@ -201,8 +231,8 @@ These go to TASK-429 (the decision task of that topic); the user decides there.
 
 ## Conclusion
 
-Open. The answers to questions 1 to 7 are recorded; questions 8 and 9 have no answer from the
-labeler, and the tables answer part of each (an absent answer is a clicked value in the own
+Open. The answers to all nine questions are recorded (8 and 9 on 2026-12-10, carried to DEC-192, absent
+and contested answers and the relabeling list, proposed); the tables answer part of 8 and 9 (an absent answer is a clicked value in the own
 projects; 310 of the 319 contested `nephritis` pairs are an outline against a tag not ticked).
 Proposals A to F wait for the user in the session of TASK-429 (reference standard and reader
 ambiguity topic of epic 10).
