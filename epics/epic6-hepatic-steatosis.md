@@ -69,7 +69,7 @@ Table: what the records say about the steatosis grades of 261023 before the epic
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-379 (Epic 6 steatosis grade count on 261023 index v2: grades 0 to 3 per policy, datasource group and labeling project, grade gaps between gradings, co-labels with other diffuse diseases; dataset record (DEC-161)) | Review | the user's review |
-| TASK-384 (Decide: epic 6 dataset preparation and splitting - label policy and grade rules, grade 0 as negative, split by whole datasource groups with grade 2 and 3 in test, public matches kept out, input size and intensity normalisation (DEC-161)) | Parked | a decision to unpark it; dependency TASK-379 is Review; dependency TASK-380 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-374; touches overlap In Progress TASK-483 |
+| TASK-384 (Decide: epic 6 dataset preparation and splitting - label policy and grade rules, grade 0 as negative, split by whole datasource groups with grade 2 and 3 in test, public matches kept out, input size and intensity normalisation (DEC-161)) | Parked | a decision to unpark it; dependency TASK-379 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-374; touches overlap In Progress TASK-483 |
 
 *Table: the 2 board tasks with labels epic6 and topic-data, 2 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-data:end -->
@@ -126,11 +126,11 @@ Table: the four fatty liver sets of [DEC-141](../decisions/DEC-141-epic4-fatty-l
 <!-- epic-status:topic-bench:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-380 (Epic 6 fingerprint match of the four epic 4 fatty liver public sets to the 261023 images and datasources: np_md5_c3 exact and dHash near, match table in derived/ for the epic 8 catalog, counts record (DEC-161 rule 6)) | Review | the user's review |
 | TASK-381 (Epic 6 first Byra plot: fat value per patient against the class 0/1, and what the class and the fat value mean, from the Byra paper (DEC-161)) | Review | the user's review |
-| TASK-388 (Decide: epic 6 benchmark - Byra and BEHSOF report form, per-patient score, cut-off mapping to Byra classes, the Kaggle upload report, other solutions (DEC-161)) | Parked | a decision to unpark it; dependency TASK-380 is Review; dependency TASK-381 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-374; touches overlap In Progress TASK-483 |
+| TASK-388 (Decide: epic 6 benchmark - Byra and BEHSOF report form, per-patient score, cut-off mapping to Byra classes, the Kaggle upload report, other solutions (DEC-161)) | Parked | a decision to unpark it; dependency TASK-381 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-374; touches overlap In Progress TASK-483 |
+| TASK-380 (Epic 6 fingerprint match of the four epic 4 fatty liver public sets to the 261023 images and datasources: np_md5_c3 exact and dHash near, match table in derived/ for the epic 8 catalog, counts record (DEC-161 rule 6)) | Done | - |
 
-*Table: the 3 board tasks with labels epic6 and topic-bench, 3 open and 0 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 3 board tasks with labels epic6 and topic-bench, 2 open and 1 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-bench:end -->
 
 ### Grading variability
@@ -157,7 +157,6 @@ No board task has the label epic6 and no topic label of a topic block on this pa
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
 | TASK-379 (Epic 6 steatosis grade count on 261023 index v2: grades 0 to 3 per policy, datasource group and labeling project, grade gaps between gradings, co-labels with other diffuse diseases; dataset record (DEC-161)) | @data | claude/dev02/data-t379-steatosis-counts | 2026-12-09 07:22 | yes, not local | no next step in the last note; it begins: [dev02/data-t379-steatosis-counts] Docs review fixes done (notes b61d16c, wording only, no number changed). DEC-177 (sma... |
-| TASK-380 (Epic 6 fingerprint match of the four epic 4 fatty liver public sets to the 261023 images and datasources: np_md5_c3 exact and dHash near, match table in derived/ for the epic 8 catalog, counts record (DEC-161 rule 6)) | @data | claude/dev02/data-t380-public-match | 2026-12-04 02:55 | yes, not local | no next step in the last note; it begins: [dev02/data-t380-public-match] Step 1: done. Project fingerprint table written (29,468 files, 0 unreadable, 660 s). Step... |
 | TASK-381 (Epic 6 first Byra plot: fat value per patient against the class 0/1, and what the class and the fat value mean, from the Byra paper (DEC-161)) | @data | claude/dev02/data-t381-byra-plot | 2026-12-09 07:24 | yes | no next step in the last note; it begins: [dev02/data-t381-byra-plot] Step 2: done. Review fixes 1-8 committed (02e6cc8) and pushed; scripts/check.sh passed. Next... |
 | TASK-381 (Epic 6 first Byra plot: fat value per patient against the class 0/1, and what the class and the fat value mean, from the Byra paper (DEC-161)) | @data | claude/dev02/infra-t381-board-repair | 2026-12-09 07:26 | no | no next step in the last note; it begins: [dev02/data-t381-byra-plot] Step 2: done. Review fixes 1-8 committed (02e6cc8) and pushed; scripts/check.sh passed. Next... |
 
