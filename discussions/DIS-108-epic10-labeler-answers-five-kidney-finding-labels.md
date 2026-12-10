@@ -3,7 +3,7 @@ id: DIS-108
 title: Epic 10 - a labeler's answers on the five kidney finding labels, what the label tables say about them, and what follows for the reference standard topic
 status: open
 created: 2026-12-09
-outcomes: [DEC-192]
+outcomes: [DEC-192, DEC-195]
 related: [DIS-097, DEC-170, DEC-172, DIS-105]
 ---
 # DIS-108: Epic 10 - a labeler's answers on the five kidney finding labels
@@ -239,6 +239,9 @@ Proposals C (closed negatives only) and D (contested crops) are settled by DEC-1
 all five findings and turns D into "left out whole". Proposals A, B, E and F wait for the user in the
 session of TASK-429 (reference standard and reader ambiguity topic of epic 10). On 2026-12-10 the user
 confirmed that questions 8 and 9 are answered; TASK-422 (questions for the labelers) is in Review.
+Proposals A, B and E are written as [DEC-195](../decisions/DEC-195-epic10-reported-meaning-of-kidney-labels-use-of-nephritis.md) (reported meaning of the five labels and the use of
+`nephritis`; proposed, the user accepts or changes it on reading). Proposal F stays with the benchmark
+topic ([TASK-428](../../backlog/tasks/task-428%20-%20Decide-epic-10-benchmark-the-sealed-external-test-set-whether-a-part-of-it-opens-for-new-types-comparable-published-numbers-open-weight-models-the-human-line-DEC-170.md), decide epic 10 benchmark).
 
 ## Open questions
 
