@@ -1,7 +1,7 @@
 ---
 id: DEC-193
 title: Epic 1 public hold-out - the AUL datasource group moves to test in sample file v4, R4 and R1 retrained
-status: proposed
+status: accepted
 area: [training, datasets]
 created: 2026-12-10
 from: [DIS-111]
@@ -10,10 +10,12 @@ superseded_by:
 ---
 # DEC-193: Epic 1 public hold-out - the AUL datasource group moves to test in sample file v4, R4 and R1 retrained
 
-**Status: proposed.** Drafted by a research assistant session (`/assist`, scope: epic 1) on
-2026-12-10, on the user's request for a plan to train again with public sets that publish outlines
-kept as test split. It is accepted only when the user says so. Until then nothing is written and
-nothing is run.
+**Status: accepted** by the user on 2026-12-10 ("Yes I accept", in answer to the question that named the two
+actions: write the new sample file v4 with the AUL datasource group moved to the test split, and train R4 and R1
+again on RunPod for about $7.5 plus pod setup). Drafted by a research assistant session (`/assist`, scope:
+epic 1) on 2026-12-10, on the user's request for a plan to train again with public sets that publish outlines
+kept as test split. Rule 9 is met: the result of TASK-470 (AUL val images, three-way comparison) was reported
+before the acceptance.
 
 ## Context
 

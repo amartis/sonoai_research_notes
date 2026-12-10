@@ -1,7 +1,7 @@
 ---
 id: DIS-111
 title: Epic 1 public hold-out - retrain with the AUL datasource group as test
-status: open
+status: concluded
 created: 2026-12-10
 outcomes: [DEC-193]
 related: [DEC-190, DEC-071, DEC-075, DEC-053, DEC-170, DIS-109, EXP-005, EXP-009]
