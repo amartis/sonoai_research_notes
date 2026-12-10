@@ -1,7 +1,7 @@
 ---
 id: DEC-189
 title: Images may be read after asking - at most 20 per task, computed results count, the hook asks on every read
-status: accepted
+status: reverted
 area: [data-security, workflow]
 created: 2026-12-09
 from: []
@@ -14,7 +14,7 @@ superseded_by:
 
 [DEC-052](DEC-052-privacy-covers-images-tables-readable-after-asking.md) (patient privacy covers the
 images only) says Claude never opens, displays, renders or describes an image, and that images never
-reach Anthropic's API. In the epic 10 work (labeler questions 8 and 9 of TASK-422) the user wanted
+reach Anthropic's API. In the epic 10 work (labeler questions 8 and 9 of [TASK-422](../../backlog/tasks/task-422%20-%20Decide-epic-10-questions-for-the-labelers-of-the-five-kidney-finding-projects-what-nephritis-meant-how-hydronephrosis-stone-cyst-and-carcinoma-were-judged-what-an-absent-answer-means-DEC-170.md)) the user wanted
 Claude to check by eye what a figure shows, and asked on 2026-12-09 for a rule that lets Claude read
 a limited number of patient images after asking.
 
@@ -32,7 +32,7 @@ a limited number of patient images after asking.
    image file under `notebooks/`. The hook does not count; Claude keeps and states the count.
    Write, Edit, Grep, Glob and shell commands on images stay denied.
 6. **Unchanged:** no image, crop or figure with patient images is copied, saved, committed or sent
-   anywhere (DEC-024: plain data never leaves machine01); committed text holds only what the task
+   anywhere ([DEC-024](DEC-024-plain-never-leaves-machine01-ec2-label-studio-decrypts-in-ram.md): plain data never leaves machine01); committed text holds only what the task
    needs, with no identifiers or text read from an image. Agents do not read images unless their
    task says so.
 7. **Accepted exposure:** an image Claude reads reaches Anthropic's API as part of the conversation.
@@ -46,3 +46,12 @@ a limited number of patient images after asking.
   says never to open the executed notebook, and the agent files that repeat the old image rule.
 - Cost to reverse: the rule is switched off by reverting this decision and the hook change; images
   already read stay with the API.
+
+## Reverted (2026-12-10)
+
+The user reverted this decision on 2026-12-10. The code repo commit 28ae3c5 undoes the merge
+5b9ca33 in all seven files (`CLAUDE.md`, the hook `guard_patient_data.py` and its tests, the data and
+exp agent files, the quicknote skill and `docs/command-policy.md`). The image rule of
+[DEC-052](DEC-052-privacy-covers-images-tables-readable-after-asking.md) (patient privacy covers the
+images only) holds again: Claude never opens, displays, renders or describes an image, and images
+never reach Anthropic's API.
