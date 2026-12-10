@@ -17,7 +17,7 @@ Board task: [TASK-483 (epic 1 public hold-out: this record, the encrypted copy o
 - Data: dataset version 261023 (enc1 on RunPod), epic 1 sample file v4 (sha256 `96908b90c4d9e5632586983a16f894a0a067a5122ef1ea28b225f2622563381d`), split by datasource group
 
 Writing standard: [docs/writing.md](../../docs/writing.md) ([DEC-021](../decisions/DEC-021-communication-and-research-writing-standards.md), communication and research writing standards).
-Aggregates only: no images, file names, sample numbers, datasource names or identifiers.
+Aggregates only: no images, file names, sample numbers, datasource names or identifiers; the one name used is that of the public set, AUL, as in DEC-193 (epic 1 public hold-out).
 
 **Terms used.** *Epic 1* = upper-abdomen anatomy segmentation (liver, kidney, stomach, gallbladder) on dataset 261023 ([DEC-065](../decisions/DEC-065-mission-upper-abdomen-anatomy-segmentation.md), epic 1 mission). *AUL* = a public liver ultrasound set whose images are exact copies of images in 261023, with liver outlines drawn by its own annotators ([DIS-111](../discussions/DIS-111-epic1-public-hold-out-retrain-with-aul-group-as-test.md), epic 1 public hold-out discussion). *Datasource group* = datasources joined because an image occurs under both (rule 2 of [DEC-044](../decisions/DEC-044-cirrhosis-sample-set-quality-filter-and-split.md), cirrhosis sample set). *Test part* (proposed term T481-1) = a named part of the test split reported apart and never pooled: "test, 11 groups" and "test, AUL hold-out". *Near image match* (proposed term T371-1) = two distinct images whose dHash (a 64-bit perceptual hash) differs by at most 4 bits. *Outline Dice* (proposed term T460-1) = Dice between two human outlines of one organ on the same image. *Our labeler* = the project's labeler, whose outlines are the training labels. *W1* = mean Dice over the samples where the organ is present ([DEC-076](../decisions/DEC-076-epic1-metrics-label-set-score-selection-ci-and-pass-rule.md), epic 1 metrics).
 
@@ -66,41 +66,41 @@ The AUL hold-out holds no organ-absent sample, so it gives outline scores only: 
 
 ### The two test parts, reported apart
 
-"Test, 11 groups" (n = 2,168, the test split of sample file v3, comparable with EXP-005 and [EXP-009](EXP-009-epic1-test-split-axis-boundary-detection.md), epic 1 test split measurements with levels set in advance) and "test, AUL hold-out" (n = 668) are reported in separate tables. **No number of this record pools them** (rule 2 of DEC-193).
+"Test, 11 groups" (n = 2,168, the test split of sample file v3, comparable with EXP-005 and [EXP-009](EXP-009-epic1-test-split-axis-boundary-detection.md), epic 1 test split measurements with levels set in advance) and "test, AUL hold-out" (n = 668) are reported in separate tables. **No number of this record pools them** (rule 2 of DEC-193, the two test parts reported apart).
 
 ### Primary analysis: three-way liver comparison on the AUL hold-out (R4)
 
 The method repeats that of the val comparison of TASK-470 ([anatomy_e1_aul_val_three_way.md](../datasets/261023/anatomy_e1_aul_val_three_way.md), section Setup), pointed at the new run and the AUL hold-out; the scoring itself is step 5 of DEC-193 (a data task).
 
-1. **Images.** The AUL hold-out images that carry both human liver outlines. n is fixed by the data and reported; expected 665 (564 former train images and 101 former val images with both outlines in the TASK-470 record; 3 former train images lack AUL's outline). Images without both outlines are counted and left out.
+1. **Images.** The AUL hold-out images that carry both human liver outlines. n is fixed by the data and reported; expected 665 (564 former train images and 101 former val images with both outlines in the TASK-470 record (three-way liver comparison on AUL val images); 3 former train images lack AUL's outline). Images without both outlines are counted and left out.
 2. **Three pairs, per image, on one grid.** Liver Dice of (a) the model against our labeler, (b) the model against AUL's annotators, (c) our labeler against AUL's annotators (outline Dice). Leading grid: crop pixels of the labeling task (here the whole image); the model's 224 x 224 liver map is put back on the crop by nearest-neighbour resize (the inverse of the recipes' stretch resize). The model's liver = pixels whose argmax class is liver. A model image with no liver pixel scores Dice 0 and is counted.
-3. **Level (rule 6 of DEC-193).** Paired difference per image, **(b) minus (c)**: model against AUL's annotators minus our labeler against AUL's annotators. The statement "the model agrees with AUL's annotators as well as our labeler does" counts as **supported** when the 95% confidence interval of the mean paired difference lies wholly above **-0.02 Dice**. The 0.02 is our choice, not taken from literature. Verdicts, fixed now: *supported* (lower bound above -0.02); *not supported, interval crosses -0.02* (point value above -0.02, lower bound at or below it); *not supported* (point value at or below -0.02). The level is judged on R4 only.
-4. **95% confidence interval.** Percentile bootstrap over images, 2,000 resamples, seed 0 (`numpy.random.default_rng`), the same resampled images for all pairs. AUL has no patient key (TASK-470 record, section "What AUL tells about patients"), so images of one patient may sit in several resamples and every interval may be too narrow; a bootstrap by patient or datasource is not possible (one datasource).
+3. **Level (rule 6 of DEC-193, the level set before the run).** Paired difference per image, **(b) minus (c)**: model against AUL's annotators minus our labeler against AUL's annotators. The statement "the model agrees with AUL's annotators as well as our labeler does" counts as **supported** when the 95% confidence interval of the mean paired difference lies wholly above **-0.02 Dice**. The 0.02 is our choice, not taken from literature. Verdicts, fixed now: *supported* (lower bound above -0.02); *not supported, interval crosses -0.02* (point value above -0.02, lower bound at or below it); *not supported* (point value at or below -0.02). The level is judged on R4 only.
+4. **95% confidence interval.** Percentile bootstrap over images, 2,000 resamples, seed 0 (`numpy.random.default_rng`), the same resampled images for all pairs. AUL has no patient key (TASK-470 record (three-way liver comparison on AUL val images), section "What AUL tells about patients"), so images of one patient may sit in several resamples and every interval may be too narrow; a bootstrap by patient or datasource is not possible (one datasource).
 5. **Scored once.** The hold-out is scored once with the checkpoint selected on val. No choice (checkpoint, grid, image set, threshold) is made or changed after a hold-out number is seen. A rerun only for a proven code error, reported with both results.
 6. **Also reported, descriptive:** mean of each pair (a), (b), (c) with 95% confidence interval; median; share of images with Dice at least 0.80 and at least 0.90; the paired differences (a) minus (c) and (a) minus (b); the same by AUL image class (normal, benign, malignant), as Tables 2 to 5 of the TASK-470 record.
-7. **Checks before any number is used.** (i) The outline Dice (c) does not depend on the model: on the 101 former val images it must equal 0.9135 and on the 564 former train images 0.9052 (TASK-470 record, Table 1) within 0.005. (ii) The model-against-labeler mean on the input grid must equal the trainer's per-sample test records of the same images within 0.001. A failed check is reported and the task returns to the lead before the verdict is stated.
+7. **Checks before any number is used.** (i) The outline Dice (c) does not depend on the model: on the 101 former val images it must equal 0.9135 and on the 564 former train images 0.9052 (TASK-470 record (three-way liver comparison on AUL val images), Table 1) within 0.005. (ii) The model-against-labeler mean on the input grid must equal the trainer's per-sample test records of the same images within 0.001. A failed check is reported and the task returns to the lead before the verdict is stated.
 
 ### Sensitivity analyses, fixed in advance
 
 1. **Without the 11 near-matched images.** Every number of the primary analysis again without the hold-out images that have a near image match to a train or val sample of another datasource group (11 images in the dataset record; n of those among the images with both outlines is reported). The verdict of the level is stated for both image sets; the primary verdict is the one on all images.
 2. **R1 as the secondary model.** The same three pairs, differences and verdict rule for R1; descriptive, not the tested statement.
-3. **Input grid.** The three pairs again with both human outlines resized to the 224 x 224 input grid (nearest), as Table 6 of the TASK-470 record.
+3. **Input grid.** The three pairs again with both human outlines resized to the 224 x 224 input grid (nearest), as Table 6 of the TASK-470 record (three-way liver comparison on AUL val images).
 
 ### Secondary analysis: "test, 11 groups" beside EXP-005 (descriptive, no level)
 
 What moving 567 training samples (and 101 val samples) changed on the unchanged test part:
 
-1. W1 per organ (all four organs) of the retrained R4 and R1 on "test, 11 groups", beside EXP-005 Table 2: R4 liver 0.907, kidney 0.910, stomach 0.618, gallbladder 0.838; R1 liver 0.891, kidney 0.879, stomach 0.605, gallbladder 0.734 (n 1,617, 1,063, 367 and 268). W2 per organ beside EXP-005 Table 3 likewise.
-2. Paired difference per organ, retrained run minus EXP-005 run of the same recipe, on the same samples, with the 95% percentile interval of a cluster bootstrap over the 11 datasource groups (2,000 replicates, seed 0, the same drawn groups for both runs), as point 5 of Fixed analysis choices of EXP-009. Also retrained R4 minus retrained R1.
+1. W1 per organ (all four organs) of the retrained R4 and R1 on "test, 11 groups", beside EXP-005 Table 2: R4 liver 0.907, kidney 0.910, stomach 0.618, gallbladder 0.838; R1 liver 0.891, kidney 0.879, stomach 0.605, gallbladder 0.734 (n 1,617, 1,063, 367 and 268). W2 (share of organ-absent samples with 0 predicted pixels) per organ beside EXP-005 Table 3 likewise.
+2. Paired difference per organ, retrained run minus EXP-005 run of the same recipe, on the same samples, with the 95% confidence interval (percentile bootstrap) of a cluster bootstrap over the 11 datasource groups (2,000 replicates, seed 0, the same drawn groups for both runs), as point 5 of Fixed analysis choices of EXP-009. Also retrained R4 minus retrained R1.
 3. Rule 7 of DEC-193 (which model the value report describes): if a W1 point value of the retrained R4 on "test, 11 groups" is lower than EXP-005's by more than 0.01, this record says so and the user decides which model is kept.
 4. W1 per organ against our labeler on the AUL hold-out (liver 668, kidney 53, stomach 157, gallbladder 79 organ-present samples; percentile bootstrap over images), descriptive, in its own table.
 
 ### What would count against the statement
 
-- The 95% confidence interval of (b) minus (c) reaches -0.02 or below (the verdict rule above).
+- The 95% confidence interval of (b) minus (c) reaches -0.02 or below (the verdict rule above, the level of rule 6 of DEC-193, epic 1 public hold-out).
 - The verdict holds on all images but not without the 11 near-matched images: then the statement is reported only with that caveat.
 - A check of point 7 fails, or the run's sample file sha256 is not that of v4: no verdict.
-- Large drops on "test, 11 groups" (rule 7 of DEC-193) do not count against the statement but are reported beside it.
+- Large drops on "test, 11 groups" (rule 7 of DEC-193, which model the value report describes) do not count against the statement but are reported beside it.
 
 ## Results
 
@@ -114,9 +114,9 @@ To be filled after the runs.
 
 Known before the run:
 
-- **One public set, one organ.** Only AUL publishes outlines among the public sets with copies in 261023 (DIS-111); the statement is about the liver only.
+- **One public set, one organ.** Only AUL publishes outlines among the public sets with copies in 261023 (DIS-111, epic 1 public hold-out discussion); the statement is about the liver only.
 - **Liver present on every hold-out image:** no false positive rate, no specificity on the hold-out.
-- **Annotators of one site.** AUL is one datasource; how many annotators drew, with which instructions, is unknown (TASK-470 record, Limits); AUL's liver outline includes the mass area.
+- **Annotators of one site.** AUL is one datasource; how many annotators drew, with which instructions, is unknown (TASK-470 record (three-way liver comparison on AUL val images), Limits); AUL's liver outline includes the mass area.
 - **No patient key:** bootstrap over images, so intervals may be too narrow; whether a hold-out patient also has images in another datasource group of train or val cannot be checked (0 exact copies; 11 hold-out images with a near image match, sensitivity analysis 1).
 - **Single seed** (seed 0) per recipe; R1 was selected at its last epoch in EXP-005 (possibly undertrained).
 - **Training labels are our labeler's:** the model may agree more with our labeler's style; that is why the level compares against AUL's annotators.
