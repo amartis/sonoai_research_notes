@@ -150,7 +150,7 @@ No board task has the label epic7 and no topic label of a topic block on this pa
 ## Next
 
 1. The user accepts or rejects [DEC-191](../decisions/DEC-191-epic7-test-estimate-pooled-over-three-parts.md) (epic 7 test estimate pooled over three parts, proposed). Until then nobody reads a test result of TASK-374 (epic 7 first round).
-2. The user decides TASK-486 (spot loss and score where polyp and tumor are unknown), best before more runs are paid for.
+2. The user decides [TASK-486](../../backlog/tasks/task-486%20-%20Epic-7-spot-loss-and-score-where-polyp-and-tumor-are-unknown-the-spot-only-model-predicts-tumor-over-large-areas-there-decide-the-training-and-scoring-rule-and-check-whether-epic-3-has-the-same-EXP-006.md) (spot loss and score where polyp and tumor are unknown), best before more runs are paid for.
 3. Then [TASK-466](../../backlog/tasks/task-466%20-%20Epic-7-second-round-three-runs-with-parts-2-and-3-held-out-scores-pooled-over-three-parts-of-whole-datasource-groups-DEC-191.md) (epic 7 second round, only if DEC-191 is accepted) and TASK-359 (UIdataGB test).
 
 ## Open issues
