@@ -1,6 +1,6 @@
 # Epic 1 value report: figures
 
-TASK-472 (epic 1 value report, notebook that draws the charts; code repo board), [DEC-190 (epic 1 value case: six value claims with reference lines, three stages)](../../../decisions/DEC-190-epic1-value-case-six-claims-reference-lines-three-stages.md). Eight charts (SVG, 16 cm wide), drawn by `notebooks/data/e1-value-report-figures.ipynb` (code repo; committed without outputs; rerun to rewrite these files and this index). Aggregates only: no image, file name, sample number or identifier.
+[TASK-472](../../../../backlog/tasks/task-472%20-%20Epic-1-value-report-notebook-that-draws-the-reports-charts-from-aggregate-numbers-and-per-sample-records-saved-as-vector-files-beside-the-report.md) (epic 1 value report, notebook that draws the charts; code repo board), [DEC-190 (epic 1 value case: six value claims with reference lines, three stages)](../../../decisions/DEC-190-epic1-value-case-six-claims-reference-lines-three-stages.md). Eight charts (SVG, 16 cm wide), drawn by `notebooks/data/e1-value-report-figures.ipynb` (code repo; committed without outputs; rerun to rewrite these files and this index). Aggregates only: no image, file name, sample number or identifier.
 
 Epic 1 = upper-abdomen anatomy segmentation (liver, kidney, stomach, gallbladder) on dataset 261023. **R4** = DINOv3 ConvNeXt-B with an MLP decoder (primary model); **R1** = TransUNet (baseline). **Test split** = 2,168 samples in 11 datasource groups that are in neither train nor val. **95% confidence interval**: as named in each caption. **Dice** = overlap of two outlines, 0 (none) to 1 (identical).
 
@@ -31,7 +31,7 @@ Caption: Distribution of the per-image Dice of the primary model (R4) against ou
 Sources of every number (record, table or statement):
 
 - `anatomy_e1_value_table.md`: Table 5, R4, Dice at least 0.80
-- the shape of the bars: per-sample records of the TASK-465 test split run (R4), computed in the notebook (section 4)
+- the shape of the bars: per-sample records of the [TASK-465](../../../../backlog/tasks/task-465%20-%20Epic-1-test-split-through-the-public-test-entry-point-kidney-and-liver-long-axis-limits-of-agreement-in-percent-a-boundary-metric-per-organ-and-organ-detection-false-positive-and-false-negative-rates-against-levels-set-in-advance-DEC-190.md) test split run (R4), computed in the notebook (section 4)
 
 ## Figure 3
 
