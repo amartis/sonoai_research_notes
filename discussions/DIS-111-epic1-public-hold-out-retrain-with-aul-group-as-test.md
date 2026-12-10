@@ -71,7 +71,7 @@ The val split is drawn by image inside the train groups, so today val holds 101 
 the same datasource as 567 train samples.
 
 **F6. Public outline sets with no copy in 261023 need no retraining.** URI-CAD (kidney outlines,
-1,985 images) is the sealed test set of epic 10 ([DEC-170](../decisions/DEC-170-mission-epic10-kidney-ultrasound-diagnosis.md),
+1,985 images) is the sealed test set of epic 10 ([DEC-170](../decisions/DEC-170-epic10-mission-kidney-findings-on-ultrasound.md),
 epic 10 mission, rule 6). Open Kidney (514 kidneys, two sonographers) waits for the user's
 registration. No public set in the records publishes gallbladder or stomach outlines.
 
