@@ -72,6 +72,13 @@ labeler's own repeat outlines give a human line of Dice 0.895 for the liver and 
 7. **Weak points go in the same table as the strong ones:** W2 for the liver (share of liver-absent
    samples with no liver drawn, 0.584), the unknown origin of the 11 test groups, the near-duplicate
    links, and the small n of each human line.
+8. **The audience is buyers and partners** (the user, 2026-12-10). For buyers the claims "as good
+   as a human reader", "at the level a cleared product showed" and "saves work" lead. For partners
+   the report adds what the claim examples of DIS-109 (its addendum of 2026-12-10, how others state
+   such claims) show they ask for: runtime per image and model size, the long axis of the kidney
+   outline within a stated percent of the reader's (the form of the 510(k) summary K253595), and
+   false positive and false negative rates of organ detection against levels set in advance. A
+   planned second read uses three readers, as the clearance summaries do.
 
 ## Consequences
 
@@ -81,6 +88,9 @@ labeler's own repeat outlines give a human line of Dice 0.895 for the liver and 
   `derived/`, asked for when its task starts.
 - A statement such as "trained on private clinical data only" is not true for epic 1: 14.2% of its
   train samples are exact copies of public images.
+- The liver false positive rate (41.6% of liver-absent test samples) is far above the levels
+  others state for anatomy recognition (under 5%), so the liver-negative audit and re-read of
+  [DIS-049](../discussions/DIS-049-epic1-low-test-w2-liver-label-check.md) (low test W2 liver) decide whether an organ recognition claim can be made.
 - The human lines are small (6 to 36 repeat pairs inside one labeling project). A claim "at human
   level" for an outside reader needs the planned second read of stage C.
 - Other epics that test on public liver sets can reuse the catalog check that found the AUL copies;

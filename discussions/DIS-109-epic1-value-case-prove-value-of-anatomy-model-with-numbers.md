@@ -4,7 +4,7 @@ title: Epic 1 value case - how to prove the value of the anatomy model with numb
 status: open
 created: 2026-12-09
 outcomes: [DEC-190]
-related: [DEC-065, DEC-076, DEC-150, DEC-176, DEC-170, DIS-049, DIS-052, EXP-005]
+related: [DEC-065, DEC-076, DEC-150, DEC-176, DEC-170, DEC-177, DIS-049, DIS-052, EXP-005]
 ---
 # DIS-109: Epic 1 value case - how to prove the value of the anatomy model with numbers
 
@@ -77,14 +77,14 @@ boundary metric and no organ detection sensitivity.
 | Liver | same labeling project | 36 | 0.895 (0.876 to 0.913) | 0.907 (0.877 to 0.928) |
 | Kidney | same labeling project | 13 | 0.889 (0.853 to 0.919) | 0.910 (0.873 to 0.923) |
 | Stomach | same labeling project | 6 | 0.698 (0.622 to 0.765) | 0.618 (0.391 to 0.750) |
-| Gallbladder | same labeling project | <5 | 0.891 | 0.838 (0.803 to 0.883) |
+| Gallbladder | same labeling project | 1 | 0.891 | 0.838 (0.803 to 0.883) |
 | Liver | two labeling projects | 98 | 0.911 (0.904 to 0.918) | as above |
 | Kidney | two labeling projects | 98 | 0.912 (0.904 to 0.920) | as above |
 
 *Table 1. Dice between two outlines of the same image in dataset 261023 (percentile bootstrap over
 pairs, 2,000 replicates), beside the R4 test Dice of EXP-005 (cluster bootstrap over datasource
 groups). The two columns are on different images: a reference line, not a paired test. Pairs where
-only one labeling has the organ are left out (liver 5, kidney <5, stomach <5 in the first set); the
+only one labeling has the organ are left out (liver 5, kidney 4, stomach 2 in the first set); the
 labeling projects have no "absent" answer, so such a pair may mean "not labeled".*
 
 The tables hold no labeler identity, so the first set is read as test-retest and the second set may
@@ -152,10 +152,75 @@ excluded as a test set and kept as a second-reader line for the liver. Board tas
 and the code of stage B; the choice of public test sets and the studies that need people wait for
 the user.
 
+## Addendum of 2026-12-10: the audience, and how others state such claims
+
+The user answered open question 1: the audience is **both buyers** (hospitals, clinics) **and
+partners** (ultrasound device makers, software integrators). The user then asked for examples of
+performance claims of anatomy labeling models, in papers and on product pages, "to see what we can
+do". Three more agents looked; their sources [9] to [18] were read through a fetch tool that
+summarises pages, and the FDA rows through a site that mirrors the FDA summary text.
+
+**F13. What product pages claim.** Of 9 buyer-facing claims from 5 companies, 4 are time or
+keystrokes saved (GE: "65% faster measurements and 80% fewer system interactions", an internal
+study with no n [9]; Philips: measurement time down "by up to 55%", 5 subjects and 7 experts, on
+saved images [10]), 4 are coverage (Siemens: recognises and labels "17 anatomical views" and makes
+"12 key measurements in milliseconds", no method [11]) and 1 is accuracy against experts (Philips:
+"average accuracy of over 93% when compared to manual measurements by clinical experts", 150
+subjects, 3 experts [10]). No page gives a Dice, a frame rate, a model size, or an accuracy per organ
+for liver, kidney, gallbladder or stomach.
+
+**F14. What clearance summaries show.** They carry the method the pages leave out: a test set
+apart from training data, 2 or 3 expert readers as the reference, and an acceptance level set in
+advance. Philips kidney length (K253595): limits of agreement -7.10% to 8.02% against a criterion of
+plus or minus 14.3%, 150 exams at 3 sites, 3 sonographers averaged [12]. Anatomy highlighting for
+nerve blocks (K232787): correct in 96.7% of 183 scans, false positive 1.1%, false negative 2.2%,
+against levels of at least 80%, under 5% and under 15% [13]. Test sets are small: 30 to 150
+subjects.
+
+**F15. What papers claim.** Of 21 papers on ultrasound anatomy labeling, 8 lead with speed, about
+8 with "outperforms other models", 6 with a comparison against clinicians, and 3 report a number on
+an external or unseen test. Runtime where stated: 16 to 120 ms per image; one runs at 26 ms per
+frame on a tablet [14]. A published anatomy labeling device identified the structure in 93.5% of
+1,624 cases with 3.5% false positives and 3.0% false negatives [15]. No paper was found that tests
+one model on liver, kidney, gallbladder and stomach with a result per organ on hospitals not seen in
+training; the nearest are a challenge report (kidney Dice 0.906 on a test set with one unseen
+centre [16]) and a single-hospital model for several abdominal structures [17]. A spleen injury
+model was compared with three physicians on an external set (Dice 0.74 against 0.76 to 0.79) [18].
+
+**F16. What we hold for a partner's questions.** Recipe R4's encoder has 87.6 million parameters
+and 350 MB of weights; one training run took 1.65 hours on one A100 GPU (about 3.6 US dollars,
+estimated; EXP-005). No inference time, frame rate or memory figure is recorded, and the code has no
+export to a deployment format. The licence terms of the DINOv3 encoder weights were not checked for
+commercial use; a user decision of 2026-11-18 set licences aside for research. The market strategy
+study (version 2, 2026-12-02) says dataset 261023 "holds no record of consent or licence". Licences
+of the public sets copied in the train split are recorded in their records under
+`docs/datasets/public/`; they do not block use (the user, 2026-12-10).
+
+**What we can do: claim forms that others use, and what each needs from us.**
+
+| Claim form (who uses it) | Our version | Have now | Still needed |
+|---|---|---|---|
+| "Within expert variability" (clearance summaries [12], the spleen paper [18]) | Model against labeler beside labeler against labeler, per organ | Liver 0.907 against 0.895, kidney 0.910 against 0.889 (fact F6), different images, 13 to 36 pairs | A planned read by 3 readers on the same test images |
+| "Accuracy of N% against experts, n images, k readers" (Philips [10]) | Dice at least 0.80 for liver, kidney, gallbladder on 2,168 images of 11 datasource groups not in training | Yes (EXP-005) | What the 11 groups are |
+| "Correct identification N%, false positive N%" with levels set in advance ([13], [15], K253366 of fact F8) | Organ detection sensitivity and false positive rate per organ | False positive rate from W2: kidney 4.9%, gallbladder 5.9%, stomach 28.6%, liver 41.6% | Sensitivity (value table task); the liver-negative re-read |
+| "Length within plus or minus X% of experts" ([12]) | Long axis of the kidney outline, model against labeler, limits of agreement in percent | No | Inference on the test split through the new entry point |
+| "N% faster, N% fewer clicks" (GE [9], Philips [10]) | Share of model outlines accepted unchanged, and time per outline against drawing by hand | No | The accept-or-edit study with time |
+| "Runs in N ms on device X" (papers; partners) | ms per image on CPU and GPU, model size, an exported model | No | A runtime measurement on synthetic input |
+| "N organs or views" (Siemens [11]) | One model, four organs | Yes | - |
+| "Tested on unseen sites, per organ" (3 of 21 papers; asked for by the FDA draft guidance, fact F8) | Per-organ result with interval on 11 unseen datasource groups | Yes | What the 11 groups are |
+
+*Table 2. Claim forms found in product pages, clearance summaries and papers, beside what epic 1
+can state today. The rarest evidence in the field (one model, several organs, per-organ results on
+unseen sources) is the one we already have; the commonest buyer claim (time saved) is the one we
+have nothing for.*
+
+The liver false positive rate (41.6% of liver-absent test samples) is far from the levels others
+state (under 5%). It decides whether an "organ recognition" claim can be made at all, so the
+liver-negative audit and re-read ([DIS-049](DIS-049-epic1-low-test-w2-liver-label-check.md), low test W2 liver) come before any such claim.
+
 ## Open questions
 
-1. Who must be convinced (a buyer or partner, a journal, a regulator, the team itself)? It sets
-   which claims lead.
+1. Answered on 2026-12-10: buyers and partners (see the addendum).
 2. The kidney outline test: URI-CAD (zero exact copies, downloaded) is the sealed external test set
    of epic 10 (rule 6 of [DEC-170](../decisions/DEC-170-epic10-mission-kidney-findings-on-ultrasound.md), epic 10 mission); the epic 1 page names no relation to it. Open
    Kidney needs the user's registration and has a non-commercial licence.
@@ -186,3 +251,21 @@ summarises pages and are to be re-read before outside use.
 7. **[7]** Checklist for Artificial Intelligence in Medical Imaging (CLAIM), 2024 update; authors and
    DOI not recorded in this session.
 8. **[8]** SAMUSA, MICCAI 2025. https://papers.miccai.org/miccai-2025/0805-Paper3015.html
+9. **[9]** GE HealthCare press release on the LOGIQ systems.
+   https://www.gehealthcare.com/en/about/newsroom/press-releases/ge-healthcare-introduces-next-level-logiq-ultrasound-systems-driving-improved-everyday-performance-and-smarter-clinical-insights
+10. **[10]** Philips, Auto Measure Abdomen product page.
+   https://www.philips.co.uk/healthcare/technology/auto-measure-abdomen-ultrasound-ai
+11. **[11]** Siemens Healthineers, ultrasound artificial intelligence page.
+   https://www.siemens-healthineers.com/ultrasound/ultrasound-artificial-intelligence
+12. **[12]** FDA 510(k) K253595 (Philips, automatic abdominal measurement), read on a mirror of the
+   summary: https://fda.innolitics.com/device/K253595
+13. **[13]** FDA 510(k) K232787 (anatomy highlighting for nerve blocks), read on a mirror of the
+   summary: https://fda.innolitics.com/device/K232787
+14. **[14]** Landmark localisation for the FAST examination, PLoS One 2026.
+   doi:10.1371/journal.pone.0360536 (abstract only).
+15. **[15]** Bowness et al., Br J Anaesth 2023;130:217. doi:10.1016/j.bja.2022.06.031 (abstract
+   only).
+16. **[16]** Report of the UUSIC25 challenge. https://arxiv.org/abs/2512.17279
+17. **[17]** Chang et al., Front Artif Intell 2025. doi:10.3389/frai.2025.1618607
+18. **[18]** Splenic trauma segmentation, BMC Med Imaging 2026. doi:10.1186/s12880-026-02659-8
+   (abstract only).
