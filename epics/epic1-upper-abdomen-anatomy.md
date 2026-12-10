@@ -53,10 +53,10 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-479 (Blinded read of liver-absent test samples: record the reader handle in the answers table, and add the labeler handle lbld02 to the team page) | In Progress | its work |
 | TASK-481 (Epic 1 sample file v4: the AUL datasource group moved to the test split, with the leak check and the val minimum counts (DEC-193)) | In Progress | its work |
 | TASK-170 (Losses refuse a task whose target form does not match: class-id losses refuse a label-set task, label-set losses refuse a class-id task (DEC-066 bitmasks read as class ids, or class ids as bitmasks)) | Review | the user's review |
 | TASK-197 (Epic 1 runs on RunPod: R1 to R6 at seed 0, then seeds 1 and 2 of the best recipe; shift test; EXP record with the DEC-076 verdict per recipe (DEC-080)) | Review | the user's review |
+| TASK-479 (Blinded read of liver-absent test samples: record the reader handle in the answers table, and add the labeler handle lbld02 to the team page) | Review | the user's review |
 | TASK-196 (RunPod for epic 1 (parent of TASK-196.01 and TASK-196.02; DEC-080 rule 5)) | To Do | dependency TASK-196.02 is To Do |
 | TASK-196.02 (RunPod for epic 1, later: TensorBoard SSH tunnel and 1-epoch timing runs of R1 and R4 (DEC-080 rule 5)) | To Do | nothing (ready) |
 | TASK-232 (Liver-negative audit of the TASK-197 runs R1 and R4: failure rate per datasource group and spleen state on val and test, and a training-dynamics count of train liver negatives fit late or never; aggregate dataset record (DIS-049)) | To Do | touches overlap In Progress TASK-032 |
@@ -115,10 +115,10 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-479 (Blinded read of liver-absent test samples: record the reader handle in the answers table, and add the labeler handle lbld02 to the team page) | dev02 | claude/dev02/data-t479-reader-handle | 2026-12-10 09:02 | no | no board note yet |
-| TASK-481 (Epic 1 sample file v4: the AUL datasource group moved to the test split, with the leak check and the val minimum counts (DEC-193)) | dev02 | claude/dev02/data-t481-sample-file-v4 | 2026-12-10 09:02 | no | no board note yet |
+| TASK-481 (Epic 1 sample file v4: the AUL datasource group moved to the test split, with the leak check and the val minimum counts (DEC-193)) | dev02 | claude/dev02/data-t481-sample-file-v4 | 2026-12-10 09:08 | yes | no next step in the last note; it begins: [dev02/data-t481-sample-file-v4] Step 2: done. v4 file written once as a new file in the plain derived folder of 261023 ... |
 | TASK-170 (Losses refuse a task whose target form does not match: class-id losses refuse a label-set task, label-set losses refuse a class-id task (DEC-066 bitmasks read as class ids, or class ids as bitmasks)) | @method | none found | - | - | - |
 | TASK-197 (Epic 1 runs on RunPod: R1 to R6 at seed 0, then seeds 1 and 2 of the best recipe; shift test; EXP record with the DEC-076 verdict per recipe (DEC-080)) | @exp | claude/exp-t197-epic1-runs | 2026-11-23 14:09 | no | no board note yet |
+| TASK-479 (Blinded read of liver-absent test samples: record the reader handle in the answers table, and add the labeler handle lbld02 to the team page) | dev02 | claude/dev02/data-t479-reader-handle | 2026-12-10 09:12 | yes | no next step in the last note; it begins: [dev02/data-t479-reader-handle] Steps 1-2 done: READER parameter (E1_BR_READER, default lbld02) in switches cell, reader... |
 
 *Table: work in progress on epic 1, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
