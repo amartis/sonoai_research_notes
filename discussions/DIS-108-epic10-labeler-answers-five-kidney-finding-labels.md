@@ -235,8 +235,10 @@ These go to TASK-429 (the decision task of that topic); the user decides there.
 Open. The answers to all nine questions are recorded (8 and 9 on 2026-12-10, carried to DEC-192, absent
 and contested answers and the relabeling list, accepted); the tables answer part of 8 and 9 (an absent answer is a clicked value in the own
 projects; 310 of the 319 contested `nephritis` pairs are an outline against a tag not ticked).
-Proposals A to F wait for the user in the session of TASK-429 (reference standard and reader
-ambiguity topic of epic 10).
+Proposals C (closed negatives only) and D (contested crops) are settled by DEC-192, which widens C to
+all five findings and turns D into "left out whole". Proposals A, B, E and F wait for the user in the
+session of TASK-429 (reference standard and reader ambiguity topic of epic 10). On 2026-12-10 the user
+confirmed that questions 8 and 9 are answered; TASK-422 (questions for the labelers) is in Review.
 
 ## Open questions
 
