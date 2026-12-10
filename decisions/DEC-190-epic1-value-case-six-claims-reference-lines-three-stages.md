@@ -1,7 +1,7 @@
 ---
 id: DEC-190
 title: Epic 1 value case - six claims with reference lines, three stages
-status: proposed
+status: accepted
 area: [training, datasets]
 created: 2026-12-09
 from: [DIS-109]
@@ -10,9 +10,12 @@ superseded_by:
 ---
 # DEC-190: Epic 1 value case - six claims with reference lines, three stages
 
-**Status: proposed.** Drafted by a research assistant session (`/assist`, theory mode, scope: epic 1)
-on 2026-12-09, after the user's remark that a benchmark has to prove the value of the model. It is
-accepted only when the user says so.
+**Status: accepted** by the user on 2026-12-10 ("I approve all"), with rule 8 (the audience is
+buyers and partners). Drafted by a research assistant session (`/assist`, scope: epic 1) on
+2026-12-09, after the user's remark that a benchmark has to prove the value of the model. The same
+message asked for the statements that need no additional labeling, with the code that computes them
+kept in the repo. The kidney outline test set of rule 5 is Open Kidney, which waits for the user's
+registration.
 
 ## Context
 

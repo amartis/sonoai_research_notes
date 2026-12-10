@@ -1,7 +1,7 @@
 ---
 id: DIS-109
 title: Epic 1 value case - how to prove the value of the anatomy model with numbers
-status: open
+status: concluded
 created: 2026-12-09
 outcomes: [DEC-190]
 related: [DEC-065, DEC-076, DEC-150, DEC-176, DEC-170, DEC-177, DIS-049, DIS-052, EXP-005]
