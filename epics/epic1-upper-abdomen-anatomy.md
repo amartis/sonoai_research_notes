@@ -53,6 +53,8 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
+| TASK-479 (Blinded read of liver-absent test samples: record the reader handle in the answers table, and add the labeler handle lbld02 to the team page) | In Progress | its work |
+| TASK-481 (Epic 1 sample file v4: the AUL datasource group moved to the test split, with the leak check and the val minimum counts (DEC-193)) | In Progress | its work |
 | TASK-170 (Losses refuse a task whose target form does not match: class-id losses refuse a label-set task, label-set losses refuse a class-id task (DEC-066 bitmasks read as class ids, or class ids as bitmasks)) | Review | the user's review |
 | TASK-197 (Epic 1 runs on RunPod: R1 to R6 at seed 0, then seeds 1 and 2 of the best recipe; shift test; EXP record with the DEC-076 verdict per recipe (DEC-080)) | Review | the user's review |
 | TASK-196 (RunPod for epic 1 (parent of TASK-196.01 and TASK-196.02; DEC-080 rule 5)) | To Do | dependency TASK-196.02 is To Do |
@@ -103,7 +105,7 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 | TASK-472 (Epic 1 value report: notebook that draws the report's charts from aggregate numbers and per-sample records, saved as vector files beside the report) | Done | - |
 | TASK-473 (Epic 1 value report: gallery notebook for the user that shows example images with the outlines of the model, our labeler and AUL's annotators, chosen by a fixed rule) | Done | - |
 
-*Table: the 49 board tasks labelled epic1, 15 open and 34 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 51 board tasks labelled epic1, 17 open and 34 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -111,6 +113,8 @@ Table: the six points of [DEC-065](../decisions/DEC-065-mission-upper-abdomen-an
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
+| TASK-479 (Blinded read of liver-absent test samples: record the reader handle in the answers table, and add the labeler handle lbld02 to the team page) | dev02 | none found | - | - | - |
+| TASK-481 (Epic 1 sample file v4: the AUL datasource group moved to the test split, with the leak check and the val minimum counts (DEC-193)) | dev02 | none found | - | - | - |
 | TASK-170 (Losses refuse a task whose target form does not match: class-id losses refuse a label-set task, label-set losses refuse a class-id task (DEC-066 bitmasks read as class ids, or class ids as bitmasks)) | @method | none found | - | - | - |
 | TASK-197 (Epic 1 runs on RunPod: R1 to R6 at seed 0, then seeds 1 and 2 of the best recipe; shift test; EXP record with the DEC-076 verdict per recipe (DEC-080)) | @exp | claude/exp-t197-epic1-runs | 2026-11-23 14:09 | no | no board note yet |
 
