@@ -240,7 +240,9 @@ all five findings and turns D into "left out whole". Proposals A, B, E and F wai
 session of TASK-429 (reference standard and reader ambiguity topic of epic 10). On 2026-12-10 the user
 confirmed that questions 8 and 9 are answered; TASK-422 (questions for the labelers) is in Review.
 Proposals A, B and E are written as [DEC-195](../decisions/DEC-195-epic10-reported-meaning-of-kidney-labels-use-of-nephritis.md) (reported meaning of the five labels and the use of
-`nephritis`; proposed, the user accepts or changes it on reading). Proposal F stays with the benchmark
+`nephritis`; accepted by the user on 2026-12-10). Glossary: the epic 10 terms "diffuse parenchymal
+change" and "renal mass" (rows T429-1 and T429-2 of the glossary proposals) are filed with the meanings
+of Table 1 of DEC-195. Proposal F stays with the benchmark
 topic ([TASK-428](../../backlog/tasks/task-428%20-%20Decide-epic-10-benchmark-the-sealed-external-test-set-whether-a-part-of-it-opens-for-new-types-comparable-published-numbers-open-weight-models-the-human-line-DEC-170.md), decide epic 10 benchmark).
 
 ## Open questions

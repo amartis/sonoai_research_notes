@@ -1,7 +1,7 @@
 ---
 id: DEC-195
 title: Epic 10 - what the five kidney finding labels are called in reports, and how the label nephritis is used
-status: proposed
+status: accepted
 area: [labeling, training]
 created: 2026-12-10
 from: [DIS-108]
@@ -10,11 +10,10 @@ superseded_by:
 ---
 # DEC-195: Epic 10 - reported meaning of the five kidney finding labels, and the use of `nephritis`
 
-**Status: proposed.** On 2026-12-10 the user said "ok" to having proposals A, B and E of
-[DIS-108](../discussions/DIS-108-epic10-labeler-answers-five-kidney-finding-labels.md) (a labeler's
-answers on the five kidney finding labels) written as a proposed decision, to accept or change on
-reading. It is part of the reference standard and reader ambiguity topic of epic 10 (kidney disease
-ultrasound diagnosis; [TASK-429](../../backlog/tasks/task-429%20-%20Decide-epic-10-reference-standard-and-reader-ambiguity-what-nephritis-is-the-label-layers-ordered-severity-pairs-B-mode-cannot-separate-contested-crops-DEC-170.md), decide reference standard and reader ambiguity).
+**Status: accepted** by the user on 2026-12-10 ("ok", as written). Earlier that day the user had said
+"ok" to having proposals A, B and E of [DIS-108](../discussions/DIS-108-epic10-labeler-answers-five-kidney-finding-labels.md) (a labeler's answers on the five kidney finding labels)
+written as a proposed decision. It is part of the reference standard and reader ambiguity topic of epic 10
+(kidney disease ultrasound diagnosis; [TASK-429](../../backlog/tasks/task-429%20-%20Decide-epic-10-reference-standard-and-reader-ambiguity-what-nephritis-is-the-label-layers-ordered-severity-pairs-B-mode-cannot-separate-contested-crops-DEC-170.md), decide reference standard and reader ambiguity).
 
 ## Context
 
@@ -42,7 +41,7 @@ kept the name `nephritis` unread "until the labelers have said what it meant".
 answers and the relabeling list) already decided which answers count as no and which crops are left
 out.
 
-## Decision (proposed)
+## Decision
 
 1. **Reported meaning.** Every report, page and message writes the meaning of Table 1 at the first
    mention of a label. The label names in the tables do not change
@@ -71,8 +70,8 @@ from the answers of one labeler.
 5. **When it is dropped.** If the score of rule 4 is near chance, dropping `nephritis` as an output is
    put to the user. What "near chance" is, the metrics topic of epic 10 says ([TASK-425](../../backlog/tasks/task-425%20-%20Decide-epic-10-metrics-score-and-final-bar-per-finding-any-finding-with-and-without-nephritis-intervals-over-datasource-groups-outline-score-DEC-170.md), decide
    metrics).
-6. **Terms.** "diffuse parenchymal change" and "renal mass" go into the terms file of epic 10 when
-   this decision is accepted (rows T429-1 and T429-2 of the glossary proposals).
+6. **Terms.** "diffuse parenchymal change" and "renal mass" are terms of epic 10, in its terms file
+   (rows T429-1 and T429-2 of the glossary proposals, filed on 2026-12-10).
 
 ## Limits
 
@@ -98,4 +97,4 @@ from the answers of one labeler.
 - `renal_carcinoma` can be compared on URI-CAD with three findings of that set (complicated cyst,
   angiomyolipoma, solid renal mass: 79, 33 and 11 images), once the benchmark topic has checked the
   finding codes.
-- The epic 10 status page and the terms file change their wording after acceptance.
+- The epic 10 status page and the terms file carry this wording from 2026-12-10.
