@@ -95,9 +95,14 @@ State: decided on 2026-12-10: the user accepted [DEC-186](../decisions/DEC-186-e
 <!-- epic-status:topic-metrics:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
+| TASK-475 (Epic 9 per-image scores for seg_breast_v1: malignancy score, lesion-present score, Dice and detection per lesion in a per-image record, validation AUC and mean Dice per epoch; synthetic tests (DEC-186 rules 1, 10, 16)) | To Do | nothing (ready) |
+| TASK-476 (Epic 9 fold maker: a fold with no test group for the final models, and a datasource group left out of training and scored in one fold; synthetic tests (DEC-186 rules 8, 15)) | To Do | nothing (ready) |
+| TASK-477 (Epic 9 checkpoint selection: among the epochs within 0.02 of the best validation mean Dice, the one with the highest validation AUC; synthetic tests (DEC-186 rule 13)) | To Do | dependency TASK-475 is To Do |
+| TASK-478 (Epic 9 report, part 1: AUC verdict per test split and for claim 1, the operating point, the three score zones, the outline score and level, 95% confidence intervals over patients; synthetic tests (DEC-186 rules 2 to 7, 9 to 11)) | To Do | dependency TASK-475 is To Do |
+| TASK-480 (Epic 9 report, part 2: the lines reported apart and finding the lesion - detection per image and per lesion, the sensitivity and specificity curve against normal images; synthetic tests (DEC-186 rules 12, 16)) | To Do | dependency TASK-478 is To Do |
 | TASK-406 (Decide: epic 9 metrics - malignancy score and final bar, the high-sensitivity operating point, intervals over patients and sources, outline score, results per reference type (DEC-168)) | Parked | a decision to unpark it; dependency TASK-404 is Review; dependency TASK-405 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-374; touches overlap In Progress TASK-474 |
 
-*Table: the 1 board tasks with labels epic9 and topic-metrics, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 6 board tasks with labels epic9 and topic-metrics, 6 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-metrics:end -->
 
 ### Training model choice
