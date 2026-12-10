@@ -63,13 +63,13 @@ State: decided 2026-12-02 ([DIS-087](../discussions/DIS-087-epic7-splitting-gall
 <!-- epic-status:topic-data:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-340 (Epic 7 gallbladder count on 261023: polyp, stone, tumor and cholecystitis positives and negatives per policy, datasource group and labeling project, overlaps of the four, negatives with the gallbladder visible; dataset record (DEC-144)) | Review | the user's review |
 | TASK-453 (Decide: epic 7 test estimate beyond one datasource group for tumor and stone - a second split version with at least 2 test groups per spot class, or grouped cross-validation as epic 5 (DEC-153)) | Triage | triage; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
+| TASK-340 (Epic 7 gallbladder count on 261023: polyp, stone, tumor and cholecystitis positives and negatives per policy, datasource group and labeling project, overlaps of the four, negatives with the gallbladder visible; dataset record (DEC-144)) | Done | - |
 | TASK-342 (Decide: epic 7 dataset preparation and splitting - policies, negatives, split by whole groups with enough tumor in test, input size (DEC-144)) | Done | - |
 | TASK-366 (Epic 7 split code: candidate table of the four gallbladder labels and a whole-group split search with minimum counts that keeps the most tumor in training; synthetic tests (DEC-153)) | Done | - |
 | TASK-367 (Epic 7 split on 261023: build the candidate table, run the searched whole-group split, freeze the sample file and its enc1 copy, dataset record per part and class (DEC-153)) | Done | - |
 
-*Table: the 5 board tasks with labels epic7 and topic-data, 2 open and 3 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 5 board tasks with labels epic7 and topic-data, 1 open and 4 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-data:end -->
 
 ### Metrics
@@ -121,11 +121,11 @@ State: decided 2026-12-02 ([DIS-085](../discussions/DIS-085-epic7-benchmark-inde
 <!-- epic-status:topic-bench:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-358 (Epic 7 benchmark candidates: open-weight models for gallbladder lesions that run on machine01, and published UIdataGB results (DEC-150)) | Review | the user's review |
 | TASK-359 (Epic 7 UIdataGB independent test: each epic 7 model on all images unmapped, then folder against predicted class table and score spread per folder (DEC-150)) | To Do | touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362; touches overlap In Progress TASK-374 |
 | TASK-346 (Decide: epic 7 benchmark - public sets and class mapping, other solutions on our test groups, report form (DEC-144)) | Done | - |
+| TASK-358 (Epic 7 benchmark candidates: open-weight models for gallbladder lesions that run on machine01, and published UIdataGB results (DEC-150)) | Done | - |
 
-*Table: the 3 board tasks with labels epic7 and topic-bench, 2 open and 1 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 3 board tasks with labels epic7 and topic-bench, 1 open and 2 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-bench:end -->
 
 ## Tasks
@@ -141,7 +141,6 @@ No board task has the label epic7 and no topic label of a topic block on this pa
 | --- | --- | --- | --- | --- | --- |
 | TASK-374 (Epic 7 first round on RunPod: spot-only, diffuse-only and joint, seed 0, strict_v1, one 48 GB card, each run approved by the user; EXP records and the joint model verdict (DEC-158)) | dev02 | claude/dev02/exp-t374-gb-first-round | 2026-12-10 01:41 | yes | no next step in the last note; it begins: [dev02/exp-t374-gb-first-round] Step 2 (follow-up): done. Merged gogs/master (with TASK-397, the key holder sonoai-keyho... |
 | TASK-340 (Epic 7 gallbladder count on 261023: polyp, stone, tumor and cholecystitis positives and negatives per policy, datasource group and labeling project, overlaps of the four, negatives with the gallbladder visible; dataset record (DEC-144)) | dev02 | claude/dev02/data-t340-gallbladder-counts | 2026-12-02 13:54 | yes, not local | no next step in the last note; it begins: [dev02/lead-epic7] The user, 2026-12-02: keep the code of Tables 7 and 8 (outline overlap, lesion size as a share of the... |
-| TASK-358 (Epic 7 benchmark candidates: open-weight models for gallbladder lesions that run on machine01, and published UIdataGB results (DEC-150)) | - | none found | - | - | - |
 
 *Table: work in progress on epic 7, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
