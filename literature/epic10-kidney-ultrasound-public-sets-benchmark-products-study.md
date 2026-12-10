@@ -52,7 +52,7 @@
    kidney tumour, polycystic kidney, fetal kidney. None was found. Absence of a hit is not proof of absence (the search was by script
    over open record interfaces only).
 4. **Data problems (section B):** three sets with copies on other hosts under other licences; processed images sold as data;
-   multi-organ sets that repackage Open Kidney and others; Open Kidney has two licence statements that conflict; some "kidney" sets are
+   multi-organ sets that repackage Open Kidney and others; Open Kidney has licence statements that differ on redistribution (section B5, corrected 2026-12-10); some "kidney" sets are
    CT or synthetic; one paper claims 99.8% on hydronephrosis from a histology set.
 5. **No leaderboard with a kidney disease task was found** (section C). The only kidney tasks in benchmarks are outline tasks on Open
    Kidney (best published capsule Dice about 0.82 to 0.94 depending on the split; the four kidney regions at most 0.487 Dice in
@@ -79,7 +79,7 @@ proposal for epic 10, not a decision. Sources in brackets.
 | Set (year, source) | Size | Labels | Reference | Licence, access | In project | Proposed role |
 |---|---|---|---|---|---|---|
 | **URI-CAD** (Madrid, 2024) [1][2] | 1,985 images (450 healthy, 1,535 pathological); 1 image per case | kidney outline; 2 global and 9 local findings with boxes | 2 nephrologists reading the image, consensus; no biopsy, CT or blood value | CC BY-NC 4.0; open download (about 2.3 GB) | no | **sealed external benchmark** (best available) |
-| **Open Kidney** (Vancouver, 2022-23) [3] | 514 images, 514 patients | capsule and 3 regions as polygons; view; native or transplant | 2 sonographers; no disease label | licence conflict (section B5); form with manual review | no | **training and validation** for outlines; not a disease benchmark |
+| **Open Kidney** (Vancouver, 2022-23) [3] | 514 images, 514 patients | capsule and 3 regions as polygons; view; native or transplant only in free-text comments | 2 sonographers; no disease label | CC BY-NC-SA 4.0, strict reading binds (section B5, corrected 2026-12-10); form with manual review | **yes** (2026-12-10) | **training and validation** for outlines; not a disease benchmark |
 | **Stone and No Stone** (Mendeley, 2024) [6] | 9,416 images (4,414 normal, 5,002 stone) | stone or no stone | not stated | CC BY 4.0 on Mendeley; copies under other licences | **yes** | training and validation only |
 | **Dhaka abdominal organs** (2025) [5] | 5,468 images, 563 patients, 10 organ classes incl. kidney; kidney count not stated | organ class; normal or abnormal | 2 radiologists, separate batches; no CT or blood value | CC BY 4.0 on the landing page; Kaggle copy CC BY-NC-SA 4.0 | no | training and validation (weak), after removing duplicates |
 | **FOCUS-7D, M2-US, USenhance** (multi-organ, 2023-26) [10] | 11,002; 67,620; 2,464 images | segmentation, classification or enhancement; kidney share not stated | annotators | CC BY 4.0 (FOCUS-7D, M2-US) | no | at most training; check source overlap first |
@@ -159,6 +159,12 @@ redistribution [15] (verified, appendix B.3). I could not settle which text bind
 [DEC-143](../decisions/DEC-143-public-sets-no-licence-usable.md) (a set with no stated licence is usable; stated licences still bind)
 points at the stricter reading: treat the set as non-commercial and not redistributable.
 
+**Correction, 2026-12-10 (checked when the set was downloaded, [TASK-434](../../backlog/tasks/task-434%20-%20Epic-10-download-Open-Kidney-kidney-compartment-outlines-Vancouver-after-the-users-registration-to-the-common-box-public-folder-under-its-strictest-licence-reading-with-its-dataset-record-DEC-174.md), the Open Kidney download).** The arXiv statement above is
+wrong: the paper's text (version 2) says CC BY-NC-SA, and the arXiv page gives CC BY-NC-SA 4.0 for both versions. So the repository
+and the paper agree. What remains open is only redistribution: the authors' datasheet says registration includes a research use
+agreement, which fits the UltraBench 2 reading. The strict reading of
+[DEC-174](../decisions/DEC-174-epic10-dhaka-download-open-kidney-registration.md) point 4 (non-commercial, never redistributed) still binds.
+
 **B6. Sets often mistaken for ultrasound.** Kaggle "CT Kidney" (12,446 CT slices, about 203 scans, 517 exact duplicates per a Kaggle
 audit) and KSSD2025 are **CT**. CT2USforKidneySeg (GPL 2) and "US simulation and segmentation" (CC BY-NC 4.0, Kaggle) are **synthetic
 or simulated** ultrasound [11]. None is a diagnosis set. The Roboflow Universe "ultrasound normal kidney" set (1,080 images, listed in
@@ -215,7 +221,9 @@ impossible; a fair comparison needs the team to re-run the models on one fixed s
 
 **Human reader numbers on public kidney sets.** Open Kidney: two sonographers, both annotations shipped; inter-rater Dice on 50 images:
 capsule 0.93 (SD 0.10), cortex 0.48 (0.37), medulla 0.54 (0.38), central echo complex 0.82 (0.17); intra-rater capsule 0.95 and 0.96
-[3] (verified, Table 3 of the paper). TRUSTED: inter-rater Dice above 93% [4]. URI-CAD: two readers, no agreement statistic found.
+[3] (verified, Table 3 of the paper). Added 2026-12-10: in the released files 121 of 468 images carry the same capsule polygon from both
+sonographers, so those pairs are not independent; without them the capsule Dice is 0.928 (n = 347)
+(dataset record `docs/datasets/public/open-kidney.md`). TRUSTED: inter-rater Dice above 93% [4]. URI-CAD: two readers, no agreement statistic found.
 Dhaka: two radiologists in separate batches, so agreement cannot be computed. **No public kidney set gives several independent reader
 labels for disease, and no paper was found that reports human reader accuracy on a public kidney disease set** (absence is not proof).
 The low inter-rater Dice for cortex and medulla (0.48 and 0.54) shows how noisy kidney sub-structure labels are even among trained
