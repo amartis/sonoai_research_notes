@@ -15,8 +15,8 @@
 
 | File | Rows | One row is | Main columns |
 |---|---|---|---|
-| [candidates.csv](candidates.csv) | 2,206 | an article returned by any of the four queries | PMCID, PMID, DOI, year, journal, title, authors, queries that found it, status, licence, figure counts, links |
-| [figures.csv](figures.csv) | 1,907 | a figure legend of an article read | PMCID, figure ID, label, licence, rule flags (liver ultrasound image, image kind, hepatitis and kind, normal-liver phrase, panels), note, figure link, legend text |
+| `candidates.csv` (local only, not in git) | 2,206 | an article returned by any of the four queries | PMCID, PMID, DOI, year, journal, title, authors, queries that found it, status, licence, figure counts, links |
+| `figures.csv` (local only, not in git) | 1,907 | a figure legend of an article read | PMCID, figure ID, label, licence, rule flags (liver ultrasound image, image kind, hepatitis and kind, normal-liver phrase, panels), note, figure link, legend text |
 | [liver_ultrasound_figures.md](liver_ultrasound_figures.md) | 115 figures in 74 articles | a liver ultrasound figure (by rule), grouped by article | citation, licence, links, tags, legend |
 
 *Table 1. The three log files. Legends of the 8 articles with an unclear licence are not copied; their links are.*
