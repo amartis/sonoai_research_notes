@@ -34,7 +34,7 @@ Question: on the test split of dataset 261023, how close is the longest axis of 
 
 1. **Inference.** Each run folder is scored once on the test split with the entry point of TASK-458 (`scripts/eval_public.py split`), on machine01's CPU, through the training input pipeline (unaugmented reads, crop, stretch resize to the recipe's 224 x 224 input grid, the recipe's normalisation). Nothing is trained, tuned or selected on test: the checkpoint is the one selected on val in EXP-005 (rule 3 of DEC-076, checkpoint selection on val). The entry point writes per-sample records (no file name or image identifier) and a report into a new folder under the runs root.
 2. **Reproduction check first** (see Fixed analysis choices, point 9). It decides whether any other number of this record is used.
-3. **Analysis** of the records with `sonoai.evaluation.outline_metrics` (`outline_report`, `paired_report`): no new inference, no table read.
+3. **Analysis** of the records with `sonoai.evaluation.outline_metrics` (`outline_report`, `paired_report`): no new inference, no table read. The code that computes every table of Results is the notebook `notebooks/data/e1-test-split-levels.ipynb` of the code repo (reads the three output folders; no outputs saved in git).
 
 ### Data
 
