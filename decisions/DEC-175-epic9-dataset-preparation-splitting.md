@@ -18,6 +18,10 @@ Rules 3 and 4 carry the counts of
 [TASK-431](../datasets/public/breast_e9_buscot_datasources.md) (epic 9 count per datasource inside
 BUS-CoT), which came after DIS-101 was written and change no recommendation.
 
+**Changed on 2026-12-10** by [DEC-198](DEC-198-epic9-two-checkpoint-pools-bus-uclm-validation.md) (epic 9, two checkpoint pools; accepted):
+rule 10 (validation is one whole datasource group) gets a second validation split, the public set BUS-UCLM,
+for normal against abnormal.
+
 ## Context
 
 [DEC-168](DEC-168-epic9-mission-breast-lesion-diagnosis.md) (epic 9 mission, breast ultrasound

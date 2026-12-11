@@ -10,6 +10,8 @@ related: [DEC-168, DEC-171, DEC-175, DEC-176, DEC-186, DEC-187, DIS-107]
 
 Board task: [TASK-491 (epic 9 round 1: this record, then one RunPod run of fold 1 at seed 0)](../../backlog/tasks/task-491%20-%20Epic-9-round-1-experiment-record-before-the-run-then-one-RunPod-run-of-fold-1-at-seed-0-results-fetched-and-recorded-DEC-188-rule-6.md).
 
+**On hold since 2026-12-10, not started.** [DEC-198](../decisions/DEC-198-epic9-two-checkpoint-pools-bus-uclm-validation.md) (epic 9, two checkpoint pools; accepted) changes the recipe, the validation splits and the choice of checkpoint. The text below describes the recipe before that change and is updated before the run starts.
+
 - Date: question, data, reading order and reported numbers written 2026-12-10, before the run started (the research_notes commit of this version is noted on the board task as proof); run: not started
 - Code commit: to be filled at the run (the console log names it)
 - Config: recipe `261210_e9_breast_dinov3_unet.fold1_s0` in `configs/train/recipes/seg_breast_v1/261210_e9_breast_dinov3_unet.py`; plan `261210_runpod_l40s_fold1_s0.py` or `261210_runpod_a40_fold1_s0.py` in `configs/train/plans/seg_breast_v1/261210_e9_breast_dinov3_unet/`, by the card the user approves
