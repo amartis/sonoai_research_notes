@@ -78,8 +78,8 @@ State: decided on 2026-12-11: the user accepted [DEC-201](../decisions/DEC-201-e
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-424 (Decide: epic 10 dataset preparation and splitting - public sets admitted for training, folds over whole datasource groups, the largest stone group, open and closed negatives, where a mixed pool is stored (DEC-170)) | Review | the user's review |
+| TASK-505 (Epic 10 sample table and three folds: origin check of the two stone-heavy groups, kept kidney crops with a state per finding, the copy of Open Kidney held out, seeded fold search; dataset record (DEC-201)) | To Do | nothing (ready) |
 | TASK-495 (Epic 8: feed the epic 10 public kidney image match table into the data catalog as image match relations, and compare it with the catalog's own matches) | Triage | triage; no touches: line |
-| TASK-505 (Epic 10 sample table and three folds: origin check of the two stone-heavy groups, kept kidney crops with a state per finding, the copy of Open Kidney held out, seeded fold search; dataset record (DEC-201)) | Parked | a decision to unpark it; label needs-decision |
 | TASK-416 (Epic 10 kidney count on 261023 index v2: five findings and finding-free kidneys per policy and datasource group, pairs of findings, whole-group folds; dataset record (DEC-170)) | Done | - |
 | TASK-418 (Epic 10 inventory of the downloaded public kidney stone set: images per class, image size, copies inside the set, what its own description states (DEC-170)) | Done | - |
 | TASK-420 (Epic 10 fingerprint match: kidney images of 261023 against the public kidney sets and the public sets among themselves, exact and near; match table in derived/ (DEC-170 rule 5)) | Done | - |
@@ -98,9 +98,12 @@ State: open; drafted on 2026-12-11 and waiting for the user ([DEC-203](../decisi
 <!-- epic-status:topic-metrics:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-425 (Decide: epic 10 metrics - score and final bar per finding, any finding with and without nephritis, intervals over datasource groups, outline score (DEC-170)) | Parked | a decision to unpark it; dependency TASK-423 is Review; dependency TASK-424 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-359; touches overlap In Progress TASK-362; touches overlap In Progress TASK-483; touches overlap In Progress TASK-491 |
+| TASK-425 (Decide: epic 10 metrics - score and final bar per finding, any finding with and without nephritis, intervals over datasource groups, outline score (DEC-170)) | Review | the user's review |
+| TASK-511 (Epic 10 trial of the 95% confidence interval on the fixed folds with made-up scores, before the first run: can the verdict met be reached for hydronephrosis, stone and any finding; dataset record (DEC-203 rule 3)) | To Do | dependency TASK-505 is To Do; dependency TASK-516 is To Do |
+| TASK-515 (Epic 10 per-crop scores and the per-crop score record: head scores, scores read from pixels, any finding, Dice per channel, validation AUC per epoch and the chosen epoch; synthetic tests (DEC-203 rule 18)) | To Do | dependency TASK-508 is To Do |
+| TASK-516 (Epic 10 report: AUC over three folds, 95% confidence interval over datasource groups, three-way verdict, operating point, the lines of every result table, curves, and the trial of the interval; synthetic tests (DEC-203)) | To Do | dependency TASK-515 is To Do |
 
-*Table: the 1 board tasks with labels epic10 and topic-metrics, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 4 board tasks with labels epic10 and topic-metrics, 4 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-metrics:end -->
 
 ### Training model choice
@@ -110,9 +113,10 @@ State: open; drafted on 2026-12-11 and waiting for the user ([DEC-204](../decisi
 <!-- epic-status:topic-model:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-426 (Decide: epic 10 training model choice - backbone and decoder, one head per finding, the pretrained start (DEC-170)) | Parked | a decision to unpark it; dependency TASK-423 is Review; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-359; touches overlap In Progress TASK-362; touches overlap In Progress TASK-483; touches overlap In Progress TASK-491 |
+| TASK-426 (Decide: epic 10 training model choice - backbone and decoder, one head per finding, the pretrained start (DEC-170)) | Review | the user's review |
+| TASK-508 (Epic 10 model with two outputs: image-level head on the pooled last encoder stage, leaky last decoder activation as an option, trainer and evaluation take pixel and image logits; synthetic tests (DEC-204)) | To Do | dependency TASK-506 is To Do |
 
-*Table: the 1 board tasks with labels epic10 and topic-model, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 2 board tasks with labels epic10 and topic-model, 2 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-model:end -->
 
 ### Optimisation
@@ -122,9 +126,11 @@ State: open; drafted on 2026-12-11 and waiting for the user ([DEC-205](../decisi
 <!-- epic-status:topic-optim:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-427 (Decide: epic 10 optimisation - balancing across datasource groups and findings, loss weights, augmentation, folds and seeds, the machine (DEC-170)) | Parked | a decision to unpark it; dependency TASK-426 is Parked; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-359; touches overlap In Progress TASK-362; touches overlap In Progress TASK-483; touches overlap In Progress TASK-491 |
+| TASK-427 (Decide: epic 10 optimisation - balancing across datasource groups and findings, loss weights, augmentation, folds and seeds, the machine (DEC-170)) | Review | the user's review |
+| TASK-509 (Epic 10 loss of DEC-205 rule 2: masked binary cross-entropy per head, cross-entropy plus Dice per channel with the Dice term on crops with a target only, equal weights; synthetic tests) | To Do | dependency TASK-506 is To Do |
+| TASK-510 (Epic 10 sampling: repeat-factor sampling over the five kidney finding states and an optional factor per datasource group (square root of its size); synthetic tests (DEC-205 rules 3 and 4)) | To Do | nothing (ready) |
 
-*Table: the 1 board tasks with labels epic10 and topic-optim, 1 open and 0 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 3 board tasks with labels epic10 and topic-optim, 3 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-optim:end -->
 
 ### Benchmark
@@ -134,10 +140,13 @@ State: open; drafted on 2026-12-11 and waiting for the user ([DEC-202](../decisi
 <!-- epic-status:topic-bench:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-428 (Decide: epic 10 benchmark - the sealed external test set, whether a part of it opens for new types, comparable published numbers, open-weight models, the human line (DEC-170)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-032; touches overlap In Progress TASK-211; touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-359; touches overlap In Progress TASK-362; touches overlap In Progress TASK-483; touches overlap In Progress TASK-491 |
+| TASK-428 (Decide: epic 10 benchmark - the sealed external test set, whether a part of it opens for new types, comparable published numbers, open-weight models, the human line (DEC-170)) | Review | the user's review |
+| TASK-512 (Epic 10 confirm the numbering of the URI-CAD findings from the authors' published code, and add the counts of findings together to its dataset record (DEC-202 rule 5)) | To Do | nothing (ready) |
+| TASK-513 (Epic 10 labelers' kidney outline against the two sonographers of Open Kidney on the 464 crops of the copy group: a human line for the project's kidney outlines (DEC-202 rule 12)) | Triage | triage |
+| TASK-514 (Epic 10 blinded second reading of about 600 kidney crops plus about 100 contested crops by a reader who did not label them: reading list, Label Studio project, export, result record (DEC-202 rule 9)) | Triage | triage |
 | TASK-419 (Epic 10: download the public set URI-CAD (kidney findings, Madrid) to the common box public folder as the sealed external test set, with its dataset record (DEC-170 rule 6)) | Done | - |
 
-*Table: the 2 board tasks with labels epic10 and topic-bench, 1 open and 1 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 5 board tasks with labels epic10 and topic-bench, 4 open and 1 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-bench:end -->
 
 ### Reference standard and reader ambiguity
@@ -170,6 +179,10 @@ State: decided on 2026-12-11, except the mapping of the URI-CAD findings, which 
 | --- | --- | --- | --- | --- | --- |
 | TASK-423 (Decide: epic 10 model task definition and disease scope - one score per finding, outlines for a tiny and a diffuse finding, the kidney outline, the area ratio, which types stage 2 adds (DEC-170)) | - | none found | - | - | - |
 | TASK-424 (Decide: epic 10 dataset preparation and splitting - public sets admitted for training, folds over whole datasource groups, the largest stone group, open and closed negatives, where a mixed pool is stored (DEC-170)) | - | none found | - | - | - |
+| TASK-425 (Decide: epic 10 metrics - score and final bar per finding, any finding with and without nephritis, intervals over datasource groups, outline score (DEC-170)) | - | none found | - | - | - |
+| TASK-426 (Decide: epic 10 training model choice - backbone and decoder, one head per finding, the pretrained start (DEC-170)) | - | none found | - | - | - |
+| TASK-427 (Decide: epic 10 optimisation - balancing across datasource groups and findings, loss weights, augmentation, folds and seeds, the machine (DEC-170)) | - | none found | - | - | - |
+| TASK-428 (Decide: epic 10 benchmark - the sealed external test set, whether a part of it opens for new types, comparable published numbers, open-weight models, the human line (DEC-170)) | - | none found | - | - | - |
 | TASK-429 (Decide: epic 10 reference standard and reader ambiguity - what nephritis is, the label layers, ordered severity, pairs B-mode cannot separate, contested crops (DEC-170)) | - | none found | - | - | - |
 
 *Table: work in progress on epic 10, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
