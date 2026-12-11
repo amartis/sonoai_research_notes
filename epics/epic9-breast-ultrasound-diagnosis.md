@@ -70,10 +70,10 @@ State: decided 2026-12-04, [DEC-175](../decisions/DEC-175-epic9-dataset-preparat
 <!-- epic-status:topic-data:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-503 (Epic 9: dataset record of the public set BCMID (DEC-199)) | In Progress | its work |
 | TASK-405 (Decide: epic 9 dataset preparation and splitting - public sets admitted for training, the source class of 261023 as a table, joined sources, leave-one-source-out and patient grouping, duplicates, where the mixed pool is stored (DEC-168)) | Review | the user's review |
 | TASK-502 (Decide: BCMID as second epic 9 test with normal images (DIS-113)) | Review | the user's review |
-| TASK-496 (Epic 9: match BUS-UCLM and BCMID against the breast images (DEC-198, DEC-199)) | To Do | dependency TASK-503 is In Progress |
+| TASK-503 (Epic 9: dataset record of the public set BCMID (DEC-199)) | Review | the user's review |
+| TASK-496 (Epic 9: match BUS-UCLM and BCMID against the breast images (DEC-198, DEC-199)) | To Do | dependency TASK-503 is Review |
 | TASK-499 (Epic 9: sample table v2 and fold 1 files with BUS-UCLM (DEC-198)) | To Do | dependency TASK-496 is To Do |
 | TASK-489 (Epic 9 fold table command for all folds: rebuild fold 1, write folds 2 to 7 and the final fold, refuse a scored-apart pair whose test group no fold tests (found in TASK-440, split from TASK-456)) | Triage | triage; no touches: line |
 | TASK-400 (Epic 9 breast count on 261023 index v2: tumor, abscess and no-disease per policy, datasource group and image size, the source class read from the path against the labelers' answers; dataset record (DEC-168)) | Done | - |
@@ -188,8 +188,7 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
 | TASK-491 (Epic 9 round 1: experiment record before the run, then one RunPod run of fold 1 at seed 0, results fetched and recorded (DEC-188 rule 6)) | dev02 | claude/dev02/exp-t491-round1 | 2026-12-10 13:01 | yes, not local | no next step in the last note; it begins: [dev02/exp-t491-round1] Step 1: done. EXP-013 (epic 9 round 1: one run of fold 1 at seed 0) written before any run, rese... |
-| TASK-500 (Epic 9 report: both chosen checkpoints (DEC-198 rules 5, 6)) | dev01 | none found | - | - | - |
-| TASK-503 (Epic 9: dataset record of the public set BCMID (DEC-199)) | dev01 | none found | - | - | - |
+| TASK-500 (Epic 9 report: both chosen checkpoints (DEC-198 rules 5, 6)) | dev01 | claude/dev01/method-t500-report | 2026-12-11 04:17 | yes | no next step in the last note; it begins: [dev01/method-t500-report] Step 2: done the lines of rule 16 of DEC-186 (finding the lesion) per checkpoint, the second ... |
 | TASK-403 (Decide: epic 9 questions for the labelers of the breast labeling project - what tumor covered, cysts, whether the source class was visible, the samples where source and labelers disagree (DEC-168)) | - | none found | - | - | - |
 | TASK-404 (Decide: epic 9 model task definition and disease scope - outline and malignancy score in one model or two stages, abscess and normal as side classes, lesion types beyond benign and malignant (DEC-168)) | - | none found | - | - | - |
 | TASK-405 (Decide: epic 9 dataset preparation and splitting - public sets admitted for training, the source class of 261023 as a table, joined sources, leave-one-source-out and patient grouping, duplicates, where the mixed pool is stored (DEC-168)) | - | none found | - | - | - |
@@ -199,6 +198,7 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 | TASK-409 (Decide: epic 9 benchmark - the sealed external set and its download, published results under matching splits, open-weight models on machine01, the reader line from BI-RADS against biopsy, the BUSI leak report (DEC-168)) | - | none found | - | - | - |
 | TASK-410 (Decide: epic 9 reference standard and reader ambiguity - what each label layer is worth, samples where source and labelers disagree, BI-RADS as an ordered side target, candidate sets, an uncertain band (DEC-168)) | - | none found | - | - | - |
 | TASK-502 (Decide: BCMID as second epic 9 test with normal images (DIS-113)) | @data | none found | - | - | - |
+| TASK-503 (Epic 9: dataset record of the public set BCMID (DEC-199)) | dev01 | claude/dev01/infra-t503-bcmid | 2026-12-11 04:17 | yes | no next step in the last note; it begins: [dev01/infra-t503-bcmid] Step 1: done. Manifest bcmid_manifest_v1.tsv written (1,051 files, all hashes equal the downloa... |
 
 *Table: work in progress on epic 9, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
