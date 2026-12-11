@@ -14,6 +14,15 @@ superseded_by:
 pools and their validation and test splits, more draws of lesion-free images, and holding the first
 run. Points marked "Detail" were set by the session while writing and were not put to the user one by one.
 
+**Changed on 2026-12-11** by the user, after the match of both public sets ([TASK-496](../../backlog/tasks/task-496%20-%20Epic-9-match-BUS-UCLM-against-the-breast-images-DEC-198-rule-3.md), fingerprint match of
+BUS-UCLM and BCMID; counts in [public_match_e9_bus_uclm_bcmid](../datasets/261023/public_match_e9_bus_uclm_bcmid.md)):
+4 images of BUS-UCLM are left out of the second validation split of rule 3. They are all the images of one
+patient code (3 normal, 1 malignant) and exact copies of images under another code, so the two codes are
+probably one patient and the copies would count twice. The counts of rule 3 go down by these images. Also left out, by the
+user on the same day: 3 benign images of one patient whose mask has another size and shape than the image, so the
+outline does not fit. The second validation split then holds 633 images (153 benign, 70 malignant, 410 normal), 515
+of them unmarked (79, 35, 401).
+
 ## Context
 
 Epic 9 (breast ultrasound diagnosis) answers two questions per image: benign or malignant, and normal or
