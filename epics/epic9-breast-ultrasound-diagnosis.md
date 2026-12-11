@@ -188,7 +188,7 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-491 (Epic 9 round 1: experiment record before the run, then one RunPod run of fold 1 at seed 0, results fetched and recorded (DEC-188 rule 6)) | dev02 | claude/dev02/exp-t491-round1 | 2026-12-10 13:01 | yes, not local | no next step in the last note; it begins: [dev02/exp-t491-round1] Step 1: done. EXP-013 (epic 9 round 1: one run of fold 1 at seed 0) written before any run, rese... |
+| TASK-491 (Epic 9 round 1: experiment record before the run, then one RunPod run of fold 1 at seed 0, results fetched and recorded (DEC-188 rule 6)) | dev02 | claude/dev02/exp-t491-round1 | 2026-12-10 13:19 | yes, differs from local | no next step in the last note; it begins: [dev02/assist-epic9] 2026-12-10: the public files of the fold 1 sample file are 11,781 files, 0.61 GB (5,818 images, 5,9... |
 | TASK-501 (Epic 9 recipe v2: two pools, lesion-free sampling (DEC-198)) | dev01 | none found | - | - | - |
 | TASK-403 (Decide: epic 9 questions for the labelers of the breast labeling project - what tumor covered, cysts, whether the source class was visible, the samples where source and labelers disagree (DEC-168)) | - | none found | - | - | - |
 | TASK-404 (Decide: epic 9 model task definition and disease scope - outline and malignancy score in one model or two stages, abscess and normal as side classes, lesion types beyond benign and malignant (DEC-168)) | - | none found | - | - | - |
