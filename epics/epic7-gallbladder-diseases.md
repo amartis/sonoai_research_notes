@@ -137,7 +137,7 @@ State: decided 2026-12-02 ([DIS-085](../discussions/DIS-085-epic7-benchmark-inde
 | --- | --- | --- |
 | TASK-493 (Epic 7 spot-only model: the stone probability is capped at the softmax of the head bias (0.27 at epoch 8, 0.35 at epoch 13): the last ReLU of the decoder gives all zeros there; find the cause and check the epic 3 runs) | In Progress | its work |
 | TASK-492 (load_run fails on the epic 7 runs: recipe_from_dict does not rebuild Data.sampler (TypeError), so a finished run cannot be reloaded for scoring) | Triage | triage; no touches: line |
-| TASK-517 (Epic 7 spot-only model with the leaky last decoder activation: retrain to lift the stone probability cap of TASK-493, or keep the current model (user's choice)) | Triage | triage; dependency TASK-508 is Review; dependency TASK-493 is In Progress |
+| TASK-517 (Epic 7 spot-only model with the leaky last decoder activation: retrain to lift the stone probability cap of TASK-493, or keep the current model (user's choice)) | Triage | triage; dependency TASK-493 is In Progress |
 
 *Table: the 3 board tasks with the label epic7 and no topic label of a topic block on this page, 3 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
