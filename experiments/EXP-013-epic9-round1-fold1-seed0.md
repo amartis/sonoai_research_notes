@@ -10,12 +10,12 @@ related: [DEC-168, DEC-171, DEC-175, DEC-176, DEC-186, DEC-187, DEC-198, DEC-199
 
 Board task: [TASK-491 (epic 9 round 1: this record, then one RunPod run of fold 1 at seed 0)](../../backlog/tasks/task-491%20-%20Epic-9-round-1-experiment-record-before-the-run-then-one-RunPod-run-of-fold-1-at-seed-0-results-fetched-and-recorded-DEC-188-rule-6.md).
 
-**Not started.** Rewritten on 2026-12-11 for [DEC-198](../decisions/DEC-198-epic9-two-checkpoint-pools-bus-uclm-validation.md) (epic 9, two checkpoint pools; accepted): two checkpoint pools, the public set BUS-UCLM as second validation split, lesion-free training images drawn more often. The run waits for the recipe of [TASK-501](../../backlog/tasks/task-501%20-%20Epic-9-recipe-v2-two-pools-lesion-free-sampling-DEC-198.md) (epic 9 recipe with two pools) and for the user's ok on the cost.
+**Not started.** Rewritten on 2026-12-11 for [DEC-198](../decisions/DEC-198-epic9-two-checkpoint-pools-bus-uclm-validation.md) (epic 9, two checkpoint pools; accepted): two checkpoint pools, the public set BUS-UCLM as second validation split, lesion-free training images drawn more often. The recipe is merged ([TASK-501](../../backlog/tasks/task-501%20-%20Epic-9-recipe-v2-two-pools-lesion-free-sampling-DEC-198.md), epic 9 recipe with two pools) and the user approved the cost (up to 4.50 US dollars).
 
 - Date: first written 2026-12-10, rewritten 2026-12-11 for DEC-198, both before any run started (the research_notes commits are the proof); run: not started
 - Code commit: to be filled at the run (the console log names it)
-- Config: recipe and plans of TASK-501 (epic 9 recipe with two pools), in `configs/train/`; names filled when the task is merged. The older recipe `261210_e9_breast_dinov3_unet` is not run
-- Runs: to be filled
+- Config: recipe `261211_e9_breast_dinov3_unet.fold1_s0` in `configs/train/recipes/seg_breast_v1/261211_e9_breast_dinov3_unet.py`; plan `261211_runpod_l40s_fold1_s0.py` in `configs/train/plans/seg_breast_v1/261211_e9_breast_dinov3_unet/` (the user approved the L40S on 2026-12-11). The older recipe `261210_e9_breast_dinov3_unet` is not run
+- Runs: to be filled (expected name `261211_e9_breast_dinov3_unet.fold1_s0/<plan>/<time>`)
 - Data: dataset version 261023 (enc1, the encrypted style, on RunPod) and public images, epic 9 sample file of fold 1, version 3 (SHA-256 `4b6b8f6500bedd9498b640842d926e598f3e8d35fa5b35993ac91d305b4eed48`), split by whole datasource groups
 
 Writing standard: [docs/writing.md](../../docs/writing.md) ([DEC-021](../decisions/DEC-021-communication-and-research-writing-standards.md), communication and research writing standards).
@@ -58,7 +58,7 @@ Table 1. Images per split and source class, fold 1 (n = 9,034). "No class": imag
 
 1. **Model** (rules 1 to 5 of [DEC-187](../decisions/DEC-187-epic9-training-model-choice.md), epic 9 training model choice): DINOv3 ConvNeXt-B from its pretrained weights, U-Net-style decoder, one softmax over background, benign lesion, malignant lesion and abscess; input 512 x 512, aspect ratio kept (fit-scale); no ultrasound-pretrained start.
 2. **Optimisation** (rules 1 to 4 of DEC-188, epic 9 optimisation): cross-entropy 0.5 plus Dice 0.5; AdamW (head learning rate 1e-3, encoder 0.01 x head with layer factor 0.9, weight decay 1e-2, cosine, clipping 1.0); batch 32, bf16; 20 epochs of 174 steps (3,480 steps); encoder frozen for 500 steps, warmed up over 500 more; augmentation `us_bright_v1`, normalisation `percentile_v1`; repeat-factor sampling (t = 0.2), which in fold 1 repeats the 140 abscess images (about 2.8 times) and the 92 lesion-free images (about 3.5 times; rule 7 of DEC-198, more draws of lesion-free images). Seed 0.
-3. **Machine.** One RunPod Secure Cloud card of 48 GB (L40S or A40), micro-batch 32, no accumulation; the card is named here after the run.
+3. **Machine.** One RunPod Secure Cloud L40S of 48 GB, micro-batch 32, no accumulation.
 4. **Checks before the run counts as started.** The store check and the public-file check pass on the pod (runbook `deploy/runpod/README.md`), and the SHA-256 in the run folder's `sample_file.json` equals the one above; on a mismatch the run is stopped. The run is also stopped if the log says that the split `normal_abnormal` (BUS-UCLM) was not evaluated. Out of GPU memory: nothing is changed and the question goes to the user.
 
 ### Evaluation during the run, and the test looks
@@ -72,7 +72,7 @@ Table 2. List of test looks of this record (rule 14 of DEC-186, test looks). A l
 
 | Look | Test split | Date | Recipe | What is scored |
 |---|---|---|---|---|
-| 1 | BUS-BRA | to be filled | TASK-501 (two pools), fold 1, seed 0 | every epoch of the run (20 scorings), watched; the result is the chosen checkpoint of each pool, with the last epoch next to it |
+| 1 | BUS-BRA | to be filled | `261211_e9_breast_dinov3_unet.fold1_s0` | every epoch of the run (20 scorings), watched; the result is the chosen checkpoint of each pool, with the last epoch next to it |
 | 2 | BCMID | to be filled | the same run | once, after training, with the chosen checkpoint of each pool (point 6 of DEC-199, scored after training only) |
 
 ### Reading order
