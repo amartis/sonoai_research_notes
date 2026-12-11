@@ -78,7 +78,6 @@ State: decided on 2026-12-11: the user accepted [DEC-201](../decisions/DEC-201-e
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-424 (Decide: epic 10 dataset preparation and splitting - public sets admitted for training, folds over whole datasource groups, the largest stone group, open and closed negatives, where a mixed pool is stored (DEC-170)) | Review | the user's review |
-| TASK-505 (Epic 10 sample table and three folds: origin check of the two stone-heavy groups, kept kidney crops with a state per finding, the copy of Open Kidney held out, seeded fold search; dataset record (DEC-201)) | Review | the user's review |
 | TASK-495 (Epic 8: feed the epic 10 public kidney image match table into the data catalog as image match relations, and compare it with the catalog's own matches) | Triage | triage; no touches: line |
 | TASK-416 (Epic 10 kidney count on 261023 index v2: five findings and finding-free kidneys per policy and datasource group, pairs of findings, whole-group folds; dataset record (DEC-170)) | Done | - |
 | TASK-418 (Epic 10 inventory of the downloaded public kidney stone set: images per class, image size, copies inside the set, what its own description states (DEC-170)) | Done | - |
@@ -87,8 +86,9 @@ State: decided on 2026-12-11: the user accepted [DEC-201](../decisions/DEC-201-e
 | TASK-433 (Epic 10: download the Dhaka abdominal organ set to the common box public folder and count its kidney images from its own label files, with its dataset record (DEC-174)) | Done | - |
 | TASK-434 (Epic 10: download Open Kidney (kidney compartment outlines, Vancouver) after the user's registration, to the common box public folder under its strictest licence reading, with its dataset record (DEC-174)) | Done | - |
 | TASK-485 (Epic 10 kidney count after DEC-192 and DEC-196: findings, closed negatives and crops with an unknown finding per datasource group, findings alone, whole-group folds again; dataset record) | Done | - |
+| TASK-505 (Epic 10 sample table and three folds: origin check of the two stone-heavy groups, kept kidney crops with a state per finding, the copy of Open Kidney held out, seeded fold search; dataset record (DEC-201)) | Done | - |
 
-*Table: the 10 board tasks with labels epic10 and topic-data, 3 open and 7 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 10 board tasks with labels epic10 and topic-data, 2 open and 8 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-data:end -->
 
 ### Metrics
@@ -99,7 +99,7 @@ State: decided on 2026-12-11: the user accepted [DEC-203](../decisions/DEC-203-e
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-425 (Decide: epic 10 metrics - score and final bar per finding, any finding with and without nephritis, intervals over datasource groups, outline score (DEC-170)) | Review | the user's review |
-| TASK-511 (Epic 10 trial of the 95% confidence interval on the fixed folds with made-up scores, before the first run: can the verdict met be reached for hydronephrosis, stone and any finding; dataset record (DEC-203 rule 3)) | To Do | dependency TASK-505 is Review; dependency TASK-516 is To Do |
+| TASK-511 (Epic 10 trial of the 95% confidence interval on the fixed folds with made-up scores, before the first run: can the verdict met be reached for hydronephrosis, stone and any finding; dataset record (DEC-203 rule 3)) | To Do | dependency TASK-516 is To Do |
 | TASK-515 (Epic 10 per-crop scores and the per-crop score record: head scores, scores read from pixels, any finding, Dice per channel, validation AUC per epoch and the chosen epoch; synthetic tests (DEC-203 rule 18)) | To Do | dependency TASK-508 is In Progress; touches overlap In Progress TASK-508 |
 | TASK-516 (Epic 10 report: AUC over three folds, 95% confidence interval over datasource groups, three-way verdict, operating point, the lines of every result table, curves, and the trial of the interval; synthetic tests (DEC-203)) | To Do | dependency TASK-515 is To Do |
 
@@ -127,10 +127,10 @@ State: decided on 2026-12-11: the user accepted [DEC-205](../decisions/DEC-205-e
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-427 (Decide: epic 10 optimisation - balancing across datasource groups and findings, loss weights, augmentation, folds and seeds, the machine (DEC-170)) | Review | the user's review |
-| TASK-509 (Epic 10 loss of DEC-205 rule 2: masked binary cross-entropy per head, cross-entropy plus Dice per channel with the Dice term on crops with a target only, equal weights; synthetic tests) | Review | the user's review |
+| TASK-509 (Epic 10 loss of DEC-205 rule 2: masked binary cross-entropy per head, cross-entropy plus Dice per channel with the Dice term on crops with a target only, equal weights; synthetic tests) | Done | - |
 | TASK-510 (Epic 10 sampling: repeat-factor sampling over the five kidney finding states and an optional factor per datasource group (square root of its size); synthetic tests (DEC-205 rules 3 and 4)) | Done | - |
 
-*Table: the 3 board tasks with labels epic10 and topic-optim, 2 open and 1 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 3 board tasks with labels epic10 and topic-optim, 1 open and 2 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-optim:end -->
 
 ### Benchmark
@@ -177,7 +177,7 @@ State: decided on 2026-12-11, with the mapping of the URI-CAD findings decided i
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-508 (Epic 10 model with two outputs: image-level head on the pooled last encoder stage, leaky last decoder activation as an option, trainer and evaluation take pixel and image logits; synthetic tests (DEC-204)) | @method | claude/dev02/method-t508-image-head | 2026-12-11 08:30 | yes, differs from local | review and merge (the user or the lead). |
+| TASK-508 (Epic 10 model with two outputs: image-level head on the pooled last encoder stage, leaky last decoder activation as an option, trainer and evaluation take pixel and image logits; synthetic tests (DEC-204)) | @method | claude/dev02/method-t508-image-head | 2026-12-11 08:30 | yes | review and merge (the user or the lead). |
 | TASK-423 (Decide: epic 10 model task definition and disease scope - one score per finding, outlines for a tiny and a diffuse finding, the kidney outline, the area ratio, which types stage 2 adds (DEC-170)) | - | none found | - | - | - |
 | TASK-424 (Decide: epic 10 dataset preparation and splitting - public sets admitted for training, folds over whole datasource groups, the largest stone group, open and closed negatives, where a mixed pool is stored (DEC-170)) | - | none found | - | - | - |
 | TASK-425 (Decide: epic 10 metrics - score and final bar per finding, any finding with and without nephritis, intervals over datasource groups, outline score (DEC-170)) | - | none found | - | - | - |
@@ -185,8 +185,6 @@ State: decided on 2026-12-11, with the mapping of the URI-CAD findings decided i
 | TASK-427 (Decide: epic 10 optimisation - balancing across datasource groups and findings, loss weights, augmentation, folds and seeds, the machine (DEC-170)) | - | none found | - | - | - |
 | TASK-428 (Decide: epic 10 benchmark - the sealed external test set, whether a part of it opens for new types, comparable published numbers, open-weight models, the human line (DEC-170)) | - | none found | - | - | - |
 | TASK-429 (Decide: epic 10 reference standard and reader ambiguity - what nephritis is, the label layers, ordered severity, pairs B-mode cannot separate, contested crops (DEC-170)) | - | none found | - | - | - |
-| TASK-505 (Epic 10 sample table and three folds: origin check of the two stone-heavy groups, kept kidney crops with a state per finding, the copy of Open Kidney held out, seeded fold search; dataset record (DEC-201)) | @data | claude/dev02/data-t505-sample-table | 2026-12-11 08:03 | yes, not local | no next step in the last note; it begins: [dev02/data-t505-sample-table] Review fixes: done. Record reworded (notes commit 3a39af1): DEC-195 names (renal mass, di... |
-| TASK-509 (Epic 10 loss of DEC-205 rule 2: masked binary cross-entropy per head, cross-entropy plus Dice per channel with the Dice term on crops with a target only, equal weights; synthetic tests) | @method | claude/dev02/method-t509-kidney-loss | 2026-12-11 08:21 | yes | review by the lead; TASK-508's trainer calls masked_bce_loss (now the full loss). |
 
 *Table: work in progress on epic 10, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
