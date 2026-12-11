@@ -35,7 +35,7 @@ random assignments; a share has a binomial standard error of at most 1.1 percent
   parenchymal change and `renal_carcinoma` as renal mass). The 557 crops that `strict_v1` sets aside for
   image quality are out first, as on the relabeling list.
 - **Kept kidney crops.** A kidney crop that is not contested for any finding and has no finding left blank
-  without a clicked answer (rules 2 and 4 of DEC-192, unchanged by DEC-196). A crop with a skipped finding
+  without a clicked answer (rules 2 and 4 of DEC-192: a crop contested for any finding is left out whole, and so is a kidney crop with a finding left blank and no clicked answer; unchanged by DEC-196). A crop with a skipped finding
   task stays, with that finding unknown (DEC-196).
 - **States per finding.** Positive and closed negative are the `strict_v1` states. Unknown by reason: the
   finding's task was skipped; the crop has no answer row for the finding; open negative (a visited task left
@@ -54,18 +54,18 @@ random assignments; a share has a binomial standard error of at most 1.1 percent
 
 ### Both decision tables reproduce
 
-| Finding | Contested | Left blank | Skipped | All pairs | `strict_v1` positives lost: contested, blank, skipped crops in turn |
-|---|---|---|---|---|---|
-| stone | 62 | 82 | 1 | 145 | 26, 1, 15 of 1,903 |
-| `nephritis` | 319 | 78 | 798 | 1,195 | 13, 5, 6 of 1,507 |
-| hydronephrosis | 21 | 83 | 10 | 114 | 10, 0, 2 of 1,268 |
-| cyst | 9 | 83 | 1 | 93 | 2, 0, 53 of 354 |
-| carcinoma | 9 | 83 | 4 | 96 | 1, 0, 0 of 144 |
-| All pairs | 420 | 409 | 814 | 1,643 | |
-| Distinct crops | 376 | 83 | 806 | 1,265 | |
+| Finding | Contested | Left blank | Skipped | All pairs | Positives lost: contested crops | Positives lost: blank crops | Positives lost: skipped crops (kept under DEC-196) |
+|---|---|---|---|---|---|---|---|
+| stone | 62 | 82 | 1 | 145 | 26 | 1 | 15 (of 1,903) |
+| `nephritis` | 319 | 78 | 798 | 1,195 | 13 | 5 | 6 (of 1,507) |
+| hydronephrosis | 21 | 83 | 10 | 114 | 10 | 0 | 2 (of 1,268) |
+| cyst | 9 | 83 | 1 | 93 | 2 | 0 | 53 (of 354) |
+| carcinoma | 9 | 83 | 4 | 96 | 1 | 0 | 0 (of 144) |
+| All pairs | 420 | 409 | 814 | 1,643 | | | |
+| Distinct crops | 376 | 83 | 806 | 1,265 | | | |
 
 Table 1a. Table 1 of DEC-192 (relabeling list) and its lost positives, recounted (sample-label index v2;
-`strict_v1`). Every cell equals the decision text (the decision shows the skipped cells of stone, cyst and
+`strict_v1`). The lost-positive columns are the `strict_v1` positives on crops left out whole for that reason, counted in turn. Under DEC-196 (a skipped task leaves out that finding only) the skipped crops are kept, so only the contested and blank columns are lost: 27 stone positives, not 42. Every cell equals the decision text (the decision shows the skipped cells of stone, cyst and
 carcinoma as "<5"). The recomputed pairs equal the stored relabeling list row for row, and the recomputed
 `strict_v1` pairs (53,223) equal the stored table's. Finding-free kidneys: 6,214 under `loose_v1` and 6,202
 under `strict_v1`, as DEC-192 states.
@@ -80,7 +80,7 @@ under `strict_v1`, as DEC-192 states.
 
 Table 1b. Table 1 of DEC-196 (what "skip only the skipped finding" keeps on the crops with a skipped
 finding task), recounted. Every cell equals the decision text. None of the 806 crops is also contested or
-blank, so rule 2 of DEC-192 takes none of them out.
+blank, so rule 2 of DEC-192 (a contested crop is left out whole) takes none of them out.
 
 No difference needed an explanation.
 
@@ -105,12 +105,12 @@ two).
 
 ### Finding-free kidneys and "any finding"
 
-| Label | Positive | Negative | Unknown |
-|---|---|---|---|
-| Any finding, all kept crops | 3,553 | 6,208 | 760 |
-| Any finding, crops whose only finding is `nephritis` left out (DEC-170 rule 8) | 2,916 | 6,208 | 760 |
+| Label | Positive | Negative | Unknown | Left out | Sum |
+|---|---|---|---|---|---|
+| Any finding, all kept crops | 3,553 | 6,208 | 760 | 0 | 10,521 |
+| Any finding, crops whose only finding is `nephritis` left out (DEC-170 rule 8) | 2,916 | 6,208 | 760 | 637 | 10,521 |
 
-Table 3. The label "any finding" on the 10,521 kept kidney crops. Negative means all five findings closed
+Table 3. The label "any finding" on the 10,521 kept kidney crops. In the second row the left-out column is 637 = 631 + 6: the 631 are the `nephritis`-only crops of rule 8, and leaving out the 6 ambiguous crops (below) is a placeholder for open question 1, not a choice. Negative means all five findings closed
 negative; of the 6,208 crops, 6,202 have a kidney outline (the finding-free kidneys, as DEC-192 states) and 6
 have none. Rule 8 of DEC-170 (the epic 10 mission, output and provisional bar) leaves out the crops whose
 only finding is `nephritis`: 631 crops with a `nephritis` positive and the other four findings closed
@@ -140,7 +140,7 @@ Table 4. Positives on the kept kidney crops by what the other four findings are.
 holds positives with no other positive and some other finding unknown (for cyst, 52 crops, almost all
 with the `nephritis` task skipped); they are not "alone" and not "with another".
 
-For `nephritis` (rule 4 of DEC-195): 739 of the 1,489 positives lie on crops with no hydronephrosis and no
+For `nephritis` (rule 4 of DEC-195, epic 10 reported meaning of the kidney labels: `nephritis` is also reported on crops with no hydronephrosis and no renal mass): 739 of the 1,489 positives lie on crops with no hydronephrosis and no
 renal mass (carcinoma) positive; on 732 of them both are closed negative and on 7 one of the two is
 unknown. Among the 6,839 kept crops with a known `nephritis` state and the other four findings closed
 negative, 631 are `nephritis` positive; the old record of DIS-108 (the labeler discussion) quotes 635
@@ -150,19 +150,19 @@ no hydronephrosis and no carcinoma positive (593 with both closed negative).
 
 ### Per datasource group, against the old record
 
-| Set | n new / old | Groups new / old | Largest group's share new / old | Largest three new / old | Groups with at least 10 new / old | At least 25 new / old |
+| Finding label | n new / old | Groups new / old | Largest group's share new / old | Largest three new / old | Groups with at least 10 new / old | At least 25 new / old |
 |---|---|---|---|---|---|---|
 | stone | 1,876 / 1,903 | 23 / 23 | 0.507 / 0.500 | 0.884 / 0.871 | 10 / 10 | 6 / 7 |
 | `nephritis` | 1,489 / 1,507 | 33 / 33 | 0.209 / 0.206 | 0.469 / 0.463 | 19 / 19 | 11 / 13 |
 | hydronephrosis | 1,258 / 1,268 | 24 / 25 | 0.397 / 0.394 | 0.756 / 0.750 | 10 / 10 | 6 / 6 |
 | cyst | 352 / 354 | 24 / 24 | 0.386 / 0.384 | 0.702 / 0.698 | 5 / 5 | 4 / 4 |
 | carcinoma | 143 / 144 | 16 / 16 | 0.308 / 0.306 | 0.720 / 0.715 | 3 / 3 | 3 / 3 |
-| Any of the five | 3,553 / 3,606 | 40 / 40 | 0.375 / 0.370 | 0.673 / 0.663 | 22 / 22 | 16 / 16 |
+| Any finding | 3,553 / 3,606 | 40 / 40 | 0.375 / 0.370 | 0.673 / 0.663 | 22 / 22 | 16 / 16 |
 | Finding-free kidney | 6,202 / 6,214 | 42 / 42 | 0.193 / 0.192 | 0.419 / 0.418 | 35 / 35 | 28 / 28 |
 
 Table 5. Positives per datasource group: new (after DEC-192 and DEC-196, `strict_v1`, kept crops) against
 old (`loose_v1`, the record of TASK-416, recomputed in the notebook; it equals that record). Shares are of
-the set's crops; "largest three" is the three groups with most positives of the finding. The old finding-free
+the label's positives (for the finding-free kidney, of its crops); "largest three" is the three groups with most positives of the finding. The old finding-free
 numbers use all five findings negative (closed or open); the new ones need closed negatives. The
 largest stone group is rank 1 in both, with 952 of the 1,876 stone positives (0.507), 500 hydronephrosis, 136
 cyst, 28 carcinoma and 138 `nephritis` positives, unchanged by either decision.
@@ -178,7 +178,7 @@ cyst, 28 carcinoma and 138 `nephritis` positives, unchanged by either decision.
 | carcinoma | 17 / 17 | 19.2 / 20.4 | 7 / 7 | 62.0 / 62.6 | 4 / 3 | 90.8 / 91.9 |
 | All five at least 10 in every fold, % of assignments | | 80.4 / 79.0 | | 35.5 / 34.3 | | 6.7 / 6.3 |
 
-Table 6. Smallest-fold counts of positives per finding over 2,000 random assignments of the 40 datasource
+Table 6. For each finding and fold count: the median number of positives in the smallest fold, and the share of the 2,000 random assignments in which the smallest fold has fewer than 10 positives, over the 2,000 random assignments of the 40 datasource
 groups with a finding to 3, 4 and 5 folds (seed 0): old (`loose_v1`) against new (kept crops, DEC-192 and
 DEC-196). The best assignment found at 3 folds has a smallest fold of 138 stone, 443 `nephritis`, 248
 hydronephrosis, 55 cyst and 47 carcinoma crops (old: 165, 365, 246, 57, 47); at 4 folds 68, 238, 159, 31, 31;
@@ -196,12 +196,12 @@ for hydronephrosis, 0.4, 10.0, 32.8 for cyst and 20.0, 63.7, 91.4 for carcinoma.
 | carcinoma | 13 / 12 | 31.8 / 35.0 | 6 / 5 | 76.3 / 78.4 | 3 / 3 | 97.8 / 98.6 |
 | All five at least 10, % | | 67.6 / 64.1 | | 20.6 / 18.6 | | 1.5 / 0.8 |
 
-Table 7. As Table 6 with the largest stone datasource group left out (39 groups; new totals 924 stone,
+Table 7. As Table 6 (median number of positives in the smallest fold, and share of the 2,000 assignments in which it has fewer than 10) with the largest stone datasource group left out (39 groups; new totals 924 stone,
 1,351 `nephritis`, 758 hydronephrosis, 216 cyst and 115 carcinoma positives).
 
 ### What changed against the record of TASK-416
 
-| Item | Old record (`loose_v1`) | After DEC-192 and DEC-196 |
+| Count compared | Old record (`loose_v1`) | After DEC-192 and DEC-196 |
 |---|---|---|
 | Positives: stone, `nephritis`, hydronephrosis, cyst, carcinoma | 1,903, 1,507, 1,268, 354, 144 | 1,876, 1,489, 1,258, 352, 143 |
 | Crops with at least one finding; groups | 3,606; 40 | 3,553; 40 |
@@ -221,14 +221,14 @@ cost 53 of the 354 cyst positives; DEC-196 keeps them, so the cyst count falls b
   0.2%, 1.4% and 0.4% of assignments) and, with more risk, at 4 folds (3.2%, 10.2%, 9.0%); at 5 folds none of
   the three holds reliably (13.4%, 33.9%, 32.3%). Carcinoma holds only at 3 folds and then in 79.6% of the
   assignments (median 17); at 4 and 5 folds it fails in 62.6% and 91.9%. All five findings at least 10 in every
-  fold: 79.0% of the assignments at 3 folds, 34.3% at 4, 6.3% at 5. Per-group scores need groups with both
-  positives and negatives: groups with at least 10 positives are 10 (stone), 19, 10, 5 and 3 (carcinoma);
+  fold: 79.0% of the assignments at 3 folds, 34.3% at 4, 6.3% at 5. Assumption on the design: a per-group score needs groups with both
+  positives and negatives. Groups with at least 10 positives are 10 (stone), 19, 10, 5 and 3 (carcinoma);
   with at least 25: 6, 11, 6, 4 and 3.
 - **What changed.** Little, in size: the positives fall by 1.4% (stone) to 0.6% (cyst), the group counts
   stay (hydronephrosis 25 to 24), the groups with at least 25 stone and `nephritis` positives fall from 7 to 6
   and from 13 to 11. The simulated shares worsen by 0 to 3 percentage points for stone, cyst and carcinoma,
   and for hydronephrosis by 0.9 (3 folds), 4.4 (4 folds) and 12.0 (5 folds); the paired check shows that this
-  is the change in counts, not the order of the groups. DEC-196 is what keeps the cyst count: without it,
+  is the change in counts, not the order of the groups. DEC-196 (a skipped finding task leaves out that finding only) is what keeps the cyst count: without it,
   cyst would have 299 positives instead of 352.
 - **Stone is still one datasource group.** Rank 1 holds half of the stone positives (952 of 1,876; 0.507), and
   leaving it out cuts the stone fold counts (median 65, 34 and 19 at 3, 4 and 5 folds) and carcinoma is then under 10 in the smallest fold in 35.0% of the assignments at 3 folds.
@@ -250,7 +250,7 @@ cost 53 of the 354 cyst positives; DEC-196 keeps them, so the cyst count falls b
    crops have all five findings closed negative and no kidney outline; counted as negative for "any finding",
    not as finding-free kidneys.
 3. **The number of folds and the place of carcinoma and the largest stone group** (TASK-424, TASK-425): the
-   counts above are the base; the old record found carcinoma the limit of the design.
+   counts above are the base; the old record ([kidney_e10_counts](kidney_e10_counts.md), Reading) calls the carcinoma count (144 crops in 16 groups, largest three 72%) "the limit for the design"; the new count is 143 crops in 16 groups, largest three 72.0%.
 4. **Training with an unknown finding** (TASK-424): a crop known for four findings and unknown for one
    (838 crops, 803 for `nephritis`) needs a masked loss or a per-finding subset; the presence tables hold the
    state, the training code does not exist yet.
