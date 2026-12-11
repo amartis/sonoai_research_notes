@@ -167,9 +167,10 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-414 (Epic 9: add BrEaST (public breast set, sealed external test set) to the catalog's list of public sources, after TASK-392 (epic 4 hepatitis public sets)) | Triage | triage; no touches: line |
+| TASK-494 (Epic 9 breast score test fails at 6 CPU threads: test_evaluate_breast_end_to_end_and_routing compares stored billionths exactly) | Triage | triage |
 | TASK-413 (Epic 9: download the public set BrEaST (breast lesions, The Cancer Imaging Archive) to the common box public folder as the sealed external test set, with its dataset record (DEC-168 rule 5, DEC-141, DEC-142)) | Done | - |
 
-*Table: the 2 board tasks with the label epic9 and no topic label of a topic block on this page, 1 open and 1 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 3 board tasks with the label epic9 and no topic label of a topic block on this page, 2 open and 1 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
