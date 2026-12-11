@@ -186,7 +186,7 @@ State: decided on 2026-12-11, with the mapping of the URI-CAD findings decided i
 | TASK-427 (Decide: epic 10 optimisation - balancing across datasource groups and findings, loss weights, augmentation, folds and seeds, the machine (DEC-170)) | - | none found | - | - | - |
 | TASK-428 (Decide: epic 10 benchmark - the sealed external test set, whether a part of it opens for new types, comparable published numbers, open-weight models, the human line (DEC-170)) | - | none found | - | - | - |
 | TASK-429 (Decide: epic 10 reference standard and reader ambiguity - what nephritis is, the label layers, ordered severity, pairs B-mode cannot separate, contested crops (DEC-170)) | - | none found | - | - | - |
-| TASK-518 (Epic 10 fold roles in the sample reader: Data.fold_roles reads the split of fold N from role_fold<N> of the sample table v1 (TASK-505) in memory; synthetic tests (found in TASK-515)) | @method | claude/dev02/method-t518-fold-roles | 2026-12-11 09:45 | yes | the lead's merge. |
+| TASK-518 (Epic 10 fold roles in the sample reader: Data.fold_roles reads the split of fold N from role_fold<N> of the sample table v1 (TASK-505) in memory; synthetic tests (found in TASK-515)) | @method | claude/dev02/method-t518-fold-roles | 2026-12-11 09:45 | yes, not local | the lead's merge. |
 
 *Table: work in progress on epic 10, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
