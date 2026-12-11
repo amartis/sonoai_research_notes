@@ -78,7 +78,8 @@ images for validation and two checkpoint pools).
   ranked partly by chance.
 - **The test is small.** 70 normal images give a specificity of 0.80 an interval of about plus or minus 0.09,
   for one fold only, whose model trains on 22 lesion-free images. The public set BCMID has 116 normal images
-  of 50 patients and could be a second test; that is not decided (open question 1 of DIS-113).
+  of 50 patients and is the second test since [DEC-199](DEC-199-epic9-bcmid-second-test-normal-against-abnormal.md)
+  (BCMID as a second test for normal against abnormal).
 - Whether marks are as uneven between lesion and normal images in the BUSI copies is not checked; the report
   should give that test without marked images too, where the sample table flags them.
 - In use, an image passes through two checkpoints when the pools choose different epochs.

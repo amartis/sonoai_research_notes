@@ -3,7 +3,7 @@ id: DIS-113
 title: Epic 9 - normal images for the validation split, and two checkpoint pools per run (malignancy, abnormal)
 status: concluded
 created: 2026-12-10
-outcomes: [DEC-198]
+outcomes: [DEC-198, DEC-199]
 related: [DIS-107, DEC-114, DEC-171, DEC-175, DEC-179, DEC-186, DEC-188, EXP-013]
 ---
 # DIS-113: Epic 9 - normal images for validation, and two checkpoint pools
@@ -83,6 +83,7 @@ and the reading of BCMID's file list. The rules are in
 
 ## Open questions
 
-1. BCMID as a second test split with normal images: it has 116, above the minimum of 50. The download,
-   the role and how patient labels are read per image need the user's decision.
+1. BCMID as a second test split with normal images: answered by the user on 2026-12-10,
+   [DEC-199](../decisions/DEC-199-epic9-bcmid-second-test-normal-against-abnormal.md) (BCMID as a second
+   test for normal against abnormal).
 2. A pass level for the abnormal score: the user chooses it after the first validation values.
