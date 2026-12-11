@@ -1,7 +1,7 @@
 ---
 id: DEC-200
 title: Epic 10 model task definition and disease scope - five scores from image-level heads, four outline channels, the kidney outline as a training target, no new type in stage 2 yet
-status: proposed
+status: accepted
 area: [training, labeling]
 created: 2026-12-10
 from: [DIS-114]
@@ -10,7 +10,7 @@ superseded_by:
 ---
 # DEC-200: Epic 10 - task definition: image-level heads, outline channels, the kidney outline as a target
 
-**Status: proposed.** Drafted in a research assistant session (`/assist`, theory mode) on 2026-12-10
+**Status: accepted** by the user on 2026-12-11 ("ok", as written). Drafted in a research assistant session (`/assist`, theory mode) on 2026-12-10
 for [TASK-423](../../backlog/tasks/task-423%20-%20Decide-epic-10-model-task-definition-and-disease-scope-one-score-per-finding-outlines-for-a-tiny-and-a-diffuse-finding-the-kidney-outline-the-area-ratio-which-types-stage-2-adds-DEC-170.md)
 (decide the model task definition and disease scope of epic 10, kidney disease ultrasound diagnosis).
 The discussion is [DIS-114](../discussions/DIS-114-epic10-task-definition-and-dataset-preparation-topics.md)
@@ -27,12 +27,12 @@ the five labels) gives `nephritis` a score and no outline;
 [DEC-196](DEC-196-epic10-skipped-finding-task-leaves-out-that-finding-only.md) (a skipped task leaves
 out that finding only) makes a crop unknown for one finding;
 [DEC-197](DEC-197-epic10-label-layers-no-severity-grade-no-candidate-sets.md) (label layers, no
-severity grade; proposed) keeps hydronephrosis present or absent. Left for this topic was how the
+severity grade) keeps hydronephrosis present or absent. Left for this topic was how the
 outputs are produced. The other disease epics read the image score from the pixel output, and that
 score failed on specificity in epic 3 (spot liver diseases) and on the test split of epic 7
 (gallbladder diseases) (facts T6 and T7 of DIS-114).
 
-## Decision (proposed)
+## Decision
 
 1. **Five image scores from image-level heads.** The model has one head per finding (stone,
    `nephritis`, hydronephrosis, cyst, renal mass), each a sigmoid score for the whole image, trained
@@ -73,8 +73,8 @@ score failed on specificity in epic 3 (spot liver diseases) and on the test spli
    the smallest stone span, and may add a crop to the kidney as a comparison run if that is too few.
 8. **The area ratio is measured, not output.** It is computed from the model's hydronephrosis and
    kidney outline channels and compared with the labelers' area ratio inside datasource groups. It is
-   not called a grade and not cut into bands (rule 3 of DEC-197, proposed; this rule needs DEC-197 to
-   be accepted).
+   not called a grade and not cut into bands (rule 3 of DEC-197, label layers and no severity grade,
+   accepted the same day).
 9. **One model with all heads and channels is the starting form.** Assumption: epic 7's joint model
    was not kept after one seed (fact T7), so the training model topic (TASK-426) decides whether
    single-finding models for stone and hydronephrosis are trained as a comparison.

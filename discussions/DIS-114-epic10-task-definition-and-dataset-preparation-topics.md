@@ -1,7 +1,7 @@
 ---
 id: DIS-114
 title: Epic 10 - the model task definition topic and the dataset preparation and splitting topic - scores from image-level heads, outline channels, three folds, the copy of Open Kidney as a fixed hold-out, public sets in training
-status: open
+status: concluded
 created: 2026-12-10
 outcomes: [DEC-200, DEC-201]
 related: [DIS-097, DIS-108, DIS-112, DIS-094, DEC-170, DEC-192, DEC-194, DEC-195, DEC-196, DEC-197, DEC-108, DEC-175]
@@ -14,7 +14,7 @@ Epic 10 (kidney disease ultrasound diagnosis; mission
 [DEC-170](../decisions/DEC-170-epic10-mission-kidney-findings-on-ultrasound.md), accepted 2026-12-04)
 settles seven topics, each in its own session. The reference standard topic is drafted to its end
 ([DEC-197](../decisions/DEC-197-epic10-label-layers-no-severity-grade-no-candidate-sets.md), label
-layers, no severity grade and no candidate sets in stage 1; proposed). This record takes the next two,
+layers, no severity grade and no candidate sets in stage 1). This record takes the next two,
 in a research assistant session (`/assist`, theory mode) of 2026-12-10, from the committed records
 only; no table was read:
 
@@ -84,7 +84,7 @@ of the crop (Assumption: this session's arithmetic from 0.4%, 4.8% and 9.5%, not
   pixels is computed from the same model and reported beside it. It costs no extra run and gives the
   project its first comparison of the two.
 
-Taken into DEC-200 (epic 10 task definition, proposed): C.
+Taken into DEC-200 (epic 10 task definition): C.
 
 ### 2. Outlines
 
@@ -133,7 +133,7 @@ shared image out of the score, which would leave 20 of 514 distinct images.
   the shares are approximate). The group is still tested for the findings, by every fold's model.
   Epic 1 already has these images in its test split (D5).
 
-Taken into DEC-201 (epic 10 dataset preparation, proposed): B.
+Taken into DEC-201 (epic 10 dataset preparation): B.
 
 ### 6. Number of folds
 
@@ -165,16 +165,15 @@ admitted in stage 1.
 
 ## Conclusion
 
-Two proposed decisions carry the options taken:
+Two decisions carry the options taken:
 [DEC-200](../decisions/DEC-200-epic10-task-definition-image-heads-outline-channels-kidney-target.md)
 (epic 10 task definition: image-level heads, outline channels, the kidney outline as a target) and
 [DEC-201](../decisions/DEC-201-epic10-dataset-preparation-three-folds-open-kidney-group-held-out.md)
-(epic 10 dataset preparation: three folds, the copy of Open Kidney held out, public sets). Both wait
-for the user. No board task is created before they are accepted.
+(epic 10 dataset preparation: three folds, the copy of Open Kidney held out, public sets). The user accepted both, and DEC-197 (label layers, no severity grade), on 2026-12-11 ("ok").
 
 ## Open questions
 
-1. For the user: accept or change DEC-197 (label layers, proposed), DEC-200 and DEC-201.
+1. Answered on 2026-12-11: the user accepted DEC-197 (label layers, no severity grade), DEC-200 and DEC-201.
 2. Outside the scope of epic 10, for the user: rule 8 of
    [DEC-193](../decisions/DEC-193-epic1-public-hold-out-aul-group-to-test-sample-file-v4-retrain.md)
    (epic 1 public hold-out) says Open Kidney has no copy in 261023; the match shows 494 exact copies

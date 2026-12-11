@@ -1,7 +1,7 @@
 ---
 id: DEC-197
 title: Epic 10 - a reference type tag on every result, hydronephrosis without a severity grade, every finding also scored alone, no candidate sets and no uncertain output in stage 1
-status: proposed
+status: accepted
 area: [labeling, training]
 created: 2026-12-10
 from: [DIS-112]
@@ -10,7 +10,7 @@ superseded_by:
 ---
 # DEC-197: Epic 10 - label layers, no severity grade and no candidate sets in stage 1
 
-**Status: proposed.** Drafted on the user's "ok" of 2026-12-10 to have the rest of the reference
+**Status: accepted** by the user on 2026-12-11 ("ok", as written). Drafted on the user's "ok" of 2026-12-10 to have the rest of the reference
 standard and reader ambiguity topic of epic 10 (kidney disease ultrasound diagnosis; [TASK-429](../../backlog/tasks/task-429%20-%20Decide-epic-10-reference-standard-and-reader-ambiguity-what-nephritis-is-the-label-layers-ordered-severity-pairs-B-mode-cannot-separate-contested-crops-DEC-170.md), decide
 reference standard and reader ambiguity) written as a proposed decision. The discussion is
 [DIS-112](../discussions/DIS-112-epic10-reference-standard-rest-severity-pairs-label-layers.md) (the
@@ -32,7 +32,7 @@ new name of the epic 10 term "area ratio", proposed in row T429-3 of
 between datasource groups; 31% of the finding crops carry two or more findings; and for three of the
 four pairs that B-mode cannot separate, the label of 261023 already is the parent class.
 
-## Decision (proposed)
+## Decision
 
 1. **Every result line carries a reference type tag**, as rule 4 of
    [DEC-173](DEC-173-epic9-reference-standard-reader-ambiguity.md) (epic 9 reference standard) does

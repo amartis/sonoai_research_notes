@@ -1,7 +1,7 @@
 ---
 id: DEC-201
 title: Epic 10 dataset preparation and splitting - three folds over whole datasource groups by a seeded search, the copy of Open Kidney held out of all training, the largest stone group in the folds, 261023 only in the baseline and the public stone set as one comparison run
-status: proposed
+status: accepted
 area: [datasets, training]
 created: 2026-12-10
 from: [DIS-114]
@@ -10,7 +10,7 @@ superseded_by:
 ---
 # DEC-201: Epic 10 - dataset preparation: three folds, the copy of Open Kidney held out, public sets
 
-**Status: proposed.** Drafted in a research assistant session (`/assist`, theory mode) on 2026-12-10
+**Status: accepted** by the user on 2026-12-11 ("ok", as written). Drafted in a research assistant session (`/assist`, theory mode) on 2026-12-10
 for [TASK-424](../../backlog/tasks/task-424%20-%20Decide-epic-10-dataset-preparation-and-splitting-public-sets-admitted-for-training-folds-over-whole-datasource-groups-the-largest-stone-group-open-and-closed-negatives-where-a-mixed-pool-is-stored-DEC-170.md)
 (decide dataset preparation and splitting of epic 10, kidney disease ultrasound diagnosis). The
 discussion is [DIS-114](../discussions/DIS-114-epic10-task-definition-and-dataset-preparation-topics.md)
@@ -31,13 +31,13 @@ fact: a whole datasource group of 261023 is a copy of Open Kidney (the public ki
 which [DEC-194](DEC-194-epic10-open-kidney-sealed-test-set-not-training.md) (Open Kidney is a sealed
 test set, accepted 2026-12-10) had sealed before the match was known (fact D5 of DIS-114).
 
-## Decision (proposed)
+## Decision
 
 1. **The samples** are the kidney crops kept by DEC-192 and DEC-196: 10,521 crops, each with a state
    per finding (positive, closed negative, unknown; fact D1). Training and scoring both use closed
    negatives only; an unknown state is masked (rule 3 of
    [DEC-200](DEC-200-epic10-task-definition-image-heads-outline-channels-kidney-target.md), epic 10
-   task definition, proposed). The six crops that are negative for all five findings and have no
+   task definition). The six crops that are negative for all five findings and have no
    kidney outline are left out: the mission is about images that show a kidney. Assumption: this
    session's choice.
 2. **The copy of Open Kidney is held out of all training.** The datasource group of 261023 whose 494
