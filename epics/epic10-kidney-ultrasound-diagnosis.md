@@ -165,8 +165,8 @@ State: open, decided in part. The labeler lbld01 answered all nine questions, 1 
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-420 (Epic 10 fingerprint match: kidney images of 261023 against the public kidney sets and the public sets among themselves, exact and near; match table in derived/ (DEC-170 rule 5)) | dev01 | none found | - | - | - |
-| TASK-485 (Epic 10 kidney count after DEC-192 and DEC-196: findings, closed negatives and crops with an unknown finding per datasource group, findings alone, whole-group folds again; dataset record) | dev01 | none found | - | - | - |
+| TASK-420 (Epic 10 fingerprint match: kidney images of 261023 against the public kidney sets and the public sets among themselves, exact and near; match table in derived/ (DEC-170 rule 5)) | dev01 | claude/dev01/data-t420-public-match | 2026-12-11 02:22 | no | no next step in the last note; it begins: [dev02/assist-epic10] 2026-12-10: all four public kidney sets are now in the common box public folder: the stone set, UR... |
+| TASK-485 (Epic 10 kidney count after DEC-192 and DEC-196: findings, closed negatives and crops with an unknown finding per datasource group, findings alone, whole-group folds again; dataset record) | @data | claude/dev01/data-t485-kidney-counts | 2026-12-11 02:34 | yes | no next step in the last note; it begins: [dev01/data-t485-kidney-counts] Step 5: changed. scripts/check.sh ran on the final code: 3,489 passed, 1 failed (tests/t... |
 
 *Table: work in progress on epic 10, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
