@@ -168,7 +168,7 @@ State: decided on 2026-12-11, with the mapping of the URI-CAD findings decided i
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-056 (Disease tasks for crops whose organ is not outlined (kidney disease projects)) | Triage | triage |
-| TASK-518 (Epic 10 training sample files of the three folds: the sample table of TASK-505 joined with its fold assignment for the segmentation reader, with datasource_group and test_fold columns, and their enc1 copies (found in TASK-515)) | Triage | triage; no touches: line |
+| TASK-518 (Epic 10 fold roles in the sample reader: Data.fold_roles reads the split of fold N from role_fold<N> of the sample table v1 (TASK-505) in memory; synthetic tests (found in TASK-515)) | Triage | triage |
 
 *Table: the 2 board tasks with the label epic10 and no topic label of a topic block on this page, 2 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
@@ -178,7 +178,7 @@ State: decided on 2026-12-11, with the mapping of the URI-CAD findings decided i
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-515 (Epic 10 per-crop scores and the per-crop score record: head scores, scores read from pixels, any finding, Dice per channel, validation AUC per epoch and the chosen epoch; synthetic tests (DEC-203 rule 18)) | dev02 | claude/dev02/method-t515-kidney-score | 2026-12-11 09:09 | yes | no next step in the last note; it begins: [dev02/method-t515-kidney-score] Step 4: done. Record size: 5,600 synthetic samples give 3,448,051 bytes (616 bytes per ... |
+| TASK-515 (Epic 10 per-crop scores and the per-crop score record: head scores, scores read from pixels, any finding, Dice per channel, validation AUC per epoch and the chosen epoch; synthetic tests (DEC-203 rule 18)) | dev02 | claude/dev02/method-t515-kidney-score | 2026-12-11 09:15 | yes, differs from local | no next step in the last note; it begins: [dev02/method-t515-kidney-score] Step 4: done. Record size: 5,600 synthetic samples give 3,448,051 bytes (616 bytes per ... |
 | TASK-423 (Decide: epic 10 model task definition and disease scope - one score per finding, outlines for a tiny and a diffuse finding, the kidney outline, the area ratio, which types stage 2 adds (DEC-170)) | - | none found | - | - | - |
 | TASK-424 (Decide: epic 10 dataset preparation and splitting - public sets admitted for training, folds over whole datasource groups, the largest stone group, open and closed negatives, where a mixed pool is stored (DEC-170)) | - | none found | - | - | - |
 | TASK-425 (Decide: epic 10 metrics - score and final bar per finding, any finding with and without nephritis, intervals over datasource groups, outline score (DEC-170)) | - | none found | - | - | - |
