@@ -4,13 +4,13 @@ title: Epic 9 round 1 - one run of fold 1 at seed 0 (DINOv3 ConvNeXt-B with U-Ne
 status: planned
 created: 2026-12-10
 from: [DEC-188]
-related: [DEC-168, DEC-171, DEC-175, DEC-176, DEC-186, DEC-187, DEC-198, DEC-199, DIS-107, DIS-113]
+related: [DEC-168, DEC-171, DEC-175, DEC-176, DEC-186, DEC-187, DEC-198, DEC-199, DEC-206, DIS-107, DIS-113]
 ---
 # EXP-013: Epic 9 round 1 - fold 1 at seed 0, the first held-out result on BUS-BRA
 
 Board task: [TASK-491 (epic 9 round 1: this record, then one RunPod run of fold 1 at seed 0)](../../backlog/tasks/task-491%20-%20Epic-9-round-1-experiment-record-before-the-run-then-one-RunPod-run-of-fold-1-at-seed-0-results-fetched-and-recorded-DEC-188-rule-6.md).
 
-**Run finished on 2026-12-11; validation part written, test part not.** The test split is not opened yet; one finding needs the user first ([the abscess class fills the background](#the-abscess-class-fills-the-background)). Rewritten on 2026-12-11 for [DEC-198](../decisions/DEC-198-epic9-two-checkpoint-pools-bus-uclm-validation.md) (epic 9, two checkpoint pools; accepted): two checkpoint pools, the public set BUS-UCLM as second validation split, lesion-free training images drawn more often. The recipe is merged ([TASK-501](../../backlog/tasks/task-501%20-%20Epic-9-recipe-v2-two-pools-lesion-free-sampling-DEC-198.md), epic 9 recipe with two pools) and the user approved the cost (up to 4.50 US dollars).
+**Run finished on 2026-12-11; validation part written, test part not.** The lesion-present score was corrected on validation before any test value was opened ([below](#the-lesion-present-score-was-corrected-dec-206)). Rewritten on 2026-12-11 for [DEC-198](../decisions/DEC-198-epic9-two-checkpoint-pools-bus-uclm-validation.md) (epic 9, two checkpoint pools; accepted): two checkpoint pools, the public set BUS-UCLM as second validation split, lesion-free training images drawn more often. The recipe is merged ([TASK-501](../../backlog/tasks/task-501%20-%20Epic-9-recipe-v2-two-pools-lesion-free-sampling-DEC-198.md), epic 9 recipe with two pools) and the user approved the cost (up to 4.50 US dollars).
 
 - Date: first written 2026-12-10, rewritten 2026-12-11 for DEC-198, both before any run started (the research_notes commits are the proof); run: 2026-12-11, 20 epochs
 - Code commit: `8fbf6e34`
@@ -21,7 +21,7 @@ Board task: [TASK-491 (epic 9 round 1: this record, then one RunPod run of fold 
 Writing standard: [docs/writing.md](../../docs/writing.md) ([DEC-021](../decisions/DEC-021-communication-and-research-writing-standards.md), communication and research writing standards).
 Aggregates only: no images, file names, sample numbers or identifiers; the sets named are public sets.
 
-**Terms used.** *Epic 9* = breast ultrasound diagnosis: a lesion outline and a malignancy score ([DEC-168](../decisions/DEC-168-epic9-mission-breast-lesion-diagnosis.md), epic 9 mission). *BUS-BRA* = the public set that is the test split of fold 1; *BUSI_WHU* = the public set that is its validation split. *Datasource group* = datasources joined because they share images; the letters A to J are those of the [fold record](../datasets/261023/breast_e9_folds.md). *Source class* = benign, malignant or normal as the datasource states it, not a label of this project's labelers. *Malignancy score* = the malignant share of the benign plus malignant probability over the predicted lesion (rule 1 of [DEC-186](../decisions/DEC-186-epic9-metrics.md), epic 9 metrics). *Lesion-present score* = the mean of the 50 highest values of 1 minus the background probability (rule 16 of DEC-186, finding the lesion). *AUC* = area under the receiver operating characteristic curve, malignant images as positives. *Malignancy pool* and *abnormal pool* = the two ways a run chooses a checkpoint (rule 1 of DEC-198, two checkpoint pools); *chosen checkpoint* without a pool named = the malignancy pool's. *BUS-UCLM* = the public set that is the second validation split; its *unmarked images* are those whose label file states no measurement marks. *BCMID* = the public set scored after training for normal against abnormal ([DEC-199](../decisions/DEC-199-epic9-bcmid-second-test-normal-against-abnormal.md), BCMID as a second test). *Case* = the patient grouping of BUS-BRA.
+**Terms used.** *Epic 9* = breast ultrasound diagnosis: a lesion outline and a malignancy score ([DEC-168](../decisions/DEC-168-epic9-mission-breast-lesion-diagnosis.md), epic 9 mission). *BUS-BRA* = the public set that is the test split of fold 1; *BUSI_WHU* = the public set that is its validation split. *Datasource group* = datasources joined because they share images; the letters A to J are those of the [fold record](../datasets/261023/breast_e9_folds.md). *Source class* = benign, malignant or normal as the datasource states it, not a label of this project's labelers. *Malignancy score* = the malignant share of the benign plus malignant probability over the predicted lesion (rule 1 of [DEC-186](../decisions/DEC-186-epic9-metrics.md), epic 9 metrics). *Lesion-present score* = the mean of the 50 highest values of the benign plus malignant lesion probability (rule 16 of DEC-186, finding the lesion, as point 1 of [DEC-206](../decisions/DEC-206-epic9-abscess-ignored-in-scores.md), abscess ignored in the scores, changed it on 2026-12-11). *AUC* = area under the receiver operating characteristic curve, malignant images as positives. *Malignancy pool* and *abnormal pool* = the two ways a run chooses a checkpoint (rule 1 of DEC-198, two checkpoint pools); *chosen checkpoint* without a pool named = the malignancy pool's. *BUS-UCLM* = the public set that is the second validation split; its *unmarked images* are those whose label file states no measurement marks. *BCMID* = the public set scored after training for normal against abnormal ([DEC-199](../decisions/DEC-199-epic9-bcmid-second-test-normal-against-abnormal.md), BCMID as a second test). *Case* = the patient grouping of BUS-BRA.
 
 ## Question / hypothesis
 
@@ -137,7 +137,7 @@ Validation first; the test part is to be filled. Nothing below this line was kno
 
 ### Validation part
 
-Written on 2026-12-11 from the validation and training files only. Exploratory, one seed. Validation chose the checkpoints, so every value at a chosen epoch is optimistic.
+Written on 2026-12-11 from the validation and training files only; the lesion-present score and the predicted regions are those of the rescored records (DEC-206, abscess ignored in the scores). Exploratory, one seed. Validation chose the checkpoints, so every value at a chosen epoch is optimistic.
 
 **Method.** Values are recomputed from the per-image records with the functions of `src/sonoai/evaluation/epic9_report.py` (the epic 9 report). That report has no path without test records, so its validation functions were called one by one. All intervals are 95% confidence intervals by percentile bootstrap over patients (2,000 replicates, seed 0): 816 patients of BUSI_WHU, 37 patient codes of BUS-UCLM (36 on its unmarked images). Patient codes and measurement marks come from version 3 of the epic 9 sample table, read only, by the report's own join; no replicate was left out. With 36 or 37 codes the BUS-UCLM intervals are rough. A threshold from validation is kept fixed in every replicate, while the specificity at a sensitivity fits its threshold again.
 
@@ -146,32 +146,32 @@ Written on 2026-12-11 from the validation and training files only. Exploratory, 
 1. **Integrity:** the SHA-256 in the run folder equals that of version 3 of the sample file; 20 of 20 epochs (3,480 steps); all logged loss values that are not test values are finite; BUS-UCLM was scored at every epoch. The run folder names no code commit (the field is empty), so the commit in the header cannot be confirmed from it.
 2. **Outline:** BUSI_WHU mean Dice rose from 0.703 to 0.862 at epoch 8, then stayed between 0.835 and 0.864.
 3. **Class:** BUSI_WHU AUC reached 0.719 at epoch 2, then moved between 0.698 and 0.785 without a trend, while the training split's AUC rose from 0.903 (epoch 5) to 0.998 (epoch 20). BUSI_WHU loss was lowest at epoch 8.
-4. **Chosen epochs:** malignancy pool epoch 11, the highest AUC of the 11 epochs with a mean Dice of at least 0.844 (best 0.864 minus 0.02). Epoch 9 has a higher AUC (0.785) but a Dice of 0.835, outside the margin. Abnormal pool: epoch 9, then 7 and 12.
+4. **Chosen epochs:** malignancy pool epoch 11, the highest AUC of the 11 epochs with a mean Dice of at least 0.844 (best 0.864 minus 0.02). Epoch 9 has a higher AUC (0.785) but a Dice of 0.835, outside the margin. Abnormal pool, chosen again from the 8 kept epochs: epoch 9, then 7 and 12, as before.
 
-Table 5. Validation and training values per epoch. "Lesion-present AUC": lesion against normal images on the 515 unmarked BUS-UCLM images. Training split: unaugmented, every 5 epochs. "Training loss" is the mean of the logged step losses, with augmentation. M = chosen by the malignancy pool; A = chosen by the abnormal pool.
+Table 5. Validation and training values per epoch. "Lesion-present AUC": lesion against normal images on the 515 unmarked BUS-UCLM images, rescored under DEC-206 (abscess ignored in the scores), for the kept epochs only. Training split: unaugmented, every 5 epochs. "Training loss" is the mean of the logged step losses, with augmentation. M = chosen by the malignancy pool; A = chosen by the abnormal pool.
 
 | Epoch | BUSI_WHU mean Dice (n = 927) | BUSI_WHU AUC (n = 927) | BUSI_WHU loss | BUS-UCLM lesion-present AUC (n = 515) | Training loss | Training split mean Dice (n = 5,367) | Training split AUC (n = 4,002) |
 |---|---|---|---|---|---|---|---|
-| 1 | 0.703 | 0.617 | 0.404 | 0.824 | 0.479 | | |
-| 2 | 0.764 | 0.719 | 0.358 | 0.839 | 0.435 | | |
-| 3 | 0.762 | 0.698 | 0.371 | 0.868 | 0.426 | | |
-| 4 | 0.807 | 0.735 | 0.340 | 0.876 | 0.410 | | |
-| 5 | 0.798 | 0.734 | 0.348 | 0.896 | 0.395 | 0.741 | 0.903 |
-| 6 | 0.830 | 0.732 | 0.331 | 0.896 | 0.384 | | |
+| 1 | 0.703 | 0.617 | 0.404 | not rescored | 0.479 | | |
+| 2 | 0.764 | 0.719 | 0.358 | not rescored | 0.435 | | |
+| 3 | 0.762 | 0.698 | 0.371 | not rescored | 0.426 | | |
+| 4 | 0.807 | 0.735 | 0.340 | not rescored | 0.410 | | |
+| 5 | 0.798 | 0.734 | 0.348 | not rescored | 0.395 | 0.741 | 0.903 |
+| 6 | 0.830 | 0.732 | 0.331 | not rescored | 0.384 | | |
 | 7 | 0.830 | 0.740 | 0.338 | 0.925 | 0.373 | | |
-| 8 | 0.862 | 0.742 | 0.327 | 0.866 | 0.367 | | |
-| 9 (A) | 0.835 | 0.785 | 0.337 | 0.937 | 0.361 | | |
-| 10 | 0.848 | 0.743 | 0.351 | 0.904 | 0.353 | 0.834 | 0.985 |
-| 11 (M) | 0.861 | 0.769 | 0.331 | 0.899 | 0.348 | | |
-| 12 | 0.858 | 0.721 | 0.345 | 0.920 | 0.343 | | |
-| 13 | 0.864 | 0.712 | 0.358 | 0.894 | 0.339 | | |
-| 14 | 0.841 | 0.722 | 0.359 | 0.907 | 0.335 | | |
-| 15 | 0.857 | 0.730 | 0.355 | 0.893 | 0.333 | 0.881 | 0.998 |
-| 16 | 0.859 | 0.757 | 0.349 | 0.895 | 0.328 | | |
-| 17 | 0.859 | 0.744 | 0.354 | 0.901 | 0.329 | | |
-| 18 | 0.861 | 0.742 | 0.349 | 0.898 | 0.327 | | |
-| 19 | 0.861 | 0.736 | 0.355 | 0.891 | 0.326 | | |
-| 20 | 0.862 | 0.736 | 0.353 | 0.895 | 0.324 | 0.892 | 0.998 |
+| 8 | 0.862 | 0.742 | 0.327 | 0.896 | 0.367 | | |
+| 9 (A) | 0.835 | 0.785 | 0.337 | 0.944 | 0.361 | | |
+| 10 | 0.848 | 0.743 | 0.351 | not rescored | 0.353 | 0.834 | 0.985 |
+| 11 (M) | 0.861 | 0.769 | 0.331 | 0.913 | 0.348 | | |
+| 12 | 0.858 | 0.721 | 0.345 | 0.923 | 0.343 | | |
+| 13 | 0.864 | 0.712 | 0.358 | 0.920 | 0.339 | | |
+| 14 | 0.841 | 0.722 | 0.359 | not rescored | 0.335 | | |
+| 15 | 0.857 | 0.730 | 0.355 | not rescored | 0.333 | 0.881 | 0.998 |
+| 16 | 0.859 | 0.757 | 0.349 | not rescored | 0.328 | | |
+| 17 | 0.859 | 0.744 | 0.354 | not rescored | 0.329 | | |
+| 18 | 0.861 | 0.742 | 0.349 | 0.917 | 0.327 | | |
+| 19 | 0.861 | 0.736 | 0.355 | not rescored | 0.326 | | |
+| 20 | 0.862 | 0.736 | 0.353 | 0.916 | 0.324 | 0.892 | 0.998 |
 
 #### Malignancy pool: BUSI_WHU at epoch 11
 
@@ -207,10 +207,10 @@ Table 8. Detection thresholds of the lesion-present score: the highest value at 
 
 | Checkpoint | Epoch | Detection threshold |
 |---|---|---|
-| Abnormal pool, chosen | 9 | 0.996400731 |
-| Abnormal pool, second | 7 | 0.989524674 |
-| Abnormal pool, third | 12 | 0.996431082 |
-| Malignancy pool, chosen | 11 | 0.996352888 |
+| Abnormal pool, chosen | 9 | 0.938761530 |
+| Abnormal pool, second | 7 | 0.914981037 |
+| Abnormal pool, third | 12 | 0.960115480 |
+| Malignancy pool, chosen | 11 | 0.968469858 |
 
 #### Abnormal pool: BUS-UCLM
 
@@ -218,51 +218,45 @@ Table 9. Lesion-present score on BUS-UCLM, with the 95% confidence interval (boo
 
 | Measure | Images | Epoch 9 (chosen) | Epoch 7 | Epoch 12 | Epoch 11 (malignancy pool) |
 |---|---|---|---|---|---|
-| AUC, lesion against normal | unmarked | 0.937 (0.907 to 0.961) | 0.925 (0.888 to 0.954) | 0.920 (0.887 to 0.948) | 0.899 (0.865 to 0.931) |
-| Specificity at sensitivity 0.90 | unmarked | 82.5% (64.2 to 92.6) | 82.5% (64.5 to 90.9) | 79.1% (61.6 to 91.2) | 81.5% (66.4 to 89.0) |
-| Specificity at sensitivity 0.95 | unmarked | 64.6% (48.7 to 84.5) | 66.1% (25.9 to 86.2) | 61.6% (20.3 to 80.2) | 68.3% (16.1 to 81.6) |
-| Specificity at sensitivity 0.98 | unmarked | 53.6% (22.4 to 76.8) | 30.4% (7.9 to 73.6) | 37.7% (15.2 to 66.3) | 19.7% (5.2 to 71.2) |
-| Specificity at the detection threshold | unmarked | 93.0% (90.5 to 95.3) | 91.8% (88.4 to 94.3) | 92.3% (89.1 to 95.2) | 88.0% (83.7 to 91.9) |
-| Detection rate at the detection threshold | unmarked | 77.2% (65.1 to 88.0) | 76.3% (67.4 to 86.6) | 73.7% (65.2 to 83.5) | 79.8% (71.4 to 88.6) |
-| ... benign | unmarked | 74.7% (57.7 to 89.1) | 72.2% (62.1 to 84.9) | 68.4% (59.3 to 80.3) | 77.2% (67.0 to 88.7) |
-| ... malignant | unmarked | 82.9% (70.3 to 94.4) | 85.7% (71.9 to 100.0) | 85.7% (73.5 to 96.5) | 85.7% (73.5 to 96.5) |
-| AUC, lesion against normal | all | 0.950 (0.933 to 0.964) | 0.937 (0.917 to 0.954) | 0.935 (0.915 to 0.952) | 0.916 (0.893 to 0.938) |
-| Specificity at sensitivity 0.90 | all | 89.0% (80.9 to 92.7) | 86.8% (78.3 to 90.5) | 88.3% (76.2 to 91.1) | 84.4% (78.1 to 89.6) |
-| Specificity at sensitivity 0.95 | all | 80.0% (62.2 to 86.4) | 74.6% (49.1 to 86.4) | 73.9% (60.3 to 85.8) | 75.9% (64.9 to 83.5) |
-| Specificity at sensitivity 0.98 | all | 60.0% (41.1 to 78.2) | 47.3% (11.5 to 73.0) | 59.3% (17.6 to 72.5) | 64.6% (8.0 to 74.4) |
-| Specificity at the detection threshold | all | 92.9% (90.4 to 95.2) | 91.7% (88.4 to 94.1) | 92.0% (88.9 to 94.8) | 87.6% (83.2 to 91.3) |
-| Detection rate at the detection threshold | all | 82.5% (76.3 to 88.6) | 80.7% (76.0 to 85.8) | 78.5% (72.4 to 84.7) | 84.8% (79.6 to 90.1) |
-| ... benign | all | 80.4% (72.2 to 88.6) | 79.1% (73.1 to 85.6) | 73.2% (65.5 to 80.2) | 81.7% (75.6 to 88.3) |
-| ... malignant | all | 87.1% (79.2 to 94.0) | 84.3% (76.5 to 92.6) | 90.0% (83.0 to 96.3) | 91.4% (84.4 to 97.7) |
+| AUC, lesion against normal | unmarked | 0.944 (0.918 to 0.966) | 0.925 (0.888 to 0.957) | 0.923 (0.885 to 0.953) | 0.913 (0.872 to 0.949) |
+| Specificity at sensitivity 0.90 | unmarked | 80.8% (67.0 to 92.1) | 79.3% (65.3 to 89.9) | 80.8% (59.0 to 88.3) | 77.8% (61.4 to 87.6) |
+| Specificity at sensitivity 0.95 | unmarked | 67.8% (54.6 to 82.7) | 67.1% (26.7 to 81.5) | 58.1% (18.9 to 81.3) | 61.8% (11.2 to 79.0) |
+| Specificity at sensitivity 0.98 | unmarked | 58.4% (48.3 to 76.7) | 31.4% (1.6 to 72.8) | 22.4% (12.2 to 68.9) | 13.7% (2.7 to 64.8) |
+| Specificity at the detection threshold | unmarked | 93.3% (90.9 to 95.4) | 90.8% (87.5 to 93.3) | 91.0% (87.8 to 93.8) | 90.0% (87.2 to 92.5) |
+| Detection rate at the detection threshold | unmarked | 81.6% (73.7 to 89.9) | 78.9% (70.1 to 88.4) | 80.7% (72.6 to 88.4) | 79.8% (70.6 to 88.1) |
+| ... benign | unmarked | 81.0% (71.7 to 91.8) | 77.2% (66.7 to 90.0) | 81.0% (69.8 to 90.9) | 81.0% (69.3 to 91.2) |
+| ... malignant | unmarked | 82.9% (66.7 to 96.0) | 82.9% (68.5 to 96.6) | 80.0% (68.8 to 92.9) | 77.1% (60.0 to 92.3) |
+| AUC, lesion against normal | all | 0.956 (0.940 to 0.970) | 0.940 (0.918 to 0.958) | 0.937 (0.912 to 0.956) | 0.933 (0.904 to 0.953) |
+| Specificity at sensitivity 0.90 | all | 85.1% (79.0 to 94.2) | 82.9% (76.9 to 89.7) | 82.9% (72.7 to 89.8) | 82.7% (72.2 to 88.9) |
+| Specificity at sensitivity 0.95 | all | 79.5% (65.1 to 83.7) | 75.6% (51.2 to 83.6) | 72.7% (56.2 to 82.2) | 66.1% (58.8 to 80.6) |
+| Specificity at sensitivity 0.98 | all | 63.7% (51.0 to 79.6) | 49.5% (15.1 to 72.8) | 56.6% (16.2 to 72.5) | 58.0% (7.2 to 67.3) |
+| Specificity at the detection threshold | all | 92.9% (90.7 to 94.9) | 90.5% (87.3 to 92.9) | 90.7% (87.5 to 93.5) | 89.5% (86.7 to 92.0) |
+| Detection rate at the detection threshold | all | 86.1% (80.2 to 91.4) | 83.4% (78.0 to 88.7) | 83.9% (77.7 to 89.4) | 83.0% (76.1 to 88.9) |
+| ... benign | all | 85.6% (79.3 to 92.0) | 83.0% (76.1 to 89.7) | 85.0% (77.3 to 91.1) | 85.0% (76.6 to 91.1) |
+| ... malignant | all | 87.1% (73.2 to 96.8) | 84.3% (75.3 to 93.9) | 81.4% (70.5 to 92.3) | 78.6% (65.2 to 89.3) |
 
-- **Unmarked images at the detection threshold, epoch 9:** 373 of 401 normal images were not called abnormal, and 88 of 114 lesion images were (59 of 79 benign, 29 of 35 malignant).
-- **The detection threshold did not carry over:** fitted for 95.0% of the lesion images on BUSI_WHU, it called 82.5% of those of BUS-UCLM abnormal at epoch 9, and 77.2% of the unmarked ones.
+- **Unmarked images at the detection threshold, epoch 9:** 374 of 401 normal images were not called abnormal, and 93 of 114 lesion images were (64 of 79 benign, 29 of 35 malignant).
+- **The detection threshold did not carry over:** fitted for 95.0% of the lesion images on BUSI_WHU, it called 86.1% of those of BUS-UCLM abnormal at epoch 9, and 81.6% of the unmarked ones.
 
-#### The abscess class fills the background
+Table 10. Finding each lesion (rule 16 of DEC-186, finding the lesion), with the 95% confidence interval (bootstrap over patients). A reference lesion is found when a predicted region overlaps it with an intersection over union of at least 0.1. False alarms: predicted regions that match no reference lesion.
 
-Not on the list of the plan; found while checking the predicted abscess pixels. **At epoch 11 the model predicts abscess on a median of 73.7% of the image, in all 927 BUSI_WHU images.** The benign and malignant outline is not touched by this; everything that counts "any class but background" is.
+| Images | Measure | Epoch 9 (abnormal pool) | Epoch 11 (malignancy pool) |
+|---|---|---|---|
+| BUSI_WHU (n = 927) | Reference lesions found | 919 of 981, 93.7% (92.2 to 95.1) | 929 of 981, 94.7% (93.2 to 96.1) |
+| BUSI_WHU (n = 927) | False alarms per image | 0.074 (0.051 to 0.101) | 0.040 (0.026 to 0.055) |
+| BUSI_WHU, images with a found lesion | Mean Dice | 0.852 (0.844 to 0.859), n = 908 | 0.866 (0.860 to 0.872), n = 921 |
+| BUS-UCLM lesion images (n = 223) | Reference lesions found | 215 of 239, 90.0% (86.4 to 93.3) | 219 of 239, 91.6% (87.2 to 95.3) |
+| BUS-UCLM lesion images (n = 223) | False alarms per image | 0.076 (0.033 to 0.134) | 0.184 (0.098 to 0.292) |
+| BUS-UCLM normal images (n = 410) | False alarms per image | 0.256 (0.199 to 0.325) | 0.766 (0.669 to 0.870) |
+| BUS-UCLM normal images (n = 410) | Images with no false alarm | 335, 81.7% (77.9 to 85.1) | 214, 52.2% (46.9 to 57.0) |
 
-Table 10. Images with any predicted abscess pixel, and the median share of the image predicted as abscess.
+#### The lesion-present score was corrected (DEC-206)
 
-| Images | Epoch | Abscess state in training | Images with abscess pixels | Median share of the image |
-|---|---|---|---|---|
-| BUSI_WHU (n = 927) | 11 | (validation) unknown | 927 (100%) | 73.7% |
-| BUSI_WHU (n = 927) | 9 | (validation) unknown | 917 (98.9%) | 72.4% |
-| BUS-UCLM lesion images (n = 223) | 9 | (validation) unknown | 209 (93.7%) | |
-| BUS-UCLM normal images (n = 410) | 9 | (validation) absent | 80 (19.5%) | 0.0% |
-| Training, abscess unknown (n = 5,367) | 20 | unknown | 99.9% | 67.3% |
-| Training, abscess outlined (n = 140) | 20 | positive | 100% | 16.8% (outline itself 16.4%) |
-| Training, lesion-free (n = 92) | 20 | absent | 1 (1.1%) | 0.0% |
-
-Consequences on validation:
-
-1. **The lesion-present score** (1 minus the background probability) counts abscess pixels as lesion. On all BUS-UCLM images at epoch 9, the area predicted as abscess alone separates lesion from normal images with an AUC of 0.926, against 0.950 for the score; all 29 normal images called abnormal hold abscess pixels. The score therefore partly measures "looks like a training image of unknown abscess state".
-2. **The detection thresholds of Table 8 are saturated** (0.990 to 0.996).
-3. **The lines per lesion of rule 16 of DEC-186 (finding the lesion) are not usable for this run:** 198 of 981 BUSI_WHU reference lesions are "found" at epoch 9 (182 at epoch 11), although the mean Dice is 0.835 (0.861), because the abscess area merges with the lesion into one predicted region.
+The first validation reading found the old definition faulty: it counted every class but background, and the model predicts abscess on most of the image (a median of 73.7% of the pixels on BUSI_WHU at epoch 11). [DEC-206](../decisions/DEC-206-epic9-abscess-ignored-in-scores.md) (abscess ignored in the scores, accepted on 2026-12-11) counts benign and malignant lesion only and reports no abscess result. The change and the new choice of checkpoint were made on validation, before any test value of the chosen checkpoints was opened. Only the 8 kept epochs (7, 8, 9, 11, 12, 13, 18 and 20) could be rescored, so the abnormal pool chose among these and not among all 20. The malignancy score, the outline and the malignancy pool's choice did not change (BUSI_WHU AUC and mean Dice reproduced exactly).
 
 #### The six signs of Table 4
 
-Table 11. The proposed signs against the recipe (proposals, not accepted), checked at epoch 11.
+Table 11. The proposed signs against the recipe (proposals, not accepted), checked at epoch 11. None uses the lesion-present score, so DEC-206 (abscess ignored in the scores) leaves them unchanged: none was seen.
 
 | Sign | Value | Seen? |
 |---|---|---|
@@ -282,8 +276,7 @@ To be filled.
 Validation only; the test part is to be filled.
 
 1. **The outline trains; the class generalises weakly.** With a training AUC of 0.998 (epoch 20) against 0.71 to 0.77 on BUSI_WHU from epoch 10 on, the malignancy score has learned its training sets. At a sensitivity of 0.95 it spares 19.8% of the benign images, and it is not shown to be better than the lesion's share of the image alone.
-2. **Why the abscess class may fill the background: read from the target rule, not tested.** In `src/sonoai/tasks/seg_breast.py` (the target of each pixel), where the abscess state is unknown (5,367 of 5,599 training images), rule 3 of [DEC-171](../decisions/DEC-171-epic9-model-task-definition-disease-scope.md) (epic 9 task definition, training target per label state) allows background and abscess alike outside the outline, so by its formula the loss does not tell them apart there. Table 10 fits this; no test was made that it is the cause.
-3. **Open question for the user, before the test split is opened:** whether the rule 16 lines (finding the lesion) and BCMID are read as planned from this run, or the recipe is changed first. Runs with the same target and loss can be expected to show the same.
+2. **Finding the lesion works better on normal images from the abnormal pool's checkpoint** (81.7% without a false alarm, against 52.2% for the malignancy pool's), at the same share of lesions found. Why the abscess class fills the background is read from the target rule in `src/sonoai/tasks/seg_breast.py` (an unknown abscess state allows background or abscess outside the outline), not tested.
 
 ## Limitations
 
