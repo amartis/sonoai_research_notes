@@ -71,7 +71,7 @@ State: decided 2026-12-04, [DEC-175](../decisions/DEC-175-epic9-dataset-preparat
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-405 (Decide: epic 9 dataset preparation and splitting - public sets admitted for training, the source class of 261023 as a table, joined sources, leave-one-source-out and patient grouping, duplicates, where the mixed pool is stored (DEC-168)) | Review | the user's review |
-| TASK-487 (Epic 9: download the public set BUS-UCLM (breast ultrasound with normal images) to the common box public folder, with its dataset record (DEC-186 rule 16)) | To Do | nothing (ready) |
+| TASK-487 (Epic 9: download the public set BUS-UCLM (breast ultrasound with normal images) to the common box public folder, with its dataset record (DEC-186 rule 16)) | To Do | claimed by dev01 (ID ledger) |
 | TASK-489 (Epic 9 fold table command for all folds: rebuild fold 1, write folds 2 to 7 and the final fold, refuse a scored-apart pair whose test group no fold tests (found in TASK-440, split from TASK-456)) | Triage | triage; no touches: line |
 | TASK-400 (Epic 9 breast count on 261023 index v2: tumor, abscess and no-disease per policy, datasource group and image size, the source class read from the path against the labelers' answers; dataset record (DEC-168)) | Done | - |
 | TASK-401 (Epic 9 inventory of the downloaded public breast sets: images, patients, classes, BI-RADS, masks and reference standard from each set's own metadata files; BUS-BRA id per patient or per image; BUS-CoT categories after unpacking (DEC-168)) | Done | - |
@@ -167,9 +167,10 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-414 (Epic 9: add BrEaST (public breast set, sealed external test set) to the catalog's list of public sources, after TASK-392 (epic 4 hepatitis public sets)) | Triage | triage; no touches: line |
+| TASK-494 (Epic 9 breast score test fails at 6 CPU threads: test_evaluate_breast_end_to_end_and_routing compares stored billionths exactly) | Triage | triage |
 | TASK-413 (Epic 9: download the public set BrEaST (breast lesions, The Cancer Imaging Archive) to the common box public folder as the sealed external test set, with its dataset record (DEC-168 rule 5, DEC-141, DEC-142)) | Done | - |
 
-*Table: the 2 board tasks with the label epic9 and no topic label of a topic block on this page, 1 open and 1 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 3 board tasks with the label epic9 and no topic label of a topic block on this page, 2 open and 1 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
@@ -186,6 +187,7 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 | TASK-408 (Decide: epic 9 optimisation - balancing across sources of different size, loss weights of outline and malignancy, augmentation for small images, run length, machine, seeds, number of leave-one-source-out runs (DEC-168)) | - | none found | - | - | - |
 | TASK-409 (Decide: epic 9 benchmark - the sealed external set and its download, published results under matching splits, open-weight models on machine01, the reader line from BI-RADS against biopsy, the BUSI leak report (DEC-168)) | - | none found | - | - | - |
 | TASK-410 (Decide: epic 9 reference standard and reader ambiguity - what each label layer is worth, samples where source and labelers disagree, BI-RADS as an ordered side target, candidate sets, an uncertain band (DEC-168)) | - | none found | - | - | - |
+| TASK-487 (Epic 9: download the public set BUS-UCLM (breast ultrasound with normal images) to the common box public folder, with its dataset record (DEC-186 rule 16)) | dev01 | none found | - | - | - |
 
 *Table: work in progress on epic 9, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
