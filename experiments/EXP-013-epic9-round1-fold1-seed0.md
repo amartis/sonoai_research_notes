@@ -139,7 +139,7 @@ Validation first; the test part is to be filled. Nothing below this line was kno
 
 Written on 2026-12-11 from the validation and training files only. Exploratory, one seed. Validation chose the checkpoints, so every value at a chosen epoch is optimistic.
 
-**Method.** Values are recomputed from the per-image records with the functions of `src/sonoai/evaluation/epic9_report.py` (the epic 9 report). That report has no path without test records, so its validation functions were called one by one. Intervals on BUSI_WHU are 95% confidence intervals by percentile bootstrap over **images** (2,000 replicates, seed 0), provisional and too narrow: the records hold no patient codes (927 images, 816 patients). **No interval is given on BUS-UCLM:** the report refuses one without patient codes, and 633 images of 37 codes are far from independent. Both need patient codes from the sample table, which was not read for this part.
+**Method.** Values are recomputed from the per-image records with the functions of `src/sonoai/evaluation/epic9_report.py` (the epic 9 report). That report has no path without test records, so its validation functions were called one by one. All intervals are 95% confidence intervals by percentile bootstrap over patients (2,000 replicates, seed 0): 816 patients of BUSI_WHU, 37 patient codes of BUS-UCLM (36 on its unmarked images). Patient codes and measurement marks come from version 3 of the epic 9 sample table, read only, by the report's own join; no replicate was left out. With 36 or 37 codes the BUS-UCLM intervals are rough. A threshold from validation is kept fixed in every replicate, while the specificity at a sensitivity fits its threshold again.
 
 #### Run integrity and curves
 
@@ -175,18 +175,18 @@ Table 5. Validation and training values per epoch. "Lesion-present AUC": lesion 
 
 #### Malignancy pool: BUSI_WHU at epoch 11
 
-Table 6. Malignancy score and outline on BUSI_WHU at epoch 11, with the image-bootstrap 95% confidence interval. Positives: malignant images.
+Table 6. Malignancy score and outline on BUSI_WHU at epoch 11, with the 95% confidence interval (bootstrap over patients). Positives: malignant images.
 
 | Measure | All (n = 927) | Benign (n = 560) | Malignant (n = 367) |
 |---|---|---|---|
-| AUC, malignancy score | 0.769 (0.736 to 0.799) | | |
-| AUC, lesion's share of the image alone | 0.741 (0.709 to 0.773) | | |
-| Difference of the two AUC (paired) | 0.029 (-0.014 to 0.069) | | |
-| Rank correlation of score and share | 0.284 (0.230 to 0.339) | | |
-| Mean Dice | 0.861 (0.853 to 0.867) | 0.862 (0.854 to 0.870) | 0.858 (0.845 to 0.870) |
-| Median Dice | 0.887 (0.882 to 0.892) | 0.886 (0.879 to 0.890) | 0.889 (0.882 to 0.896) |
-| Images with Dice below 0.5 | 14, 1.5% (0.8 to 2.3) | 5, 0.9% (0.2 to 1.8) | 9, 2.5% (1.0 to 4.1) |
-| Images marked "no lesion predicted" | 3, 0.3% | 3, 0.5% | 0 |
+| AUC, malignancy score | 0.769 (0.729 to 0.808) | | |
+| AUC, lesion's share of the image alone | 0.741 (0.703 to 0.777) | | |
+| Difference of the two AUC (paired) | 0.029 (-0.021 to 0.079) | | |
+| Rank correlation of score and share | 0.284 (0.228 to 0.342) | | |
+| Mean Dice | 0.861 (0.853 to 0.868) | 0.862 (0.853 to 0.870) | 0.858 (0.844 to 0.872) |
+| Median Dice | 0.887 (0.882 to 0.892) | 0.886 (0.879 to 0.891) | 0.889 (0.882 to 0.896) |
+| Images with Dice below 0.5 | 14, 1.5% (0.7 to 2.4) | 5, 0.9% (0.2 to 1.8) | 9, 2.5% (0.9 to 4.3) |
+| Images marked "no lesion predicted" | 3, 0.3% (0.0 to 0.8) | 3, 0.5% (0.0 to 1.2) | 0 |
 
 #### Thresholds fitted on validation
 
@@ -196,12 +196,12 @@ Table 7. Thresholds of the malignancy score (epoch 11). An image is called malig
 
 | Threshold | Rule | Value | Sensitivity | Specificity |
 |---|---|---|---|---|
-| Operating point | sensitivity at least 0.95 | 0.016701562 | 95.1% | 19.8% (16.5 to 23.1) |
-| Human reader's sensitivity | sensitivity at least 0.932 | 0.022321172 | 93.5% | 25.7% (22.1 to 29.3) |
-| Lower zone | sensitivity at least 0.98 | 0.009085108 | 98.1% | 5.7% |
-| Upper zone | specificity at least 0.95 | 0.973678243 | 34.3% | 95.0% |
+| Operating point | sensitivity at least 0.95 | 0.016701562 | 95.1% (92.2 to 97.5) | 19.8% (16.5 to 23.1) |
+| Human reader's sensitivity | sensitivity at least 0.932 | 0.022321172 | 93.5% (90.1 to 96.4) | 25.7% (22.2 to 29.4) |
+| Lower zone | sensitivity at least 0.98 | 0.009085108 | 98.1% (96.4 to 99.5) | 5.7% (3.9 to 7.8) |
+| Upper zone | specificity at least 0.95 | 0.973678243 | 34.3% (28.4 to 40.7) | 95.0% (93.1 to 96.8) |
 
-The zones hold 39 images (low; 17.9% malignant), 734 (uncertain, 79.2% of all; 31.9% malignant) and 154 (high; 81.8% malignant).
+The zones hold 39 images (low; 17.9% malignant, 5.3 to 32.4), 734 (uncertain, 79.2% of all; 31.9% malignant, 26.5 to 37.1) and 154 (high; 81.8% malignant, 75.3 to 87.7).
 
 Table 8. Detection thresholds of the lesion-present score: the highest value at or above which at least 95% of the 927 BUSI_WHU lesion images lie (95.04% at each). Each checkpoint has its own.
 
@@ -214,25 +214,29 @@ Table 8. Detection thresholds of the lesion-present score: the highest value at 
 
 #### Abnormal pool: BUS-UCLM
 
-Table 9. Lesion-present score on BUS-UCLM, point values (no interval, see Method). "Unmarked": 114 lesion and 401 normal images; "all": 223 lesion and 410 normal. The specificity at a sensitivity is fitted on the same images, so it measures the ranking, not a threshold in use. At the detection threshold of Table 8: "detection rate" = lesion images called abnormal; "specificity" = normal images not called abnormal.
+Table 9. Lesion-present score on BUS-UCLM, with the 95% confidence interval (bootstrap over patient codes). "Unmarked": 114 lesion and 401 normal images; "all": 223 lesion and 410 normal. The specificity at a sensitivity is fitted on the same images, so it measures the ranking, not a threshold in use. At the detection threshold of Table 8: "detection rate" = lesion images called abnormal; "specificity" = normal images not called abnormal.
 
 | Measure | Images | Epoch 9 (chosen) | Epoch 7 | Epoch 12 | Epoch 11 (malignancy pool) |
 |---|---|---|---|---|---|
-| AUC, lesion against normal | unmarked | 0.937 | 0.925 | 0.920 | 0.899 |
-| Specificity at sensitivity 0.90 | unmarked | 82.5% | 82.5% | 79.1% | 81.5% |
-| Specificity at sensitivity 0.95 | unmarked | 64.6% | 66.1% | 61.6% | 68.3% |
-| Specificity at sensitivity 0.98 | unmarked | 53.6% | 30.4% | 37.7% | 19.7% |
-| AUC, lesion against normal | all | 0.950 | 0.937 | 0.935 | 0.916 |
-| Specificity at sensitivity 0.90 | all | 89.0% | 86.8% | 88.3% | 84.4% |
-| Specificity at sensitivity 0.95 | all | 80.0% | 74.6% | 73.9% | 75.9% |
-| Specificity at sensitivity 0.98 | all | 60.0% | 47.3% | 59.3% | 64.6% |
-| Specificity at the detection threshold | all | 92.9% (381 of 410) | 91.7% (376) | 92.0% (377) | 87.6% (359) |
-| Detection rate at the detection threshold | all | 82.5% (184 of 223) | 80.7% (180) | 78.5% (175) | 84.8% (189) |
-| ... benign | all | 80.4% (123 of 153) | 79.1% (121) | 73.2% (112) | 81.7% (125) |
-| ... malignant | all | 87.1% (61 of 70) | 84.3% (59) | 90.0% (63) | 91.4% (64) |
+| AUC, lesion against normal | unmarked | 0.937 (0.907 to 0.961) | 0.925 (0.888 to 0.954) | 0.920 (0.887 to 0.948) | 0.899 (0.865 to 0.931) |
+| Specificity at sensitivity 0.90 | unmarked | 82.5% (64.2 to 92.6) | 82.5% (64.5 to 90.9) | 79.1% (61.6 to 91.2) | 81.5% (66.4 to 89.0) |
+| Specificity at sensitivity 0.95 | unmarked | 64.6% (48.7 to 84.5) | 66.1% (25.9 to 86.2) | 61.6% (20.3 to 80.2) | 68.3% (16.1 to 81.6) |
+| Specificity at sensitivity 0.98 | unmarked | 53.6% (22.4 to 76.8) | 30.4% (7.9 to 73.6) | 37.7% (15.2 to 66.3) | 19.7% (5.2 to 71.2) |
+| Specificity at the detection threshold | unmarked | 93.0% (90.5 to 95.3) | 91.8% (88.4 to 94.3) | 92.3% (89.1 to 95.2) | 88.0% (83.7 to 91.9) |
+| Detection rate at the detection threshold | unmarked | 77.2% (65.1 to 88.0) | 76.3% (67.4 to 86.6) | 73.7% (65.2 to 83.5) | 79.8% (71.4 to 88.6) |
+| ... benign | unmarked | 74.7% (57.7 to 89.1) | 72.2% (62.1 to 84.9) | 68.4% (59.3 to 80.3) | 77.2% (67.0 to 88.7) |
+| ... malignant | unmarked | 82.9% (70.3 to 94.4) | 85.7% (71.9 to 100.0) | 85.7% (73.5 to 96.5) | 85.7% (73.5 to 96.5) |
+| AUC, lesion against normal | all | 0.950 (0.933 to 0.964) | 0.937 (0.917 to 0.954) | 0.935 (0.915 to 0.952) | 0.916 (0.893 to 0.938) |
+| Specificity at sensitivity 0.90 | all | 89.0% (80.9 to 92.7) | 86.8% (78.3 to 90.5) | 88.3% (76.2 to 91.1) | 84.4% (78.1 to 89.6) |
+| Specificity at sensitivity 0.95 | all | 80.0% (62.2 to 86.4) | 74.6% (49.1 to 86.4) | 73.9% (60.3 to 85.8) | 75.9% (64.9 to 83.5) |
+| Specificity at sensitivity 0.98 | all | 60.0% (41.1 to 78.2) | 47.3% (11.5 to 73.0) | 59.3% (17.6 to 72.5) | 64.6% (8.0 to 74.4) |
+| Specificity at the detection threshold | all | 92.9% (90.4 to 95.2) | 91.7% (88.4 to 94.1) | 92.0% (88.9 to 94.8) | 87.6% (83.2 to 91.3) |
+| Detection rate at the detection threshold | all | 82.5% (76.3 to 88.6) | 80.7% (76.0 to 85.8) | 78.5% (72.4 to 84.7) | 84.8% (79.6 to 90.1) |
+| ... benign | all | 80.4% (72.2 to 88.6) | 79.1% (73.1 to 85.6) | 73.2% (65.5 to 80.2) | 81.7% (75.6 to 88.3) |
+| ... malignant | all | 87.1% (79.2 to 94.0) | 84.3% (76.5 to 92.6) | 90.0% (83.0 to 96.3) | 91.4% (84.4 to 97.7) |
 
-- **Not given: both measures at the detection threshold on the unmarked images.** The records do not say which images are marked. By the counts, the specificity there at epoch 9 lies between 92.8% (372 of 401) and 95.0% (381 of 401).
-- **The detection threshold did not carry over:** fitted for 95.0% of the lesion images on BUSI_WHU, it called 82.5% of those of BUS-UCLM abnormal at epoch 9.
+- **Unmarked images at the detection threshold, epoch 9:** 373 of 401 normal images were not called abnormal, and 88 of 114 lesion images were (59 of 79 benign, 29 of 35 malignant).
+- **The detection threshold did not carry over:** fitted for 95.0% of the lesion images on BUSI_WHU, it called 82.5% of those of BUS-UCLM abnormal at epoch 9, and 77.2% of the unmarked ones.
 
 #### The abscess class fills the background
 
@@ -266,7 +270,7 @@ Table 11. The proposed signs against the recipe (proposals, not accepted), check
 | 2. Chosen epoch 6 or earlier | epoch 11 (abnormal pool: 9) | no |
 | 3. Dice at epoch 20 more than 0.05 below the best, training split still rising | 0.002 below (0.862 against 0.864); training split rising (0.881 at epoch 15, 0.892 at 20) | no |
 | 4. Best mean Dice at epoch 19 or 20 | epoch 13 | no |
-| 5. AUC of the score at most 0.02 above that of the lesion's share | 0.029 above (-0.014 to 0.069) | no, but the interval holds 0.02 and 0 |
+| 5. AUC of the score at most 0.02 above that of the lesion's share | 0.029 above (-0.021 to 0.079) | no, but the interval holds 0.02 and 0 |
 | 6. More than 10% of images marked "no lesion predicted" | 3 of 927, 0.3% | no |
 
 ### Test part (BUS-BRA and BCMID)
@@ -278,7 +282,7 @@ To be filled.
 Validation only; the test part is to be filled.
 
 1. **The outline trains; the class generalises weakly.** With a training AUC of 0.998 (epoch 20) against 0.71 to 0.77 on BUSI_WHU from epoch 10 on, the malignancy score has learned its training sets. At a sensitivity of 0.95 it spares 19.8% of the benign images, and it is not shown to be better than the lesion's share of the image alone.
-2. **Why the abscess class fills the background.** Where the abscess state is unknown (5,367 of 5,599 training images), rule 3 of [DEC-171](../decisions/DEC-171-epic9-model-task-definition-disease-scope.md) (epic 9 task definition, training target per label state) allows background and abscess alike outside the outline, so the loss does not tell them apart there. Table 10 fits this; it was not tested by a run.
+2. **Why the abscess class may fill the background: read from the target rule, not tested.** In `src/sonoai/tasks/seg_breast.py` (the target of each pixel), where the abscess state is unknown (5,367 of 5,599 training images), rule 3 of [DEC-171](../decisions/DEC-171-epic9-model-task-definition-disease-scope.md) (epic 9 task definition, training target per label state) allows background and abscess alike outside the outline, so by its formula the loss does not tell them apart there. Table 10 fits this; no test was made that it is the cause.
 3. **Open question for the user, before the test split is opened:** whether the rule 16 lines (finding the lesion) and BCMID are read as planned from this run, or the recipe is changed first. Runs with the same target and loss can be expected to show the same.
 
 ## Limitations
