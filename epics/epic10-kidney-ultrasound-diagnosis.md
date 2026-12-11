@@ -167,7 +167,7 @@ State: decided on 2026-12-11, with the mapping of the URI-CAD findings decided i
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-518 (Epic 10 fold roles in the sample reader: Data.fold_roles reads the split of fold N from role_fold<N> of the sample table v1 (TASK-505) in memory; synthetic tests (found in TASK-515)) | In Progress | its work |
+| TASK-518 (Epic 10 fold roles in the sample reader: Data.fold_roles reads the split of fold N from role_fold<N> of the sample table v1 (TASK-505) in memory; synthetic tests (found in TASK-515)) | Review | the user's review |
 | TASK-056 (Disease tasks for crops whose organ is not outlined (kidney disease projects)) | Triage | triage |
 
 *Table: the 2 board tasks with the label epic10 and no topic label of a topic block on this page, 2 open and 0 Done; written by scripts/epic_status.py, do not edit.*
@@ -178,8 +178,7 @@ State: decided on 2026-12-11, with the mapping of the URI-CAD findings decided i
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-516 (Epic 10 report: AUC over three folds, 95% confidence interval over datasource groups, three-way verdict, operating point, the lines of every result table, curves, and the trial of the interval; synthetic tests (DEC-203)) | dev02 | claude/dev02/method-t516-report | 2026-12-11 09:33 | no | no next step in the last note; it begins: [dev02/assist] 2026-12-11, from the TASK-515 code review: DEC-203 rule 18 (per-sample score record) names the held-out c... |
-| TASK-518 (Epic 10 fold roles in the sample reader: Data.fold_roles reads the split of fold N from role_fold<N> of the sample table v1 (TASK-505) in memory; synthetic tests (found in TASK-515)) | dev02 | claude/dev02/method-t518-fold-roles | 2026-12-11 09:30 | yes | scripts/check.sh, tick criteria, Review. |
+| TASK-516 (Epic 10 report: AUC over three folds, 95% confidence interval over datasource groups, three-way verdict, operating point, the lines of every result table, curves, and the trial of the interval; synthetic tests (DEC-203)) | dev02 | claude/dev02/method-t516-report | 2026-12-11 09:42 | yes | no next step in the last note; it begins: [dev02/method-t516-report] Step 1: done. src/sonoai/evaluation/epic10_report.py: measures (five findings, any finding, a... |
 | TASK-423 (Decide: epic 10 model task definition and disease scope - one score per finding, outlines for a tiny and a diffuse finding, the kidney outline, the area ratio, which types stage 2 adds (DEC-170)) | - | none found | - | - | - |
 | TASK-424 (Decide: epic 10 dataset preparation and splitting - public sets admitted for training, folds over whole datasource groups, the largest stone group, open and closed negatives, where a mixed pool is stored (DEC-170)) | - | none found | - | - | - |
 | TASK-425 (Decide: epic 10 metrics - score and final bar per finding, any finding with and without nephritis, intervals over datasource groups, outline score (DEC-170)) | - | none found | - | - | - |
@@ -187,6 +186,7 @@ State: decided on 2026-12-11, with the mapping of the URI-CAD findings decided i
 | TASK-427 (Decide: epic 10 optimisation - balancing across datasource groups and findings, loss weights, augmentation, folds and seeds, the machine (DEC-170)) | - | none found | - | - | - |
 | TASK-428 (Decide: epic 10 benchmark - the sealed external test set, whether a part of it opens for new types, comparable published numbers, open-weight models, the human line (DEC-170)) | - | none found | - | - | - |
 | TASK-429 (Decide: epic 10 reference standard and reader ambiguity - what nephritis is, the label layers, ordered severity, pairs B-mode cannot separate, contested crops (DEC-170)) | - | none found | - | - | - |
+| TASK-518 (Epic 10 fold roles in the sample reader: Data.fold_roles reads the split of fold N from role_fold<N> of the sample table v1 (TASK-505) in memory; synthetic tests (found in TASK-515)) | @method | claude/dev02/method-t518-fold-roles | 2026-12-11 09:45 | yes | the lead's merge. |
 
 *Table: work in progress on epic 10, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
