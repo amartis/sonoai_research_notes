@@ -71,9 +71,8 @@ State: decided 2026-12-04, [DEC-175](../decisions/DEC-175-epic9-dataset-preparat
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-405 (Decide: epic 9 dataset preparation and splitting - public sets admitted for training, the source class of 261023 as a table, joined sources, leave-one-source-out and patient grouping, duplicates, where the mixed pool is stored (DEC-168)) | Review | the user's review |
-| TASK-487 (Epic 9: download the public set BUS-UCLM (breast ultrasound with normal images) to the common box public folder, with its dataset record (DEC-186 rule 16)) | Review | the user's review |
 | TASK-502 (Decide: BCMID as second epic 9 test with normal images (DIS-113)) | Review | the user's review |
-| TASK-496 (Epic 9: match BUS-UCLM and BCMID against the breast images (DEC-198, DEC-199)) | To Do | dependency TASK-487 is Review; dependency TASK-503 is To Do |
+| TASK-496 (Epic 9: match BUS-UCLM and BCMID against the breast images (DEC-198, DEC-199)) | To Do | dependency TASK-503 is To Do |
 | TASK-499 (Epic 9: sample table v2 and fold 1 files with BUS-UCLM (DEC-198)) | To Do | dependency TASK-496 is To Do; dependency TASK-497 is In Progress |
 | TASK-503 (Epic 9: dataset record of the public set BCMID (DEC-199)) | To Do | nothing (ready) |
 | TASK-489 (Epic 9 fold table command for all folds: rebuild fold 1, write folds 2 to 7 and the final fold, refuse a scored-apart pair whose test group no fold tests (found in TASK-440, split from TASK-456)) | Triage | triage; no touches: line |
@@ -90,8 +89,9 @@ State: decided 2026-12-04, [DEC-175](../decisions/DEC-175-epic9-dataset-preparat
 | TASK-440 (Epic 9 fold 1 file: run the fold maker on the epic 9 sample table with BUS-BRA as the test split and BUSI_WHU as the validation split; counts per role, class and datasource group (DEC-175 rules 9, 10, 13)) | Done | - |
 | TASK-456 (Epic 9 training sample file of fold 1: join of the sample table and the fold table for the segmentation reader, with its encrypted copy (found in TASK-440)) | Done | - |
 | TASK-474 (Epic 9: find normal breast ultrasound images in public sets for the normal-against-abnormal test and validation, counts per public set; if too few, propose a new split (DEC-186 rule 16)) | Done | - |
+| TASK-487 (Epic 9: download the public set BUS-UCLM (breast ultrasound with normal images) to the common box public folder, with its dataset record (DEC-186 rule 16)) | Done | - |
 
-*Table: the 20 board tasks with labels epic9 and topic-data, 7 open and 13 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 20 board tasks with labels epic9 and topic-data, 6 open and 14 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-data:end -->
 
 ### Metrics
@@ -197,7 +197,6 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 | TASK-408 (Decide: epic 9 optimisation - balancing across sources of different size, loss weights of outline and malignancy, augmentation for small images, run length, machine, seeds, number of leave-one-source-out runs (DEC-168)) | - | none found | - | - | - |
 | TASK-409 (Decide: epic 9 benchmark - the sealed external set and its download, published results under matching splits, open-weight models on machine01, the reader line from BI-RADS against biopsy, the BUSI leak report (DEC-168)) | - | none found | - | - | - |
 | TASK-410 (Decide: epic 9 reference standard and reader ambiguity - what each label layer is worth, samples where source and labelers disagree, BI-RADS as an ordered side target, candidate sets, an uncertain band (DEC-168)) | - | none found | - | - | - |
-| TASK-487 (Epic 9: download the public set BUS-UCLM (breast ultrasound with normal images) to the common box public folder, with its dataset record (DEC-186 rule 16)) | dev01 | claude/dev01/infra-t487-bus-uclm | 2026-12-11 03:49 | yes | no next step in the last note; it begins: [dev01/infra-t487-bus-uclm] Correction to Step 1: the 123 aria2 control files were removed by the coordinator (they came... |
 | TASK-502 (Decide: BCMID as second epic 9 test with normal images (DIS-113)) | @data | none found | - | - | - |
 
 *Table: work in progress on epic 9, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
