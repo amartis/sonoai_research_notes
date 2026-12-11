@@ -102,7 +102,6 @@ State: decided on 2026-12-10: the user accepted [DEC-186](../decisions/DEC-186-e
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-406 (Decide: epic 9 metrics - malignancy score and final bar, the high-sensitivity operating point, intervals over patients and sources, outline score, results per reference type (DEC-168)) | Review | the user's review |
-| TASK-507 (Epic 9: mask reader accepts single-colour masks (BUS-UCLM)) | Review | the user's review |
 | TASK-475 (Epic 9 per-image scores for seg_breast_v1: malignancy score, lesion-present score, Dice and detection per lesion in a per-image record, validation AUC and mean Dice per epoch; synthetic tests (DEC-186 rules 1, 10, 16)) | Done | - |
 | TASK-476 (Epic 9 fold maker: a fold with no test group for the final models, and a datasource group left out of training and scored in one fold; synthetic tests (DEC-186 rules 8, 15)) | Done | - |
 | TASK-477 (Epic 9 checkpoint selection: among the epochs within 0.02 of the best validation mean Dice, the one with the highest validation AUC; synthetic tests (DEC-186 rule 13)) | Done | - |
@@ -112,8 +111,9 @@ State: decided on 2026-12-10: the user accepted [DEC-186](../decisions/DEC-186-e
 | TASK-498 (Epic 9: two checkpoint pools in one run (DEC-198 rules 1, 2)) | Done | - |
 | TASK-500 (Epic 9 report: both chosen checkpoints (DEC-198 rules 5, 6)) | Done | - |
 | TASK-504 (Epic 9: score chosen checkpoints on a set outside the folds (DEC-199)) | Done | - |
+| TASK-507 (Epic 9: mask reader accepts single-colour masks (BUS-UCLM)) | Done | - |
 
-*Table: the 11 board tasks with labels epic9 and topic-metrics, 2 open and 9 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 11 board tasks with labels epic9 and topic-metrics, 1 open and 10 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-metrics:end -->
 
 ### Training model choice
@@ -137,7 +137,7 @@ State: decided on 2026-12-10: the user accepted [DEC-188](../decisions/DEC-188-e
 | --- | --- | --- |
 | TASK-491 (Epic 9 round 1: experiment record before the run, then one RunPod run of fold 1 at seed 0, results fetched and recorded (DEC-188 rule 6)) | In Progress | its work |
 | TASK-408 (Decide: epic 9 optimisation - balancing across sources of different size, loss weights of outline and malignancy, augmentation for small images, run length, machine, seeds, number of leave-one-source-out runs (DEC-168)) | Review | the user's review |
-| TASK-501 (Epic 9 recipe v2: two pools, lesion-free sampling (DEC-198)) | To Do | dependency TASK-499 is In Progress; dependency TASK-507 is Review |
+| TASK-501 (Epic 9 recipe v2: two pools, lesion-free sampling (DEC-198)) | To Do | dependency TASK-499 is In Progress |
 | TASK-488 (Epic 9 recipe and RunPod plans for round 1: fold 1, seed 0, DINOv3 ConvNeXt-B with U-Net decoder, fit-scale 512, sampling over benign, malignant and abscess (DEC-187, DEC-188)) | Done | - |
 | TASK-490 (Epic 9: public images and masks on the RunPod pod - list with SHA-256, copy from machine01, check on the pod, SONOAI_PUBLIC_DATA_ROOT in run.sh, runbook section (DEC-188 consequences)) | Done | - |
 
@@ -199,7 +199,6 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 | TASK-409 (Decide: epic 9 benchmark - the sealed external set and its download, published results under matching splits, open-weight models on machine01, the reader line from BI-RADS against biopsy, the BUSI leak report (DEC-168)) | - | none found | - | - | - |
 | TASK-410 (Decide: epic 9 reference standard and reader ambiguity - what each label layer is worth, samples where source and labelers disagree, BI-RADS as an ordered side target, candidate sets, an uncertain band (DEC-168)) | - | none found | - | - | - |
 | TASK-502 (Decide: BCMID as second epic 9 test with normal images (DIS-113)) | @data | none found | - | - | - |
-| TASK-507 (Epic 9: mask reader accepts single-colour masks (BUS-UCLM)) | dev01 | claude/dev01/method-t507-masks | 2026-12-11 05:25 | yes | no next step in the last note; it begins: [dev01/method-t507-masks] Step 1: done. to_mask reads a mask with one non-zero channel and one value as its non-black pi... |
 
 *Table: work in progress on epic 9, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
