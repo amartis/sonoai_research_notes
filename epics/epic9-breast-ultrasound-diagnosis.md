@@ -101,10 +101,10 @@ State: decided on 2026-12-10: the user accepted [DEC-186](../decisions/DEC-186-e
 <!-- epic-status:topic-metrics:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-498 (Epic 9: two checkpoint pools in one run (DEC-198 rules 1, 2)) | In Progress | its work |
 | TASK-406 (Decide: epic 9 metrics - malignancy score and final bar, the high-sensitivity operating point, intervals over patients and sources, outline score, results per reference type (DEC-168)) | Review | the user's review |
-| TASK-500 (Epic 9 report: both chosen checkpoints (DEC-198 rules 5, 6)) | To Do | dependency TASK-498 is In Progress |
-| TASK-504 (Epic 9: score chosen checkpoints on a set outside the folds (DEC-199)) | To Do | dependency TASK-498 is In Progress; dependency TASK-500 is To Do |
+| TASK-498 (Epic 9: two checkpoint pools in one run (DEC-198 rules 1, 2)) | Review | the user's review |
+| TASK-500 (Epic 9 report: both chosen checkpoints (DEC-198 rules 5, 6)) | To Do | dependency TASK-498 is Review |
+| TASK-504 (Epic 9: score chosen checkpoints on a set outside the folds (DEC-199)) | To Do | dependency TASK-498 is Review; dependency TASK-500 is To Do |
 | TASK-475 (Epic 9 per-image scores for seg_breast_v1: malignancy score, lesion-present score, Dice and detection per lesion in a per-image record, validation AUC and mean Dice per epoch; synthetic tests (DEC-186 rules 1, 10, 16)) | Done | - |
 | TASK-476 (Epic 9 fold maker: a fold with no test group for the final models, and a datasource group left out of training and scored in one fold; synthetic tests (DEC-186 rules 8, 15)) | Done | - |
 | TASK-477 (Epic 9 checkpoint selection: among the epochs within 0.02 of the best validation mean Dice, the one with the highest validation AUC; synthetic tests (DEC-186 rule 13)) | Done | - |
@@ -136,7 +136,7 @@ State: decided on 2026-12-10: the user accepted [DEC-188](../decisions/DEC-188-e
 | --- | --- | --- |
 | TASK-491 (Epic 9 round 1: experiment record before the run, then one RunPod run of fold 1 at seed 0, results fetched and recorded (DEC-188 rule 6)) | In Progress | its work |
 | TASK-408 (Decide: epic 9 optimisation - balancing across sources of different size, loss weights of outline and malignancy, augmentation for small images, run length, machine, seeds, number of leave-one-source-out runs (DEC-168)) | Review | the user's review |
-| TASK-501 (Epic 9 recipe v2: two pools, lesion-free sampling (DEC-198)) | To Do | dependency TASK-498 is In Progress; dependency TASK-499 is To Do |
+| TASK-501 (Epic 9 recipe v2: two pools, lesion-free sampling (DEC-198)) | To Do | dependency TASK-498 is Review; dependency TASK-499 is To Do |
 | TASK-488 (Epic 9 recipe and RunPod plans for round 1: fold 1, seed 0, DINOv3 ConvNeXt-B with U-Net decoder, fit-scale 512, sampling over benign, malignant and abscess (DEC-187, DEC-188)) | Done | - |
 | TASK-490 (Epic 9: public images and masks on the RunPod pod - list with SHA-256, copy from machine01, check on the pod, SONOAI_PUBLIC_DATA_ROOT in run.sh, runbook section (DEC-188 consequences)) | Done | - |
 
@@ -188,7 +188,6 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
 | TASK-491 (Epic 9 round 1: experiment record before the run, then one RunPod run of fold 1 at seed 0, results fetched and recorded (DEC-188 rule 6)) | dev02 | claude/dev02/exp-t491-round1 | 2026-12-10 13:01 | yes, not local | no next step in the last note; it begins: [dev02/exp-t491-round1] Step 1: done. EXP-013 (epic 9 round 1: one run of fold 1 at seed 0) written before any run, rese... |
-| TASK-498 (Epic 9: two checkpoint pools in one run (DEC-198 rules 1, 2)) | dev01 | claude/dev01/method-t498-two-pools | 2026-12-11 04:00 | no | no next step in the last note; it begins: [dev01/assist-epic9] 2026-12-10, input from TASK-497 (second validation split): the split is named normal_abnormal; the ... |
 | TASK-503 (Epic 9: dataset record of the public set BCMID (DEC-199)) | dev01 | none found | - | - | - |
 | TASK-403 (Decide: epic 9 questions for the labelers of the breast labeling project - what tumor covered, cysts, whether the source class was visible, the samples where source and labelers disagree (DEC-168)) | - | none found | - | - | - |
 | TASK-404 (Decide: epic 9 model task definition and disease scope - outline and malignancy score in one model or two stages, abscess and normal as side classes, lesion types beyond benign and malignant (DEC-168)) | - | none found | - | - | - |
@@ -198,6 +197,7 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 | TASK-408 (Decide: epic 9 optimisation - balancing across sources of different size, loss weights of outline and malignancy, augmentation for small images, run length, machine, seeds, number of leave-one-source-out runs (DEC-168)) | - | none found | - | - | - |
 | TASK-409 (Decide: epic 9 benchmark - the sealed external set and its download, published results under matching splits, open-weight models on machine01, the reader line from BI-RADS against biopsy, the BUSI leak report (DEC-168)) | - | none found | - | - | - |
 | TASK-410 (Decide: epic 9 reference standard and reader ambiguity - what each label layer is worth, samples where source and labelers disagree, BI-RADS as an ordered side target, candidate sets, an uncertain band (DEC-168)) | - | none found | - | - | - |
+| TASK-498 (Epic 9: two checkpoint pools in one run (DEC-198 rules 1, 2)) | dev01 | claude/dev01/method-t498-two-pools | 2026-12-11 04:09 | yes | no next step in the last note; it begins: [dev01/method-t498-two-pools] Step 4: done CHECK_WORKERS=3 scripts/check.sh passed in full mode, 3640 tests passed, 4 sk... |
 | TASK-502 (Decide: BCMID as second epic 9 test with normal images (DIS-113)) | @data | none found | - | - | - |
 
 *Table: work in progress on epic 9, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
