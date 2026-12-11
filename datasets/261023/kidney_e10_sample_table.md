@@ -116,8 +116,8 @@ are complete counts of the dataset version.
 
 Table 1. Near matches of the images of the largest and the second-largest stone group (the two datasource groups with
 the most stone positives) to each other, to other images of their own group, and to all other images of 261023. Distance:
-the Hamming distance of the 64-bit difference hash (dHash, stored and with the EXIF orientation applied, the smallest of
-the four distances); "near" is distance 4 or less, as in the TASK-420 record (epic 10 public kidney match). n = 29,320
+the Hamming distance of the 64-bit difference hash (dHash), the smallest of four distances: stored hash to stored hash,
+stored to oriented, oriented to stored, and oriented to oriented (oriented: the hash with the EXIF orientation applied); "near" is distance 4 or less, as in the TASK-420 record (epic 10 public kidney match). n = 29,320
 images of 261023, all with a fingerprint. Two groups never share a pixel hash (the group rule joins datasources that do),
 so there are no exact matches. The largest group's nearest image in another group is at distance 6 or more (7 images at
 6, 78 at 7).
@@ -130,7 +130,7 @@ over 1,106 in the second-largest, 144 values in both.
 
 **Reading.** The two groups look the same to the fingerprint and to the tables, and unlike every other group: they share
 an origin (the same device or export format at least). Whether they share images cannot be told from a coarse hash
-without the pixels. By rule 7 (origin check) of DEC-201 they go into one fold; the user agreed, and the joined run is the
+without the pixels. By rule 7 (origin check) of DEC-201 (epic 10 dataset preparation) they go into one fold; the user agreed, and the joined run is the
 one written. The run with the groups apart is kept for comparison only.
 
 ## Test folds: joined and apart
@@ -213,7 +213,7 @@ the fold that tests their datasource group; positives / closed negatives / unkno
 contested finding is mostly unknown). No contested crop is in the copy of Open Kidney, so every contested row has a test
 fold.
 
-## Outlines against states (for seg_kidney_v1)
+## Outlines against states (for the task kind seg_kidney_v1 of TASK-506)
 
 The task kind seg_kidney_v1 of [TASK-506](../../../backlog/tasks/task-506%20-%20Epic-10-task-kind-seg_kidney_v1-five-image-targets-with-a-mask-for-an-unknown-finding-four-finding-outline-channels-and-the-kidney-channel-as-sigmoids-masked-loss-derived-any-finding-synthetic-tests-DEC-200.md) (epic 10 kidney segmentation and diagnosis task kind)
 refuses a sample with a positive finding and no outline of that finding, or with an outline of a finding that is not
