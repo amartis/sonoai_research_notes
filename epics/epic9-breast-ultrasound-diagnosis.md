@@ -102,7 +102,7 @@ State: decided on 2026-12-10: the user accepted [DEC-186](../decisions/DEC-186-e
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-406 (Decide: epic 9 metrics - malignancy score and final bar, the high-sensitivity operating point, intervals over patients and sources, outline score, results per reference type (DEC-168)) | Review | the user's review |
-| TASK-521 (Epic 9: ignore abscess in the lesion-present score and the predicted regions, and rescore kept checkpoints on validation (DEC-206)) | To Do | claimed by dev02 (ID ledger) |
+| TASK-521 (Epic 9: ignore abscess in the lesion-present score and the predicted regions, and rescore kept checkpoints on validation (DEC-206)) | Review | the user's review |
 | TASK-475 (Epic 9 per-image scores for seg_breast_v1: malignancy score, lesion-present score, Dice and detection per lesion in a per-image record, validation AUC and mean Dice per epoch; synthetic tests (DEC-186 rules 1, 10, 16)) | Done | - |
 | TASK-476 (Epic 9 fold maker: a fold with no test group for the final models, and a datasource group left out of training and scored in one fold; synthetic tests (DEC-186 rules 8, 15)) | Done | - |
 | TASK-477 (Epic 9 checkpoint selection: among the epochs within 0.02 of the best validation mean Dice, the one with the highest validation AUC; synthetic tests (DEC-186 rule 13)) | Done | - |
@@ -201,8 +201,8 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 | TASK-410 (Decide: epic 9 reference standard and reader ambiguity - what each label layer is worth, samples where source and labelers disagree, BI-RADS as an ordered side target, candidate sets, an uncertain band (DEC-168)) | - | none found | - | - | - |
 | TASK-501 (Epic 9 recipe v2: two pools, lesion-free sampling (DEC-198)) | @method | claude/dev02/method-t501-two-pools | 2026-12-11 06:42 | yes, not local | no next step in the last note; it begins: [dev02/method-t501-two-pools] Step 4: done. CHECK_WORKERS=3 scripts/check.sh passed (fast mode, 3676 passed, 3 skipped).... |
 | TASK-502 (Decide: BCMID as second epic 9 test with normal images (DIS-113)) | @data | none found | - | - | - |
-| TASK-519 (Epic 9 round 3: fold 1 at seeds 1 and 2 on RunPod, results fetched and recorded (DEC-188 rule 6)) | dev02 | none found | - | - | - |
 | TASK-521 (Epic 9: ignore abscess in the lesion-present score and the predicted regions, and rescore kept checkpoints on validation (DEC-206)) | dev02 | none found | - | - | - |
+| TASK-519 (Epic 9 round 3: fold 1 at seeds 1 and 2 on RunPod, results fetched and recorded (DEC-188 rule 6)) | dev02 | none found | - | - | - |
 
 *Table: work in progress on epic 9, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
