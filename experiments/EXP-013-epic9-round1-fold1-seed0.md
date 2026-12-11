@@ -10,12 +10,12 @@ related: [DEC-168, DEC-171, DEC-175, DEC-176, DEC-186, DEC-187, DEC-198, DEC-199
 
 Board task: [TASK-491 (epic 9 round 1: this record, then one RunPod run of fold 1 at seed 0)](../../backlog/tasks/task-491%20-%20Epic-9-round-1-experiment-record-before-the-run-then-one-RunPod-run-of-fold-1-at-seed-0-results-fetched-and-recorded-DEC-188-rule-6.md).
 
-**Not started.** Rewritten on 2026-12-11 for [DEC-198](../decisions/DEC-198-epic9-two-checkpoint-pools-bus-uclm-validation.md) (epic 9, two checkpoint pools; accepted): two checkpoint pools, the public set BUS-UCLM as second validation split, lesion-free training images drawn more often. The recipe is merged ([TASK-501](../../backlog/tasks/task-501%20-%20Epic-9-recipe-v2-two-pools-lesion-free-sampling-DEC-198.md), epic 9 recipe with two pools) and the user approved the cost (up to 4.50 US dollars).
+**Run finished on 2026-12-11; results not written yet.** Rewritten on 2026-12-11 for [DEC-198](../decisions/DEC-198-epic9-two-checkpoint-pools-bus-uclm-validation.md) (epic 9, two checkpoint pools; accepted): two checkpoint pools, the public set BUS-UCLM as second validation split, lesion-free training images drawn more often. The recipe is merged ([TASK-501](../../backlog/tasks/task-501%20-%20Epic-9-recipe-v2-two-pools-lesion-free-sampling-DEC-198.md), epic 9 recipe with two pools) and the user approved the cost (up to 4.50 US dollars).
 
-- Date: first written 2026-12-10, rewritten 2026-12-11 for DEC-198, both before any run started (the research_notes commits are the proof); run: not started
-- Code commit: to be filled at the run (the console log names it)
+- Date: first written 2026-12-10, rewritten 2026-12-11 for DEC-198, both before any run started (the research_notes commits are the proof); run: 2026-12-11, 20 epochs
+- Code commit: `8fbf6e34`
 - Config: recipe `261211_e9_breast_dinov3_unet.fold1_s0` in `configs/train/recipes/seg_breast_v1/261211_e9_breast_dinov3_unet.py`; plan `261211_runpod_l40s_fold1_s0.py` in `configs/train/plans/seg_breast_v1/261211_e9_breast_dinov3_unet/` (the user approved the L40S on 2026-12-11). The older recipe `261210_e9_breast_dinov3_unet` is not run
-- Runs: to be filled (expected name `261211_e9_breast_dinov3_unet.fold1_s0/<plan>/<time>`)
+- Runs: `261211_e9_breast_dinov3_unet.fold1_s0/261211_runpod_l40s_fold1_s0/261211-073622`
 - Data: dataset version 261023 (enc1, the encrypted style, on RunPod) and public images, epic 9 sample file of fold 1, version 3 (SHA-256 `4b6b8f6500bedd9498b640842d926e598f3e8d35fa5b35993ac91d305b4eed48`), split by whole datasource groups
 
 Writing standard: [docs/writing.md](../../docs/writing.md) ([DEC-021](../decisions/DEC-021-communication-and-research-writing-standards.md), communication and research writing standards).
@@ -132,6 +132,8 @@ Table 4. Proposed signs against the recipe.
 ## Results
 
 To be filled after the run, validation first. Nothing below this line was known when the plan above was written.
+
+**Deviation from the reading order.** During the run, a progress check of the session printed the test loss and per-class test scores of epoch 1, before the validation part was written. No choice was made from them.
 
 ## Analysis
 
