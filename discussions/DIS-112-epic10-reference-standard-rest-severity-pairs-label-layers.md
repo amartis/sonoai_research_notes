@@ -1,7 +1,7 @@
 ---
 id: DIS-112
 title: Epic 10 - the rest of the reference standard and reader ambiguity topic - label layers, ordered severity, several findings on one crop, pairs B-mode cannot separate, an uncertain output
-status: open
+status: concluded
 created: 2026-12-10
 outcomes: [DEC-197]
 related: [DIS-108, DIS-097, DEC-170, DEC-192, DEC-195, DEC-196, DEC-173]
@@ -101,10 +101,10 @@ the score read in reports gives the same information. No kidney source for abste
 
 ## Conclusion
 
-Open. The proposals are written as
+Concluded. The proposals are
 [DEC-197](../decisions/DEC-197-epic10-label-layers-no-severity-grade-no-candidate-sets.md) (label
-layers, no severity grade and no candidate sets in stage 1; proposed), for the user to accept or
-change: a reference type tag on every result line; hydronephrosis stays present or absent, with the
+layers, no severity grade and no candidate sets in stage 1), accepted by the user on 2026-12-11
+("ok"): a reference type tag on every result line; hydronephrosis stays present or absent, with the
 area ratio as a cut of the result inside datasource groups (option A), and a grade by the labeler
 left as the user's later choice (option C); every finding's score also reported where it is the only
 finding; no candidate-set target and a table of cross-finding alarms instead; no "uncertain" output.
