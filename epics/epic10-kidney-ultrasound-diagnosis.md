@@ -167,8 +167,8 @@ State: decided on 2026-12-11, with the mapping of the URI-CAD findings decided i
 <!-- epic-status:tasks:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
+| TASK-518 (Epic 10 fold roles in the sample reader: Data.fold_roles reads the split of fold N from role_fold<N> of the sample table v1 (TASK-505) in memory; synthetic tests (found in TASK-515)) | In Progress | its work |
 | TASK-056 (Disease tasks for crops whose organ is not outlined (kidney disease projects)) | Triage | triage |
-| TASK-518 (Epic 10 fold roles in the sample reader: Data.fold_roles reads the split of fold N from role_fold<N> of the sample table v1 (TASK-505) in memory; synthetic tests (found in TASK-515)) | Triage | triage |
 
 *Table: the 2 board tasks with the label epic10 and no topic label of a topic block on this page, 2 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
@@ -178,7 +178,8 @@ State: decided on 2026-12-11, with the mapping of the URI-CAD findings decided i
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-515 (Epic 10 per-crop scores and the per-crop score record: head scores, scores read from pixels, any finding, Dice per channel, validation AUC per epoch and the chosen epoch; synthetic tests (DEC-203 rule 18)) | dev02 | claude/dev02/method-t515-kidney-score | 2026-12-11 09:15 | yes, differs from local | no next step in the last note; it begins: [dev02/method-t515-kidney-score] Step 4: done. Record size: 5,600 synthetic samples give 3,448,051 bytes (616 bytes per ... |
+| TASK-515 (Epic 10 per-crop scores and the per-crop score record: head scores, scores read from pixels, any finding, Dice per channel, validation AUC per epoch and the chosen epoch; synthetic tests (DEC-203 rule 18)) | dev02 | claude/dev02/method-t515-kidney-score | 2026-12-11 09:25 | yes | no next step in the last note; it begins: [dev02/method-t515-kidney-score] scripts/check.sh passed in full mode on the final code (fdd8684d): 3,897 passed, 3 skip... |
+| TASK-518 (Epic 10 fold roles in the sample reader: Data.fold_roles reads the split of fold N from role_fold<N> of the sample table v1 (TASK-505) in memory; synthetic tests (found in TASK-515)) | dev02 | claude/dev02/method-t518-fold-roles | 2026-12-11 09:17 | no | no next step in the last note; it begins: [dev02/assist] Decided by the user 2026-12-11: route (a), a reader option on the one sample table; no per-fold tables. D... |
 | TASK-423 (Decide: epic 10 model task definition and disease scope - one score per finding, outlines for a tiny and a diffuse finding, the kidney outline, the area ratio, which types stage 2 adds (DEC-170)) | - | none found | - | - | - |
 | TASK-424 (Decide: epic 10 dataset preparation and splitting - public sets admitted for training, folds over whole datasource groups, the largest stone group, open and closed negatives, where a mixed pool is stored (DEC-170)) | - | none found | - | - | - |
 | TASK-425 (Decide: epic 10 metrics - score and final bar per finding, any finding with and without nephritis, intervals over datasource groups, outline score (DEC-170)) | - | none found | - | - | - |
