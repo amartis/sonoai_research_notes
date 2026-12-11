@@ -1,7 +1,7 @@
 ---
 id: DEC-202
 title: Epic 10 benchmark - an independent report; URI-CAD sealed whole with a fixed mapping of its findings to the five labels and a bar for hydronephrosis and any finding; the two labeling projects as the first human line and a blinded second reading proposed; the kidney outline scored on Open Kidney
-status: proposed
+status: accepted
 area: [training, datasets, labeling]
 created: 2026-12-11
 from: [DIS-115]
@@ -10,7 +10,7 @@ superseded_by:
 ---
 # DEC-202: Epic 10 - benchmark: the URI-CAD mapping, the human line, Open Kidney
 
-**Status: proposed.** Drafted in a research assistant session (`/assist`, theory mode) on 2026-12-11
+**Status: accepted** by the user on 2026-12-11 ("ok to all three"). Drafted in a research assistant session (`/assist`, theory mode) on 2026-12-11
 for [TASK-428](../../backlog/tasks/task-428%20-%20Decide-epic-10-benchmark-the-sealed-external-test-set-whether-a-part-of-it-opens-for-new-types-comparable-published-numbers-open-weight-models-the-human-line-DEC-170.md)
 (decide the benchmark of epic 10, kidney disease ultrasound diagnosis). The discussion is
 [DIS-115](../discussions/DIS-115-epic10-benchmark-and-metrics-topics.md) (epic 10 benchmark and
@@ -31,9 +31,9 @@ after the mapping. [DEC-197](DEC-197-epic10-label-layers-no-severity-grade-no-ca
 preparation, accepted 2026-12-11) keeps Open Kidney (the sealed public kidney outline set) usable as
 a test set (its rule 2). How a score, its interval and a verdict are computed is in
 [DEC-203](DEC-203-epic10-metrics-auc-over-folds-group-interval-verdict.md) (epic 10 metrics,
-proposed).
+accepted 2026-12-11).
 
-## Decision (proposed)
+## Decision
 
 1. **The benchmark is an independent report**, as rule 1 of
    [DEC-150](DEC-150-epic7-benchmark-independent-report-uidatagb-unmapped-local-models.md) (epic 7
@@ -91,7 +91,8 @@ proposed).
      [DEC-192](DEC-192-epic10-absent-and-contested-answers-relabeling-list.md), absent and contested
      answers). The report says that the two projects are not shown to be independent readings and
      lie in 4 datasource groups (fact H3).
-   - **Proposed to the user: a blinded second reading.** About 600 kidney crops from the test splits
+   - **A blinded second reading is done** (the user's yes of 2026-12-11), by a person who did not
+     label these crops. About 600 kidney crops from the test splits
      of the three folds: about 150 with a stone, 150 with hydronephrosis, 100 with a cyst, a renal
      mass or `nephritis`, and 200 finding-free, spread over the datasource groups; and, as a part of
      its own, about 100 of the crops that DEC-192 leaves out as contested. A person who did not label
@@ -125,12 +126,12 @@ proposed).
 - One small task confirms the numbering of rule 5; one `data` task makes the comparison of rule 12
   and adds the counts of fact B4 to the URI-CAD dataset record. Both follow when this decision is
   accepted.
-- The second reading of rule 9 needs a labeling project and labeler time; it is set up only on the
-  user's yes.
+- The second reading of rule 9 needs a labeling project and labeler time. The user said yes on
+  2026-12-11; a board task sets it up after the folds exist, and the user names the reader.
 - On URI-CAD the claim of the mission is judged for hydronephrosis and "any finding" only. Stone is
   reported with 87 positives and no verdict.
 - A URI-CAD result is a research result: the set is CC BY-NC 4.0.
-- TASK-428 goes to Review when the user accepts this decision.
+- TASK-428 (decide the epic 10 benchmark) is in Review.
 
 ## Options not taken
 

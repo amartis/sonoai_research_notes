@@ -1,7 +1,7 @@
 ---
 id: DEC-205
 title: Epic 10 optimisation - epic 3's recipe with a masked loss per head and per channel, repeat-factor sampling over the five findings, sampling by datasource group as the first paired comparison, the checkpoint by validation AUC, five rounds of 15 runs with the verdict on three seeds
-status: proposed
+status: accepted
 area: [training]
 created: 2026-12-11
 from: [DIS-116]
@@ -10,7 +10,7 @@ superseded_by:
 ---
 # DEC-205: Epic 10 - optimisation: the recipe, sampling, rounds and seeds
 
-**Status: proposed.** Drafted in a research assistant session (`/assist`, theory mode) on 2026-12-11
+**Status: accepted** by the user on 2026-12-11 ("ok to all three"). Drafted in a research assistant session (`/assist`, theory mode) on 2026-12-11
 for [TASK-427](../../backlog/tasks/task-427%20-%20Decide-epic-10-optimisation-balancing-across-datasource-groups-and-findings-loss-weights-augmentation-folds-and-seeds-the-machine-DEC-170.md)
 (decide the optimisation of epic 10, kidney disease ultrasound diagnosis). The discussion is
 [DIS-116](../discussions/DIS-116-epic10-training-model-and-optimisation-topics.md) (epic 10 training
@@ -21,15 +21,15 @@ opinion" of DIS-116). Lines marked "Assumption" go beyond the records.
 ## Context
 
 The model is that of [DEC-204](DEC-204-epic10-training-model-dinov3-convnext-b-unet-image-head.md)
-(epic 10 training model, proposed): five image-level outputs and five pixel channels.
+(epic 10 training model, accepted 2026-12-11): five image-level outputs and five pixel channels.
 [DEC-201](DEC-201-epic10-dataset-preparation-three-folds-open-kidney-group-held-out.md) (epic 10
 dataset preparation, accepted 2026-12-11) fixes three folds, so a configuration is three runs, and
 left to this topic how strongly the largest stone group is sampled (its rule 6).
 [DEC-203](DEC-203-epic10-metrics-auc-over-folds-group-interval-verdict.md) (epic 10 metrics,
-proposed) needs the seeds of the verdict planned before the first result (its rule 17) and judges a
+accepted 2026-12-11) needs the seeds of the verdict planned before the first result (its rule 17) and judges a
 comparison run on the validation splits only (its rule 15).
 
-## Decision (proposed)
+## Decision
 
 1. **Recipe**: that of rules 2 to 6 of
    [DEC-115](DEC-115-epic3-model-balancing-loss-augmentation-precision-length.md) (epic 3 model and
@@ -105,7 +105,7 @@ comparison run on the validation splits only (its rule 15).
   encrypted copy.
 - The seed 0 runs of the final recipe were also used to choose it, on validation results only. Their
   test results are scored and listed like every other (rule 16 of DEC-203).
-- TASK-427 goes to Review when the user accepts this decision.
+- TASK-427 (decide the epic 10 optimisation) is in Review.
 
 ## Options not taken
 
