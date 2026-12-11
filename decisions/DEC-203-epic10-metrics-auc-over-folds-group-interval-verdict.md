@@ -139,10 +139,20 @@ proposed) fixes what is scored on URI-CAD (the sealed external test set).
     seed with the middle estimate. How many seeds are planned is for the optimisation topic
     ([TASK-427](../../backlog/tasks/task-427%20-%20Decide-epic-10-optimisation-balancing-across-datasource-groups-and-findings-loss-weights-augmentation-folds-and-seeds-the-machine-DEC-170.md),
     decide optimisation).
+18. **The per-crop score record.** For the chosen checkpoint of every run, every scored split
+    (validation, test, the held-out copy of Open Kidney, and the sealed sets in their scoring event)
+    is stored as one record per crop: the head's score of each finding, the two scores read from
+    pixels, the state of each finding, the datasource group and the fold. Every number of this
+    decision is computed from this record, so the receiver operating characteristic curve of any
+    finding, and from it and the share of positives the precision-recall curve, can be drawn after
+    training without running the model again. The report draws the receiver operating
+    characteristic curve of every finding with a bar, per fold, with the operating point of rule 7
+    marked. The record holds crop identifiers: it stays with the run's files and out of committed
+    text. Added on 2026-12-11 on the user's question whether the curve can be drawn after training.
 
 ## Consequences
 
-- One `method` task follows when this decision is accepted: the per-crop score record and the report
+- One `method` task follows when this decision is accepted: the per-crop score record of rule 18 and the report
   of epic 10 (the scores, the interval of rule 2 with its trial of rule 3, the verdict, the lines of
   rule 9), tested on synthetic data.
 - Rule 15 changes the wording of rule 9 of DEC-201, an accepted decision: accepting this decision
