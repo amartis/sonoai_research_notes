@@ -190,7 +190,7 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 <!-- epic-status:active:begin -->
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
-| TASK-491 (Epic 9 round 1: experiment record before the run, then one RunPod run of fold 1 at seed 0, results fetched and recorded (DEC-188 rule 6)) | dev02 | claude/dev02/exp-t491-round1 | 2026-12-10 13:19 | yes, differs from local | no next step in the last note; it begins: [dev02/assist-epic9] 2026-12-10: the public files of the fold 1 sample file are 11,781 files, 0.61 GB (5,818 images, 5,9... |
+| TASK-491 (Epic 9 round 1: experiment record before the run, then one RunPod run of fold 1 at seed 0, results fetched and recorded (DEC-188 rule 6)) | dev02 | claude/dev02/exp-t491-round1 | 2026-12-10 13:01 | yes, not local | no next step in the last note; it begins: [dev02/exp-t491-round1] Step 1: done. EXP-013 (epic 9 round 1: one run of fold 1 at seed 0) written before any run, rese... |
 | TASK-403 (Decide: epic 9 questions for the labelers of the breast labeling project - what tumor covered, cysts, whether the source class was visible, the samples where source and labelers disagree (DEC-168)) | - | none found | - | - | - |
 | TASK-404 (Decide: epic 9 model task definition and disease scope - outline and malignancy score in one model or two stages, abscess and normal as side classes, lesion types beyond benign and malignant (DEC-168)) | - | none found | - | - | - |
 | TASK-405 (Decide: epic 9 dataset preparation and splitting - public sets admitted for training, the source class of 261023 as a table, joined sources, leave-one-source-out and patient grouping, duplicates, where the mixed pool is stored (DEC-168)) | - | none found | - | - | - |
@@ -199,9 +199,10 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 | TASK-408 (Decide: epic 9 optimisation - balancing across sources of different size, loss weights of outline and malignancy, augmentation for small images, run length, machine, seeds, number of leave-one-source-out runs (DEC-168)) | - | none found | - | - | - |
 | TASK-409 (Decide: epic 9 benchmark - the sealed external set and its download, published results under matching splits, open-weight models on machine01, the reader line from BI-RADS against biopsy, the BUSI leak report (DEC-168)) | - | none found | - | - | - |
 | TASK-410 (Decide: epic 9 reference standard and reader ambiguity - what each label layer is worth, samples where source and labelers disagree, BI-RADS as an ordered side target, candidate sets, an uncertain band (DEC-168)) | - | none found | - | - | - |
+| TASK-501 (Epic 9 recipe v2: two pools, lesion-free sampling (DEC-198)) | @method | claude/dev01/method-t501-recipe | 2026-12-11 06:03 | no | no next step in the last note; it begins: [dev01/assist-epic9] 2026-12-11, input from TASK-499 (sample table): use version 3 of the fold 1 sample file, 261023_pla... |
 | TASK-501 (Epic 9 recipe v2: two pools, lesion-free sampling (DEC-198)) | @method | claude/dev02/method-t501-two-pools | 2026-12-11 06:42 | yes, not local | no next step in the last note; it begins: [dev02/method-t501-two-pools] Step 4: done. CHECK_WORKERS=3 scripts/check.sh passed (fast mode, 3676 passed, 3 skipped).... |
 | TASK-502 (Decide: BCMID as second epic 9 test with normal images (DIS-113)) | @data | none found | - | - | - |
-| TASK-521 (Epic 9: ignore abscess in the lesion-present score and the predicted regions, and rescore kept checkpoints on validation (DEC-206)) | dev02 | none found | - | - | - |
+| TASK-521 (Epic 9: ignore abscess in the lesion-present score and the predicted regions, and rescore kept checkpoints on validation (DEC-206)) | - | none found | - | - | - |
 | TASK-519 (Epic 9 round 3: fold 1 at seeds 1 and 2 on RunPod, results fetched and recorded (DEC-188 rule 6)) | dev02 | none found | - | - | - |
 
 *Table: work in progress on epic 9, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
