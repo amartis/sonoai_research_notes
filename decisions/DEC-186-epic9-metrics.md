@@ -18,6 +18,11 @@ for
 and the overview tables A and B at the top of the decision were added on 2026-12-10 at the user's
 request, before the user accepted the record.
 
+**Changed on 2026-12-10** by [DEC-198](DEC-198-epic9-two-checkpoint-pools-bus-uclm-validation.md) (epic 9, two checkpoint pools; accepted):
+rule 13 (checkpoint selection) now names the checkpoint of the malignancy score only, and the lesion-present
+score of rule 16 (finding the lesion) chooses a second checkpoint on the public set BUS-UCLM. The bars and
+verdicts hold. The cells "not possible" in Table B below are out of date.
+
 ## Context
 
 Rule 7 of [DEC-168](DEC-168-epic9-mission-breast-lesion-diagnosis.md) (epic 9 mission, breast

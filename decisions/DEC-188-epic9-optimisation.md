@@ -15,6 +15,10 @@ for
 [TASK-408](../../backlog/tasks/task-408%20-%20Decide-epic-9-optimisation-balancing-across-sources-of-different-size-loss-weights-of-outline-and-malignancy-augmentation-for-small-images-run-length-machine-seeds-number-of-leave-one-source-out-runs-DEC-168.md)
 (decide: epic 9 optimisation).
 
+**Changed on 2026-12-10** by [DEC-198](DEC-198-epic9-two-checkpoint-pools-bus-uclm-validation.md) (epic 9, two checkpoint pools; accepted):
+rule 2 (sampling) also repeats lesion-free images, and round 1 of rule 6 (rounds) waits until that decision
+is built.
+
 ## Context
 
 Rule 9 of [DEC-175](DEC-175-epic9-dataset-preparation-splitting.md) (epic 9 dataset preparation and
