@@ -77,8 +77,8 @@ State: decided on 2026-12-11: the user accepted [DEC-201](../decisions/DEC-201-e
 <!-- epic-status:topic-data:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
+| TASK-523 (Epic 10 encrypted copy of the sample table v1 for the RunPod card: a command that writes the enc1 copy of the existing table, synthetic tests, the run by the user) | In Progress | its work |
 | TASK-424 (Decide: epic 10 dataset preparation and splitting - public sets admitted for training, folds over whole datasource groups, the largest stone group, open and closed negatives, where a mixed pool is stored (DEC-170)) | Review | the user's review |
-| TASK-523 (Epic 10 encrypted copy of the sample table v1 for the RunPod card: a command that writes the enc1 copy of the existing table, synthetic tests, the run by the user) | To Do | nothing (ready) |
 | TASK-495 (Epic 8: feed the epic 10 public kidney image match table into the data catalog as image match relations, and compare it with the catalog's own matches) | Triage | triage; no touches: line |
 | TASK-416 (Epic 10 kidney count on 261023 index v2: five findings and finding-free kidneys per policy and datasource group, pairs of findings, whole-group folds; dataset record (DEC-170)) | Done | - |
 | TASK-418 (Epic 10 inventory of the downloaded public kidney stone set: images per class, image size, copies inside the set, what its own description states (DEC-170)) | Done | - |
@@ -128,8 +128,8 @@ State: decided on 2026-12-11: the user accepted [DEC-205](../decisions/DEC-205-e
 <!-- epic-status:topic-optim:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
+| TASK-522 (Epic 10 baseline recipe and RunPod plan for fold 1 seed 0, the run loader rebuilds a seg_kidney_v1 run, and one synthetic test through reader, sampler, model, loss and scores (DEC-204, DEC-205)) | In Progress | its work |
 | TASK-427 (Decide: epic 10 optimisation - balancing across datasource groups and findings, loss weights, augmentation, folds and seeds, the machine (DEC-170)) | Review | the user's review |
-| TASK-522 (Epic 10 baseline recipe and RunPod plan for fold 1 seed 0, the run loader rebuilds a seg_kidney_v1 run, and one synthetic test through reader, sampler, model, loss and scores (DEC-204, DEC-205)) | To Do | nothing (ready) |
 | TASK-509 (Epic 10 loss of DEC-205 rule 2: masked binary cross-entropy per head, cross-entropy plus Dice per channel with the Dice term on crops with a target only, equal weights; synthetic tests) | Done | - |
 | TASK-510 (Epic 10 sampling: repeat-factor sampling over the five kidney finding states and an optional factor per datasource group (square root of its size); synthetic tests (DEC-205 rules 3 and 4)) | Done | - |
 
@@ -182,6 +182,8 @@ State: decided on 2026-12-11, with the mapping of the URI-CAD findings decided i
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
 | TASK-516 (Epic 10 report: AUC over three folds, 95% confidence interval over datasource groups, three-way verdict, operating point, the lines of every result table, curves, and the trial of the interval; synthetic tests (DEC-203)) | dev02 | claude/dev02/method-t516-report | 2026-12-11 10:18 | yes | no next step in the last note; it begins: [dev02/method-t516-report] Review fixes: done. NaN bootstrap replicates now mark an interval unreliable and their count ... |
+| TASK-522 (Epic 10 baseline recipe and RunPod plan for fold 1 seed 0, the run loader rebuilds a seg_kidney_v1 run, and one synthetic test through reader, sampler, model, loss and scores (DEC-204, DEC-205)) | dev01 | none found | - | - | - |
+| TASK-523 (Epic 10 encrypted copy of the sample table v1 for the RunPod card: a command that writes the enc1 copy of the existing table, synthetic tests, the run by the user) | dev01 | none found | - | - | - |
 | TASK-423 (Decide: epic 10 model task definition and disease scope - one score per finding, outlines for a tiny and a diffuse finding, the kidney outline, the area ratio, which types stage 2 adds (DEC-170)) | - | none found | - | - | - |
 | TASK-424 (Decide: epic 10 dataset preparation and splitting - public sets admitted for training, folds over whole datasource groups, the largest stone group, open and closed negatives, where a mixed pool is stored (DEC-170)) | - | none found | - | - | - |
 | TASK-425 (Decide: epic 10 metrics - score and final bar per finding, any finding with and without nephritis, intervals over datasource groups, outline score (DEC-170)) | - | none found | - | - | - |
