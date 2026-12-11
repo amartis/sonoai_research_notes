@@ -42,7 +42,7 @@ Caption: number of pairs (one new image, one other image, different pixel hash) 
 | Linked to a breast datasource group (the 7 files are in the TASK-402 match table) | 0 of 7 |
 | Second check (pixel) | not done: needs the project images (not on the table list) |
 
-Caption: BCMID against the 29,320 distinct hashes of 261023, 30.8 million pairs. Judgement: **not judged a copy, probably chance** (about 3 in 4 sure that none is a real copy: no pair at distance 0 to 2, where re-saved or scaled copies are found in TASK-402; the count at distance 3 to 4 is a little above the fit but within its uncertainty; the 7 files are not known to be breast samples). Settled only by the pixel check of the 7 pairs, which needs the taskcrops table and a read of 7 project images in memory (question 1 below).
+Caption: BCMID against the 29,320 distinct hashes of 261023, 30.8 million pairs. Judgement: **not judged a copy, probably chance** (my judgement, not a computed probability, fairly but not fully sure that none is a real copy: no pair at distance 0 to 2; the count at distance 3 to 4 is a little above the fit, P = 0.09; the 7 files are not known to be breast samples). Settled only by the pixel check of the 7 pairs, which needs the taskcrops table and a read of 7 project images in memory (question 1 below).
 
 ## Table 3: matches to the images epic 9 trains, validates or tests on
 
@@ -74,12 +74,12 @@ Counting one image per group of copies (exact and real near, joined into groups)
 
 ## Limits
 
-- dHash on ultrasound images gives chance pairs (a wide dark frame and the same machine make many images alike): inside BCMID 980 pairs at distance 0 to 4 were judged chance. A near match here is therefore a candidate, and only the exact hash is certain.
-- Copies that were cropped, flipped or rotated are not found by this method (as in TASK-402); the sealed-set argument holds for exact and resized or re-saved copies.
+- dHash on ultrasound images gives chance pairs (cause not checked): inside BCMID 980 pairs at distance 0 to 4 were judged chance. A near match here is therefore a candidate, and only the exact hash is certain.
+- Copies that were cropped, flipped or rotated are not found by this method (as in TASK-402).
 - 29,320 hashes of 261023 include other organs; the link to a datasource group exists only for files that matched a public image in TASK-402, so "group A to J" counts for 261023 come from the sample table, not from this match.
-- The thresholds of the second check are the agent's proposal, set after seeing the values; the user may set others. At correlation >= 0.95 (without the difference rule) the real near pairs in BCMID would be 57 more.
+- The thresholds of the second check are the agent's proposal, set after seeing the values; the user may set others.
 
 ## Questions (for the user)
 
-1. **Settle the 7 near pairs of BCMID?** Recommendation: yes, read the taskcrops table (path and datasource group of the 7 files; read only) and the 7 project images in memory for the pixel check (no image displayed), plus the fold 1 table to give counts per split. Why: it closes the one open point for BCMID; cost about one run of a few minutes. Best alternative: accept them as chance on the count argument of Table 2 (sure about 3 in 4). Cost to reverse: none (read only).
+1. **Settle the 7 near pairs of BCMID?** Recommendation: yes, read the taskcrops table (path and datasource group of the 7 files; read only) and the 7 project images in memory for the pixel check (no image displayed), plus the fold 1 table to give counts per split. Why: it closes the one open point for BCMID; cost about one run of a few minutes. Best alternative: accept them as chance on the count argument of Table 2 (a judgement, not a check). Cost to reverse: none (read only).
 2. **Per-patient labels in BCMID**: no action here; noted for the BCMID test design (5 real near pairs between a normal and a benign patient).
