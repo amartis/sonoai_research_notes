@@ -25,8 +25,10 @@ meaning of the five kidney finding labels) and
 [DEC-196](DEC-196-epic10-skipped-finding-task-leaves-out-that-finding-only.md) (a skipped task leaves
 out that finding only). Left were five questions of TASK-429: what each label layer is worth, ordered
 severity, several findings on one crop, pairs that B-mode cannot separate, and an "uncertain" output.
-The facts are in Table 1 of DIS-112. In short: 261023 has no grade; the hydronephrosis area ratio
-(area of the hydronephrosis outline over the area of the kidney outline) has 52.2% of its variance
+The facts are in Table 1 of DIS-112. In short: 261023 has no grade; the finding-to-kidney area
+ratio of hydronephrosis (area of the hydronephrosis outline over the area of the kidney outline; the
+new name of the epic 10 term "area ratio", proposed in row T429-3 of
+[docs/glossary/proposals.md](../../docs/glossary/proposals.md)) has 52.2% of its variance
 between datasource groups; 31% of the finding crops carry two or more findings; and for three of the
 four pairs that B-mode cannot separate, the label of 261023 already is the parent class.
 
@@ -49,14 +51,16 @@ Table 1. Reference type tags of epic 10. None is a CT, biopsy or laboratory refe
 2. **No layer is rewritten from another**, as rule 3 of DEC-170 says. A model score is never a label
    (rule 5 of DEC-192).
 3. **Hydronephrosis is present or absent in stage 1.** No grade is trained and none is output. The
-   area ratio is a measured quantity: it is never called a grade and never cut into bands over all
+   finding-to-kidney area ratio is a measured quantity: it is never called a grade and never cut into bands over all
    crops.
-4. **The hydronephrosis result is also cut by the area ratio inside each datasource group**:
-   sensitivity on the positives below and above the median area ratio of their datasource group. This
+4. **The hydronephrosis result is also cut by the finding-to-kidney area ratio inside each
+   datasource group**: sensitivity on the positives below and above the median ratio of their
+   datasource group. This
    shows whether the slight dilations, which the labeler included, are found.
 5. **A grade by the labeler on a sample is not part of this decision.** It is the user's later choice
-   (rule 10 of DEC-170: the area ratio becomes an output only after a check against grades). If
-   taken, the sample is drawn over the datasource groups and across the range of the area ratio.
+   (rule 10 of DEC-170: the finding-to-kidney area ratio becomes an output only after a check
+   against grades). If taken, the sample is drawn over the datasource groups and across the range
+   of that ratio.
 6. **Several findings: one score per finding, with no rule that excludes one finding when another is
    present** (rule 2 of DEC-170). Every finding's score is also reported on the crops where it is the
    only positive among the five findings, beside the result on all crops. Rule 4 of DEC-195 (the
@@ -86,7 +90,7 @@ Table 1. Reference type tags of epic 10. None is a CT, biopsy or laboratory refe
 
 ## Options not taken
 
-- **An ordered target from area ratio bands over all crops**: 52.2% (95% confidence interval 48.0 to
+- **An ordered target from bands of the finding-to-kidney area ratio over all crops**: 52.2% (95% confidence interval 48.0 to
   57.0%; 10 datasource groups, n = 1,235 pairs) of the variance of the ratio lies between datasource
   groups, so the bands would mostly sort by group.
 - **Candidate-set targets**: the labels hold no crop marked with two candidate names.
