@@ -6,16 +6,16 @@
 left-blank kidney crops are left out whole, the relabeling list; accepted 2026-12-10) and
 [DEC-196](../../decisions/DEC-196-epic10-skipped-finding-task-leaves-out-that-finding-only.md) (a skipped
 kidney finding task leaves out that finding only; accepted 2026-12-10). It repeats the count of
-[kidney_e10_counts](kidney_e10_counts.md) (the record of TASK-416, kidney count on sample-label index v2,
+[kidney_e10_counts](kidney_e10_counts.md) (the record of [TASK-416](../../../backlog/tasks/task-416%20-%20Epic-10-kidney-count-on-261023-index-v2-five-findings-and-finding-free-kidneys-per-policy-and-datasource-group-pairs-of-findings-whole-group-folds-dataset-record-DEC-170.md), kidney count on sample-label index v2,
 written before both decisions) under the decided rules. Exploratory. Aggregates only: no images, file
 names, paths, datasource ids or other identifiers; datasource groups are anonymous ranks (rank 1 is the
 largest group of the kidney crops that carry a finding or are finding-free under `loose_v1`, as in the old
-record, 48 groups). Counts are shown as they are (DEC-177, counts of 1 to 4 need no masking).
+record, 48 groups). Counts are shown as they are ([DEC-177](../../decisions/DEC-177-small-counts-shown-as-they-are.md), counts of 1 to 4 need no masking).
 
 Computed on 2026-12-10 on `261023_plain` ([DEC-018](../../decisions/DEC-018-plain-style-for-local-research.md),
 plain style for local research), in memory, by `notebooks/data/e10-kidney-counts-after-dec196.ipynb` in the
 code repo (branch `claude/dev01/data-t485-kidney-counts`; the notebook was run end to end and gives the same
-counts as the script run). Read (standing read ok of the assist session, DEC-167): the project dataset's
+counts as the script run). Read (standing read ok of the assist session, [DEC-167](../../decisions/DEC-167-assist-session-type-research-assistant.md)): the project dataset's
 taskcrops table, sample-label index v2, the presence tables of `strict_v1` and `loose_v1` on index v2
 ([sample_label_presence](sample_label_presence.md); policies of
 [DEC-060](../../decisions/DEC-060-first-presence-policies-of-261023.md), the first presence policies) and the
@@ -31,7 +31,7 @@ random assignments; a share has a binomial standard error of at most 1.1 percent
   ([DEC-044](../../decisions/DEC-044-cirrhosis-sample-set-quality-filter-and-split.md), cirrhosis sample set,
   rules 1 and 2). A **kidney crop** is a crop where some labeling task gives the kidney or one of the five
   findings (stone = `renal_calculus`, `nephritis`, hydronephrosis, cyst = `nephrocystosis`, carcinoma =
-  `renal_carcinoma`; DEC-195 (epic 10, reported meaning of the kidney labels) reads `nephritis` as diffuse
+  `renal_carcinoma`; [DEC-195](../../decisions/DEC-195-epic10-reported-meaning-of-kidney-labels-use-of-nephritis.md) (epic 10, reported meaning of the kidney labels) reads `nephritis` as diffuse
   parenchymal change and `renal_carcinoma` as renal mass). The 557 crops that `strict_v1` sets aside for
   image quality are out first, as on the relabeling list.
 - **Kept kidney crops.** A kidney crop that is not contested for any finding and has no finding left blank
@@ -108,7 +108,7 @@ two).
 | Label | Positive | Negative | Unknown | Left out | Sum |
 |---|---|---|---|---|---|
 | Any finding, all kept crops | 3,553 | 6,208 | 760 | 0 | 10,521 |
-| Any finding, crops whose only finding is `nephritis` left out (DEC-170 rule 8) | 2,916 | 6,208 | 760 | 637 | 10,521 |
+| Any finding, crops whose only finding is `nephritis` left out ([DEC-170](../../decisions/DEC-170-epic10-mission-kidney-findings-on-ultrasound.md) rule 8) | 2,916 | 6,208 | 760 | 637 | 10,521 |
 
 Table 3. The label "any finding" on the 10,521 kept kidney crops. In the second row the left-out column is 637 = 631 + 6: the 631 are the `nephritis`-only crops of rule 8, and leaving out the 6 ambiguous crops (below) is a placeholder for open question 1, not a choice. Negative means all five findings closed
 negative; of the 6,208 crops, 6,202 have a kidney outline (the finding-free kidneys, as DEC-192 states) and 6
@@ -143,7 +143,7 @@ with the `nephritis` task skipped); they are not "alone" and not "with another".
 For `nephritis` (rule 4 of DEC-195, epic 10 reported meaning of the kidney labels: `nephritis` is also reported on crops with no hydronephrosis and no renal mass): 739 of the 1,489 positives lie on crops with no hydronephrosis and no
 renal mass (carcinoma) positive; on 732 of them both are closed negative and on 7 one of the two is
 unknown. Among the 6,839 kept crops with a known `nephritis` state and the other four findings closed
-negative, 631 are `nephritis` positive; the old record of DIS-108 (the labeler discussion) quotes 635
+negative, 631 are `nephritis` positive; the old record of [DIS-108](../../discussions/DIS-108-epic10-labeler-answers-five-kidney-finding-labels.md) (the labeler discussion) quotes 635
 under `loose_v1`. **Four datasource groups have every kept kidney crop `nephritis` positive** (174, 168,
 21 and 5 crops); together they hold 368 of the 1,489 positives (24.7%). Outside them, 594 positives have
 no hydronephrosis and no carcinoma positive (593 with both closed negative).
@@ -240,7 +240,7 @@ cost 53 of the 354 cyst positives; DEC-196 keeps them, so the cyst count falls b
   (37.1%), hydronephrosis 384 of 1,258 (30.5%) and `nephritis` 631 of 1,489 (42.4%): a score of
   hydronephrosis or cyst on crops with no other finding has 384 and 120 positives to rest on.
 
-## Open questions (choices for TASK-424 and TASK-425, not decided here)
+## Open questions (choices for [TASK-424](../../../backlog/tasks/task-424%20-%20Decide-epic-10-dataset-preparation-and-splitting-public-sets-admitted-for-training-folds-over-whole-datasource-groups-the-largest-stone-group-open-and-closed-negatives-where-a-mixed-pool-is-stored-DEC-170.md) and [TASK-425](../../../backlog/tasks/task-425%20-%20Decide-epic-10-metrics-score-and-final-bar-per-finding-any-finding-with-and-without-nephritis-intervals-over-datasource-groups-outline-score-DEC-170.md), not decided here)
 
 1. **"Any finding" with `nephritis` unknown or alone** (for TASK-425, decide epic 10 metrics): the 6 crops
    with a `nephritis` positive and another finding unknown (positive, unknown, or left out); the 729 crops
