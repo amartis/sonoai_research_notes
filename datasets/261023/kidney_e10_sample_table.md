@@ -1,6 +1,6 @@
-# Epic 10 sample table v1 (261023_plain): origin check and dry run of the three folds (draft)
+# Epic 10 sample table v1 (261023_plain): origin check, three folds and validation splits
 
-**Draft, the table is not written yet.** [TASK-505](../../../backlog/tasks/task-505%20-%20Epic-10-sample-table-and-three-folds-origin-check-of-the-two-stone-heavy-groups-kept-kidney-crops-with-a-state-per-finding-the-copy-of-Open-Kidney-held-out-seeded-fold-search-dataset-record-DEC-201.md)
+[TASK-505](../../../backlog/tasks/task-505%20-%20Epic-10-sample-table-and-three-folds-origin-check-of-the-two-stone-heavy-groups-kept-kidney-crops-with-a-state-per-finding-the-copy-of-Open-Kidney-held-out-seeded-fold-search-dataset-record-DEC-201.md)
 (epic 10 sample table and three folds), [DEC-201](../../decisions/DEC-201-epic10-dataset-preparation-three-folds-open-kidney-group-held-out.md)
 (epic 10 dataset preparation and splitting: rule 1 the samples, rule 2 the copy of Open Kidney held out, rules 3 to 5 the
 three folds by a seeded search, rule 7 the origin check, rule 11 the URI-CAD near crops, rule 13 one sample table in
@@ -11,14 +11,25 @@ crops are scored only for the human-line comparison). Exploratory. Aggregates on
 datasource ids or other identifiers; small counts are shown as they are ([DEC-177](../../decisions/DEC-177-small-counts-shown-as-they-are.md)).
 
 Computed on 2026-12-11 on `261023_plain` (plain style, [DEC-018](../../decisions/DEC-018-plain-style-for-local-research.md)),
-in memory, by `sonoai.data.sample_table_e10` (`--origin-check`, `--dry-run`, `--dry-run --apart`; branch
+by `sonoai.data.sample_table_e10` (`--origin-check`, `--dry-run`, `--dry-run --apart`, then `--write`; branch
 `claude/dev02/data-t505-sample-table`, commits 0ff25586 and 440c4513). Read (table list approved with the task): the taskcrops
 table, sample-label index v2, the strict_v1 presence table on it, the epic 10 relabeling list v1, the project fingerprint
 table of [TASK-380](../../../backlog/tasks/task-380%20-%20Epic-6-fingerprint-match-of-the-four-epic-4-fatty-liver-public-sets-to-the-261023-images-and-datasources-np_md5_c3-exact-and-dHash-near-match-table-in-derived-for-the-epic-8-catalog-counts-record-DEC-161-rule-6.md)
 (epic 6 fingerprint match) and the public kidney image match table of [TASK-420](../../../backlog/tasks/task-420%20-%20Epic-10-fingerprint-match-kidney-images-of-261023-against-the-public-kidney-sets-and-the-public-sets-among-themselves-exact-and-near-match-table-in-derived-DEC-170-rule-5.md)
-(epic 10 fingerprint match, [kidney_e10_public_match](kidney_e10_public_match.md)). No table was written and no image
-was opened. The write of `derived/epic10_sample_table_v1_df.pkl` and `.xlsx` waits for the user's ok and for the three
-open questions below.
+(epic 10 fingerprint match, [kidney_e10_public_match](kidney_e10_public_match.md)). No image was opened.
+
+**Written** (the user's ok of 2026-12-11, given on the condition that the joined run meets every floor; it does): the
+epic 10 sample table v1, `261023_plain/derived/epic10_sample_table_v1_df.pkl` and `.xlsx`, both new, written once
+([DEC-053](../../decisions/DEC-053-table-naming-and-preservation.md), a table once written is not changed): 10,891 rows,
+15 columns (`sample`, `taskcrops_ids`, `datasource`, `datasource_group`, five `state_<finding>` columns,
+`kidney_outline`, `role_mark`, `test_fold`, `role_fold1` to `role_fold3`). It is the joined run (Table 3). Read back
+after the write: 10,891 rows in both files, every check passed. No existing table changed. The encrypted copy is the
+user's step.
+
+**Decided by the user on 2026-12-11** (relayed in the task): the two stone groups in one fold (rule 7 of DEC-201); the
+30-positive floor as a hard condition of the search, ties by the next-lowest share, round-robin deal; validation about
+15% of all kept crops (12 to 18% accepted), at least 10 positives of every finding, the largest stone group never a
+validation group.
 
 Reporting checklists (CLAIM, STARD): not applicable; labels, sources and a split, no model. No confidence intervals: all
 numbers are complete counts of the dataset version.
@@ -87,8 +98,8 @@ the second, 144 values in both.
 
 **Reading.** The two groups look the same to the fingerprint and to the tables, and unlike every other group: they share
 an origin (the same device or export format at least). Whether they share images cannot be told from a coarse hash
-without the pixels. By rule 7 of DEC-201 they go into one fold (the joined run below); the run with the groups apart is
-kept for comparison, as the user has not yet answered.
+without the pixels. By rule 7 of DEC-201 they go into one fold (the joined run below, the one written; the user agreed); the run with the
+groups apart is kept for comparison only.
 
 ## Test folds: joined and apart
 
@@ -169,13 +180,15 @@ crop is in the copy of Open Kidney, so every contested row has a test fold.
 - 6 kept crops with all five findings closed negative and no kidney outline (rule 1 of DEC-201): not rows.
 - 557 crops set aside by strict_v1 for image quality: not kidney crops here (as in the TASK-485 record).
 
-## Open questions (before the write)
+## What the joined folds mean
 
-1. Whether the two stone groups are joined (rule 7 reading above) or kept apart: the joined run leaves the fold that tests
-   them 245 stone positives on its training side (169 train, 76 validation) and meets the test floor in 41 of 20,000 deals.
-2. The search readings: round-robin deal, the floor as a constraint, sorted shares from the lowest up; for validation, the
-   smallest gap between finding and crop shares (this record's choice, see Method).
-3. Validation size: 15% of all kept crops (used here, 12 to 18% accepted) or 15% of each fold's training side.
+- The fold that tests the two stone groups (fold 2) has 245 of the 1,858 stone positives on its training side (169
+  train, 76 validation); the joined deal meets the test floor in 41 of 20,000 deals, the apart one in 3,895.
+- The weakest test counts are carcinoma 30 (fold 3, at the floor) and cyst 39 (fold 1); the weakest validation count is
+  carcinoma 10 (fold 1, at the floor).
+- The validation objective (smallest gap between a finding's share and the crop share) is this task's reading of "the
+  same search" for validation (Method); the user's ok covered the size, the floor and the largest stone group, and was
+  given before this reading was shown. To change it costs a sample table v2 before any epic 10 run.
 
 ## Limits
 
