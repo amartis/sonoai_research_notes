@@ -174,6 +174,32 @@ line) and the 376 contested kidney crops (rule 12 of DEC-203), by the fold that 
 positives / closed negatives / unknown per finding (strict_v1 states; a contested finding is mostly unknown). No contested
 crop is in the copy of Open Kidney, so every contested row has a test fold.
 
+## Outlines against states (for seg_kidney_v1)
+
+The task kind seg_kidney_v1 of [TASK-506](../../../backlog/tasks/task-506%20-%20Epic-10-task-kind-seg_kidney_v1-five-image-targets-with-a-mask-for-an-unknown-finding-four-finding-outline-channels-and-the-kidney-channel-as-sigmoids-masked-loss-derived-any-finding-synthetic-tests-DEC-200.md) (epic 10 kidney segmentation and diagnosis task kind)
+refuses a sample with a positive finding and no outline of that finding, or with an outline of a finding that is not
+positive. Counted on the table's rows: an outline is a labeling task's answer that gives the finding in a polygon tag
+group, in any labeling project (sample-label index v2); the state is the table's (strict_v1). `nephritis` has no outline
+channel and is not counted.
+
+| Rows | Finding | Positives | Positive, no outline | Outline, state not positive |
+|---|---|---|---|---|
+| Kept (10,515) | stone | 1,876 | 0 | 0 |
+| Kept | hydronephrosis | 1,258 | 0 | 0 |
+| Kept | cyst | 352 | 0 | 0 |
+| Kept | carcinoma | 143 | 0 | 0 |
+| Contested (376) | stone | 26 | 0 | 55 (all unknown) |
+| Contested | hydronephrosis | 10 | 0 | 16 (all unknown) |
+| Contested | cyst | 2 | 0 | 5 (all unknown) |
+| Contested | carcinoma | 1 | 0 | 6 (all unknown) |
+
+Table 6. Rows of the sample table in the two cases seg_kidney_v1 refuses, per finding (n = 10,891 rows; the kept rows
+include the 464 of the copy of Open Kidney, all 0). Every kept row passes. 82 contested rows (finding-row pairs) have an
+outline on a finding whose state is unknown (the contested finding: one labeling project drew it, another closed it);
+they are held out of training and of every score but the human-line comparison. Not checked here: the number of points
+of an outline (the polygons table is not on this task's list); the outline geometry record found no finding outline
+with fewer than 3 points ([kidney_e10_outline_geometry](kidney_e10_outline_geometry.md), Method).
+
 ## Left out, and why
 
 - 83 kidney crops with a finding left blank and no clicked answer (rule 4 of DEC-192): not rows.
