@@ -14,6 +14,12 @@ superseded_by:
 it as a second test for normal against abnormal in every fold). Points marked "Detail" were set by the session
 while writing and were not put to the user one by one.
 
+**Changed on 2026-12-11** by the user, after the match of both public sets (TASK-496, fingerprint match of
+BUS-UCLM and BCMID; counts in [public_match_e9_bus_uclm_bcmid](../datasets/261023/public_match_e9_bus_uclm_bcmid.md)):
+7 images of BCMID are left out of the images used (point 3). They are near copies shared by different
+patients (2 normal, 5 benign); one picture appears for 5 patients, labelled normal for 2 and benign for 3.
+One more benign image is an empty file at the source and cannot be used. 114 normal images remain.
+
 ## Context
 
 [DEC-198](DEC-198-epic9-two-checkpoint-pools-bus-uclm-validation.md) (epic 9, breast ultrasound diagnosis: two
