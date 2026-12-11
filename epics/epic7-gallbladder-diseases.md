@@ -80,7 +80,7 @@ State: decided 2026-12-02 ([DIS-089](../discussions/DIS-089-epic7-metrics-epic3-
 <!-- epic-status:topic-metrics:begin -->
 | Task | Status | Waits for |
 | --- | --- | --- |
-| TASK-449 (Epic 7 evaluation writes the per-sample records (one integer matrix per sample, DEC-155 rule 8) of the three epic 7 tasks in each run) | To Do | touches overlap In Progress TASK-359; touches overlap In Progress TASK-392; touches overlap In Progress TASK-501 |
+| TASK-449 (Epic 7 evaluation writes the per-sample records (one integer matrix per sample, DEC-155 rule 8) of the three epic 7 tasks in each run) | To Do | touches overlap In Progress TASK-359; touches overlap In Progress TASK-392; touches overlap In Progress TASK-516 |
 | TASK-486 (Epic 7 spot loss and score where polyp and tumor are unknown: the spot-only model predicts tumor over large areas there; decide the training and scoring rule, and check whether epic 3 has the same (EXP-006)) | Triage | triage; label needs-decision; no touches: line |
 | TASK-343 (Decide: epic 7 metrics - image score, final bar, intervals, no worse for the joint model, checkpoint selection (DEC-144)) | Done | - |
 | TASK-369 (Epic 7 metrics report: image scores, bar verdicts, joint model no-worse verdict, tumor three ways, intervals over groups, from per-sample records; synthetic tests (DEC-155)) | Done | - |
@@ -137,8 +137,9 @@ State: decided 2026-12-02 ([DIS-085](../discussions/DIS-085-epic7-benchmark-inde
 | --- | --- | --- |
 | TASK-493 (Epic 7 spot-only model: the stone probability is capped at the softmax of the head bias (0.27 at epoch 8, 0.35 at epoch 13): the last ReLU of the decoder gives all zeros there; find the cause and check the epic 3 runs) | In Progress | its work |
 | TASK-492 (load_run fails on the epic 7 runs: recipe_from_dict does not rebuild Data.sampler (TypeError), so a finished run cannot be reloaded for scoring) | Triage | triage; no touches: line |
+| TASK-517 (Epic 7 spot-only model with the leaky last decoder activation: retrain to lift the stone probability cap of TASK-493, or keep the current model (user's choice)) | Triage | triage; dependency TASK-493 is In Progress |
 
-*Table: the 2 board tasks with the label epic7 and no topic label of a topic block on this page, 2 open and 0 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 3 board tasks with the label epic7 and no topic label of a topic block on this page, 3 open and 0 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:tasks:end -->
 
 ## Active work
