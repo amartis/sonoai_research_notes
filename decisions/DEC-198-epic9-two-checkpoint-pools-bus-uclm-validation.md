@@ -14,7 +14,7 @@ superseded_by:
 pools and their validation and test splits, more draws of lesion-free images, and holding the first
 run. Points marked "Detail" were set by the session while writing and were not put to the user one by one.
 
-**Changed on 2026-12-11** by the user, after the match of both public sets (TASK-496, fingerprint match of
+**Changed on 2026-12-11** by the user, after the match of both public sets ([TASK-496](../../backlog/tasks/task-496%20-%20Epic-9-match-BUS-UCLM-against-the-breast-images-DEC-198-rule-3.md), fingerprint match of
 BUS-UCLM and BCMID; counts in [public_match_e9_bus_uclm_bcmid](../datasets/261023/public_match_e9_bus_uclm_bcmid.md)):
 4 images of BUS-UCLM are left out of the second validation split of rule 3. They are all the images of one
 patient code (3 normal, 1 malignant) and exact copies of images under another code, so the two codes are
