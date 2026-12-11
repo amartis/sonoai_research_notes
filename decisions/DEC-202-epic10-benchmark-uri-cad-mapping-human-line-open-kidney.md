@@ -14,8 +14,9 @@ superseded_by:
 for [TASK-428](../../backlog/tasks/task-428%20-%20Decide-epic-10-benchmark-the-sealed-external-test-set-whether-a-part-of-it-opens-for-new-types-comparable-published-numbers-open-weight-models-the-human-line-DEC-170.md)
 (decide the benchmark of epic 10, kidney disease ultrasound diagnosis). The discussion is
 [DIS-115](../discussions/DIS-115-epic10-benchmark-and-metrics-topics.md) (epic 10 benchmark and
-metrics topics); its Table 1 holds the facts cited here as B1 to B8 and H1 to H4. Lines marked
-"Assumption" go beyond the records.
+metrics topics); its Table 1 holds the facts cited here as B1 to B8 and H1 to H4. An independent
+second opinion was taken the same day and its points are worked in (section "Second opinion" of
+DIS-115). Lines marked "Assumption" go beyond the records.
 
 ## Context
 
@@ -57,9 +58,12 @@ proposed).
 
 4. **Negatives.** For one finding, every image without its mapped findings is a negative, other
    pathologies included; the result against the 450 healthy images alone is given beside it. For
-   "any finding", the negatives are the 450 healthy images, and the 389 pathological images with
-   none of the six local findings are left out (as the crops whose only finding is `nephritis` are
-   in 261023, rule 8 of DEC-170). The variant with `nephritis` has 1,451 positives and leaves out 84.
+   "any finding", the negatives are the 534 images with none of the six local findings and no global
+   finding: the 450 healthy images and the 84 images that carry only a pyramid, a cortex thinning or
+   a cortex eschar. The 305 images whose only mapped finding is a global finding are left out, as the
+   crops whose only finding is `nephritis` are in 261023 (rule 8 of DEC-170). The result against the
+   450 healthy images alone is given beside it. The variant with `nephritis` has 1,451 positives and
+   the same 534 negatives, and leaves out nothing.
 5. **The numbering of the findings is confirmed before the sealed run.** The authors state the names
    of the nine local findings but not their numbers; the project's code table is inferred (fact B3).
    It is confirmed from the authors' code, or by a question to the authors (the user's step). If the
@@ -80,15 +84,25 @@ proposed).
 9. **The human line.**
    - Stage 1 uses what exists: the two labeling projects of 261023 that answered the same finding on
      778 kidney crops, each read against the other as a sensitivity and a specificity (facts H1 and
-     H2). The report shows both points beside the model's curve on the folds and says that the two
-     are not shown to be independent readings and lie in 4 datasource groups (fact H3).
+     H2). The model is scored on these same crops against each project in turn, contested crops
+     included, and the human points are shown beside these curves only (rule 12 of DEC-203). Shown
+     beside the model's result on all test crops they would flatter the model, because that result
+     leaves out every crop on which the two projects disagree (rule 2 of
+     [DEC-192](DEC-192-epic10-absent-and-contested-answers-relabeling-list.md), absent and contested
+     answers). The report says that the two projects are not shown to be independent readings and
+     lie in 4 datasource groups (fact H3).
    - **Proposed to the user: a blinded second reading.** About 600 kidney crops from the test splits
      of the three folds: about 150 with a stone, 150 with hydronephrosis, 100 with a cyst, a renal
-     mass or `nephritis`, and 200 finding-free, spread over the datasource groups. A labeler answers
-     present or absent for each of the five findings with no label shown and no outline to draw: a
-     person who did not label these crops, or the same labeler after at least four weeks (then the
-     line is called a repeat reading). The model is scored on the same crops. Without it, the human
-     line stays the first one. Assumption: the numbers are this session's proposal.
+     mass or `nephritis`, and 200 finding-free, spread over the datasource groups; and, as a part of
+     its own, about 100 of the crops that DEC-192 leaves out as contested. A person who did not label
+     these crops answers present or absent for each of the five findings, with no label shown and no
+     outline to draw. The reference is the kept label of 261023, and the model is scored on the same
+     crops against the same reference. Sensitivity is read on the positives and specificity on the
+     negatives, so the larger share of positives in the sample does not bias them; shares of correct
+     calls among all calls are not reported from this sample. If only the labeler of these crops can
+     read them, the result is a repeat reading after at least four weeks: it shows how stable the
+     labels are and is not called a reader line. Without a second reading, the human line stays the
+     first one. Assumption: the numbers are this session's proposal.
    - Published readers against CT (fact H4) go in the context table of rule 8, marked "other
      reference".
 10. **No open-weight model is run in stage 1.** None is trained for a kidney finding (fact B7), and
@@ -122,8 +136,11 @@ proposed).
 
 - **A part of URI-CAD opened for training**: its stone, angiomyolipoma and solid renal mass counts
   (87, 33, 11) are too small to split.
-- **The 389 pathological images without a mapped local finding as negatives of "any finding"**:
-  their readers did not call them free of findings.
+- **Only the 450 healthy images as negatives of "any finding"**: an image with only a pyramid, a
+  cortex thinning or a cortex eschar is a negative for each of the four labels, and leaving it out
+  would make the test easier than the one on the folds. **The 305 images whose only mapped finding
+  is a global finding as negatives**: their readers did not call them free of findings, and the
+  folds leave out the crops whose only finding is `nephritis`.
 - **A mapping chosen after the first result**: every choice would then be a look at the sealed set.
 - **A bar for cyst, renal mass or `nephritis` on URI-CAD** because they pass 100 images: rule 8 of
   DEC-170 gives these three no bar in stage 1.

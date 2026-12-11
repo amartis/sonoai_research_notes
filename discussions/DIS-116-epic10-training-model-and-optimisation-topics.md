@@ -99,10 +99,21 @@ proportion to the square root of their size.
 ### 6. Rounds and seeds
 
 Seeds differ by 0.03 to 0.05 AUC (P3), which is the width of a verdict. So the verdict is planned on
-three seeds, and the seeds are fixed before the first result (rule 15 of
+three seeds, and the seeds are fixed before the first result (rule 17 of
 [DEC-203](../decisions/DEC-203-epic10-metrics-auc-over-folds-group-interval-verdict.md), epic 10
 metrics, proposed). Rounds as in epic 9 (DEC-188 rule 6): one run first, to see that the new head and
 loss train at all.
+
+## Second opinion
+
+The second opinion of 2026-12-11 (one fresh Opus agent; section "Second opinion" of
+[DIS-115](DIS-115-epic10-benchmark-and-metrics-topics.md), epic 10 benchmark and metrics topics)
+found no fault in the training model decision. For the optimisation decision it gave four points,
+all worked in: the choice between recipes is made on validation splits with a margin of 0.02 (rule
+4 of DEC-205); round 4 builds on the winner of round 3, so that the final recipe has its seed 0 runs;
+the Dice term is computed on crops with a target only (rule 2); and no scores are averaged over
+seeds (rule 8). One rule was added by this session after it: the largest stone group is never a
+validation group (rule 6).
 
 ## Conclusion
 

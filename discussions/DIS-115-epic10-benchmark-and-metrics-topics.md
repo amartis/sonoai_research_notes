@@ -89,11 +89,16 @@ the bar on hydronephrosis hangs on one code.
 
 ### 2. "Any finding" on URI-CAD
 
-- Positive: any of the six local findings that map to the four labels (1,146 images). Negative: the
-  450 healthy images. The 389 pathological images with none of the six are left out, as the crops
-  whose only finding is `nephritis` are left out in 261023 (rule 8 of DEC-170).
-- Counting those 389 as negatives would call an image with a global finding or a pyramid "no
-  finding", which its readers did not say.
+- Positive: any of the six local findings that map to the four labels (1,146 images).
+- Negative: the images with none of the six and no global finding: the 450 healthy images and the 84
+  images that carry only a pyramid, a cortex thinning or a cortex eschar (534). Such an image is a
+  negative for each of the four labels, and a kidney crop of 261023 with only such a change would
+  be finding-free.
+- Left out: the 305 images whose only mapped finding is a global finding (212 with nothing else, 93
+  with a pyramid, a cortex thinning or a cortex eschar beside it), as the crops whose only finding is
+  `nephritis` are left out in 261023 (rule 8 of DEC-170).
+- The first draft took the 450 healthy images as the only negatives. The second opinion showed that
+  this makes the test easier than the one on the folds.
 
 ### 3. Opening a part of URI-CAD
 
@@ -110,8 +115,8 @@ sealed whole set is the mission's rule 6.
   needs the user's people (rule 11 of DEC-170).
 - **Published readers against CT** (H4) have another reference and are context.
 
-Taken: the first as the line of stage 1, with its limits written beside it; the second proposed to
-the user; the third in a context table.
+Taken: the first as the line of stage 1, with its limits written beside it and the model scored on
+the same crops; the second proposed to the user; the third in a context table.
 
 ### 5. The main score over three folds
 
@@ -137,8 +142,42 @@ the user can strike it.
 Epic 3 failed on specificity at its threshold while its AUC looked fine (M3). A threshold set on the
 validation split at a specificity of 0.90 puts the false alarms first. A bar on sensitivity at that
 point has no human line to stand on: the two labeling projects reach 0.47 to 0.87 against each other
-for stone (H2). Taken: the threshold at a validation specificity of 0.90, the validation-minus-test
-check as the condition, and the sensitivity reported beside the human points with no bar in stage 1.
+for stone (H2). Taken: the threshold at a validation specificity of 0.90, a test specificity of at
+least 0.80 as the condition, and the sensitivity reported with no bar in stage 1. The first draft
+also judged the difference between validation and test; the second opinion showed that the
+checkpoint choice on the same split makes the validation values too good.
+
+## Second opinion
+
+One fresh agent (Opus) read the four proposed decisions of this session (DEC-202 to [DEC-205](../decisions/DEC-205-epic10-optimisation-recipe-rounds-seeds.md)) and the
+records behind them, without this session's reasoning, on 2026-12-11. It would have accepted only the
+training model decision as written. Its points, all worked in:
+
+1. The choice between recipes and the admission of the public kidney stone set had no split to be
+   made on, and the measure "inside datasource groups" cannot be computed on a validation split
+   (only 10 datasource groups of 261023 hold at least 10 stone positives). Now: validation splits
+   only, the mean validation AUC, a margin of 0.02 (rule 15 of DEC-203, rule 4 of DEC-205). This
+   changes the wording of rule 9 of DEC-201, an accepted decision.
+2. If both comparisons had won, the final recipe would have had no seed 0 run. Now round 4 builds on
+   the winner of round 3 (Table 1 of DEC-205).
+3. The human points would have been shown beside a model result that leaves out the very crops on
+   which the two labeling projects disagree. Now the model is scored on the same 778 crops (rule 12
+   of DEC-203), and the second reading names its reference, has a part of contested crops and asks
+   for another person (rule 9 of DEC-202).
+4. The negatives of "any finding" on URI-CAD (option 2 above).
+5. The interval over datasource groups can be too wide for any verdict where one group holds half of
+   the positives. Now it is tried out on made-up scores before the first run (rule 3 of DEC-203),
+   and groups with and without positives are drawn apart.
+6. The validation-minus-test check on sensitivity is biased by the checkpoint choice on the same
+   split. Now only the test specificity is a condition (rule 8 of DEC-203).
+7. A Dice term over crops with an empty target pushes a rare channel towards zero. Now it is
+   computed on crops with a target only (rule 2 of DEC-205).
+8. Scores averaged over seeds would have made the verdict that of a group of models. Now no scores
+   are averaged, and the verdict is read on the seed with the middle estimate (rules 1 and 17 of
+   DEC-203).
+9. A wording slip in the definition of "any finding" (rule 6 of DEC-203).
+
+It checked 15 numbers of the four decisions against their sources and found all to match.
 
 ## Conclusion
 
