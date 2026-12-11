@@ -1,5 +1,7 @@
 # Epic 9 sample table v2, fold 1 table v2 and fold 1 sample files v2 (261023_plain)
 
+**Replaced by version 3 on 2026-12-11: use [breast_e9_sample_table_v3](breast_e9_sample_table_v3.md).** Three benign BUS-UCLM images of version 2 have a lesion mask of another size and shape than their image, which the trainer's reader refuses; the user decided to leave them out. The five files of version 2 below (sample table, fold table, fold 1 sample file) moved to `derived/obsolete/`; only the BCMID sample file of version 2 stays in `derived/` and is still in use. This record is kept as it was written, except the corrections of the review: the numbers below are those of version 2 (BUS-UCLM 636 used images, not 633).
+
 [TASK-499](../../../backlog/tasks/task-499%20-%20Epic-9-sample-table-v2-and-fold-1-files-with-BUS-UCLM-DEC-198.md) (epic 9 sample table v2 and fold 1 files),
 [DEC-198](../../decisions/DEC-198-epic9-two-checkpoint-pools-bus-uclm-validation.md) (epic 9, two checkpoint pools per run; rule 3: BUS-UCLM is a second validation split),
 [DEC-199](../../decisions/DEC-199-epic9-bcmid-second-test-normal-against-abnormal.md) (BCMID as a second test for normal against abnormal; point 3: the images used).
@@ -22,8 +24,8 @@ Caption: files of this record, their rows and columns. SHA-256 of each file is o
 
 ## Terms
 
-- **Datasource group K**: BUS-UCLM (683 images, 38 patient codes). The second validation split of every fold, role `second validation`, split name `normal_abnormal` in the sample file. Never trains, never a test split ([DEC-198](../../decisions/DEC-198-epic9-two-checkpoint-pools-bus-uclm-validation.md) rule 3).
-- **Datasource group L**: BCMID (1,050 ultrasound images of 332 patients). Role `scored after`: in no split of any fold; its own sample file with split `test`, scored after training ([DEC-199](../../decisions/DEC-199-epic9-bcmid-second-test-normal-against-abnormal.md) point 1).
+- **Datasource group K**: BUS-UCLM (683 images, 38 patient codes). The second validation split of every fold, role `second validation` (proposed term T499-1), split name `normal_abnormal` in the sample file. Never trains, never a test split ([DEC-198](../../decisions/DEC-198-epic9-two-checkpoint-pools-bus-uclm-validation.md) rule 3).
+- **Datasource group L**: BCMID (1,050 ultrasound images of 332 patients). Role `scored after` (proposed term T499-2): in no split of any fold; its own sample file with split `test`, scored after training ([DEC-199](../../decisions/DEC-199-epic9-bcmid-second-test-normal-against-abnormal.md) point 1).
 - **Unmarked image**: `measurement_marks` is `absent` (BUS-UCLM label file: Marks = No). `present` = Marks Yes. `unknown` = not checked (every v1 row, every BCMID row).
 - Other terms (datasource group A to J, role, left out): [breast_e9_folds](breast_e9_folds.md).
 
@@ -62,7 +64,7 @@ Caption: rows per role and datasource group. Groups A to G and J have the rows o
 | K (BUS-UCLM) | 156 | 70 | 410 | Doppler 37 (benign 17, malignant 19, normal 1); combined 6 (benign 1, normal 5); copies of images under another code 4 (malignant 1, normal 3) |
 | L (BCMID) | 638 | 280 | 114 | copies shared across patients 7 (benign 5, normal 2); empty file 1 (benign); no class (BI-RADS 0) 10 |
 
-Caption: used and left-out rows of K and L. K: Doppler and combined are left out by rules 3 of DEC-198 and 5 of [DEC-175](../../decisions/DEC-175-epic9-dataset-preparation-splitting.md); the 4 copies are all the images of one patient code, exact copies of images under another code (user decision of 2026-12-11). L: the 7 near copies shared across patients and the empty file are left out by the user's decision of 2026-12-11; BI-RADS 0 by point 3 of DEC-199. K used: 37 patient codes (benign 24, malignant 16, normal 34 codes; a code can have several classes); L used: 326 patients (normal 50, benign 213, malignant 63; one class per patient).
+Caption: used and left-out rows of K and L. K: Doppler and combined are left out by rule 3 of DEC-198 and 5 of [DEC-175](../../decisions/DEC-175-epic9-dataset-preparation-splitting.md); the 4 copies are all the images of one patient code, exact copies of images under another code (user decision of 2026-12-11). L: the 7 near copies shared across patients and the empty file are left out by the user's decision of 2026-12-11; BI-RADS 0 by point 3 of DEC-199. K used: 37 patient codes (benign 24, malignant 16, normal 34 codes; a code can have several classes); L used: 326 patients (normal 50, benign 213, malignant 63; one class per patient).
 
 ### Table 4. K used rows by source class and measurement marks (n = 636 images)
 
@@ -92,7 +94,7 @@ Caption: measurement marks on the 636 used BUS-UCLM images. The unmarked row is 
 | Mask of a used normal image of K: another size than the image (no mask listed, so no effect) | 9 |
 | Label file resolution differs from the image header (all 683 images; the 3 and 9 above and 1 left-out Doppler image) | 13 |
 | Image of K or L: pixel hash (decoded in memory) equals the hash of the TASK-496 match table | 1,668 of 1,668 |
-| `normal_abnormal` image also in train, val or test under another sample number, by pixel hash | 0 of 636 (see Limits for what was hashed) |
+| `normal_abnormal` image also in train, val or test under another sample number, by pixel hash | 0 of 636 compared with the 1,032 BCMID images decoded in memory; the images of train, val and test were not decoded in the written run (see Limits) |
 | BCMID file image also in train, val, test or `normal_abnormal`, by pixel hash | 0 of 1,032 (same limit) |
 | Sample numbers or datasource groups shared between the BCMID file and the fold 1 file | 0 and 0 |
 
@@ -109,4 +111,4 @@ The BCMID file with the checks of `scripts/score_e9.py` that need no run folder:
 - **The pixel-hash check does not cover train, val and test.** Their 2,583 project rows have no hash here (the taskcrops table was not on the table list) and the 5,818 public rows were not hashed in the written run. In one earlier dry run the public rows of train, val and test were decoded in memory and hashed (5,818 images, by mistake outside the approved list; nothing was shown or stored): 0 of 636 K images and 0 of the BCMID images matched. Coverage of the project rows rests on [public_match_e9_bus_uclm_bcmid](public_match_e9_bus_uclm_bcmid.md) (no exact match to any of the 29,320 hashes of 261023). The files carry the check's counts in their `attrs` (images 636 or 1,032, others unhashed 8,401).
 - **The encrypted copies are not written** (the store did not open; command in the task note).
 - BUS-UCLM's normal masks and the BCMID images are not opened or described; only sizes, pixel values, and hashes were read.
-- Marks of the v1 rows are `unknown` although the BUSI audit list and BUS-CoT give some marks in the column `marks`; whether to turn those into `present` is not decided here.
+- Marks of the v1 rows are `unknown` although the BUSI audit list (the public audit of BUSI, the Kaggle copy of breast ultrasound images, which flags callipers and text) and the metadata of BUS-CoT (a public breast ultrasound set made of several datasources) give some marks in the column `marks`; whether to turn those into `present` is not decided here.
