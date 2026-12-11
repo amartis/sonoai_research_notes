@@ -10,7 +10,7 @@ related: [DEC-168, DEC-171, DEC-175, DEC-176, DEC-186, DEC-187, DEC-198, DEC-199
 
 Board task: [TASK-491 (epic 9 round 1: this record, then one RunPod run of fold 1 at seed 0)](../../backlog/tasks/task-491%20-%20Epic-9-round-1-experiment-record-before-the-run-then-one-RunPod-run-of-fold-1-at-seed-0-results-fetched-and-recorded-DEC-188-rule-6.md).
 
-**Run finished on 2026-12-11; validation part written, test part not.** The lesion-present score was corrected on validation before any test value was opened ([below](#the-lesion-present-score-was-corrected-dec-206)). Rewritten on 2026-12-11 for [DEC-198](../decisions/DEC-198-epic9-two-checkpoint-pools-bus-uclm-validation.md) (epic 9, two checkpoint pools; accepted): two checkpoint pools, the public set BUS-UCLM as second validation split, lesion-free training images drawn more often. The recipe is merged ([TASK-501](../../backlog/tasks/task-501%20-%20Epic-9-recipe-v2-two-pools-lesion-free-sampling-DEC-198.md), epic 9 recipe with two pools) and the user approved the cost (up to 4.50 US dollars).
+**Run finished on 2026-12-11; validation part and BUS-BRA part written; finding the lesion on BUS-BRA and BCMID are not done.** The lesion-present score was corrected on validation before any test value was opened ([below](#the-lesion-present-score-was-corrected-dec-206)). Rewritten on 2026-12-11 for [DEC-198](../decisions/DEC-198-epic9-two-checkpoint-pools-bus-uclm-validation.md) (epic 9, two checkpoint pools; accepted): two checkpoint pools, the public set BUS-UCLM as second validation split, lesion-free training images drawn more often. The recipe is merged ([TASK-501](../../backlog/tasks/task-501%20-%20Epic-9-recipe-v2-two-pools-lesion-free-sampling-DEC-198.md), epic 9 recipe with two pools) and the user approved the cost (up to 4.50 US dollars).
 
 - Date: first written 2026-12-10, rewritten 2026-12-11 for DEC-198, both before any run started (the research_notes commits are the proof); run: 2026-12-11, 20 epochs
 - Code commit: `8fbf6e34`
@@ -72,8 +72,8 @@ Table 2. List of test looks of this record (rule 14 of DEC-186, test looks). A l
 
 | Look | Test split | Date | Recipe | What is scored |
 |---|---|---|---|---|
-| 1 | BUS-BRA | to be filled | `261211_e9_breast_dinov3_unet.fold1_s0` | every epoch of the run (20 scorings), watched; the result is the chosen checkpoint of each pool, with the last epoch next to it |
-| 2 | BCMID | to be filled | the same run | once, after training, with the chosen checkpoint of each pool (point 6 of DEC-199, scored after training only) |
+| 1 | BUS-BRA | 2026-12-11 | `261211_e9_breast_dinov3_unet.fold1_s0` | every epoch of the run (20 scorings), watched; the result is the chosen checkpoint of each pool, with the last epoch next to it. Seen by accident during the run: the test loss and per-class scores of epoch 1. Opened for this record after the validation part was committed: epochs 11 and 20 only |
+| 2 | BCMID | not scored yet | the same run | once, after training, with the chosen checkpoint of each pool (point 6 of DEC-199, scored after training only) |
 
 ### Reading order
 
@@ -131,7 +131,7 @@ Table 4. Proposed signs against the recipe.
 
 ## Results
 
-Validation first; the test part is to be filled. Nothing below this line was known when the plan above was written.
+Validation first, then the test. Nothing below this line was known when the plan above was written.
 
 **Deviation from the reading order.** During the run, a progress check of the session printed the test loss and per-class test scores of epoch 1, before the validation part was written. No choice was made from them.
 
@@ -267,16 +267,81 @@ Table 11. The proposed signs against the recipe (proposals, not accepted), check
 | 5. AUC of the score at most 0.02 above that of the lesion's share | 0.029 above (-0.021 to 0.079) | no, but the interval holds 0.02 and 0 |
 | 6. More than 10% of images marked "no lesion predicted" | 3 of 927, 0.3% | no |
 
-### Test part (BUS-BRA and BCMID)
+### Test part (BUS-BRA; BCMID not scored)
 
-To be filled.
+Written on 2026-12-11, after the validation part was committed. **One seed, no verdict; exploratory.** Nothing was chosen from these values.
+
+**Method.** The lines of the epic 9 report, from the run's records of BUS-BRA at epoch 11 (malignancy pool) and epoch 20 (last epoch); each epoch uses thresholds fitted on its own BUSI_WHU records. All intervals are 95% confidence intervals by percentile bootstrap over the 1,064 cases (2,000 replicates, seed 0). Differences to the human reader are paired: same images, same draws. The reader's categories and the five shipped folds come from the set's own tables, read only. The reader's interval here differs slightly from Table 3, which used other draws.
+
+Table 12. BUS-BRA (n = 1,875 images: 1,268 benign, 607 malignant). The human reader's call is "category 4 or higher". "At least 0.85", "0.90" and "0.75" are the reference levels of DEC-186 (epic 9 metrics).
+
+| Measure | Epoch 11 (chosen) | Epoch 20 (last) | Human reader | Reference level |
+|---|---|---|---|---|
+| AUC | 0.857 (0.836 to 0.878) | 0.859 (0.837 to 0.878) | 0.889 (0.870 to 0.906) | 0.85 |
+| AUC difference to the reader | -0.032 (-0.055 to -0.007) | -0.031 (-0.055 to -0.007) | | |
+| **Threshold of 0.95 validation sensitivity** | | | | |
+| Sensitivity | 91.6% (89.0 to 93.9) | 90.0% (87.1 to 92.6) | 93.2% (90.3 to 95.9) | 90% |
+| Specificity | 51.1% (47.8 to 54.2) | 56.2% (53.0 to 59.2) | 77.6% (74.5 to 80.6) | |
+| Specificity difference to the reader, percentage points | -26.5 (-30.4 to -22.6) | -21.5 (-25.5 to -17.7) | | |
+| **Threshold of 0.932 validation sensitivity** | | | | |
+| Sensitivity | 90.1% (87.4 to 92.7) | 89.6% (86.8 to 92.3) | 93.2% (90.3 to 95.9) | |
+| Specificity | 58.7% (55.5 to 61.6) | 59.4% (56.3 to 62.3) | 77.6% (74.5 to 80.6) | |
+| Specificity difference to the reader, percentage points | -18.9 (-22.8 to -15.3) | -18.2 (-22.1 to -14.4) | | |
+| **Fitted on test, for diagnosis only** | | | | |
+| Specificity at a test sensitivity of 0.95 | 42.4% | 44.9% | | |
+| **Outline** | | | | |
+| Mean Dice, all | 0.846 (0.837 to 0.854) | 0.849 (0.840 to 0.857) | | 0.75 |
+| Mean Dice, benign | 0.851 (0.841 to 0.861) | 0.856 (0.846 to 0.865) | | |
+| Mean Dice, malignant | 0.834 (0.817 to 0.850) | 0.834 (0.816 to 0.851) | | |
+| Median Dice, benign | 0.894 (0.889 to 0.899) | 0.900 (0.895 to 0.904) | | |
+| Median Dice, malignant | 0.892 (0.885 to 0.901) | 0.898 (0.892 to 0.904) | | |
+| Dice below 0.5, benign | 3.7% (2.6 to 5.0) | 3.5% (2.4 to 4.7) | | |
+| Dice below 0.5, malignant | 5.1% (3.1 to 7.2) | 5.6% (3.5 to 7.8) | | |
+
+Table 13. The three score zones on BUS-BRA (rule 7 of DEC-186, score zones). Malignant share of all images: 32.4%.
+
+| Zone | Epoch 11: share of images | Epoch 11: malignant in the zone | Epoch 20: share of images | Epoch 20: malignant in the zone |
+|---|---|---|---|---|
+| Low | 16.7% (14.7 to 18.5), n = 313 | 5.1% (2.4 to 8.1) | 19.6% (17.6 to 21.6), n = 368 | 3.3% (1.4 to 5.5) |
+| Uncertain | 79.7% (77.7 to 81.8), n = 1,495 | 35.1% (32.1 to 38.3) | 77.8% (75.7 to 79.9), n = 1,458 | 37.7% (34.4 to 40.9) |
+| High | 3.6% (2.7 to 4.6), n = 67 | 98.5% (95.1 to 100.0) | 2.6% (1.9 to 3.4), n = 49 | 93.9% (85.7 to 100.0) |
+
+Table 14. Lines reported apart (rule 12 of DEC-186). No abscess line (point 3 of DEC-206, no abscess result). Every BUS-BRA image has one reference outline, so there is no cut by number of outlines.
+
+| Line | Epoch 11 | Epoch 20 |
+|---|---|---|
+| Images marked "no lesion predicted" (benign + malignant) | 10 (5 + 5) | 5 (2 + 3) |
+| AUC with the score of these images set to 0 | 0.852 (0.831 to 0.873) | 0.855 (0.832 to 0.876) |
+| AUC on the images whose predicted lesion overlaps the mask | 0.859 (0.837 to 0.880), n = 1,855 | 0.860 (0.838 to 0.880), n = 1,857 |
+| AUC of the lesion's share of the image alone | 0.662 (0.629 to 0.695) | 0.659 (0.626 to 0.693) |
+| AUC of the score minus that of the share (paired) | 0.195 (0.159 to 0.232) | 0.200 (0.162 to 0.236) |
+| Rank correlation of score and share | 0.183 (0.132 to 0.235) | 0.208 (0.159 to 0.260) |
+| AUC inside the reader's category 4 (n = 693) | 0.763 (0.724 to 0.803) | 0.779 (0.738 to 0.819) |
+
+Table 15. AUC on each of the five test folds that BUS-BRA ships. The folds only cut the test split; nothing was trained on them.
+
+| Fold | Images (cases) | Epoch 11 | Epoch 20 | Human reader | Epoch 11 minus reader (paired) |
+|---|---|---|---|---|---|
+| 1 | 376 (212) | 0.876 (0.832 to 0.916) | 0.893 (0.856 to 0.927) | 0.909 (0.876 to 0.939) | -0.034 (-0.080 to 0.013) |
+| 2 | 385 (213) | 0.860 (0.808 to 0.905) | 0.851 (0.798 to 0.899) | 0.922 (0.892 to 0.950) | -0.062 (-0.111 to -0.016) |
+| 3 | 366 (213) | 0.853 (0.790 to 0.908) | 0.861 (0.805 to 0.909) | 0.858 (0.805 to 0.905) | -0.005 (-0.071 to 0.056) |
+| 4 | 365 (214) | 0.832 (0.782 to 0.879) | 0.806 (0.752 to 0.860) | 0.885 (0.846 to 0.922) | -0.054 (-0.104 to -0.004) |
+| 5 | 383 (212) | 0.864 (0.819 to 0.904) | 0.879 (0.837 to 0.916) | 0.871 (0.819 to 0.916) | -0.007 (-0.062 to 0.048) |
+
+**Not done:**
+
+- **Finding the lesion and both checkpoints together** (items 4 and 8 of the reported held-out numbers): needs a test rescore, not done. The run's test records hold the old lesion-present score.
+- **BCMID** (item 9): not scored.
 
 ## Analysis
 
-Validation only; the test part is to be filled.
+One seed, no verdict.
 
-1. **The outline trains; the class generalises weakly.** With a training AUC of 0.998 (epoch 20) against 0.71 to 0.77 on BUSI_WHU from epoch 10 on, the malignancy score has learned its training sets. At a sensitivity of 0.95 it spares 19.8% of the benign images, and it is not shown to be better than the lesion's share of the image alone.
-2. **Finding the lesion works better on normal images from the abnormal pool's checkpoint** (81.7% without a false alarm, against 52.2% for the malignancy pool's), at the same share of lesions found. Why the abscess class fills the background is read from the target rule in `src/sonoai/tasks/seg_breast.py` (an unknown abscess state allows background or abscess outside the outline), not tested.
+1. **The outline carries over to BUS-BRA; the class is below the human reader.** Mean Dice is 0.846. The AUC is 0.032 below the reader's (0.007 to 0.055), with the reader seeing more than one image per case. At the validation threshold for 0.95 sensitivity the model keeps 91.6% sensitivity and spares 51.1% of the benign images, against the reader's 77.6%.
+2. **On validation, finding the lesion works better on normal images from the abnormal pool's checkpoint** (81.7% without a false alarm, against 52.2% for the malignancy pool's), at the same share of lesions found. Why the abscess class fills the background is read from the target rule in `src/sonoai/tasks/seg_breast.py` (an unknown abscess state allows background or abscess outside the outline), not tested.
+3. **BUSI_WHU is a poor guide to BUS-BRA.** The AUC is 0.769 on validation and 0.857 on test, and the score beats the lesion's share alone by 0.195 on test against 0.029 (interval holds 0) on validation. Why is not tested; the class reference of BUSI_WHU is not stated. With a training AUC of 0.998, the training sets are learned almost fully.
+4. **The thresholds lose sensitivity:** 95.1% on validation became 91.6% on test, and 93.5% became 90.1%. The zones leave 79.7% of BUS-BRA images "uncertain".
+5. **The last epoch is close to the chosen one** (AUC 0.859 against 0.857), so the choice of checkpoint mattered little here.
 
 ## Limitations
 
@@ -293,9 +358,15 @@ Known before the run:
 - **Test values are visible during training.** They choose nothing, but whoever watched them is no longer blind to BUS-BRA; Table 2 lists it.
 - **A BUS-BRA image in the web data behind the pretrained DINOv3 weights** cannot be ruled out (not checked).
 
+Known after the run:
+
+- **The score was changed after the run** (DEC-206, abscess ignored in the scores), on validation and for the 8 kept epochs only; the test lines that use it are missing.
+- **The test split was seen at epoch 1 by accident** (Table 2); no choice was made from it.
+- **Every value on normal images rests on 37 patient codes** of one public set (BUS-UCLM).
+
 ## Conclusion and next steps
 
-To be filled after the run. Round 2 (the other six folds at seed 0) starts only after the validation part was read (rule 7 of DEC-188, order).
+First held-out numbers on BUS-BRA: AUC 0.857 (0.836 to 0.878), mean Dice 0.846, one seed and no verdict. Next: the test rescore for finding the lesion, and BCMID. Round 2 (the other six folds at seed 0) starts only after the validation part was read (rule 7 of DEC-188, order).
 
 ## Reporting checklist
 
@@ -305,7 +376,7 @@ To be completed with the results (CLAIM 2024, docs/writing.md).
 - [x] Split by whole datasource groups; no overlap. The test split is scored every epoch, watched only (Table 2)
 - [x] Reference standard: biopsy (BUS-BRA); not stated (BUSI_WHU, BUS-UCLM); BI-RADS category (BCMID)
 - [x] Model and training: config, preprocessing, augmentation, seed
-- [ ] Metrics with 95% confidence interval (method named) next to the human and published lines
-- [ ] Operating point: threshold fitted on validation
-- [ ] Subgroups: source class; the five shipped test folds; the reader's category
+- [x] Metrics with 95% confidence interval (method named) next to the human and published lines
+- [x] Operating point: threshold fitted on validation
+- [x] Subgroups: source class; the five shipped test folds; the reader's category
 - [x] Limitations; exploratory, one seed, no verdict
