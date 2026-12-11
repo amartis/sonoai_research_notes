@@ -17,6 +17,11 @@ discussion is [DIS-114](../discussions/DIS-114-epic10-task-definition-and-datase
 (epic 10 task definition and dataset preparation topics); its Table 1 holds the facts cited here as
 D1 to D10. Lines marked "Assumption" go beyond the records.
 
+**Amended on 2026-12-11** by two later decisions of the user: rule 15 of [DEC-203](DEC-203-epic10-metrics-auc-over-folds-group-interval-verdict.md) (epic 10 metrics)
+replaces how rule 9 judges the comparison run with the public kidney stone set (on the validation
+splits, by the validation AUC); rule 6 of [DEC-205](DEC-205-epic10-optimisation-recipe-rounds-seeds.md) (epic 10 optimisation) adds to rule 5 that the
+largest stone group is never a validation group.
+
 ## Context
 
 The mission ([DEC-170](DEC-170-epic10-mission-kidney-findings-on-ultrasound.md), the epic 10 mission,

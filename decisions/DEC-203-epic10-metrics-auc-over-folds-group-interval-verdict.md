@@ -1,7 +1,7 @@
 ---
 id: DEC-203
 title: Epic 10 metrics - AUC of the head's score as the mean over three folds with a 95% confidence interval over datasource groups, final bar 0.85 with a three-way verdict that must also hold without the largest stone group, the operating point at a validation specificity of 0.90, outline scores with no bar
-status: proposed
+status: accepted
 area: [training]
 created: 2026-12-11
 from: [DIS-115]
@@ -10,7 +10,7 @@ superseded_by:
 ---
 # DEC-203: Epic 10 - metrics: AUC over the folds, an interval over datasource groups, the verdict
 
-**Status: proposed.** Drafted in a research assistant session (`/assist`, theory mode) on 2026-12-11
+**Status: accepted** by the user on 2026-12-11 ("ok to all three", on the condition that rule 18 is no burden in file size or computation, which was checked the same day (the numbers are in rule 18)). Drafted in a research assistant session (`/assist`, theory mode) on 2026-12-11
 for [TASK-425](../../backlog/tasks/task-425%20-%20Decide-epic-10-metrics-score-and-final-bar-per-finding-any-finding-with-and-without-nephritis-intervals-over-datasource-groups-outline-score-DEC-170.md)
 (decide the metrics of epic 10, kidney disease ultrasound diagnosis). The discussion is
 [DIS-115](../discussions/DIS-115-epic10-benchmark-and-metrics-topics.md) (epic 10 benchmark and
@@ -32,9 +32,9 @@ preparation) fixes three folds and holds one datasource group out;
 [DEC-195](DEC-195-epic10-reported-meaning-of-kidney-labels-use-of-nephritis.md) (reported meaning of
 the five labels) add cuts of every result; and
 [DEC-202](DEC-202-epic10-benchmark-uri-cad-mapping-human-line-open-kidney.md) (epic 10 benchmark,
-proposed) fixes what is scored on URI-CAD (the sealed external test set).
+accepted 2026-12-11) fixes what is scored on URI-CAD (the sealed external test set).
 
-## Decision (proposed)
+## Decision
 
 1. **The main score of a finding** is the AUC of its head's score (rule 1 of DEC-200) on the test
    split of a fold, over the crops whose state for that finding is positive or closed negative. The
@@ -83,7 +83,7 @@ proposed) fixes what is scored on URI-CAD (the sealed external test set).
    split at the threshold of rule 7 is at least 0.80. It is a result of its own, beside the verdict
    of rule 5. The difference between validation and test is reported for sensitivity and specificity
    and is not judged: the checkpoint is chosen on the same validation split (rule 5 of
-   [DEC-205](DEC-205-epic10-optimisation-recipe-rounds-seeds.md), epic 10 optimisation, proposed),
+   [DEC-205](DEC-205-epic10-optimisation-recipe-rounds-seeds.md), epic 10 optimisation, accepted 2026-12-11),
    so the validation values are too good. **No bar on the sensitivity in stage 1**: the two labeling
    projects of 261023 reach a sensitivity of 0.47 to 0.87 against each other for stone (fact H2), so
    no human level is known. A bar can be set by a new decision after a blinded second reading (rule
@@ -139,16 +139,25 @@ proposed) fixes what is scored on URI-CAD (the sealed external test set).
     seed with the middle estimate. How many seeds are planned is for the optimisation topic
     ([TASK-427](../../backlog/tasks/task-427%20-%20Decide-epic-10-optimisation-balancing-across-datasource-groups-and-findings-loss-weights-augmentation-folds-and-seeds-the-machine-DEC-170.md),
     decide optimisation).
-18. **The per-crop score record.** For the chosen checkpoint of every run, every scored split
-    (validation, test, the held-out copy of Open Kidney, and the sealed sets in their scoring event)
-    is stored as one record per crop: the head's score of each finding, the two scores read from
-    pixels, the state of each finding, the datasource group and the fold. Every number of this
+18. **The per-crop score record.** At every evaluation, every scored split (validation, test and
+    the held-out copy of Open Kidney; the sealed sets in their scoring event) is written as one
+    record per crop: the head's score of each finding, the two scores read from pixels, the Dice of
+    each channel, the state of each finding, the datasource group and the fold. Every number of this
     decision is computed from this record, so the receiver operating characteristic curve of any
     finding, and from it and the share of positives the precision-recall curve, can be drawn after
     training without running the model again. The report draws the receiver operating
     characteristic curve of every finding with a bar, per fold, with the operating point of rule 7
-    marked. The record holds crop identifiers: it stays with the run's files and out of committed
-    text. Added on 2026-12-11 on the user's question whether the curve can be drawn after training.
+    marked. A run keeps the records of the chosen epoch and of the last epoch and deletes the
+    others when it ends. The record holds crop identifiers: it stays with the run's files and out
+    of committed text. Added on 2026-12-11 on the user's question whether the curve can be drawn
+    after training.
+    **Cost, checked on 2026-12-11.** Computation: none worth counting; the scores come from the
+    evaluation pass that runs every epoch anyway, and the record is one small file per split and
+    epoch. Size: about 0.8 kB per crop as JSON lines (computed on a made-up record), so at most about
+    4.5 MB per epoch for at most about 5,600 crops (test split, validation split and held-out group
+    of one fold; arithmetic), about 9 MB kept per run and about 135 MB for the 15 planned runs.
+    Keeping every epoch would be about 90 MB per run. For comparison, the 22 earlier runs of the
+    project that wrote per-sample files hold 26 MB of them per run (median; largest 415 MB).
 
 ## Consequences
 
@@ -158,11 +167,12 @@ proposed) fixes what is scored on URI-CAD (the sealed external test set).
 - Rule 15 changes the wording of rule 9 of DEC-201, an accepted decision: accepting this decision
   accepts that change.
 - Rule 12 needs the crops that DEC-192 leaves out to be listed with their fold; [TASK-505](../../backlog/tasks/task-505%20-%20Epic-10-sample-table-and-three-folds-origin-check-of-the-two-stone-heavy-groups-kept-kidney-crops-with-a-state-per-finding-the-copy-of-Open-Kidney-held-out-seeded-fold-search-dataset-record-DEC-201.md) (epic 10
-  sample table and three folds) gets that as a list of its own before it starts.
+  sample table and three folds) holds them as marked rows of the same sample table (no second
+  file), with a mark that keeps them out of training and of every other score.
 - Stone can end as "not settled": without the largest stone group, 924 stone positives are left in
   22 datasource groups. Rule 3 shows this before any run.
 - No claim on sensitivity is made in stage 1.
-- TASK-425 goes to Review when the user accepts this decision.
+- TASK-425 (decide the epic 10 metrics) is in Review.
 
 ## Options not taken
 

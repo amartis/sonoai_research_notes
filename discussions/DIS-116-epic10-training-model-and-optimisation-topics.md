@@ -1,7 +1,7 @@
 ---
 id: DIS-116
 title: Epic 10 - the training model topic and the optimisation topic - the model of epics 3, 7 and 9 with an image-level head, input 512, the pretrained start, the recipe, sampling over findings and datasource groups, rounds and seeds
-status: open
+status: concluded
 created: 2026-12-11
 outcomes: [DEC-204, DEC-205]
 related: [DIS-097, DIS-114, DIS-115, DIS-094, DIS-067, DIS-107, DEC-170, DEC-194, DEC-200, DEC-201, DEC-203, DEC-115, DEC-157, DEC-187, DEC-188]
@@ -101,7 +101,7 @@ proportion to the square root of their size.
 Seeds differ by 0.03 to 0.05 AUC (P3), which is the width of a verdict. So the verdict is planned on
 three seeds, and the seeds are fixed before the first result (rule 17 of
 [DEC-203](../decisions/DEC-203-epic10-metrics-auc-over-folds-group-interval-verdict.md), epic 10
-metrics, proposed). Rounds as in epic 9 (DEC-188 rule 6): one run first, to see that the new head and
+metrics, accepted 2026-12-11). Rounds as in epic 9 (DEC-188 rule 6): one run first, to see that the new head and
 loss train at all.
 
 ## Second opinion
@@ -117,15 +117,14 @@ validation group (rule 6).
 
 ## Conclusion
 
-Open. Two proposed decisions carry the options taken:
+Concluded on 2026-12-11: the user accepted
 [DEC-204](../decisions/DEC-204-epic10-training-model-dinov3-convnext-b-unet-image-head.md) (epic 10
 training model) and
 [DEC-205](../decisions/DEC-205-epic10-optimisation-recipe-rounds-seeds.md) (epic 10 optimisation).
-Both wait for the user.
 
 ## Open questions
 
-1. For the user: accept or change DEC-204 and DEC-205.
+1. Answered on 2026-12-11: the user accepted DEC-204 and DEC-205.
 2. For the user, outside the scope of epic 10: the fix of TASK-493 (epic 7 stone probability cap) is
    not decided. DEC-204 takes a leaky last activation for epic 10's own recipe whatever is decided
    for epic 7.

@@ -1,7 +1,7 @@
 ---
 id: DEC-204
 title: Epic 10 training model - the DINOv3 ConvNeXt-B model with the U-Net-style decoder of epics 3, 7 and 9, an image-level head on the pooled last encoder stage, a last decoder activation that cannot go dead, input 512 with the aspect ratio kept, the DINOv3 pretrained start only
-status: proposed
+status: accepted
 area: [training]
 created: 2026-12-11
 from: [DIS-116]
@@ -10,7 +10,7 @@ superseded_by:
 ---
 # DEC-204: Epic 10 - training model: the model of epics 3, 7 and 9 with an image-level head
 
-**Status: proposed.** Drafted in a research assistant session (`/assist`, theory mode) on 2026-12-11
+**Status: accepted** by the user on 2026-12-11 ("ok to all three"). Drafted in a research assistant session (`/assist`, theory mode) on 2026-12-11
 for [TASK-426](../../backlog/tasks/task-426%20-%20Decide-epic-10-training-model-choice-backbone-and-decoder-one-head-per-finding-the-pretrained-start-DEC-170.md)
 (decide the training model of epic 10, kidney disease ultrasound diagnosis). The discussion is
 [DIS-116](../discussions/DIS-116-epic10-training-model-and-optimisation-topics.md) (epic 10 training
@@ -26,7 +26,7 @@ this topic: the head, the input size against the stone size (its rule 7), and wh
 models are trained as a comparison (its rule 9). No model in the code has an image-level head (fact
 P1 of DIS-116).
 
-## Decision (proposed)
+## Decision
 
 1. **Backbone and decoder**: the model of epic 3 (spot liver diseases), epic 7 (gallbladder diseases)
    and epic 9 (breast ultrasound diagnosis): DINOv3 ConvNeXt-B with the U-Net-style decoder (rule 1
@@ -74,7 +74,7 @@ P1 of DIS-116).
   there. The file of the model is also in the scope of TASK-493 (In Progress), so the two are done
   one after the other.
 - The model stays comparable with epics 3, 7 and 9: same backbone, decoder, input and start.
-- TASK-426 goes to Review when the user accepts this decision.
+- TASK-426 (decide the epic 10 training model) is in Review.
 
 ## Options not taken
 

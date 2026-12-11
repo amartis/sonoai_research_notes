@@ -1,7 +1,7 @@
 ---
 id: DIS-115
 title: Epic 10 - the benchmark topic and the metrics topic - the mapping of the URI-CAD findings, the human line, the score over three folds with an interval over datasource groups, the verdict, the operating point; one epic term renamed
-status: open
+status: concluded
 created: 2026-12-11
 outcomes: [DEC-202, DEC-203]
 related: [DIS-097, DIS-108, DIS-114, DIS-094, DEC-170, DEC-192, DEC-195, DEC-197, DEC-200, DEC-201, DEC-194, DEC-186, DEC-176, DEC-112]
@@ -181,18 +181,24 @@ It checked 15 numbers of the four decisions against their sources and found all 
 
 ## Conclusion
 
-Open. Two proposed decisions carry the options taken:
+Concluded on 2026-12-11: the user accepted
 [DEC-202](../decisions/DEC-202-epic10-benchmark-uri-cad-mapping-human-line-open-kidney.md) (epic 10
 benchmark: the URI-CAD mapping, the human line, Open Kidney) and
 [DEC-203](../decisions/DEC-203-epic10-metrics-auc-over-folds-group-interval-verdict.md) (epic 10
 metrics: AUC over the folds with an interval over datasource groups, the verdict, the operating
-point). Both wait for the user.
+point), and said yes to the blinded second reading of rule 9 of DEC-202, by a person who did not
+label the crops. Before accepting, the user asked why the bar is on the area under the receiver
+operating characteristic curve and not on the area under the precision-recall curve. The answer: the
+share of positives differs between folds, datasource groups and URI-CAD and is no clinical share, so
+a precision-recall area would not mean one thing across them; and the precision-recall curve follows
+from the stored scores at any share of positives. Rule 18 of DEC-203 (the per-crop score record) was
+added for that, and its cost was checked.
 
 ## Open questions
 
-1. For the user: accept or change DEC-202 and DEC-203.
-2. For the user, inside DEC-202: whether a blinded second reading of about 600 crops is done, and by
-   whom (rule 9 of DEC-202).
+1. Answered on 2026-12-11: the user accepted DEC-202 and DEC-203.
+2. Answered on 2026-12-11: the blinded second reading is done, by a person who did not label the
+   crops (rule 9 of DEC-202). Who that person is, the user arranges.
 3. The numbering of the URI-CAD findings (B3): confirmed from the authors' code, or asked of the
    authors, before the sealed run (rule 5 of DEC-202).
 4. Whether the choice check project showed the other project's result, and who labelled in each (H3):
