@@ -71,9 +71,7 @@ State: decided 2026-12-04, [DEC-175](../decisions/DEC-175-epic9-dataset-preparat
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-405 (Decide: epic 9 dataset preparation and splitting - public sets admitted for training, the source class of 261023 as a table, joined sources, leave-one-source-out and patient grouping, duplicates, where the mixed pool is stored (DEC-168)) | Review | the user's review |
-| TASK-496 (Epic 9: match BUS-UCLM and BCMID against the breast images (DEC-198, DEC-199)) | Review | the user's review |
 | TASK-502 (Decide: BCMID as second epic 9 test with normal images (DIS-113)) | Review | the user's review |
-| TASK-499 (Epic 9: sample table v2 and fold 1 files with BUS-UCLM (DEC-198)) | To Do | dependency TASK-496 is Review; claimed by dev01 (ID ledger) |
 | TASK-489 (Epic 9 fold table command for all folds: rebuild fold 1, write folds 2 to 7 and the final fold, refuse a scored-apart pair whose test group no fold tests (found in TASK-440, split from TASK-456)) | Triage | triage; no touches: line |
 | TASK-400 (Epic 9 breast count on 261023 index v2: tumor, abscess and no-disease per policy, datasource group and image size, the source class read from the path against the labelers' answers; dataset record (DEC-168)) | Done | - |
 | TASK-401 (Epic 9 inventory of the downloaded public breast sets: images, patients, classes, BI-RADS, masks and reference standard from each set's own metadata files; BUS-BRA id per patient or per image; BUS-CoT categories after unpacking (DEC-168)) | Done | - |
@@ -89,9 +87,11 @@ State: decided 2026-12-04, [DEC-175](../decisions/DEC-175-epic9-dataset-preparat
 | TASK-456 (Epic 9 training sample file of fold 1: join of the sample table and the fold table for the segmentation reader, with its encrypted copy (found in TASK-440)) | Done | - |
 | TASK-474 (Epic 9: find normal breast ultrasound images in public sets for the normal-against-abnormal test and validation, counts per public set; if too few, propose a new split (DEC-186 rule 16)) | Done | - |
 | TASK-487 (Epic 9: download the public set BUS-UCLM (breast ultrasound with normal images) to the common box public folder, with its dataset record (DEC-186 rule 16)) | Done | - |
+| TASK-496 (Epic 9: match BUS-UCLM and BCMID against the breast images (DEC-198, DEC-199)) | Done | - |
+| TASK-499 (Epic 9: sample table v2 and fold 1 files with BUS-UCLM (DEC-198)) | Done | - |
 | TASK-503 (Epic 9: dataset record of the public set BCMID (DEC-199)) | Done | - |
 
-*Table: the 20 board tasks with labels epic9 and topic-data, 5 open and 15 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 20 board tasks with labels epic9 and topic-data, 3 open and 17 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-data:end -->
 
 ### Metrics
@@ -111,8 +111,9 @@ State: decided on 2026-12-10: the user accepted [DEC-186](../decisions/DEC-186-e
 | TASK-498 (Epic 9: two checkpoint pools in one run (DEC-198 rules 1, 2)) | Done | - |
 | TASK-500 (Epic 9 report: both chosen checkpoints (DEC-198 rules 5, 6)) | Done | - |
 | TASK-504 (Epic 9: score chosen checkpoints on a set outside the folds (DEC-199)) | Done | - |
+| TASK-507 (Epic 9: mask reader accepts single-colour masks (BUS-UCLM)) | Done | - |
 
-*Table: the 10 board tasks with labels epic9 and topic-metrics, 1 open and 9 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 11 board tasks with labels epic9 and topic-metrics, 1 open and 10 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-metrics:end -->
 
 ### Training model choice
@@ -135,8 +136,8 @@ State: decided on 2026-12-10: the user accepted [DEC-188](../decisions/DEC-188-e
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-491 (Epic 9 round 1: experiment record before the run, then one RunPod run of fold 1 at seed 0, results fetched and recorded (DEC-188 rule 6)) | In Progress | its work |
+| TASK-501 (Epic 9 recipe v2: two pools, lesion-free sampling (DEC-198)) | In Progress | its work |
 | TASK-408 (Decide: epic 9 optimisation - balancing across sources of different size, loss weights of outline and malignancy, augmentation for small images, run length, machine, seeds, number of leave-one-source-out runs (DEC-168)) | Review | the user's review |
-| TASK-501 (Epic 9 recipe v2: two pools, lesion-free sampling (DEC-198)) | To Do | dependency TASK-499 is To Do |
 | TASK-488 (Epic 9 recipe and RunPod plans for round 1: fold 1, seed 0, DINOv3 ConvNeXt-B with U-Net decoder, fit-scale 512, sampling over benign, malignant and abscess (DEC-187, DEC-188)) | Done | - |
 | TASK-490 (Epic 9: public images and masks on the RunPod pod - list with SHA-256, copy from machine01, check on the pod, SONOAI_PUBLIC_DATA_ROOT in run.sh, runbook section (DEC-188 consequences)) | Done | - |
 
@@ -188,6 +189,7 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 | Task | Member | Branch | Last commit (UTC) | On Gogs | Next step (last note on the branch) |
 | --- | --- | --- | --- | --- | --- |
 | TASK-491 (Epic 9 round 1: experiment record before the run, then one RunPod run of fold 1 at seed 0, results fetched and recorded (DEC-188 rule 6)) | dev02 | claude/dev02/exp-t491-round1 | 2026-12-10 13:19 | yes, differs from local | no next step in the last note; it begins: [dev02/assist-epic9] 2026-12-10: the public files of the fold 1 sample file are 11,781 files, 0.61 GB (5,818 images, 5,9... |
+| TASK-501 (Epic 9 recipe v2: two pools, lesion-free sampling (DEC-198)) | dev01 | none found | - | - | - |
 | TASK-403 (Decide: epic 9 questions for the labelers of the breast labeling project - what tumor covered, cysts, whether the source class was visible, the samples where source and labelers disagree (DEC-168)) | - | none found | - | - | - |
 | TASK-404 (Decide: epic 9 model task definition and disease scope - outline and malignancy score in one model or two stages, abscess and normal as side classes, lesion types beyond benign and malignant (DEC-168)) | - | none found | - | - | - |
 | TASK-405 (Decide: epic 9 dataset preparation and splitting - public sets admitted for training, the source class of 261023 as a table, joined sources, leave-one-source-out and patient grouping, duplicates, where the mixed pool is stored (DEC-168)) | - | none found | - | - | - |
@@ -196,9 +198,7 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 | TASK-408 (Decide: epic 9 optimisation - balancing across sources of different size, loss weights of outline and malignancy, augmentation for small images, run length, machine, seeds, number of leave-one-source-out runs (DEC-168)) | - | none found | - | - | - |
 | TASK-409 (Decide: epic 9 benchmark - the sealed external set and its download, published results under matching splits, open-weight models on machine01, the reader line from BI-RADS against biopsy, the BUSI leak report (DEC-168)) | - | none found | - | - | - |
 | TASK-410 (Decide: epic 9 reference standard and reader ambiguity - what each label layer is worth, samples where source and labelers disagree, BI-RADS as an ordered side target, candidate sets, an uncertain band (DEC-168)) | - | none found | - | - | - |
-| TASK-496 (Epic 9: match BUS-UCLM and BCMID against the breast images (DEC-198, DEC-199)) | @data | claude/dev01/data-t496-match | 2026-12-11 04:49 | yes, not local | no next step in the last note; it begins: [dev01/data-t496-match] Step 4: done. With the user's ok, the 6 files of the 7 BCMID near pairs to 261023 are not breast... |
 | TASK-502 (Decide: BCMID as second epic 9 test with normal images (DIS-113)) | @data | none found | - | - | - |
-| TASK-499 (Epic 9: sample table v2 and fold 1 files with BUS-UCLM (DEC-198)) | dev01 | none found | - | - | - |
 
 *Table: work in progress on epic 9, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
