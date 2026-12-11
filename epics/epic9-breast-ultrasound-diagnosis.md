@@ -138,10 +138,11 @@ State: decided on 2026-12-10: the user accepted [DEC-188](../decisions/DEC-188-e
 | TASK-491 (Epic 9 round 1: experiment record before the run, then one RunPod run of fold 1 at seed 0, results fetched and recorded (DEC-188 rule 6)) | In Progress | its work |
 | TASK-408 (Decide: epic 9 optimisation - balancing across sources of different size, loss weights of outline and malignancy, augmentation for small images, run length, machine, seeds, number of leave-one-source-out runs (DEC-168)) | Review | the user's review |
 | TASK-501 (Epic 9 recipe v2: two pools, lesion-free sampling (DEC-198)) | Review | the user's review |
+| TASK-519 (Epic 9 round 3: fold 1 at seeds 1 and 2 on RunPod, results fetched and recorded (DEC-188 rule 6)) | To Do | dependency TASK-491 is In Progress; claimed by dev02 (ID ledger); touches overlap In Progress TASK-319; touches overlap In Progress TASK-356; touches overlap In Progress TASK-362 |
 | TASK-488 (Epic 9 recipe and RunPod plans for round 1: fold 1, seed 0, DINOv3 ConvNeXt-B with U-Net decoder, fit-scale 512, sampling over benign, malignant and abscess (DEC-187, DEC-188)) | Done | - |
 | TASK-490 (Epic 9: public images and masks on the RunPod pod - list with SHA-256, copy from machine01, check on the pod, SONOAI_PUBLIC_DATA_ROOT in run.sh, runbook section (DEC-188 consequences)) | Done | - |
 
-*Table: the 5 board tasks with labels epic9 and topic-optim, 3 open and 2 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 6 board tasks with labels epic9 and topic-optim, 4 open and 2 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-optim:end -->
 
 ### Benchmark
@@ -199,6 +200,7 @@ State: decided by the user on 2026-12-04: [DEC-173](../decisions/DEC-173-epic9-r
 | TASK-410 (Decide: epic 9 reference standard and reader ambiguity - what each label layer is worth, samples where source and labelers disagree, BI-RADS as an ordered side target, candidate sets, an uncertain band (DEC-168)) | - | none found | - | - | - |
 | TASK-501 (Epic 9 recipe v2: two pools, lesion-free sampling (DEC-198)) | @method | claude/dev02/method-t501-two-pools | 2026-12-11 06:42 | yes, not local | no next step in the last note; it begins: [dev02/method-t501-two-pools] Step 4: done. CHECK_WORKERS=3 scripts/check.sh passed (fast mode, 3676 passed, 3 skipped).... |
 | TASK-502 (Decide: BCMID as second epic 9 test with normal images (DIS-113)) | @data | none found | - | - | - |
+| TASK-519 (Epic 9 round 3: fold 1 at seeds 1 and 2 on RunPod, results fetched and recorded (DEC-188 rule 6)) | dev02 | none found | - | - | - |
 
 *Table: work in progress on epic 9, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
