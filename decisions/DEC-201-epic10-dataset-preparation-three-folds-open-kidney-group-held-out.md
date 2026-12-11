@@ -21,7 +21,7 @@ D1 to D10. Lines marked "Assumption" go beyond the records.
 replaces how rule 9 judges the comparison run with the public kidney stone set (on the validation
 splits, by the validation AUC); rule 6 of [DEC-205](DEC-205-epic10-optimisation-recipe-rounds-seeds.md) (epic 10 optimisation) adds to rule 5 that the
 largest stone group is never a validation group.
-**Amended on 2026-12-11** by the user, in TASK-505 (epic 10 sample table): the validation split of rule 5 is found by the smallest largest gap between each finding's share of positives and the share of samples, not by the search of rule 4, because that search left fold 2's training side with 57 of its 245 stone positives; see the dataset record [kidney_e10_sample_table](../datasets/261023/kidney_e10_sample_table.md).
+**Amended on 2026-12-11** by the user, in [TASK-505](../../backlog/tasks/task-505%20-%20Epic-10-sample-table-and-three-folds-origin-check-of-the-two-stone-heavy-groups-kept-kidney-crops-with-a-state-per-finding-the-copy-of-Open-Kidney-held-out-seeded-fold-search-dataset-record-DEC-201.md) (epic 10 sample table): the validation split of rule 5 is found by the smallest largest gap between each finding's share of positives and the share of samples, not by the search of rule 4, because that search left fold 2's training side with 57 of its 245 stone positives; see the dataset record [kidney_e10_sample_table](../datasets/261023/kidney_e10_sample_table.md).
 
 ## Context
 
