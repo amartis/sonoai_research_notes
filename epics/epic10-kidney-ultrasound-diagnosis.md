@@ -78,6 +78,7 @@ State: decided on 2026-12-11: the user accepted [DEC-201](../decisions/DEC-201-e
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-424 (Decide: epic 10 dataset preparation and splitting - public sets admitted for training, folds over whole datasource groups, the largest stone group, open and closed negatives, where a mixed pool is stored (DEC-170)) | Review | the user's review |
+| TASK-523 (Epic 10 encrypted copy of the sample table v1 for the RunPod card: a command that writes the enc1 copy of the existing table, synthetic tests, the run by the user) | To Do | nothing (ready) |
 | TASK-495 (Epic 8: feed the epic 10 public kidney image match table into the data catalog as image match relations, and compare it with the catalog's own matches) | Triage | triage; no touches: line |
 | TASK-416 (Epic 10 kidney count on 261023 index v2: five findings and finding-free kidneys per policy and datasource group, pairs of findings, whole-group folds; dataset record (DEC-170)) | Done | - |
 | TASK-418 (Epic 10 inventory of the downloaded public kidney stone set: images per class, image size, copies inside the set, what its own description states (DEC-170)) | Done | - |
@@ -88,7 +89,7 @@ State: decided on 2026-12-11: the user accepted [DEC-201](../decisions/DEC-201-e
 | TASK-485 (Epic 10 kidney count after DEC-192 and DEC-196: findings, closed negatives and crops with an unknown finding per datasource group, findings alone, whole-group folds again; dataset record) | Done | - |
 | TASK-505 (Epic 10 sample table and three folds: origin check of the two stone-heavy groups, kept kidney crops with a state per finding, the copy of Open Kidney held out, seeded fold search; dataset record (DEC-201)) | Done | - |
 
-*Table: the 10 board tasks with labels epic10 and topic-data, 2 open and 8 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 11 board tasks with labels epic10 and topic-data, 3 open and 8 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-data:end -->
 
 ### Metrics
@@ -128,10 +129,11 @@ State: decided on 2026-12-11: the user accepted [DEC-205](../decisions/DEC-205-e
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-427 (Decide: epic 10 optimisation - balancing across datasource groups and findings, loss weights, augmentation, folds and seeds, the machine (DEC-170)) | Review | the user's review |
+| TASK-522 (Epic 10 baseline recipe and RunPod plan for fold 1 seed 0, the run loader rebuilds a seg_kidney_v1 run, and one synthetic test through reader, sampler, model, loss and scores (DEC-204, DEC-205)) | To Do | nothing (ready) |
 | TASK-509 (Epic 10 loss of DEC-205 rule 2: masked binary cross-entropy per head, cross-entropy plus Dice per channel with the Dice term on crops with a target only, equal weights; synthetic tests) | Done | - |
 | TASK-510 (Epic 10 sampling: repeat-factor sampling over the five kidney finding states and an optional factor per datasource group (square root of its size); synthetic tests (DEC-205 rules 3 and 4)) | Done | - |
 
-*Table: the 3 board tasks with labels epic10 and topic-optim, 1 open and 2 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 4 board tasks with labels epic10 and topic-optim, 2 open and 2 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-optim:end -->
 
 ### Benchmark
