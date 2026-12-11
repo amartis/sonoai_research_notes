@@ -100,7 +100,7 @@ State: decided on 2026-12-11: the user accepted [DEC-203](../decisions/DEC-203-e
 | --- | --- | --- |
 | TASK-425 (Decide: epic 10 metrics - score and final bar per finding, any finding with and without nephritis, intervals over datasource groups, outline score (DEC-170)) | Review | the user's review |
 | TASK-511 (Epic 10 trial of the 95% confidence interval on the fixed folds with made-up scores, before the first run: can the verdict met be reached for hydronephrosis, stone and any finding; dataset record (DEC-203 rule 3)) | To Do | dependency TASK-516 is To Do |
-| TASK-515 (Epic 10 per-crop scores and the per-crop score record: head scores, scores read from pixels, any finding, Dice per channel, validation AUC per epoch and the chosen epoch; synthetic tests (DEC-203 rule 18)) | To Do | dependency TASK-508 is Review |
+| TASK-515 (Epic 10 per-crop scores and the per-crop score record: head scores, scores read from pixels, any finding, Dice per channel, validation AUC per epoch and the chosen epoch; synthetic tests (DEC-203 rule 18)) | To Do | nothing (ready) |
 | TASK-516 (Epic 10 report: AUC over three folds, 95% confidence interval over datasource groups, three-way verdict, operating point, the lines of every result table, curves, and the trial of the interval; synthetic tests (DEC-203)) | To Do | dependency TASK-515 is To Do |
 
 *Table: the 4 board tasks with labels epic10 and topic-metrics, 4 open and 0 Done; written by scripts/epic_status.py, do not edit.*
@@ -114,9 +114,9 @@ State: decided on 2026-12-11: the user accepted [DEC-204](../decisions/DEC-204-e
 | Task | Status | Waits for |
 | --- | --- | --- |
 | TASK-426 (Decide: epic 10 training model choice - backbone and decoder, one head per finding, the pretrained start (DEC-170)) | Review | the user's review |
-| TASK-508 (Epic 10 model with two outputs: image-level head on the pooled last encoder stage, leaky last decoder activation as an option, trainer and evaluation take pixel and image logits; synthetic tests (DEC-204)) | Review | the user's review |
+| TASK-508 (Epic 10 model with two outputs: image-level head on the pooled last encoder stage, leaky last decoder activation as an option, trainer and evaluation take pixel and image logits; synthetic tests (DEC-204)) | Done | - |
 
-*Table: the 2 board tasks with labels epic10 and topic-model, 2 open and 0 Done; written by scripts/epic_status.py, do not edit.*
+*Table: the 2 board tasks with labels epic10 and topic-model, 1 open and 1 Done; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:topic-model:end -->
 
 ### Optimisation
@@ -184,7 +184,6 @@ State: decided on 2026-12-11, with the mapping of the URI-CAD findings decided i
 | TASK-427 (Decide: epic 10 optimisation - balancing across datasource groups and findings, loss weights, augmentation, folds and seeds, the machine (DEC-170)) | - | none found | - | - | - |
 | TASK-428 (Decide: epic 10 benchmark - the sealed external test set, whether a part of it opens for new types, comparable published numbers, open-weight models, the human line (DEC-170)) | - | none found | - | - | - |
 | TASK-429 (Decide: epic 10 reference standard and reader ambiguity - what nephritis is, the label layers, ordered severity, pairs B-mode cannot separate, contested crops (DEC-170)) | - | none found | - | - | - |
-| TASK-508 (Epic 10 model with two outputs: image-level head on the pooled last encoder stage, leaky last decoder activation as an option, trainer and evaluation take pixel and image logits; synthetic tests (DEC-204)) | @method | claude/dev02/method-t508-image-head | 2026-12-11 08:30 | yes | review and merge (the user or the lead). |
 
 *Table: work in progress on epic 10, one row per branch of a task that is In Progress, in Review or claimed in the ID ledger; written by scripts/epic_status.py, do not edit.*
 <!-- epic-status:active:end -->
