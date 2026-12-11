@@ -41,7 +41,7 @@ user's step.
 **Decided by the user on 2026-12-11** (relayed in the task): the two stone groups in one fold (rule 7, origin check, of
 DEC-201, epic 10 dataset preparation); the 30-positive floor as a hard condition of the search, ties by the next-lowest
 share, round-robin deal; validation about 15% of all kept kidney crops (12% to 18% accepted), at least 10 positives of
-every finding, the largest stone group never a validation group. **Pending:** the validation objective (Method), which
+every finding, the largest stone group never a validation group. **Approved by the user on 2026-12-11:** the validation objective (Method), which
 departs from rule 5 of DEC-201.
 
 Reporting checklists (CLAIM, Checklist for Artificial Intelligence in Medical Imaging; STARD, Standards for Reporting of
@@ -96,7 +96,7 @@ are complete counts of the dataset version.
   higher lowest share, then the earlier try. The 4 URI-CAD near rows do not count here (they are never validation).
   **This departs from rule 5 of DEC-201 (epic 10 dataset preparation), which asks for the same search as the test folds.**
   Reason: that search, maximising the lowest share, moved 188 of the 245 stone positives of fold 2's training side into
-  validation. The user's decision is pending; changing it means a sample table v2 before any epic 10 run.
+  validation. The user approved this departure on 2026-12-11.
 - **Checks** (`check_table`, all passed on the written table): states and roles from their lists; one row per crop; the
   copy of Open Kidney and the contested rows held out everywhere; no URI-CAD near row in training or validation; every
   other row tested in its group's fold only; a contested row's test fold equal to its group's; no datasource group in two
@@ -255,7 +255,7 @@ geometry record found no finding outline with fewer than 3 points ([kidney_e10_o
 - The weakest test counts are renal mass 30 (fold 3, at the floor) and cyst 39 (fold 1); the weakest validation count is
   renal mass 10 (fold 1, at the floor).
 - The validation objective departs from rule 5 of DEC-201 (epic 10 dataset preparation), which asks for the same search
-  as the test folds; the reason and the tie rule are in Method. The user's decision is pending.
+  as the test folds; the reason and the tie rule are in Method. The user approved this departure on 2026-12-11.
 
 ## Limits
 
