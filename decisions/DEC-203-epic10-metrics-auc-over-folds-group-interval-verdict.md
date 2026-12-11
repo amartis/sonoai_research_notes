@@ -18,6 +18,29 @@ metrics topics); its Table 1 holds the facts cited here as M1 to M4 and H1 to H4
 second opinion was taken the same day and nine of its points are worked in (section "Second opinion"
 of DIS-115). Lines marked "Assumption" go beyond the records.
 
+**Amended on 2026-12-11** by the user ("ok" to three questions, in an `/assist` session), in
+[TASK-516](../../backlog/tasks/task-516%20-%20Epic-10-report-AUC-over-three-folds-95-confidence-interval-over-datasource-groups-three-way-verdict-operating-point-the-lines-of-every-result-table-curves-and-the-trial-of-the-interval-synthetic-tests-DEC-203.md)
+(epic 10 report), before any training run. No rule changes; two points are made exact:
+
+- **The trial of rule 3 (the interval tried out on made-up scores)** is run with three sizes of a
+  random score shift per datasource group: 0, 0.5 and 1 standard deviation of the scores. For each
+  size the made-up scores are set so that the expected mean of the three folds' AUC is the stated
+  AUC (0.80, 0.85 or 0.90). The first version of the code let the shift lower the AUC itself (0.83
+  for a stated 0.90).
+- **Five readings** of wordings that this decision and
+  [DEC-197](DEC-197-epic10-label-layers-no-severity-grade-no-candidate-sets.md) (label layers) left
+  open:
+  1. a finding is the only positive finding of a crop (rule 9) when the other four are closed
+     negatives;
+  2. "no hydronephrosis and no renal mass" (rules 9 and 10) means that both are closed negatives;
+  3. for "any finding" with `nephritis` as a fifth score (rule 6, no bar) a crop is negative only
+     when all five findings are closed negatives;
+  4. with three seeds (rule 17) the middle seed is chosen by its estimate on all datasource groups,
+     not by the one without the largest stone group;
+  5. on the sets scored apart (rule 11: URI-CAD and the held-out copy of Open Kidney) the bootstrap
+     draws the images with a positive and the images without apart, as rule 2 does with datasource
+     groups.
+
 ## Context
 
 Rule 8 of the mission ([DEC-170](DEC-170-epic10-mission-kidney-findings-on-ultrasound.md), the epic 10
