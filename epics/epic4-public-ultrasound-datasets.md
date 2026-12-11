@@ -69,7 +69,7 @@ Table: key numbers from the [stage 1 study](../literature/epic4-public-ultrasoun
 | TASK-448.01 (Epic 4: count liver ultrasound figures with a hepatitis or a normal-liver indication in open-access papers, from legend text only, with each article's licence (epic 5 hepatitis test request)) | Review | the user's review |
 | TASK-448 (Epic 4: images from public papers - tracking task for using figures of open-access papers as a source of public ultrasound images (first use: epic 5 hepatitis test benchmark)) | To Do | nothing (ready) |
 | TASK-414 (Epic 9: add BrEaST (public breast set, sealed external test set) to the catalog's list of public sources, after TASK-392 (epic 4 hepatitis public sets)) | Triage | triage; no touches: line |
-| TASK-347 (Later epic 4 downloads: public ultrasound sets skipped or behind an agreement in TASK-338 and TASK-339 (DEC-142)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-392 |
+| TASK-347 (Later epic 4 downloads: public ultrasound sets skipped or behind an agreement in TASK-338 and TASK-339 (DEC-142)) | Parked | a decision to unpark it; label needs-decision; touches overlap In Progress TASK-392; touches overlap In Progress TASK-512 |
 | TASK-307 (Epic status page for epic 4 (public ultrasound datasets) from DEC-117 and the epic 4 records; links from the epic 1 and epic 3 pages (DEC-123)) | Done | - |
 | TASK-338 (Download the four epic 4 fatty liver public ultrasound sets to the common box public folder, with one record each (DEC-141)) | Done | - |
 | TASK-339 (Download the epic 4 disease-label public ultrasound sets to the common box public folder, with one record each (DEC-142)) | Done | - |
